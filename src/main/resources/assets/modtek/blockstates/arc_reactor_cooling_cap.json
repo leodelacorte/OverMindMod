@@ -1,0 +1,1 @@
+{ "variants": { "formed=false": { "model": "modtek:block/arc_reactor_cooling_cap" }, "formed=true": { "model": "modtek:block/arc_reactor_cooling_cap" } } }

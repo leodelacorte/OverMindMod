@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column_horizontal",
+ "textures": {
+  "end": "modtek:block/ceramic_beam_end",
+  "side": "modtek:block/ceramic_beam"
+ }
+}

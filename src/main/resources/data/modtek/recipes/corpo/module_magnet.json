@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XMX",
+  "MCM",
+  "XRX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:steel_plate"
+  },
+  "M": {
+   "item": "modtek:coil_magnet"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:module_magnet",
+  "count": 1
+ }
+}

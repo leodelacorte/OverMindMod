@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "modtek:accelerator_casing"
+  },
+  {
+   "item": "minecraft:redstone_block"
+  },
+  {
+   "item": "minecraft:comparator"
+  }
+ ],
+ "result": {
+  "item": "modtek:accelerator_energy_out",
+  "count": 1
+ }
+}

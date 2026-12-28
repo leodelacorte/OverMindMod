@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "CMC",
+  "CCC"
+ ],
+ "key": {
+  "C": {
+   "item": "modtek:fiber_optic_cable_t2"
+  },
+  "M": {
+   "item": "modtek:precipitated_crystal"
+  }
+ },
+ "result": {
+  "item": "modtek:fiber_optic_cable_t3",
+  "count": 8
+ }
+}

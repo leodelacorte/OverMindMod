@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["SRS","ECE","SRS"],"key":{"S":{"item":"modtek:carbon_steel_ingot"},"R":{"item":"minecraft:redstone_block"},"E":{"item":"modtek:energy_cube_t2"},"C":{"item":"modtek:network_cable"}},"result":{"item":"modtek:datacenter_ups","count":1}}

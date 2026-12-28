@@ -1,0 +1,15 @@
+{
+ "loader": "forge:composite",
+ "credit": "ModTek - tools/beleza/gerar_fase1.py",
+ "textures": {
+  "particle": "modtek:block/transport_pad"
+ },
+ "children": {
+  "cubos": {
+   "parent": "modtek:block/transport_pad_cubos"
+  },
+  "fixo": {
+   "parent": "modtek:block/transport_pad_fixo"
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "modtek:block/workshop_duct"
+  },
+  "axis=z": {
+   "model": "modtek:block/workshop_duct",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "modtek:block/workshop_duct",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

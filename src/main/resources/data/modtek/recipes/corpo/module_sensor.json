@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XSX",
+  "QCQ",
+  "XGX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:steel_plate"
+  },
+  "S": {
+   "item": "minecraft:spyglass"
+  },
+  "Q": {
+   "item": "modtek:piezo_crystal"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "G": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:module_sensor",
+  "count": 1
+ }
+}

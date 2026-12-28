@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XSX",
+  "RCR",
+  "XTX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:steel_plate"
+  },
+  "S": {
+   "item": "minecraft:spyglass"
+  },
+  "R": {
+   "item": "minecraft:target"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "T": {
+   "item": "modtek:contact_pin"
+  }
+ },
+ "result": {
+  "item": "modtek:module_target",
+  "count": 1
+ }
+}

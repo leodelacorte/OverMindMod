@@ -1,0 +1,16 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "modtek:block/ec_feeder_side",
+  "bottom": "modtek:block/ec_plate_bottom",
+  "side": "modtek:block/ec_feeder_side",
+  "top": "modtek:block/ec_feeder_top"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/electrochem_plate_feeder_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

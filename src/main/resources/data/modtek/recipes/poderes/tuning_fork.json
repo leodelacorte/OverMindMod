@@ -1,0 +1,24 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "A A",
+  "SCS",
+  " S "
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "S": {
+   "item": "modtek:steel_plate"
+  },
+  "C": {
+   "item": "modtek:cymatic_chip"
+  }
+ },
+ "result": {
+  "item": "modtek:tuning_fork",
+  "count": 1
+ }
+}

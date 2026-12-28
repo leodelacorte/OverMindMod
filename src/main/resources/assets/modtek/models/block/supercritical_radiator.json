@@ -1,0 +1,16 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "side": "modtek:block/sc_radiator_side",
+  "particle": "modtek:block/sc_radiator_side",
+  "bottom": "modtek:block/sc_radiator_bottom",
+  "top": "modtek:block/sc_radiator_top"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/supercritical_radiator_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "TGT",
+  "TMT",
+  "TRT"
+ ],
+ "key": {
+  "T": {
+   "item": "modtek:server_panel"
+  },
+  "G": {
+   "item": "modtek:borosilicate_glass"
+  },
+  "M": {
+   "item": "modtek:motherboard_item"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  }
+ },
+ "result": {
+  "item": "modtek:datacenter_rack",
+  "count": 1
+ }
+}

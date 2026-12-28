@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "TPT",
+  "CXC",
+  "TRT"
+ ],
+ "key": {
+  "T": {
+   "tag": "forge:ingots/titanium"
+  },
+  "P": {
+   "item": "minecraft:glass_pane"
+  },
+  "C": {
+   "item": "minecraft:comparator"
+  },
+  "X": {
+   "item": "modtek:accelerator_casing"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  }
+ },
+ "result": {
+  "item": "modtek:accelerator_controller",
+  "count": 1
+ }
+}

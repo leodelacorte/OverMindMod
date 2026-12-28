@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "modtek:supercritical_compressor_base"
+  },
+  {
+   "item": "minecraft:redstone_block"
+  },
+  {
+   "item": "minecraft:copper_ingot"
+  }
+ ],
+ "result": {
+  "item": "modtek:supercritical_energy_port",
+  "count": 1
+ }
+}

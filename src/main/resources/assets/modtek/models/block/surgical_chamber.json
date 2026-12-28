@@ -1,0 +1,19 @@
+{
+ "textures": {
+  "front": "modtek:block/surgical_chamber_front",
+  "side": "modtek:block/surgical_chamber_side",
+  "top": "modtek:block/surgical_chamber_top",
+  "steel": "modtek:block/mb_steel",
+  "cyan": "modtek:block/mb_cyan_pipe",
+  "particle": "modtek:block/surgical_chamber_side",
+  "ac": "modtek:block/acabamento"
+ },
+ "parent": "minecraft:block/block",
+ "loader": "forge:obj",
+ "model": "modtek:models/block/surgical_chamber_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

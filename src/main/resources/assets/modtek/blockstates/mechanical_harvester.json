@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/mechanical_harvester"
+  },
+  "facing=south": {
+   "model": "modtek:block/mechanical_harvester",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "modtek:block/mechanical_harvester",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "modtek:block/mechanical_harvester",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "modtek:block/zinc_ore"
+      },
+      {
+        "model": "modtek:block/zinc_ore",
+        "y": 90
+      },
+      {
+        "model": "modtek:block/zinc_ore",
+        "y": 180
+      },
+      {
+        "model": "modtek:block/zinc_ore",
+        "y": 270
+      }
+    ]
+  }
+}

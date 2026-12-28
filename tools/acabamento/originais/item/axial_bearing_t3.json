@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "modtek:item/axial_bearing_t3"
+ }
+}

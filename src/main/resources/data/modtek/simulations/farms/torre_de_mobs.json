@@ -1,0 +1,21 @@
+{
+ "name": "Torre de Mobs (queda)",
+ "description": "Mobs nascem no escuro lá em cima, a água empurra para o poço e a queda deixa quase mortos na sua frente.",
+ "tags": [
+  "mobs",
+  "monstros",
+  "xp",
+  "experiencia",
+  "polvora",
+  "osso",
+  "torre",
+  "farm",
+  "fazenda"
+ ],
+ "notes": [
+  "Bata nos pés dos mobs pela janela ao lado do baú: 1 golpe e XP.",
+  "Fique embaixo: perto demais da sala eles não nascem.",
+  "Ilumine cavernas em volta para render mais.",
+  "Grande: peça uma placa de vídeo (64 GB) no Data-Center para projetar."
+ ]
+}

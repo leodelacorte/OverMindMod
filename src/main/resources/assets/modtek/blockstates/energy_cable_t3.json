@@ -1,0 +1,188 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "straight": "true"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_straight"
+   }
+  },
+  {
+   "when": {
+    "straight": "false",
+    "elbow": "false"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3"
+   }
+  },
+  {
+   "when": {
+    "elbow": "true",
+    "north": "cable|plug",
+    "east": "cable|plug"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_elbow",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "elbow": "true",
+    "east": "cable|plug",
+    "south": "cable|plug"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_elbow",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "elbow": "true",
+    "south": "cable|plug",
+    "west": "cable|plug"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_elbow",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "elbow": "true",
+    "west": "cable|plug",
+    "north": "cable|plug"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_elbow",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "elbow": "true",
+      "up": "cable|plug"
+     },
+     {
+      "elbow": "true",
+      "down": "cable|plug"
+     }
+    ]
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_elbow_v"
+   }
+  },
+  {
+   "when": {
+    "north": "cable"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_arm"
+   }
+  },
+  {
+   "when": {
+    "north": "plug"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_plug"
+   }
+  },
+  {
+   "when": {
+    "south": "cable"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_arm",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "plug"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_plug",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "east": "cable"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_arm",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "plug"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_plug",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "west": "cable"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_arm",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "plug"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_plug",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "cable"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_arm",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "up": "plug"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_plug",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "down": "cable"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_arm",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "down": "plug"
+   },
+   "apply": {
+    "model": "modtek:block/energy_cable_t3_plug",
+    "x": 90
+   }
+  }
+ ]
+}

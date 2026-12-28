@@ -1,0 +1,14 @@
+{
+ "name": "Planta Criogênica",
+ "description": "Produz refrigerante criogênico para resfriar racks e máquinas quentes.",
+ "tags": [
+  "criogenico",
+  "frio",
+  "refrigerante",
+  "maquina",
+  "era 1"
+ ],
+ "notes": [
+  "A hélice do teto gira enquanto ela trabalha."
+ ]
+}

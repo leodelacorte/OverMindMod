@@ -1,0 +1,22 @@
+{
+  "parent": "modtek:workbench",
+  "display": {
+    "icon": {
+      "item": "modtek:mechanical_arm"
+    },
+    "title": {
+      "translate": "advancement.modtek.automacao_mecanica.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.automacao_mecanica.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

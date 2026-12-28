@@ -1,0 +1,26 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "AGA",
+  "PSP",
+  " P "
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "G": {
+   "item": "minecraft:glowstone_dust"
+  },
+  "P": {
+   "item": "modtek:titanium_plate"
+  },
+  "S": {
+   "item": "modtek:photonic_chip"
+  }
+ },
+ "result": {
+  "item": "modtek:prism_gauntlet"
+ }
+}

@@ -1,0 +1,586 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/era3/photon_prism/gerar_photon_prism.py",
+ "texture_size": [
+  128,
+  128
+ ],
+ "textures": {
+  "0": "modtek:block/photon_prism",
+  "particle": "modtek:block/photon_prism"
+ },
+ "elements": [
+  {
+   "name": "cristal",
+   "from": [
+    7,
+    5,
+    7
+   ],
+   "to": [
+    9,
+    6.5,
+    9
+   ],
+   "rotation": {
+    "angle": -45,
+    "axis": "y",
+    "origin": [
+     8,
+     8,
+     8
+    ]
+   },
+   "shade": false,
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      1.5,
+      12.75,
+      2.0,
+      13.125
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      1.5,
+      12.75,
+      2.0,
+      13.125
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      1.5,
+      12.75,
+      2.0,
+      13.125
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      1.5,
+      12.75,
+      2.0,
+      13.125
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      13.0,
+      9.25,
+      13.5,
+      9.75
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      13.0,
+      9.25,
+      13.5,
+      9.75
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "name": "cristal",
+   "from": [
+    6,
+    6.5,
+    6
+   ],
+   "to": [
+    10,
+    8,
+    10
+   ],
+   "rotation": {
+    "angle": -45,
+    "axis": "y",
+    "origin": [
+     8,
+     8,
+     8
+    ]
+   },
+   "shade": false,
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      14.0,
+      9.25,
+      15.0,
+      9.625
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      14.0,
+      9.25,
+      15.0,
+      9.625
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      14.0,
+      9.25,
+      15.0,
+      9.625
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      14.0,
+      9.25,
+      15.0,
+      9.625
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      7.0,
+      9.25,
+      8.0,
+      10.25
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      7.0,
+      9.25,
+      8.0,
+      10.25
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "name": "cristal",
+   "from": [
+    5.5,
+    8,
+    5.5
+   ],
+   "to": [
+    10.5,
+    10.5,
+    10.5
+   ],
+   "rotation": {
+    "angle": -45,
+    "axis": "y",
+    "origin": [
+     8,
+     8,
+     8
+    ]
+   },
+   "shade": false,
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      9.75,
+      9.25,
+      11.0,
+      9.875
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      9.75,
+      9.25,
+      11.0,
+      9.875
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      9.75,
+      9.25,
+      11.0,
+      9.875
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      9.75,
+      9.25,
+      11.0,
+      9.875
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      4.5,
+      9.25,
+      5.75,
+      10.5
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      4.5,
+      9.25,
+      5.75,
+      10.5
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "name": "cristal",
+   "from": [
+    6,
+    10.5,
+    6
+   ],
+   "to": [
+    10,
+    12.5,
+    10
+   ],
+   "rotation": {
+    "angle": -45,
+    "axis": "y",
+    "origin": [
+     8,
+     8,
+     8
+    ]
+   },
+   "shade": false,
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      11.5,
+      9.25,
+      12.5,
+      9.75
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      11.5,
+      9.25,
+      12.5,
+      9.75
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      11.5,
+      9.25,
+      12.5,
+      9.75
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      11.5,
+      9.25,
+      12.5,
+      9.75
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      7.0,
+      9.25,
+      8.0,
+      10.25
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      7.0,
+      9.25,
+      8.0,
+      10.25
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "name": "cristal",
+   "from": [
+    6.5,
+    12.5,
+    6.5
+   ],
+   "to": [
+    9.5,
+    14,
+    9.5
+   ],
+   "rotation": {
+    "angle": -45,
+    "axis": "y",
+    "origin": [
+     8,
+     8,
+     8
+    ]
+   },
+   "shade": false,
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      0.25,
+      12.75,
+      1.0,
+      13.125
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0.25,
+      12.75,
+      1.0,
+      13.125
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0.25,
+      12.75,
+      1.0,
+      13.125
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      0.25,
+      12.75,
+      1.0,
+      13.125
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      8.5,
+      9.25,
+      9.25,
+      10.0
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      8.5,
+      9.25,
+      9.25,
+      10.0
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "name": "cristal",
+   "from": [
+    7.5,
+    14,
+    7.5
+   ],
+   "to": [
+    8.5,
+    15.5,
+    8.5
+   ],
+   "rotation": {
+    "angle": -45,
+    "axis": "y",
+    "origin": [
+     8,
+     8,
+     8
+    ]
+   },
+   "shade": false,
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      2.5,
+      12.75,
+      2.75,
+      13.125
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      2.5,
+      12.75,
+      2.75,
+      13.125
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      2.5,
+      12.75,
+      2.75,
+      13.125
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      2.5,
+      12.75,
+      2.75,
+      13.125
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      7.5,
+      12.75,
+      7.75,
+      13.0
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      7.5,
+      12.75,
+      7.75,
+      13.0
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "name": "nucleo",
+   "from": [
+    7.5,
+    7,
+    7.5
+   ],
+   "to": [
+    8.5,
+    13,
+    8.5
+   ],
+   "shade": false,
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      3.75,
+      9.25,
+      4.0,
+      10.75
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      3.75,
+      9.25,
+      4.0,
+      10.75
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      3.75,
+      9.25,
+      4.0,
+      10.75
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      3.75,
+      9.25,
+      4.0,
+      10.75
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      8.25,
+      12.75,
+      8.5,
+      13.0
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      8.25,
+      12.75,
+      8.5,
+      13.0
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

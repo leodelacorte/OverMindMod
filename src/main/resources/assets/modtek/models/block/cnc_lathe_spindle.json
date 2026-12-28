@@ -1,0 +1,15 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/torno/gerar_torno.py",
+ "textures": {
+  "0": "modtek:block/cnc_lathe",
+  "particle": "modtek:block/cnc_lathe"
+ },
+ "render_type": "minecraft:cutout",
+ "loader": "forge:obj",
+ "model": "modtek:models/block/cnc_lathe_spindle_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

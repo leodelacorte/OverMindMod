@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " B ",
+  "ICI",
+  " I "
+ ],
+ "key": {
+  "B": {
+   "tag": "forge:ingots/brass"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "C": {
+   "item": "minecraft:charcoal"
+  }
+ },
+ "result": {
+  "item": "modtek:co2_canister",
+  "count": 2
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "modtek:ai_online",
+  "display": {
+    "icon": {
+      "item": "modtek:surgical_chamber"
+    },
+    "title": {
+      "translate": "advancement.modtek.surgical_chamber.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.surgical_chamber.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

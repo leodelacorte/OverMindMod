@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "PSP",
+  "BRB",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:iron_plate"
+  },
+  "S": {
+   "item": "modtek:iron_contact_strip"
+  },
+  "B": {
+   "item": "modtek:conductive_bushing"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  },
+  "C": {
+   "item": "minecraft:copper_ingot"
+  }
+ },
+ "result": {
+  "item": "modtek:pc_psu",
+  "count": 1
+ }
+}

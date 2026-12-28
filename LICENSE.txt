@@ -1,0 +1,13 @@
+OverMind - Copyright (c) 2026 OverMind Team
+Todos os direitos reservados / All Rights Reserved
+
+[PT] Voce pode baixar e jogar o OverMind de graca, sozinho ou em servidor, e mostrar o mod em videos,
+transmissoes e imagens. Sem permissao por escrito do autor, voce nao pode copiar, modificar, vender
+ou republicar o mod, o codigo, as texturas, os modelos ou os sons.
+
+[EN] You may download and play OverMind for free, alone or on a server, and show it in videos, streams
+and images. Without written permission from the author, you may not copy, modify, sell or re-upload
+the mod, its code, textures, models or sounds.
+
+Minecraft pertence a Mojang/Microsoft. Forge e JEI pertencem aos seus autores e seguem as proprias licencas.
+Minecraft belongs to Mojang/Microsoft. Forge and JEI belong to their authors and keep their own licenses.

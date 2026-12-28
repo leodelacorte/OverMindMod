@@ -1,0 +1,14 @@
+{
+ "type": "modtek:resonant_crushing",
+ "input": {
+  "tag": "forge:ingots/copper"
+ },
+ "count": 1,
+ "profile": "crush",
+ "tier": 1,
+ "time": 5,
+ "result": {
+  "item": "modtek:copper_plate",
+  "count": 1
+ }
+}

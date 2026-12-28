@@ -1,0 +1,16 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "modtek:block/cr_controller_on",
+  "front": "modtek:block/cr_controller_on",
+  "side": "modtek:block/cr_controller_side",
+  "top": "modtek:block/cr_base_top"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/crystallizer_controller_on_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

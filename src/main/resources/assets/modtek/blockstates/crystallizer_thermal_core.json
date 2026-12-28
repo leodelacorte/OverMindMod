@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "modtek:block/crystallizer_thermal_core"
+  },
+  "lit=true": {
+   "model": "modtek:block/crystallizer_thermal_core_on"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["SBS", "CDC", "RRR"],
+  "key": {
+    "S": { "item": "modtek:carbon_steel_ingot" },
+    "B": { "item": "modtek:brass_ingot" },
+    "C": { "item": "minecraft:copper_ingot" },
+    "D": { "item": "minecraft:diamond" },
+    "R": { "item": "minecraft:redstone" }
+  },
+  "result": { "item": "modtek:arc_cutter", "count": 1 }
+}

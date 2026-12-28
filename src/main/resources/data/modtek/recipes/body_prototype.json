@@ -1,0 +1,24 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "BIB",
+  " S ",
+  "III"
+ ],
+ "key": {
+  "B": {
+   "item": "modtek:brass_ingot"
+  },
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "S": {
+   "item": "modtek:precision_shaft"
+  }
+ },
+ "result": {
+  "item": "modtek:body_prototype",
+  "count": 1
+ }
+}

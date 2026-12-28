@@ -1,0 +1,15 @@
+{
+ "name": "Laser Quarry",
+ "description": "Minera a área embaixo dela com um feixe de laser, camada por camada.",
+ "tags": [
+  "quarry",
+  "laser",
+  "mineracao",
+  "era 3",
+  "maquina",
+  "era 1"
+ ],
+ "notes": [
+  "Use módulo de alcance para uma área maior."
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Câmara Supercrítica",
+ "description": "Multibloco 3x5x3 da Era 2: turbina de CO2 supercrítico com rotor no centro.",
+ "tags": [
+  "supercritico",
+  "co2",
+  "turbina",
+  "era 2",
+  "multibloco"
+ ],
+ "notes": [
+  "Centro das camadas 1 e 3 fica vazio; o rotor vai no meio."
+ ]
+}

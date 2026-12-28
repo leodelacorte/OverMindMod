@@ -1,0 +1,16 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "modtek:block/ac_energy_out",
+  "bottom": "modtek:block/ac_casing_top",
+  "side": "modtek:block/ac_energy_out",
+  "top": "modtek:block/ac_casing_top"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/accelerator_energy_out_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

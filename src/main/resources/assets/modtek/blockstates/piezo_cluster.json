@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "modtek:block/piezo_cluster"
+  },
+  "facing=down": {
+   "model": "modtek:block/piezo_cluster",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "modtek:block/piezo_cluster",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "modtek:block/piezo_cluster",
+   "x": 90,
+   "y": 180
+  },
+  "facing=east": {
+   "model": "modtek:block/piezo_cluster",
+   "x": 90,
+   "y": 90
+  },
+  "facing=west": {
+   "model": "modtek:block/piezo_cluster",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

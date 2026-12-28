@@ -1,0 +1,15 @@
+{
+  "parent": "modtek:ai_online",
+  "display": {
+    "icon": { "item": "modtek:exotic_isotope" },
+    "title": { "translate": "advancement.modtek.ai_v4.title" },
+    "description": { "translate": "advancement.modtek.ai_v4.desc" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": { "trigger": "minecraft:impossible" }
+  }
+}

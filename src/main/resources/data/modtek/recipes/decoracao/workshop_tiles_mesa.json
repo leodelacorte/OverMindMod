@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PP",
+  "PP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:workshop_panel"
+  }
+ },
+ "result": {
+  "item": "modtek:workshop_tiles",
+  "count": 4
+ }
+}

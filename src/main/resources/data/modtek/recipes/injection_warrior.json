@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "GHG",
+  "PXP",
+  "GSG"
+ ],
+ "key": {
+  "G": {
+   "item": "modtek:borosilicate_glass"
+  },
+  "H": {
+   "item": "modtek:hardened_shaft"
+  },
+  "P": {
+   "item": "modtek:micrometric_screw"
+  },
+  "X": {
+   "item": "modtek:exotic_isotope"
+  },
+  "S": {
+   "item": "modtek:titanium_ingot"
+  }
+ },
+ "result": {
+  "item": "modtek:injection_warrior",
+  "count": 1
+ }
+}

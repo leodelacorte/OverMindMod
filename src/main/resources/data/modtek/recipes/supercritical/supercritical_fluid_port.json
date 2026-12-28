@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "modtek:supercritical_compressor_base"
+  },
+  {
+   "item": "minecraft:bucket"
+  },
+  {
+   "tag": "forge:ingots/brass"
+  }
+ ],
+ "result": {
+  "item": "modtek:supercritical_fluid_port",
+  "count": 1
+ }
+}

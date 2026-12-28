@@ -1,0 +1,16 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "modtek:block/ec_controller_off",
+  "front": "modtek:block/ec_controller_off",
+  "side": "modtek:block/ec_controller_side",
+  "top": "modtek:block/ec_tank_top"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/electrochem_controller_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["BBB", "G G", "BBB"],
+  "key": {
+    "B": { "item": "modtek:brass_ingot" },
+    "G": { "item": "minecraft:glass" }
+  },
+  "result": { "item": "modtek:fluid_tank", "count": 1 }
+}

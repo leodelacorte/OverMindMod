@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "III",
+  "IRI",
+  "IWI"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "W": {
+   "item": "modtek:silicon_wafer"
+  }
+ },
+ "result": {
+  "item": "modtek:drive_500gb",
+  "count": 1
+ }
+}

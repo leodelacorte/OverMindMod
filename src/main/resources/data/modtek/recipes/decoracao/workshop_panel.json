@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SSS",
+  "SMS",
+  "SSS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:cobbled_deepslate"
+  },
+  "M": {
+   "item": "modtek:iron_plate"
+  }
+ },
+ "result": {
+  "item": "modtek:workshop_panel",
+  "count": 16
+ }
+}

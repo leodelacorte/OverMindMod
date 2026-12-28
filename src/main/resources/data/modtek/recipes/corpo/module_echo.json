@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XRX",
+  "DCD",
+  "XKX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:titanium_plate"
+  },
+  "R": {
+   "item": "modtek:resonator_crystal"
+  },
+  "D": {
+   "item": "modtek:drive_500gb"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "K": {
+   "item": "modtek:piezo_crystal"
+  }
+ },
+ "result": {
+  "item": "modtek:module_echo",
+  "count": 1
+ }
+}

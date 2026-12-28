@@ -1,0 +1,23 @@
+{
+  "parent": "modtek:first_generator",
+  "display": {
+    "icon": {
+      "item": "modtek:item_pipe"
+    },
+    "title": {
+      "translate": "advancement.modtek.automation_pipes.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.automation_pipes.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

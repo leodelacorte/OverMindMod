@@ -1,0 +1,14 @@
+{
+ "type": "modtek:resonant_crushing",
+ "input": {
+  "item": "modtek:copper_concentrate"
+ },
+ "count": 1,
+ "profile": "crush",
+ "tier": 1,
+ "time": 4,
+ "result": {
+  "item": "modtek:copper_dust",
+  "count": 2
+ }
+}

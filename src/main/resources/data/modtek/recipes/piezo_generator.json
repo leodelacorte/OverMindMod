@@ -1,0 +1,29 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "BPB",
+  "GRG",
+  "III"
+ ],
+ "key": {
+  "B": {
+   "item": "modtek:copper_contact_strip"
+  },
+  "P": {
+   "item": "minecraft:heavy_weighted_pressure_plate"
+  },
+  "G": {
+   "item": "minecraft:iron_bars"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "I": {
+   "tag": "forge:ingots/iron"
+  }
+ },
+ "result": {
+  "item": "modtek:piezo_generator"
+ }
+}

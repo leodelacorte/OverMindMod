@@ -1,0 +1,17 @@
+{
+  "multipart": [
+    { "apply": { "model": "modtek:block/fluid_pipe_core" } },
+    { "when": { "north": "normal" },  "apply": { "model": "modtek:block/fluid_pipe_arm" } },
+    { "when": { "north": "extract" }, "apply": { "model": "modtek:block/fluid_pipe_arm_extract" } },
+    { "when": { "south": "normal" },  "apply": { "model": "modtek:block/fluid_pipe_arm", "y": 180 } },
+    { "when": { "south": "extract" }, "apply": { "model": "modtek:block/fluid_pipe_arm_extract", "y": 180 } },
+    { "when": { "east": "normal" },   "apply": { "model": "modtek:block/fluid_pipe_arm", "y": 90 } },
+    { "when": { "east": "extract" },  "apply": { "model": "modtek:block/fluid_pipe_arm_extract", "y": 90 } },
+    { "when": { "west": "normal" },   "apply": { "model": "modtek:block/fluid_pipe_arm", "y": 270 } },
+    { "when": { "west": "extract" },  "apply": { "model": "modtek:block/fluid_pipe_arm_extract", "y": 270 } },
+    { "when": { "up": "normal" },     "apply": { "model": "modtek:block/fluid_pipe_arm", "x": 270 } },
+    { "when": { "up": "extract" },    "apply": { "model": "modtek:block/fluid_pipe_arm_extract", "x": 270 } },
+    { "when": { "down": "normal" },   "apply": { "model": "modtek:block/fluid_pipe_arm", "x": 90 } },
+    { "when": { "down": "extract" },  "apply": { "model": "modtek:block/fluid_pipe_arm_extract", "x": 90 } }
+  ]
+}

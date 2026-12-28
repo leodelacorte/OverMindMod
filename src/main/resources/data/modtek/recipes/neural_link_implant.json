@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["TCT", "AEA", "TST"],
+  "key": {
+    "T": { "item": "modtek:titanium_silicon_ingot" },
+    "C": { "item": "modtek:cpu_tier2" },
+    "A": { "item": "minecraft:ender_pearl" },
+    "E": { "item": "modtek:exotic_isotope" },
+    "S": { "item": "modtek:silicon" }
+  },
+  "result": { "item": "modtek:neural_link_implant", "count": 1 }
+}

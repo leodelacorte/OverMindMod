@@ -1,0 +1,30 @@
+{
+  "type": "modtek:assembly",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "BHB",
+    "PPP"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:blue_ice"
+    },
+    "G": {
+      "item": "modtek:borosilicate_glass"
+    },
+    "B": {
+      "item": "modtek:conductive_bushing"
+    },
+    "H": {
+      "item": "modtek:instrument_housing"
+    },
+    "P": {
+      "item": "modtek:steel_plate"
+    }
+  },
+  "result": {
+    "item": "modtek:cryo_chamber",
+    "count": 1
+  }
+}

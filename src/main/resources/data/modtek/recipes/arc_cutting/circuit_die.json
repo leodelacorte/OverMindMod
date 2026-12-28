@@ -1,0 +1,18 @@
+{
+ "type": "modtek:arc_cutting",
+ "input": {
+  "item": "modtek:copper_plate"
+ },
+ "count": 1,
+ "profile": "circuit",
+ "tier": 1,
+ "time": 6,
+ "result": {
+  "item": "modtek:circuit_die",
+  "count": 2
+ },
+ "byproduct": {
+  "item": "modtek:metal_scrap"
+ },
+ "chance": 0.4
+}

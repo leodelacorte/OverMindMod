@@ -1,0 +1,18 @@
+{
+ "type": "modtek:lathe",
+ "input": {
+  "tag": "forge:ingots/copper"
+ },
+ "count": 1,
+ "profile": "thread",
+ "tier": 1,
+ "time": 8,
+ "result": {
+  "item": "modtek:micrometric_screw",
+  "count": 1
+ },
+ "byproduct": {
+  "item": "modtek:metal_shavings"
+ },
+ "chance": 0.3
+}

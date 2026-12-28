@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XPX",
+  "TCT",
+  "XBX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:steel_plate"
+  },
+  "P": {
+   "item": "minecraft:piston"
+  },
+  "T": {
+   "item": "modtek:titanium_shaft"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "B": {
+   "item": "minecraft:blaze_rod"
+  }
+ },
+ "result": {
+  "item": "modtek:module_dash",
+  "count": 1
+ }
+}

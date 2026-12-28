@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "": {
+   "model": "modtek:block/piezo_casing_stone"
+  }
+ }
+}

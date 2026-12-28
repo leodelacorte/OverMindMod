@@ -1,0 +1,18 @@
+{
+ "type": "modtek:arc_cutting",
+ "input": {
+  "item": "modtek:silicon_plate"
+ },
+ "count": 1,
+ "profile": "backplane",
+ "tier": 2,
+ "time": 15,
+ "result": {
+  "item": "modtek:motherboard_base",
+  "count": 1
+ },
+ "byproduct": {
+  "item": "modtek:metal_scrap"
+ },
+ "chance": 0.4
+}

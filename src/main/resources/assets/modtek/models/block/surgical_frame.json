@@ -1,0 +1,15 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "modtek:block/sg_frame",
+  "ac": "modtek:block/acabamento"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/surgical_frame_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "GGG",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "item": "modtek:titanium_glass"
+  }
+ },
+ "result": {
+  "item": "modtek:titanium_glass_pane",
+  "count": 16
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "credit": "ModTek - tools/reator_arco/gerar_reator_arco.py",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "modtek:block/ar_flange",
+  "flange": "modtek:block/ar_flange",
+  "coil": "modtek:block/sc_rotor_coil",
+  "insulator": "modtek:block/ar_insulator",
+  "steel": "modtek:block/sc_rotor_steel",
+  "tip": "modtek:block/ar_tip"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/arc_reactor_electrode_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

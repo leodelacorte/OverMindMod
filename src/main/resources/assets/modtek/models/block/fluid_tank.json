@@ -1,0 +1,16 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/era3/fluid_tank/gerar_fluid_tank.py",
+ "textures": {
+  "0": "modtek:block/fluid_tank",
+  "particle": "modtek:block/fluid_tank",
+  "ac": "modtek:block/acabamento"
+ },
+ "render_type": "minecraft:translucent",
+ "loader": "forge:obj",
+ "model": "modtek:models/block/fluid_tank_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

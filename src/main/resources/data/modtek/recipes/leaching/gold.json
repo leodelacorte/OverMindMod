@@ -1,0 +1,13 @@
+{
+ "type": "modtek:leaching",
+ "input": [
+  {
+   "item": "minecraft:raw_gold"
+  }
+ ],
+ "acid": 200,
+ "result": {
+  "item": "modtek:gold_concentrate",
+  "count": 2
+ }
+}

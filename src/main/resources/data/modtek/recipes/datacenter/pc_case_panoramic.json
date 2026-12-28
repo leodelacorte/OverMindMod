@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "G C",
+  "TTT"
+ ],
+ "key": {
+  "G": {
+   "item": "modtek:borosilicate_glass"
+  },
+  "C": {
+   "item": "modtek:pc_case_standard"
+  },
+  "T": {
+   "tag": "forge:ingots/titanium"
+  }
+ },
+ "result": {
+  "item": "modtek:pc_case_panoramic",
+  "count": 1
+ }
+}

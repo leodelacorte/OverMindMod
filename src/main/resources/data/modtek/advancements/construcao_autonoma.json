@@ -1,0 +1,22 @@
+{
+ "parent": "modtek:drone_construtor",
+ "display": {
+  "icon": {
+   "item": "modtek:holo_projector"
+  },
+  "title": {
+   "translate": "advancement.modtek.construcao_autonoma.title"
+  },
+  "description": {
+   "translate": "advancement.modtek.construcao_autonoma.desc"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

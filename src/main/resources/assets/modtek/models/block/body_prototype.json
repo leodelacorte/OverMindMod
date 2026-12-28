@@ -1,0 +1,15 @@
+{
+ "loader": "forge:composite",
+ "credit": "ModTek - tools/beleza/gerar_fase1.py",
+ "textures": {
+  "particle": "modtek:block/body_prototype"
+ },
+ "children": {
+  "cubos": {
+   "parent": "modtek:block/body_prototype_cubos"
+  },
+  "fixo": {
+   "parent": "modtek:block/body_prototype_fixo"
+  }
+ }
+}

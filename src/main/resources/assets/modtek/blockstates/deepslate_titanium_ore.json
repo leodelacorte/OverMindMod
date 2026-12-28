@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "modtek:block/deepslate_titanium_ore"
+      },
+      {
+        "model": "modtek:block/deepslate_titanium_ore",
+        "y": 90
+      },
+      {
+        "model": "modtek:block/deepslate_titanium_ore",
+        "y": 180
+      },
+      {
+        "model": "modtek:block/deepslate_titanium_ore",
+        "y": 270
+      }
+    ]
+  }
+}

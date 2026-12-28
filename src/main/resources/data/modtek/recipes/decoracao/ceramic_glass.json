@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "GGG",
+  "GMG",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "M": {
+   "item": "modtek:brass_plate"
+  }
+ },
+ "result": {
+  "item": "modtek:ceramic_glass",
+  "count": 8
+ }
+}

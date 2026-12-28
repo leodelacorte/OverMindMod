@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "render_type": "minecraft:translucent",
+ "textures": {
+  "top": "modtek:block/solid_light_flow",
+  "bottom": "modtek:block/solid_light",
+  "side": "modtek:block/solid_light"
+ }
+}

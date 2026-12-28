@@ -1,0 +1,23 @@
+{
+  "parent": "modtek:workbench",
+  "display": {
+    "icon": {
+      "item": "modtek:peltier_generator"
+    },
+    "title": {
+      "translate": "advancement.modtek.first_generator.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.first_generator.desc"
+    },
+    "frame": "goal",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

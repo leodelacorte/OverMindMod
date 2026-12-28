@@ -1,0 +1,16 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "modtek:block/ar_cap_side",
+  "bottom": "modtek:block/ar_cap_bottom",
+  "side": "modtek:block/ar_cap_side",
+  "top": "modtek:block/ar_cap_top"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/arc_reactor_cooling_cap_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

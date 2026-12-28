@@ -1,0 +1,22 @@
+{
+  "parent": "modtek:primeira_peca",
+  "display": {
+    "icon": {
+      "item": "modtek:resonant_hammer"
+    },
+    "title": {
+      "translate": "advancement.modtek.martelo.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.martelo.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

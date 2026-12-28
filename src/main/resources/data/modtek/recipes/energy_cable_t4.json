@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "CMC",
+  "CCC"
+ ],
+ "key": {
+  "C": {
+   "item": "modtek:energy_cable_t3"
+  },
+  "M": {
+   "item": "modtek:exotic_isotope"
+  }
+ },
+ "result": {
+  "item": "modtek:energy_cable_t4",
+  "count": 8
+ }
+}

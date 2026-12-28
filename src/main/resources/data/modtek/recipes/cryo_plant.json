@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["SFS","IWI","STS"],"key":{"S":{"item":"modtek:carbon_steel_ingot"},"F":{"item":"modtek:fluid_tank"},"I":{"item":"minecraft:blue_ice"},"W":{"item":"modtek:energy_cube_t1"},"T":{"item":"modtek:titanium_ingot"}},"result":{"item":"modtek:cryo_plant","count":1}}

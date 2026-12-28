@@ -1,0 +1,15 @@
+{
+ "name": "Fazenda de Melancia",
+ "description": "O caule dá a fruta ao lado, o observador de cima percebe e o pistão quebra e joga no canal de água até o baú.",
+ "tags": [
+  "melancia",
+  "melon",
+  "comida",
+  "farm",
+  "fazenda"
+ ],
+ "notes": [
+  "O espaço vazio entre os caules é onde a fruta nasce: não tampe.",
+  "Os caules levam um tempo para amadurecer na primeira vez."
+ ]
+}

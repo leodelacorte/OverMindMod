@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WCW",
+  "RIR",
+  "GGG"
+ ],
+ "key": {
+  "W": {
+   "item": "modtek:silicon_wafer"
+  },
+  "C": {
+   "item": "modtek:pc_cpu_cooler"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "G": {
+   "item": "minecraft:gold_nugget"
+  }
+ },
+ "result": {
+  "item": "modtek:gpu_16gb",
+  "count": 1
+ }
+}

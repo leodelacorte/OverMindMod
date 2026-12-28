@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "LGL",
+  " C "
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:titanium_plate"
+  },
+  "L": {
+   "item": "minecraft:glowstone"
+  },
+  "G": {
+   "item": "modtek:borosilicate_glass"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  }
+ },
+ "result": {
+  "item": "modtek:operating_lamp",
+  "count": 1
+ }
+}

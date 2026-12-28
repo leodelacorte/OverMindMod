@@ -1,0 +1,152 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/turbina/gerar_turbina.py",
+ "texture_size": [
+  256,
+  256
+ ],
+ "textures": {
+  "0": "modtek:block/wind_turbine",
+  "particle": "modtek:block/wind_turbine"
+ },
+ "elements": [
+  {
+   "name": "alavanca",
+   "from": [
+    5.5,
+    8,
+    -0.5
+   ],
+   "to": [
+    6,
+    10.5,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12.5625,
+      6.375,
+      12.625,
+      6.6875
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      12.5625,
+      6.375,
+      12.625,
+      6.6875
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      12.5625,
+      6.375,
+      12.625,
+      6.6875
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      12.5625,
+      6.375,
+      12.625,
+      6.6875
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      8.625,
+      8.0625,
+      8.6875,
+      8.125
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      8.625,
+      8.0625,
+      8.6875,
+      8.125
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "name": "alavanca_punho",
+   "from": [
+    5,
+    10.5,
+    -1
+   ],
+   "to": [
+    6.5,
+    11.5,
+    0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.1875,
+      7.625,
+      5.375,
+      7.75
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      5.1875,
+      7.625,
+      5.375,
+      7.75
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      6.875,
+      7.625,
+      7.0,
+      7.75
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      6.875,
+      7.625,
+      7.0,
+      7.75
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      5.1875,
+      7.625,
+      5.375,
+      7.75
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      5.1875,
+      7.625,
+      5.375,
+      7.75
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

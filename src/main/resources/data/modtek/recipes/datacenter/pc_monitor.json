@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IGI",
+  "IWI",
+  " T "
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "W": {
+   "item": "modtek:silicon_wafer"
+  },
+  "T": {
+   "item": "minecraft:iron_nugget"
+  }
+ },
+ "result": {
+  "item": "modtek:pc_monitor",
+  "count": 1
+ }
+}

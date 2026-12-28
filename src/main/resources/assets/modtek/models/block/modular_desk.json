@@ -1,0 +1,16 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/era3/modular_desk/gerar_modular_desk.py",
+ "textures": {
+  "0": "modtek:block/modular_desk",
+  "particle": "modtek:block/modular_desk",
+  "ac": "modtek:block/acabamento"
+ },
+ "render_type": "minecraft:cutout",
+ "loader": "forge:obj",
+ "model": "modtek:models/block/modular_desk_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

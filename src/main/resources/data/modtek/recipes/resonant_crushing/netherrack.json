@@ -1,0 +1,14 @@
+{
+ "type": "modtek:resonant_crushing",
+ "input": {
+  "item": "minecraft:netherrack"
+ },
+ "count": 1,
+ "profile": "crush",
+ "tier": 1,
+ "time": 2,
+ "result": {
+  "item": "modtek:rock_grit",
+  "count": 2
+ }
+}

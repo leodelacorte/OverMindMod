@@ -1,0 +1,16 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "modtek:block/cr_cap_side",
+  "bottom": "modtek:block/cr_core_bottom_on",
+  "side": "modtek:block/cr_cap_side",
+  "top": "modtek:block/cr_core_top"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/crystallizer_thermal_core_on_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

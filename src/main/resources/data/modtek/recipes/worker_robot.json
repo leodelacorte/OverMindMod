@@ -1,0 +1,16 @@
+{
+  "type": "modtek:assembly",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "PHP",
+    "B B"
+  ],
+  "key": {
+    "C": { "item": "modtek:cpu_tier1" },
+    "P": { "item": "modtek:cladding_plate" },
+    "H": { "item": "modtek:instrument_housing" },
+    "B": { "item": "modtek:armored_bearing" }
+  },
+  "result": { "item": "modtek:worker_robot", "count": 1 }
+}

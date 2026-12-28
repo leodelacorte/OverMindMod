@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "modtek:titanium_panel"
+ },
+ "result": "modtek:titanium_panel_slab",
+ "count": 2
+}

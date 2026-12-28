@@ -1,0 +1,20 @@
+{
+ "type": "modtek:induction_melting",
+ "ingredients": [
+  {
+   "item": "modtek:copper_dust",
+   "count": 2
+  },
+  {
+   "item": "modtek:tin_dust",
+   "count": 1
+  }
+ ],
+ "temperature": 950,
+ "time": 8,
+ "mold": true,
+ "result": {
+  "item": "modtek:bronze_ingot",
+  "count": 3
+ }
+}

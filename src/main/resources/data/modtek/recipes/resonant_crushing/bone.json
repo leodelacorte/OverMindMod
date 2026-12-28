@@ -1,0 +1,14 @@
+{
+ "type": "modtek:resonant_crushing",
+ "input": {
+  "item": "minecraft:bone"
+ },
+ "count": 1,
+ "profile": "crush",
+ "tier": 1,
+ "time": 3,
+ "result": {
+  "item": "minecraft:bone_meal",
+  "count": 5
+ }
+}

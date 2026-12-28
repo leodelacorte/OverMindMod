@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "modtek:arc_reactor_base"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  },
+  {
+   "tag": "forge:ingots/brass"
+  }
+ ],
+ "result": {
+  "item": "modtek:arc_reactor_gas_port",
+  "count": 1
+ }
+}

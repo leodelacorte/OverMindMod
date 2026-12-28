@@ -1,0 +1,11 @@
+{
+  "type": "modtek:induction_melting",
+  "ingredients": [
+    { "item": "minecraft:quartz", "count": 1 },
+    { "item": "minecraft:sand", "count": 1 }
+  ],
+  "temperature": 1150,
+  "time": 10,
+  "mold": false,
+  "result": { "item": "modtek:silicon", "count": 2 }
+}

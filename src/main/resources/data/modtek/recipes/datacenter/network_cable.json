@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SBS",
+  "CCC",
+  "SBS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:string"
+  },
+  "B": {
+   "item": "minecraft:blue_dye"
+  },
+  "C": {
+   "item": "minecraft:copper_ingot"
+  }
+ },
+ "result": {
+  "item": "modtek:network_cable",
+  "count": 12
+ }
+}

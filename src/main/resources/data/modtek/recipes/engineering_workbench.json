@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["IBI", "PCP", "B B"],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "B": { "item": "minecraft:copper_ingot" },
+    "P": { "tag": "minecraft:planks" },
+    "C": { "item": "minecraft:crafting_table" }
+  },
+  "result": { "item": "modtek:engineering_workbench", "count": 1 }
+}

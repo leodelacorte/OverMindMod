@@ -1,0 +1,15 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "top": "modtek:block/workshop_table_top",
+  "side": "modtek:block/workshop_table_side",
+  "particle": "modtek:block/workshop_table_side"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/workshop_table_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

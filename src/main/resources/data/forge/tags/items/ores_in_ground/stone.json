@@ -1,0 +1,7 @@
+{
+    "replace":  false,
+    "values":  [
+                   "modtek:tin_ore",
+                   "modtek:zinc_ore"
+               ]
+}

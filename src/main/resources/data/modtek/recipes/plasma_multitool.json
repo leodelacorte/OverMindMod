@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["DTD","RSR"," E "],"key":{"D":{"item":"minecraft:diamond"},"T":{"item":"modtek:titanium_ingot"},"R":{"item":"minecraft:redstone"},"S":{"item":"modtek:silicon"},"E":{"item":"modtek:energy_cube_t1"}},"result":{"item":"modtek:plasma_multitool","count":1}}

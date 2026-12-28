@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ICI",
+  "RMR",
+  "ICI"
+ ],
+ "key": {
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "C": {
+   "item": "minecraft:copper_ingot"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "M": {
+   "item": "minecraft:magma_block"
+  }
+ },
+ "result": {
+  "item": "modtek:peltier_generator"
+ }
+}

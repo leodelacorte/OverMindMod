@@ -1,0 +1,15 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/piezo/gerar_piezo.py",
+ "textures": {
+  "0": "modtek:block/piezo_generator",
+  "particle": "modtek:block/piezo_generator"
+ },
+ "render_type": "minecraft:cutout",
+ "loader": "forge:obj",
+ "model": "modtek:models/block/piezo_generator_plate_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

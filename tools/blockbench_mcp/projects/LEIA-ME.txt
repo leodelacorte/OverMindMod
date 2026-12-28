@@ -1,0 +1,1 @@
+Projetos .bbmodel da Fase 2 do ModTek (exportados para src/main/resources/assets/modtek/models/block/).

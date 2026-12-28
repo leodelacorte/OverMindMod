@@ -1,0 +1,26 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "AGA",
+  "PBP"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "P": {
+   "item": "modtek:titanium_plate"
+  },
+  "B": {
+   "item": "modtek:bearing_ring"
+  }
+ },
+ "result": {
+  "item": "modtek:photon_prism"
+ }
+}

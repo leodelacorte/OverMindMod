@@ -1,0 +1,18 @@
+{
+ "type": "modtek:lathe",
+ "input": {
+  "tag": "forge:ingots/titanium"
+ },
+ "count": 1,
+ "profile": "shaft",
+ "tier": 3,
+ "time": 22,
+ "result": {
+  "item": "modtek:titanium_shaft",
+  "count": 1
+ },
+ "byproduct": {
+  "item": "modtek:metal_shavings"
+ },
+ "chance": 0.5
+}

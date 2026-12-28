@@ -1,0 +1,17 @@
+{
+ "credit": "ModTek - tools/piezo/gerar_cristais.py",
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:translucent",
+ "ambientocclusion": false,
+ "textures": {
+  "c": "modtek:block/piezo_crystal",
+  "particle": "modtek:block/medium_piezo_bud"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/medium_piezo_bud_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

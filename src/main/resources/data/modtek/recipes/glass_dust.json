@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [{ "item": "minecraft:glass" }],
+  "result": { "item": "modtek:glass_dust", "count": 2 }
+}

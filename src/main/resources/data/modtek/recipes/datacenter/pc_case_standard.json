@@ -1,0 +1,24 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "PGP",
+  "V V",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:iron_plate"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "V": {
+   "item": "modtek:steel_vent_grille"
+  }
+ },
+ "result": {
+  "item": "modtek:pc_case_standard",
+  "count": 1
+ }
+}

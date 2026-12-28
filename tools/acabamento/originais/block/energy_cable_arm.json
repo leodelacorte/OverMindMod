@@ -1,0 +1,17 @@
+{
+  "textures": { "j": "modtek:block/energy_cable_jacket", "g": "modtek:block/energy_cable_glow", "particle": "modtek:block/energy_cable_jacket" },
+  "elements": [
+    { "from": [6,6,0], "to": [10,10,6], "faces": {
+      "north":{"uv":[6,6,10,10],"texture":"#j","cullface":"north"},
+      "east":{"uv":[0,4,16,12],"texture":"#j"},"west":{"uv":[0,4,16,12],"texture":"#j"},
+      "up":{"uv":[0,4,16,12],"rotation":90,"texture":"#j"},"down":{"uv":[0,4,16,12],"rotation":90,"texture":"#j"}
+    }},
+    { "from": [7.25,9.85,0], "to": [8.75,10.2,6], "shade": false, "forge_data": {"block_light":15,"sky_light":15}, "faces": {
+      "up":{"uv":[0,6,16,10],"rotation":90,"texture":"#g"},"east":{"uv":[0,6,16,10],"texture":"#g"},"west":{"uv":[0,6,16,10],"texture":"#g"}
+    }},
+    { "from": [7.25,5.8,0], "to": [8.75,6.15,6], "shade": false, "forge_data": {"block_light":15,"sky_light":15}, "faces": {
+      "down":{"uv":[0,6,16,10],"rotation":90,"texture":"#g"},"east":{"uv":[0,6,16,10],"texture":"#g"},"west":{"uv":[0,6,16,10],"texture":"#g"}
+    }}
+  ],
+  "render_type": "minecraft:cutout"
+}

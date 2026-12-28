@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/iron_bars_cap",
+ "render_type": "minecraft:cutout_mipped",
+ "textures": {
+  "particle": "modtek:block/titanium_railing",
+  "bars": "modtek:block/titanium_railing",
+  "edge": "modtek:block/titanium_railing"
+ }
+}

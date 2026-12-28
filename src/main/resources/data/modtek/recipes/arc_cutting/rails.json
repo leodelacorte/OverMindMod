@@ -1,0 +1,18 @@
+{
+ "type": "modtek:arc_cutting",
+ "input": {
+  "item": "modtek:steel_plate"
+ },
+ "count": 1,
+ "profile": "strips",
+ "tier": 1,
+ "time": 6,
+ "result": {
+  "item": "minecraft:rail",
+  "count": 24
+ },
+ "byproduct": {
+  "item": "modtek:metal_scrap"
+ },
+ "chance": 0.4
+}

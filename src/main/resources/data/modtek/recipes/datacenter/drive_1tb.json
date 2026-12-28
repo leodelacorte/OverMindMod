@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PXP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:drive_500gb"
+  },
+  "X": {
+   "item": "minecraft:gold_ingot"
+  }
+ },
+ "result": {
+  "item": "modtek:drive_1tb",
+  "count": 1
+ }
+}

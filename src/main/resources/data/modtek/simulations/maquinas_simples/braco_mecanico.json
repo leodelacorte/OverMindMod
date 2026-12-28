@@ -1,0 +1,15 @@
+{
+ "name": "Braço Mecânico",
+ "description": "Leva itens de um baú para outro, ou repete a rotina gravada num Disco de Rotina.",
+ "tags": [
+  "braco",
+  "automacao",
+  "itens",
+  "maquina",
+  "era 1"
+ ],
+ "notes": [
+  "Alcance maior com módulo de alcance.",
+  "Agache e clique com o disco para ensinar."
+ ]
+}

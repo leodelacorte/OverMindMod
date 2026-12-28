@@ -1,0 +1,16 @@
+{
+ "type": "modtek:induction_melting",
+ "ingredients": [
+  {
+   "item": "minecraft:netherrack",
+   "count": 4
+  }
+ ],
+ "temperature": 1000,
+ "time": 10,
+ "mold": false,
+ "result": {
+  "item": "minecraft:magma_block",
+  "count": 1
+ }
+}

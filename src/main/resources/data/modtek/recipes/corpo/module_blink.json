@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XPX",
+  "ICI",
+  "XPX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:titanium_plate"
+  },
+  "P": {
+   "item": "minecraft:ender_pearl"
+  },
+  "I": {
+   "item": "modtek:exotic_isotope"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  }
+ },
+ "result": {
+  "item": "modtek:module_blink",
+  "count": 1
+ }
+}

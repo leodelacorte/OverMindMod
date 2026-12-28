@@ -1,0 +1,30 @@
+newmtl m_flange
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #flange
+forge_TintIndex -1
+
+newmtl m_coil
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #coil
+forge_TintIndex -1
+
+newmtl m_insulator
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #insulator
+forge_TintIndex -1
+
+newmtl m_steel
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #steel
+forge_TintIndex -1
+
+newmtl m_tip
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #tip
+forge_TintIndex -1
+

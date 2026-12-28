@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["SSS","GLC","SSS"],"key":{"S":{"item":"modtek:carbon_steel_ingot"},"G":{"item":"minecraft:glass"},"L":{"item":"minecraft:redstone_lamp"},"C":{"item":"modtek:network_cable"}},"result":{"item":"modtek:security_camera","count":1}}

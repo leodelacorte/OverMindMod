@@ -1,0 +1,13 @@
+{
+ "type": "modtek:leaching",
+ "input": [
+  {
+   "item": "minecraft:raw_iron"
+  }
+ ],
+ "acid": 200,
+ "result": {
+  "item": "modtek:iron_concentrate",
+  "count": 2
+ }
+}

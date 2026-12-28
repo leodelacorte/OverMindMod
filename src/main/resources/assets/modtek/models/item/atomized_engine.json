@@ -1,0 +1,194 @@
+{
+ "loader": "forge:composite",
+ "children": {
+  "cubos": {
+   "textures": {
+    "0": "modtek:block/atomized_engine",
+    "particle": "modtek:block/atomized_engine"
+   },
+   "loader": "forge:obj",
+   "model": "modtek:models/item/atomized_engine_cubos_assado.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "luz": "luz: tools/acabamento/luz.py",
+   "render_type": "minecraft:cutout"
+  },
+  "fixo": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/atomized_engine_fixo.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/atomized_engine",
+    "particle": "modtek:block/atomized_engine"
+   }
+  },
+  "volante": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/atomized_engine_volante.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/atomized_engine",
+    "particle": "modtek:block/atomized_engine"
+   }
+  },
+  "pistao_a": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/atomized_engine_pistao_a.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/atomized_engine",
+    "particle": "modtek:block/atomized_engine"
+   }
+  },
+  "pistao_b": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/atomized_engine_pistao_b.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/atomized_engine",
+    "particle": "modtek:block/atomized_engine"
+   }
+  },
+  "luz_icone": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/atomized_engine_luz_icone.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/atomized_engine",
+    "particle": "modtek:block/atomized_engine"
+   }
+  }
+ },
+ "credit": "ModTek Era 1 - gerado por tools/beleza/atomized_engine/gerar_atomized_engine.py",
+ "textures": {
+  "particle": "modtek:block/atomized_engine"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  }
+ },
+ "render_type": "minecraft:cutout",
+ "luz": "luz: tools/acabamento/luz.py"
+}

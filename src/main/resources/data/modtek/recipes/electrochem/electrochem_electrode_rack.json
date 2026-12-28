@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "CBC",
+  "I I"
+ ],
+ "key": {
+  "S": {
+   "tag": "forge:ingots/steel"
+  },
+  "C": {
+   "item": "minecraft:copper_ingot"
+  },
+  "B": {
+   "tag": "forge:ingots/brass"
+  },
+  "I": {
+   "item": "minecraft:iron_bars"
+  }
+ },
+ "result": {
+  "item": "modtek:electrochem_electrode_rack",
+  "count": 1
+ }
+}

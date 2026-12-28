@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "TDT",
+  "SRS",
+  "TET"
+ ],
+ "key": {
+  "T": {
+   "item": "modtek:titanium_shaft"
+  },
+  "D": {
+   "item": "modtek:mechanical_drill"
+  },
+  "S": {
+   "item": "modtek:armored_bearing"
+  },
+  "R": {
+   "item": "minecraft:diamond_block"
+  },
+  "E": {
+   "item": "modtek:energy_cube_t2"
+  }
+ },
+ "result": {
+  "item": "modtek:laser_quarry",
+  "count": 1
+ }
+}

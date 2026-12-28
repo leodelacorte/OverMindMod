@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "CMC",
+  "CCC"
+ ],
+ "key": {
+  "C": {
+   "item": "modtek:energy_cable"
+  },
+  "M": {
+   "item": "modtek:brass_ingot"
+  }
+ },
+ "result": {
+  "item": "modtek:energy_cable_t2",
+  "count": 8
+ }
+}

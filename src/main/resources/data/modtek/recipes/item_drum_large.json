@@ -1,0 +1,24 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "PRP",
+  "PDP",
+  "PRP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:steel_plate"
+  },
+  "R": {
+   "item": "modtek:reinforced_steel_beam"
+  },
+  "D": {
+   "item": "modtek:item_drum"
+  }
+ },
+ "result": {
+  "item": "modtek:item_drum_large",
+  "count": 1
+ }
+}

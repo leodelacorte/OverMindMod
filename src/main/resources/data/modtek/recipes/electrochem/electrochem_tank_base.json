@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CSC",
+  "SPS",
+  "CSC"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:white_terracotta"
+  },
+  "S": {
+   "tag": "forge:ingots/steel"
+  },
+  "P": {
+   "item": "minecraft:cauldron"
+  }
+ },
+ "result": {
+  "item": "modtek:electrochem_tank_base",
+  "count": 4
+ }
+}

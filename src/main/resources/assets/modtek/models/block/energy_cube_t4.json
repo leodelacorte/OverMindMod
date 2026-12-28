@@ -1,0 +1,16 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/era3/energy_cube_t4/gerar_energy_cube_t4.py",
+ "textures": {
+  "0": "modtek:block/energy_cube_t4",
+  "particle": "modtek:block/energy_cube_t4",
+  "ac": "modtek:block/acabamento"
+ },
+ "render_type": "minecraft:cutout",
+ "loader": "forge:obj",
+ "model": "modtek:models/block/energy_cube_t4_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

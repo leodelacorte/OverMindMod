@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "modtek:block/workshop_tiles",
+    "weight": 6
+   },
+   {
+    "model": "modtek:block/workshop_tiles_2",
+    "weight": 2
+   },
+   {
+    "model": "modtek:block/workshop_tiles_3",
+    "weight": 1
+   }
+  ]
+ }
+}

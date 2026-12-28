@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "TQT",
+  "GRG",
+  "TQT"
+ ],
+ "key": {
+  "T": {
+   "tag": "forge:ingots/titanium"
+  },
+  "Q": {
+   "item": "minecraft:quartz_block"
+  },
+  "G": {
+   "item": "minecraft:cyan_stained_glass"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:accelerator_casing",
+  "count": 4
+ }
+}

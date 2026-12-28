@@ -1,0 +1,16 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "side": "modtek:block/sc_fluid_port",
+  "particle": "modtek:block/sc_fluid_port",
+  "bottom": "modtek:block/sc_ceramic",
+  "top": "modtek:block/sc_ceramic"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/supercritical_fluid_port_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

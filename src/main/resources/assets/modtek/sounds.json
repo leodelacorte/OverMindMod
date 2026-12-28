@@ -1,0 +1,1035 @@
+{
+  "accelerator.collision": {
+    "sounds": [
+      {
+        "name": "modtek:accelerator/collision",
+        "stream": false
+      }
+    ]
+  },
+  "accelerator.loop": {
+    "sounds": [
+      {
+        "name": "modtek:accelerator/loop",
+        "stream": false
+      }
+    ]
+  },
+  "accelerator.start": {
+    "sounds": [
+      {
+        "name": "modtek:accelerator/start",
+        "stream": false
+      }
+    ]
+  },
+  "accelerator.stop": {
+    "sounds": [
+      {
+        "name": "modtek:accelerator/stop",
+        "stream": false
+      }
+    ]
+  },
+  "acid_recycler.loop": {
+    "sounds": [
+      {
+        "name": "modtek:acid_recycler/loop",
+        "stream": false
+      }
+    ]
+  },
+  "acid_recycler.start": {
+    "sounds": [
+      {
+        "name": "modtek:acid_recycler/start",
+        "stream": false
+      }
+    ]
+  },
+  "acid_recycler.stop": {
+    "sounds": [
+      {
+        "name": "modtek:acid_recycler/stop",
+        "stream": false
+      }
+    ]
+  },
+  "ai_terminal.loop": {
+    "sounds": [
+      {
+        "name": "modtek:ai_terminal/loop",
+        "stream": false
+      }
+    ]
+  },
+  "arc_cutter.loop": {
+    "sounds": [
+      {
+        "name": "modtek:arc_cutter/loop",
+        "stream": false
+      }
+    ]
+  },
+  "arc_cutter.start": {
+    "sounds": [
+      {
+        "name": "modtek:arc_cutter/start",
+        "stream": false
+      }
+    ]
+  },
+  "arc_cutter.stop": {
+    "sounds": [
+      {
+        "name": "modtek:arc_cutter/stop",
+        "stream": false
+      }
+    ]
+  },
+  "arc_reactor.loop": {
+    "sounds": [
+      {
+        "name": "modtek:arc_reactor/loop",
+        "stream": false
+      }
+    ]
+  },
+  "arc_reactor.start": {
+    "sounds": [
+      {
+        "name": "modtek:arc_reactor/start",
+        "stream": false
+      }
+    ]
+  },
+  "arc_reactor.stop": {
+    "sounds": [
+      {
+        "name": "modtek:arc_reactor/stop",
+        "stream": false
+      }
+    ]
+  },
+  "build.place": {
+    "sounds": [
+      {
+        "name": "modtek:build/place",
+        "stream": false
+      }
+    ]
+  },
+  "cnc_lathe.loop": {
+    "sounds": [
+      {
+        "name": "modtek:cnc_lathe/loop",
+        "stream": false
+      }
+    ]
+  },
+  "cnc_lathe.start": {
+    "sounds": [
+      {
+        "name": "modtek:cnc_lathe/start",
+        "stream": false
+      }
+    ]
+  },
+  "cnc_lathe.stop": {
+    "sounds": [
+      {
+        "name": "modtek:cnc_lathe/stop",
+        "stream": false
+      }
+    ]
+  },
+  "cryo_plant.loop": {
+    "sounds": [
+      {
+        "name": "modtek:cryo_plant/loop",
+        "stream": false
+      }
+    ]
+  },
+  "cryo_plant.start": {
+    "sounds": [
+      {
+        "name": "modtek:cryo_plant/start",
+        "stream": false
+      }
+    ]
+  },
+  "cryo_plant.stop": {
+    "sounds": [
+      {
+        "name": "modtek:cryo_plant/stop",
+        "stream": false
+      }
+    ]
+  },
+  "crystallizer.loop": {
+    "sounds": [
+      {
+        "name": "modtek:crystallizer/loop",
+        "stream": false
+      }
+    ]
+  },
+  "crystallizer.pulse": {
+    "sounds": [
+      {
+        "name": "modtek:crystallizer/pulse",
+        "stream": false
+      }
+    ]
+  },
+  "crystallizer.start": {
+    "sounds": [
+      {
+        "name": "modtek:crystallizer/start",
+        "stream": false
+      }
+    ]
+  },
+  "crystallizer.stop": {
+    "sounds": [
+      {
+        "name": "modtek:crystallizer/stop",
+        "stream": false
+      }
+    ]
+  },
+  "datacenter_rack.loop": {
+    "sounds": [
+      {
+        "name": "modtek:datacenter_rack/loop",
+        "stream": false
+      }
+    ]
+  },
+  "datacenter_ups.loop": {
+    "sounds": [
+      {
+        "name": "modtek:datacenter_ups/loop",
+        "stream": false
+      }
+    ]
+  },
+  "drone.hover": {
+    "sounds": [
+      {
+        "name": "modtek:drone/hover",
+        "stream": false
+      }
+    ]
+  },
+  "echo_coil.loop": {
+    "sounds": [
+      {
+        "name": "modtek:echo_coil/loop",
+        "stream": false
+      }
+    ]
+  },
+  "electrochem.loop": {
+    "sounds": [
+      {
+        "name": "modtek:electrochem/loop",
+        "stream": false
+      }
+    ]
+  },
+  "electrochem.start": {
+    "sounds": [
+      {
+        "name": "modtek:electrochem/start",
+        "stream": false
+      }
+    ]
+  },
+  "electrochem.stop": {
+    "sounds": [
+      {
+        "name": "modtek:electrochem/stop",
+        "stream": false
+      }
+    ]
+  },
+  "energy_cube.loop": {
+    "sounds": [
+      {
+        "name": "modtek:energy_cube/loop",
+        "stream": false
+      }
+    ]
+  },
+  "gui.close": {
+    "sounds": [
+      {
+        "name": "modtek:gui/close",
+        "stream": false
+      }
+    ]
+  },
+  "gui.open": {
+    "sounds": [
+      {
+        "name": "modtek:gui/open",
+        "stream": false
+      }
+    ]
+  },
+  "holo_projector.loop": {
+    "sounds": [
+      {
+        "name": "modtek:holo_projector/loop",
+        "stream": false
+      }
+    ]
+  },
+  "induction_furnace.done": {
+    "sounds": [
+      {
+        "name": "modtek:induction_furnace/done",
+        "stream": false
+      }
+    ]
+  },
+  "induction_furnace.loop": {
+    "sounds": [
+      {
+        "name": "modtek:induction_furnace/loop",
+        "stream": false
+      }
+    ]
+  },
+  "induction_furnace.start": {
+    "sounds": [
+      {
+        "name": "modtek:induction_furnace/start",
+        "stream": false
+      }
+    ]
+  },
+  "induction_furnace.stop": {
+    "sounds": [
+      {
+        "name": "modtek:induction_furnace/stop",
+        "stream": false
+      }
+    ]
+  },
+  "infinite_network_core.loop": {
+    "sounds": [
+      {
+        "name": "modtek:infinite_network_core/loop",
+        "stream": false
+      }
+    ]
+  },
+  "laser_quarry.hit": {
+    "sounds": [
+      {
+        "name": "modtek:laser_quarry/hit",
+        "stream": false
+      }
+    ]
+  },
+  "laser_quarry.loop": {
+    "sounds": [
+      {
+        "name": "modtek:laser_quarry/loop",
+        "stream": false
+      }
+    ]
+  },
+  "laser_quarry.start": {
+    "sounds": [
+      {
+        "name": "modtek:laser_quarry/start",
+        "stream": false
+      }
+    ]
+  },
+  "laser_quarry.stop": {
+    "sounds": [
+      {
+        "name": "modtek:laser_quarry/stop",
+        "stream": false
+      }
+    ]
+  },
+  "leaching_vat.done": {
+    "sounds": [
+      {
+        "name": "modtek:leaching_vat/done",
+        "stream": false
+      }
+    ]
+  },
+  "leaching_vat.loop": {
+    "sounds": [
+      {
+        "name": "modtek:leaching_vat/loop",
+        "stream": false
+      }
+    ]
+  },
+  "leaching_vat.start": {
+    "sounds": [
+      {
+        "name": "modtek:leaching_vat/start",
+        "stream": false
+      }
+    ]
+  },
+  "leaching_vat.stop": {
+    "sounds": [
+      {
+        "name": "modtek:leaching_vat/stop",
+        "stream": false
+      }
+    ]
+  },
+  "light_loom.loop": {
+    "sounds": [
+      {
+        "name": "modtek:light_loom/loop",
+        "stream": false
+      }
+    ]
+  },
+  "machine.alarm": {
+    "sounds": [
+      {
+        "name": "modtek:machine/alarm",
+        "stream": false
+      }
+    ]
+  },
+  "machine.gears": {
+    "sounds": [
+      {
+        "name": "modtek:machine/gears",
+        "stream": false
+      }
+    ]
+  },
+  "machine.hum": {
+    "sounds": [
+      {
+        "name": "modtek:machine/hum",
+        "stream": false
+      }
+    ]
+  },
+  "matter_synthesizer.done": {
+    "sounds": [
+      {
+        "name": "modtek:matter_synthesizer/done",
+        "stream": false
+      }
+    ]
+  },
+  "matter_synthesizer.loop": {
+    "sounds": [
+      {
+        "name": "modtek:matter_synthesizer/loop",
+        "stream": false
+      }
+    ]
+  },
+  "matter_synthesizer.start": {
+    "sounds": [
+      {
+        "name": "modtek:matter_synthesizer/start",
+        "stream": false
+      }
+    ]
+  },
+  "matter_synthesizer.stop": {
+    "sounds": [
+      {
+        "name": "modtek:matter_synthesizer/stop",
+        "stream": false
+      }
+    ]
+  },
+  "mechanical_arm.drop": {
+    "sounds": [
+      {
+        "name": "modtek:mechanical_arm/drop",
+        "stream": false
+      }
+    ]
+  },
+  "mechanical_arm.grab": {
+    "sounds": [
+      {
+        "name": "modtek:mechanical_arm/grab",
+        "stream": false
+      }
+    ]
+  },
+  "mechanical_arm.loop": {
+    "sounds": [
+      {
+        "name": "modtek:mechanical_arm/loop",
+        "stream": false
+      }
+    ]
+  },
+  "mechanical_arm.start": {
+    "sounds": [
+      {
+        "name": "modtek:mechanical_arm/start",
+        "stream": false
+      }
+    ]
+  },
+  "mechanical_arm.stop": {
+    "sounds": [
+      {
+        "name": "modtek:mechanical_arm/stop",
+        "stream": false
+      }
+    ]
+  },
+  "mechanical_drill.loop": {
+    "sounds": [
+      {
+        "name": "modtek:mechanical_drill/loop",
+        "stream": false
+      }
+    ]
+  },
+  "mechanical_drill.start": {
+    "sounds": [
+      {
+        "name": "modtek:mechanical_drill/start",
+        "stream": false
+      }
+    ]
+  },
+  "mechanical_drill.stop": {
+    "sounds": [
+      {
+        "name": "modtek:mechanical_drill/stop",
+        "stream": false
+      }
+    ]
+  },
+  "mechanical_harvester.loop": {
+    "sounds": [
+      {
+        "name": "modtek:mechanical_harvester/loop",
+        "stream": false
+      }
+    ]
+  },
+  "mechanical_harvester.start": {
+    "sounds": [
+      {
+        "name": "modtek:mechanical_harvester/start",
+        "stream": false
+      }
+    ]
+  },
+  "mechanical_harvester.stop": {
+    "sounds": [
+      {
+        "name": "modtek:mechanical_harvester/stop",
+        "stream": false
+      }
+    ]
+  },
+  "mechanical_saw.loop": {
+    "sounds": [
+      {
+        "name": "modtek:mechanical_saw/loop",
+        "stream": false
+      }
+    ]
+  },
+  "mechanical_saw.start": {
+    "sounds": [
+      {
+        "name": "modtek:mechanical_saw/start",
+        "stream": false
+      }
+    ]
+  },
+  "mechanical_saw.stop": {
+    "sounds": [
+      {
+        "name": "modtek:mechanical_saw/stop",
+        "stream": false
+      }
+    ]
+  },
+  "network_router.loop": {
+    "sounds": [
+      {
+        "name": "modtek:network_router/loop",
+        "stream": false
+      }
+    ]
+  },
+  "pc_case.loop": {
+    "sounds": [
+      {
+        "name": "modtek:pc_case/loop",
+        "stream": false
+      }
+    ]
+  },
+  "peltier.loop": {
+    "sounds": [
+      {
+        "name": "modtek:peltier/loop",
+        "stream": false
+      }
+    ]
+  },
+  "peltier.start": {
+    "sounds": [
+      {
+        "name": "modtek:peltier/start",
+        "stream": false
+      }
+    ]
+  },
+  "peltier.stop": {
+    "sounds": [
+      {
+        "name": "modtek:peltier/stop",
+        "stream": false
+      }
+    ]
+  },
+  "photon_prism.loop": {
+    "sounds": [
+      {
+        "name": "modtek:photon_prism/loop",
+        "stream": false
+      }
+    ]
+  },
+  "photon_prism.start": {
+    "sounds": [
+      {
+        "name": "modtek:photon_prism/start",
+        "stream": false
+      }
+    ]
+  },
+  "photon_prism.stop": {
+    "sounds": [
+      {
+        "name": "modtek:photon_prism/stop",
+        "stream": false
+      }
+    ]
+  },
+  "photonic.weave": {
+    "sounds": [
+      {
+        "name": "modtek:photonic/weave",
+        "stream": false
+      }
+    ]
+  },
+  "piezo_generator.strike": {
+    "sounds": [
+      {
+        "name": "modtek:piezo_generator/strike",
+        "stream": false
+      }
+    ]
+  },
+  "pipe.fluid": {
+    "sounds": [
+      {
+        "name": "modtek:pipe/fluid_v1",
+        "stream": false
+      },
+      {
+        "name": "modtek:pipe/fluid_v2",
+        "stream": false
+      },
+      {
+        "name": "modtek:pipe/fluid_v3",
+        "stream": false
+      }
+    ]
+  },
+  "pipe.item": {
+    "sounds": [
+      {
+        "name": "modtek:pipe/item_v1",
+        "stream": false
+      },
+      {
+        "name": "modtek:pipe/item_v2",
+        "stream": false
+      },
+      {
+        "name": "modtek:pipe/item_v3",
+        "stream": false
+      }
+    ]
+  },
+  "rack_cooler.loop": {
+    "sounds": [
+      {
+        "name": "modtek:rack_cooler/loop",
+        "stream": false
+      }
+    ]
+  },
+  "resonant_bell.ring": {
+    "sounds": [
+      {
+        "name": "modtek:resonant_bell/ring_v1",
+        "stream": false
+      },
+      {
+        "name": "modtek:resonant_bell/ring_v2",
+        "stream": false
+      },
+      {
+        "name": "modtek:resonant_bell/ring_v3",
+        "stream": false
+      }
+    ]
+  },
+  "resonant_hammer.loop": {
+    "sounds": [
+      {
+        "name": "modtek:resonant_hammer/loop",
+        "stream": false
+      }
+    ]
+  },
+  "resonant_hammer.start": {
+    "sounds": [
+      {
+        "name": "modtek:resonant_hammer/start",
+        "stream": false
+      }
+    ]
+  },
+  "resonant_hammer.stop": {
+    "sounds": [
+      {
+        "name": "modtek:resonant_hammer/stop",
+        "stream": false
+      }
+    ]
+  },
+  "security_camera.servo": {
+    "sounds": [
+      {
+        "name": "modtek:security_camera/servo",
+        "stream": false
+      }
+    ]
+  },
+  "shaping.done": {
+    "sounds": [
+      {
+        "name": "modtek:shaping/done",
+        "stream": false
+      }
+    ]
+  },
+  "supercritical.loop": {
+    "sounds": [
+      {
+        "name": "modtek:supercritical/loop",
+        "stream": false
+      }
+    ]
+  },
+  "supercritical.start": {
+    "sounds": [
+      {
+        "name": "modtek:supercritical/start",
+        "stream": false
+      }
+    ]
+  },
+  "supercritical.stop": {
+    "sounds": [
+      {
+        "name": "modtek:supercritical/stop",
+        "stream": false
+      }
+    ]
+  },
+  "surgery.done": {
+    "sounds": [
+      {
+        "name": "modtek:surgery/done",
+        "stream": false
+      }
+    ]
+  },
+  "surgery.fail": {
+    "sounds": [
+      {
+        "name": "modtek:surgery/fail",
+        "stream": false
+      }
+    ]
+  },
+  "surgery.loop": {
+    "sounds": [
+      {
+        "name": "modtek:surgery/loop",
+        "stream": false
+      }
+    ]
+  },
+  "surgery.start": {
+    "sounds": [
+      {
+        "name": "modtek:surgery/start",
+        "stream": false
+      }
+    ]
+  },
+  "uplink_antenna.loop": {
+    "sounds": [
+      {
+        "name": "modtek:uplink_antenna/loop",
+        "stream": false
+      }
+    ]
+  },
+  "wind_turbine.loop": {
+    "sounds": [
+      {
+        "name": "modtek:wind_turbine/loop",
+        "stream": false
+      }
+    ]
+  },
+  "inject_stab": {
+    "sounds": [
+      "modtek:inject/stab"
+    ],
+    "subtitle": "modtek.subtitle.inject_stab"
+  },
+  "inject_flow": {
+    "sounds": [
+      "modtek:inject/flow"
+    ],
+    "subtitle": "modtek.subtitle.inject_flow"
+  },
+  "inject_power": {
+    "sounds": [
+      "modtek:inject/power"
+    ],
+    "subtitle": "modtek.subtitle.inject_power"
+  },
+  "impact_heavy": {
+    "sounds": [
+      "modtek:mod/impact_heavy"
+    ]
+  },
+  "impact_metal": {
+    "sounds": [
+      "modtek:mod/impact_metal"
+    ]
+  },
+  "energy_pulse": {
+    "sounds": [
+      "modtek:mod/energy_pulse"
+    ]
+  },
+  "energy_charge": {
+    "sounds": [
+      "modtek:mod/energy_charge"
+    ]
+  },
+  "servo_open": {
+    "sounds": [
+      "modtek:mod/servo_open"
+    ]
+  },
+  "servo_close": {
+    "sounds": [
+      "modtek:mod/servo_close"
+    ]
+  },
+  "liquid_pour": {
+    "sounds": [
+      "modtek:mod/liquid_pour"
+    ]
+  },
+  "liquid_hiss": {
+    "sounds": [
+      "modtek:mod/liquid_hiss"
+    ]
+  },
+  "forge_hammer": {
+    "sounds": [
+      "modtek:mod/forge_hammer"
+    ]
+  },
+  "chime": {
+    "sounds": [
+      "modtek:mod/chime"
+    ]
+  },
+  "ui_click": {
+    "sounds": [
+      "modtek:mod/ui_click"
+    ]
+  },
+  "pickup_blip": {
+    "sounds": [
+      "modtek:mod/pickup_blip"
+    ]
+  },
+  "chain_rattle": {
+    "sounds": [
+      "modtek:mod/chain_rattle"
+    ]
+  },
+  "whip_crack": {
+    "sounds": [
+      "modtek:mod/whip_crack"
+    ]
+  },
+  "blade_swish": {
+    "sounds": [
+      "modtek:mod/blade_swish"
+    ]
+  },
+  "launch_whoosh": {
+    "sounds": [
+      "modtek:mod/launch_whoosh"
+    ]
+  },
+  "fire_crackle": {
+    "sounds": [
+      "modtek:mod/fire_crackle"
+    ]
+  },
+  "power_down": {
+    "sounds": [
+      "modtek:mod/power_down"
+    ]
+  },
+  "revive": {
+    "sounds": [
+      "modtek:mod/revive"
+    ]
+  },
+  "bench.charge": {
+    "sounds": [
+      {
+        "name": "modtek:bench/charge",
+        "stream": false
+      }
+    ]
+  },
+  "bench.done": {
+    "sounds": [
+      {
+        "name": "modtek:bench/done",
+        "stream": false
+      }
+    ]
+  },
+  "bench.fizz": {
+    "sounds": [
+      {
+        "name": "modtek:bench/fizz",
+        "stream": false
+      }
+    ]
+  },
+  "bench.grab": {
+    "sounds": [
+      {
+        "name": "modtek:bench/grab",
+        "stream": false
+      }
+    ]
+  },
+  "bench.laser": {
+    "sounds": [
+      {
+        "name": "modtek:bench/laser",
+        "stream": false
+      }
+    ]
+  },
+  "bench.lever": {
+    "sounds": [
+      {
+        "name": "modtek:bench/lever",
+        "stream": false
+      }
+    ]
+  },
+  "bench.plug": {
+    "sounds": [
+      {
+        "name": "modtek:bench/plug",
+        "stream": false
+      }
+    ]
+  },
+  "bench.pour": {
+    "sounds": [
+      {
+        "name": "modtek:bench/pour",
+        "stream": false
+      }
+    ]
+  },
+  "bench.snap": {
+    "sounds": [
+      {
+        "name": "modtek:bench/snap",
+        "stream": false
+      }
+    ]
+  },
+  "bench.solder": {
+    "sounds": [
+      {
+        "name": "modtek:bench/solder",
+        "stream": false
+      }
+    ]
+  },
+  "bench.trace": {
+    "sounds": [
+      {
+        "name": "modtek:bench/trace",
+        "stream": false
+      }
+    ]
+  },
+  "bench.trip": {
+    "sounds": [
+      {
+        "name": "modtek:bench/trip",
+        "stream": false
+      }
+    ]
+  },
+  "bench.wake": {
+    "sounds": [
+      {
+        "name": "modtek:bench/wake",
+        "stream": false
+      }
+    ]
+  }
+}

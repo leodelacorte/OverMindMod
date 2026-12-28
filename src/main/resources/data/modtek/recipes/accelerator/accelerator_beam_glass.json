@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "TGT",
+  "G G",
+  "TGT"
+ ],
+ "key": {
+  "T": {
+   "tag": "forge:ingots/titanium"
+  },
+  "G": {
+   "item": "modtek:borosilicate_glass"
+  }
+ },
+ "result": {
+  "item": "modtek:accelerator_beam_glass",
+  "count": 4
+ }
+}

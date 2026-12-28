@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  " P ",
+  "BSB",
+  "RCR"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:steel_plate"
+  },
+  "S": {
+   "item": "modtek:precision_shaft"
+  },
+  "B": {
+   "item": "modtek:bearing_ring"
+  },
+  "R": {
+   "item": "modtek:thin_structural_beam"
+  },
+  "C": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:mechanical_saw",
+  "count": 1
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XMX",
+  "KEK",
+  "XMX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:titanium_plate"
+  },
+  "M": {
+   "item": "modtek:coil_magnet"
+  },
+  "K": {
+   "item": "modtek:copper_contact_strip"
+  },
+  "E": {
+   "item": "modtek:energy_cube_t3"
+  }
+ },
+ "result": {
+  "item": "modtek:core_supercapacitor",
+  "count": 1
+ }
+}

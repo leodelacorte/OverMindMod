@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/inner_stairs",
+ "textures": {
+  "bottom": "modtek:block/workshop_panel",
+  "top": "modtek:block/workshop_panel",
+  "side": "modtek:block/workshop_panel"
+ }
+}

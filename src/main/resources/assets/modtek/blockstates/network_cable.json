@@ -1,0 +1,265 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "straight": "true"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_straight"
+   }
+  },
+  {
+   "when": {
+    "straight": "false",
+    "elbow": "false"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable"
+   }
+  },
+  {
+   "when": {
+    "elbow": "true"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_straight"
+   }
+  },
+  {
+   "when": {
+    "north": "cable",
+    "active": "false"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_arm"
+   }
+  },
+  {
+   "when": {
+    "north": "cable",
+    "active": "true"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_arm_active"
+   }
+  },
+  {
+   "when": {
+    "north": "plug",
+    "active": "false"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_plug"
+   }
+  },
+  {
+   "when": {
+    "north": "plug",
+    "active": "true"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_plug_active"
+   }
+  },
+  {
+   "when": {
+    "south": "cable",
+    "active": "false"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_arm",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "cable",
+    "active": "true"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_arm_active",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "plug",
+    "active": "false"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_plug",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "plug",
+    "active": "true"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_plug_active",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "east": "cable",
+    "active": "false"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_arm",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "cable",
+    "active": "true"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_arm_active",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "plug",
+    "active": "false"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_plug",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "plug",
+    "active": "true"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_plug_active",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "west": "cable",
+    "active": "false"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_arm",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "cable",
+    "active": "true"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_arm_active",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "plug",
+    "active": "false"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_plug",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "plug",
+    "active": "true"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_plug_active",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "cable",
+    "active": "false"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_arm",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "up": "cable",
+    "active": "true"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_arm_active",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "up": "plug",
+    "active": "false"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_plug",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "up": "plug",
+    "active": "true"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_plug_active",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "down": "cable",
+    "active": "false"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_arm",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "down": "cable",
+    "active": "true"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_arm_active",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "down": "plug",
+    "active": "false"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_plug",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "down": "plug",
+    "active": "true"
+   },
+   "apply": {
+    "model": "modtek:block/network_cable_plug_active",
+    "x": 90
+   }
+  }
+ ]
+}

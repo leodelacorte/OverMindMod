@@ -1,0 +1,30 @@
+newmtl m_0
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #0
+forge_TintIndex -1
+
+newmtl m_0_glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #0
+forge_TintIndex -1
+
+newmtl m_tela_glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #tela
+forge_TintIndex -1
+
+newmtl m_ac_glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #ac
+forge_TintIndex -1
+
+newmtl m_ac
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #ac
+forge_TintIndex -1
+

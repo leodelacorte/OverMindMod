@@ -1,0 +1,23 @@
+{
+ "parent": "modtek:accelerator",
+ "display": {
+  "icon": {
+   "item": "modtek:arc_reactor_controller"
+  },
+  "title": {
+   "translate": "advancement.modtek.plant_mark.title"
+  },
+  "description": {
+   "translate": "advancement.modtek.plant_mark.desc"
+  },
+  "frame": "challenge",
+  "show_toast": false,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

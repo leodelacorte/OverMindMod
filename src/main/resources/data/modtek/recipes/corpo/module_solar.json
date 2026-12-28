@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "WWW",
+  "WCW",
+  "XKX"
+ ],
+ "key": {
+  "W": {
+   "item": "modtek:silicon_wafer"
+  },
+  "X": {
+   "item": "modtek:steel_plate"
+  },
+  "K": {
+   "item": "modtek:copper_contact_strip"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  }
+ },
+ "result": {
+  "item": "modtek:module_solar",
+  "count": 1
+ }
+}

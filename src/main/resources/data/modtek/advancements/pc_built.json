@@ -1,0 +1,23 @@
+{
+  "parent": "modtek:ai_online",
+  "display": {
+    "icon": {
+      "item": "modtek:pc_monitor"
+    },
+    "title": {
+      "translate": "advancement.modtek.pc_built.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.pc_built.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

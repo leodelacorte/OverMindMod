@@ -1,0 +1,12 @@
+{
+ "supercritical_iso": 75,
+ "supercritical_camadas": 116,
+ "electrochem_iso": 75,
+ "electrochem_camadas": 116,
+ "arc_reactor_iso": 75,
+ "arc_reactor_camadas": 116,
+ "crystallizer_iso": 76,
+ "crystallizer_camadas": 116,
+ "accelerator_iso": 74,
+ "accelerator_camadas": 80
+}

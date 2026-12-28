@@ -1,0 +1,17 @@
+{
+ "type": "modtek:arc_cutting",
+ "input": {
+  "item": "modtek:iron_plate"
+ },
+ "count": 1,
+ "profile": "cabinet",
+ "tier": 1,
+ "time": 5,
+ "result": {
+  "item": "minecraft:iron_trapdoor"
+ },
+ "byproduct": {
+  "item": "modtek:metal_scrap"
+ },
+ "chance": 0.4
+}

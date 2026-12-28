@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "GIG",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "item": "modtek:borosilicate_glass"
+  },
+  "I": {
+   "item": "minecraft:packed_ice"
+  }
+ },
+ "result": {
+  "item": "modtek:crystallizer_glass",
+  "count": 8
+ }
+}

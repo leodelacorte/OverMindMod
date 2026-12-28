@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "HAH",
+  " C "
+ ],
+ "key": {
+  "S": {
+   "item": "modtek:titanium_shaft"
+  },
+  "H": {
+   "item": "modtek:armored_bearing"
+  },
+  "A": {
+   "item": "modtek:mechanical_arm"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  }
+ },
+ "result": {
+  "item": "modtek:precision_arm",
+  "count": 1
+ }
+}

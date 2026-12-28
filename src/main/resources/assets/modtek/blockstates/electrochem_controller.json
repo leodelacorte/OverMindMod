@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,formed=false": {
+   "model": "modtek:block/electrochem_controller"
+  },
+  "facing=north,formed=true": {
+   "model": "modtek:block/electrochem_controller_on"
+  },
+  "facing=east,formed=false": {
+   "model": "modtek:block/electrochem_controller",
+   "y": 90
+  },
+  "facing=east,formed=true": {
+   "model": "modtek:block/electrochem_controller_on",
+   "y": 90
+  },
+  "facing=south,formed=false": {
+   "model": "modtek:block/electrochem_controller",
+   "y": 180
+  },
+  "facing=south,formed=true": {
+   "model": "modtek:block/electrochem_controller_on",
+   "y": 180
+  },
+  "facing=west,formed=false": {
+   "model": "modtek:block/electrochem_controller",
+   "y": 270
+  },
+  "facing=west,formed=true": {
+   "model": "modtek:block/electrochem_controller_on",
+   "y": 270
+  }
+ }
+}

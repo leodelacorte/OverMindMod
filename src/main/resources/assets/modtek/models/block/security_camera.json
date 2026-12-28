@@ -1,0 +1,16 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/era3/security_camera/gerar_security_camera.py",
+ "textures": {
+  "0": "modtek:block/security_camera",
+  "particle": "modtek:block/security_camera",
+  "ac": "modtek:block/acabamento"
+ },
+ "render_type": "minecraft:cutout",
+ "loader": "forge:obj",
+ "model": "modtek:models/block/security_camera_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "modtek:block/operating_lamp"
+  },
+  "formed=true": {
+   "model": "modtek:block/operating_lamp"
+  }
+ }
+}

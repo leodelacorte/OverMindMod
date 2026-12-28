@@ -1,0 +1,30 @@
+{
+  "type": "modtek:assembly",
+  "category": "misc",
+  "pattern": [
+    "CHC",
+    "GAG",
+    "PPP"
+  ],
+  "key": {
+    "C": {
+      "item": "modtek:copper_plate"
+    },
+    "H": {
+      "item": "modtek:instrument_housing"
+    },
+    "G": {
+      "item": "modtek:borosilicate_glass"
+    },
+    "A": {
+      "item": "modtek:mechanical_arm"
+    },
+    "P": {
+      "item": "modtek:steel_plate"
+    }
+  },
+  "result": {
+    "item": "modtek:neural_bench",
+    "count": 1
+  }
+}

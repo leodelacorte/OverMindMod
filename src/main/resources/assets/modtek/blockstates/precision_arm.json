@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "modtek:block/precision_arm"
+  },
+  "formed=true": {
+   "model": "modtek:block/precision_arm"
+  }
+ }
+}

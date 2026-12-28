@@ -1,0 +1,20 @@
+{
+  "type": "modtek:induction_melting",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/gold",
+      "count": 1
+    },
+    {
+      "tag": "forge:ingots/copper",
+      "count": 1
+    }
+  ],
+  "temperature": 1000,
+  "time": 14,
+  "mold": true,
+  "result": {
+    "item": "modtek:champagne_gold_ingot",
+    "count": 2
+  }
+}

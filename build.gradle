@@ -1,0 +1,140 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
+
+        server {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            args '--nogui'
+            // -Pduplo: servidor de teste, com o roteiro de dois jogadores (gametest/DuoScript)
+            property 'modtek.duplo', "${project.hasProperty('duplo')}".toString()
+            if (project.hasProperty('duplo')) workingDirectory project.file('run-duplo')
+        }
+
+        // Testes automaticos num servidor sem janela (nao abre o jogo): ./gradlew runGameTestServer
+        gameTestServer {
+            workingDirectory project.file('run-test')
+            property 'forge.enabledGameTestNamespaces', mod_id
+            property 'forge.logging.console.level', 'info'
+            property 'modtek.longo', "${project.hasProperty('longo')}".toString()          // -Plongo: tambem uma hora de fabrica e a base gigante
+        }
+
+        // Modo foto: abre o jogo sozinho, fotografa a galeria do mod em run-fotos/fotos, mede FPS e fecha: ./gradlew runFotos
+        fotos {
+            parent runs.client
+            taskName 'runFotos'
+            workingDirectory project.file("${project.findProperty('pasta') ?: 'run-fotos'}")
+            // -Pservidor=127.0.0.1:25570 -Pnome=Ana: entra num servidor dedicado em vez de criar um mundo
+            property 'modtek.servidor', "${project.findProperty('servidor') ?: ''}".toString()
+            if (project.hasProperty('nome')) args '--username', project.property('nome')
+            property 'forge.logging.console.level', 'info'
+            property 'modtek.fotos', 'true'
+            property 'modtek.fotos.so', "${project.findProperty('so') ?: ','}".toString()
+            args '--width', '1280', '--height', '720'
+        }
+
+        data {
+            workingDirectory project.file('run-data')
+            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+repositories {
+    mavenCentral()
+    maven { name = 'JEI'; url = 'https://maven.blamejared.com/' }   // JEI (opcional para o jogador)
+    maven {                                                                // Jade (opcional para o jogador)
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // JEI: a API so compila o plugin (integration/jei); o JEI completo roda so no cliente de teste (runClient)
+    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
+    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
+    compileOnly fg.deobf("maven.modrinth:jade:${jade_version}")
+    // nos testes automaticos ele fica de fora: prova que o mod roda sem JEI
+    if (project.hasProperty('jei')) {                                          // com JEI: ./gradlew runClient -Pjei
+        runtimeOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
+    }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+            forge_version: forge_version, forge_version_range: forge_version_range,
+            loader_version_range: loader_version_range,
+            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+            mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+// Confere drops, texturas, receitas, traducoes... antes de empacotar (precisa do python no PATH)
+tasks.register('verificarMod', Exec) {
+    group = 'verification'
+    commandLine 'python', 'tools/verificar.py'
+    environment 'PYTHONIOENCODING', 'utf-8'
+}
+tasks.named('check').configure { dependsOn 'verificarMod' }
+
+tasks.named('jar', Jar).configure {
+    from('LICENSE.txt')
+    exclude 'com/modtek/gametest/**', 'com/modtek/ai/bench/client/BenchPilot*', 'data/modtek/structures/caixa_teste.nbt'    // testes e modo foto ficam fora do que o jogador baixa
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

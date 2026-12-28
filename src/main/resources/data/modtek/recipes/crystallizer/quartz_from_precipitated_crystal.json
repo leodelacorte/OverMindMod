@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "modtek:precipitated_crystal"
+  },
+  {
+   "item": "modtek:precipitated_crystal"
+  },
+  {
+   "item": "modtek:precipitated_crystal"
+  },
+  {
+   "item": "modtek:precipitated_crystal"
+  },
+  {
+   "item": "modtek:precipitated_crystal"
+  },
+  {
+   "item": "modtek:precipitated_crystal"
+  },
+  {
+   "item": "modtek:precipitated_crystal"
+  },
+  {
+   "item": "modtek:precipitated_crystal"
+  },
+  {
+   "item": "modtek:precipitated_crystal"
+  }
+ ],
+ "result": {
+  "item": "minecraft:quartz",
+  "count": 1
+ }
+}

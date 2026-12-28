@@ -1,0 +1,14 @@
+{
+ "name": "Sintetizador de Matéria",
+ "description": "Copia o item do molde usando muita energia: o anel varre o item enquanto ele se forma.",
+ "tags": [
+  "sintetizador",
+  "materia",
+  "era 3",
+  "maquina",
+  "era 1"
+ ],
+ "notes": [
+  "Precisa de um molde do item a copiar."
+ ]
+}

@@ -1,0 +1,1 @@
+{ "variants": { "formed=false": { "model": "modtek:block/accelerator_casing" }, "formed=true": { "model": "modtek:block/accelerator_casing" } } }

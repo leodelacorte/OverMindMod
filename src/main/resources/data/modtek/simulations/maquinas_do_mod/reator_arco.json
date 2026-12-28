@@ -1,0 +1,14 @@
+{
+ "name": "Reator de Arco",
+ "description": "Multibloco 3x5x3 da Era 2: arco elétrico entre dois eletrodos em gás nobre.",
+ "tags": [
+  "arco",
+  "plasma",
+  "gas",
+  "era 2",
+  "multibloco"
+ ],
+ "notes": [
+  "O espaço entre os eletrodos (camada 2, centro) fica vazio."
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WRW",
+  "GDG"
+ ],
+ "key": {
+  "W": {
+   "item": "modtek:silicon_wafer"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "G": {
+   "item": "minecraft:gold_nugget"
+  },
+  "D": {
+   "item": "minecraft:green_dye"
+  }
+ },
+ "result": {
+  "item": "modtek:ram_16gb",
+  "count": 1
+ }
+}

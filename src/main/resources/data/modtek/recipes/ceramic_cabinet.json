@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "MMM",
+  "MCM",
+  "MMM"
+ ],
+ "key": {
+  "M": {
+   "item": "modtek:brass_plate"
+  },
+  "C": {
+   "item": "minecraft:chest"
+  }
+ },
+ "result": {
+  "item": "modtek:ceramic_cabinet",
+  "count": 2
+ }
+}

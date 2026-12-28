@@ -1,0 +1,168 @@
+{
+ "loader": "forge:composite",
+ "children": {
+  "cubos": {
+   "textures": {
+    "0": "modtek:block/peltier_generator",
+    "particle": "modtek:block/peltier_generator"
+   },
+   "loader": "forge:obj",
+   "model": "modtek:models/item/peltier_generator_cubos_assado.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "luz": "luz: tools/acabamento/luz.py",
+   "render_type": "minecraft:cutout"
+  },
+  "curvas": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/peltier_generator_curvas.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/peltier_generator",
+    "particle": "modtek:block/peltier_generator"
+   }
+  },
+  "vidro": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/peltier_generator_vidro.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:translucent",
+   "textures": {
+    "0": "modtek:block/peltier_generator",
+    "particle": "modtek:block/peltier_generator"
+   }
+  },
+  "nucleo_off": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/peltier_generator_nucleo_off.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/peltier_generator",
+    "particle": "modtek:block/peltier_generator"
+   }
+  }
+ },
+ "credit": "ModTek Era 1 - gerado por tools/peltier/gerar_peltier.py",
+ "textures": {
+  "particle": "modtek:block/peltier_generator"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  }
+ },
+ "render_type": "minecraft:cutout",
+ "luz": "luz: tools/acabamento/luz.py"
+}

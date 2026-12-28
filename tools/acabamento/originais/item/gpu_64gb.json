@@ -1,0 +1,105 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "textures": {
+  "particle": "modtek:item/gpu_64gb"
+ },
+ "base": {
+  "parent": "modtek:block/pc_case_standard_gpu_t3",
+  "display": {
+   "firstperson_righthand": {
+    "rotation": [
+     -40,
+     90,
+     0
+    ],
+    "translation": [
+     -0.196,
+     4.906,
+     0.115
+    ],
+    "scale": [
+     0.7826,
+     0.7826,
+     0.7826
+    ]
+   },
+   "thirdperson_righthand": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "translation": [
+     -0.152,
+     4.674,
+     2.522
+    ],
+    "scale": [
+     0.6087,
+     0.6087,
+     0.6087
+    ]
+   },
+   "ground": {
+    "rotation": [
+     -40,
+     90,
+     0
+    ],
+    "translation": [
+     -0.13,
+     3.938,
+     0.077
+    ],
+    "scale": [
+     0.5217,
+     0.5217,
+     0.5217
+    ]
+   },
+   "fixed": {
+    "rotation": [
+     -50,
+     90,
+     0
+    ],
+    "translation": [
+     -0.239,
+     3.523,
+     -0.478
+    ],
+    "scale": [
+     0.9565,
+     0.9565,
+     0.9565
+    ]
+   },
+   "head": {
+    "rotation": [
+     -40,
+     90,
+     0
+    ],
+    "translation": [
+     -0.217,
+     17.229,
+     0.128
+    ],
+    "scale": [
+     0.8696,
+     0.8696,
+     0.8696
+    ]
+   }
+  }
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "modtek:item/gpu_64gb"
+   }
+  }
+ }
+}

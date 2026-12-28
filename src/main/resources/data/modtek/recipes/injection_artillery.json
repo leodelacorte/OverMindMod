@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "GHG",
+  "PXP",
+  "GSG"
+ ],
+ "key": {
+  "G": {
+   "item": "modtek:borosilicate_glass"
+  },
+  "H": {
+   "item": "modtek:instrument_housing"
+  },
+  "P": {
+   "item": "modtek:contact_pin"
+  },
+  "X": {
+   "item": "modtek:exotic_isotope"
+  },
+  "S": {
+   "item": "modtek:champagne_gold_ingot"
+  }
+ },
+ "result": {
+  "item": "modtek:injection_artillery",
+  "count": 1
+ }
+}

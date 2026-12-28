@@ -1,0 +1,15 @@
+{
+ "name": "Fazenda de Bambu (8 colunas)",
+ "description": "Igual à de cana, com bambu: combustível e madeira de bambu sem parar.",
+ "tags": [
+  "bambu",
+  "bamboo",
+  "combustivel",
+  "madeira",
+  "farm",
+  "fazenda"
+ ],
+ "notes": [
+  "Bambu cresce rápido: ligue funis do baú à Fornalha Automática."
+ ]
+}

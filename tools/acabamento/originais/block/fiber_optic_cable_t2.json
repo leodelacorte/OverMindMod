@@ -1,0 +1,17 @@
+{
+  "textures": { "p": "modtek:block/fiber_optic_cable_t2_plug", "g": "modtek:block/fiber_optic_cable_t2_glow", "particle": "modtek:block/fiber_optic_cable_t2_glow" },
+  "elements": [
+    { "from": [6.25,6.25,6.25], "to": [9.75,9.75,9.75], "faces": {
+      "north":{"uv":[0,0,16,16],"texture":"#p"},"south":{"uv":[0,0,16,16],"texture":"#p"},
+      "east":{"uv":[0,0,16,16],"texture":"#p"},"west":{"uv":[0,0,16,16],"texture":"#p"},
+      "up":{"uv":[0,0,16,16],"texture":"#p"},"down":{"uv":[0,0,16,16],"texture":"#p"}
+    }},
+    { "from": [7,7,6.1], "to": [9,9,9.9], "shade": false, "forge_data": {"block_light":15,"sky_light":15}, "faces": {
+      "north":{"uv":[0,4,16,12],"texture":"#g"},"south":{"uv":[0,4,16,12],"texture":"#g"}
+    }},
+    { "from": [6.1,7,7], "to": [9.9,9,9], "shade": false, "forge_data": {"block_light":15,"sky_light":15}, "faces": {
+      "east":{"uv":[0,4,16,12],"texture":"#g"},"west":{"uv":[0,4,16,12],"texture":"#g"}
+    }}
+  ],
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,83 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/bancada_neural/neural_bench/gerar_neural_bench.py",
+ "texture_size": [
+  512,
+  512
+ ],
+ "textures": {
+  "0": "modtek:block/neural_bench",
+  "particle": "modtek:block/neural_bench"
+ },
+ "elements": [
+  {
+   "name": "travessa",
+   "from": [
+    2,
+    1,
+    9.5
+   ],
+   "to": [
+    14,
+    2.5,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.875,
+      3.4375,
+      5.625,
+      3.53125
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      4.875,
+      3.4375,
+      5.625,
+      3.53125
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      7.5625,
+      3.4375,
+      7.8125,
+      3.53125
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      7.5625,
+      3.4375,
+      7.8125,
+      3.53125
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      13.15625,
+      2.5,
+      13.90625,
+      2.75
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      13.15625,
+      2.5,
+      13.90625,
+      2.75
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

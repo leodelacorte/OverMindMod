@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XNX",
+  "OCO",
+  "XNX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:titanium_plate"
+  },
+  "N": {
+   "item": "minecraft:obsidian"
+  },
+  "O": {
+   "item": "modtek:cladding_plate"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  }
+ },
+ "result": {
+  "item": "modtek:module_suit",
+  "count": 1
+ }
+}

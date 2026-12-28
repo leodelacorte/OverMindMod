@@ -1,0 +1,16 @@
+{
+ "name": "Fazenda de Ferro (lâmina de lava)",
+ "description": "Golems nascem na plataforma, a água leva até o centro, a lava na altura da cabeça mata e o ferro cai no funil.",
+ "tags": [
+  "ferro",
+  "iron",
+  "golem",
+  "farm",
+  "fazenda"
+ ],
+ "notes": [
+  "Coloque 3 aldeões na cápsula de vidro (camas + composteiras).",
+  "Coloque 1 zumbi na caixa de vidro de cima (com nome, para não sumir).",
+  "Construa a pelo menos 24 blocos de outras vilas e camas."
+ ]
+}

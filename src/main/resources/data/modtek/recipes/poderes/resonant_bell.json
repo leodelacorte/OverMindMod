@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "AAA",
+  "PCP"
+ ],
+ "key": {
+  "S": {
+   "item": "modtek:precision_shaft"
+  },
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "P": {
+   "item": "modtek:brass_plate"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  }
+ },
+ "result": {
+  "item": "modtek:resonant_bell",
+  "count": 1
+ }
+}

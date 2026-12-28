@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PXP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:ram_256gb"
+  },
+  "X": {
+   "item": "modtek:exotic_isotope"
+  }
+ },
+ "result": {
+  "item": "modtek:ram_512gb",
+  "count": 1
+ }
+}

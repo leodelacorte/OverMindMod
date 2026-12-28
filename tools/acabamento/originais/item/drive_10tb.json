@@ -1,0 +1,105 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "textures": {
+  "particle": "modtek:item/drive_10tb"
+ },
+ "base": {
+  "parent": "modtek:block/pc_case_standard_drive_t4",
+  "display": {
+   "firstperson_righthand": {
+    "rotation": [
+     10,
+     65,
+     0
+    ],
+    "translation": [
+     -6.196,
+     0.876,
+     8.968
+    ],
+    "scale": [
+     1.8,
+     1.8,
+     1.8
+    ]
+   },
+   "thirdperson_righthand": {
+    "rotation": [
+     50,
+     65,
+     0
+    ],
+    "translation": [
+     -4.819,
+     -2.154,
+     5.781
+    ],
+    "scale": [
+     1.4,
+     1.4,
+     1.4
+    ]
+   },
+   "ground": {
+    "rotation": [
+     10,
+     65,
+     0
+    ],
+    "translation": [
+     -4.13,
+     1.25,
+     5.979
+    ],
+    "scale": [
+     1.2,
+     1.2,
+     1.2
+    ]
+   },
+   "fixed": {
+    "rotation": [
+     0,
+     65,
+     0
+    ],
+    "translation": [
+     -7.572,
+     0.55,
+     11.034
+    ],
+    "scale": [
+     2.2,
+     2.2,
+     2.2
+    ]
+   },
+   "head": {
+    "rotation": [
+     10,
+     65,
+     0
+    ],
+    "translation": [
+     -6.884,
+     12.751,
+     9.965
+    ],
+    "scale": [
+     2.0,
+     2.0,
+     2.0
+    ]
+   }
+  }
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "modtek:item/drive_10tb"
+   }
+  }
+ }
+}

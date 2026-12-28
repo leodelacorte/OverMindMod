@@ -1,0 +1,23 @@
+{
+  "parent": "modtek:induction_furnace",
+  "display": {
+    "icon": {
+      "item": "modtek:supercritical_controller"
+    },
+    "title": {
+      "translate": "advancement.modtek.multiblock_era2.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.multiblock_era2.desc"
+    },
+    "frame": "goal",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

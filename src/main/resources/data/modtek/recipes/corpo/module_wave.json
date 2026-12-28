@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XRX",
+  "MCM",
+  "XNX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:steel_plate"
+  },
+  "R": {
+   "item": "modtek:resonator_crystal"
+  },
+  "M": {
+   "item": "modtek:coil_magnet"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "N": {
+   "item": "minecraft:note_block"
+  }
+ },
+ "result": {
+  "item": "modtek:module_wave",
+  "count": 1
+ }
+}

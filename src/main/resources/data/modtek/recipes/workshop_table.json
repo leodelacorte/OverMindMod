@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "MMM",
+  "M M"
+ ],
+ "key": {
+  "M": {
+   "item": "modtek:iron_plate"
+  }
+ },
+ "result": {
+  "item": "modtek:workshop_table",
+  "count": 3
+ }
+}

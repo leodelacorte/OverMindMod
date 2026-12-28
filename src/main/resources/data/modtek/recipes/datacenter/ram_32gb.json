@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PXP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:ram_16gb"
+  },
+  "X": {
+   "item": "minecraft:lapis_lazuli"
+  }
+ },
+ "result": {
+  "item": "modtek:ram_32gb",
+  "count": 1
+ }
+}

@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["BFB","RWR","BCB"],"key":{"B":{"item":"modtek:brass_ingot"},"F":{"item":"modtek:fluid_tank"},"R":{"item":"minecraft:redstone"},"W":{"item":"modtek:energy_cube_t1"},"C":{"item":"modtek:carbon_steel_ingot"}},"result":{"item":"modtek:acid_recycler","count":1}}

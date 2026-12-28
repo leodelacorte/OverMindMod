@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XPX",
+  "HCH",
+  "XPX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:steel_plate"
+  },
+  "P": {
+   "item": "minecraft:piston"
+  },
+  "H": {
+   "item": "modtek:titanium_shaft"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  }
+ },
+ "result": {
+  "item": "modtek:module_legs",
+  "count": 1
+ }
+}

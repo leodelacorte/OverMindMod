@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XGX",
+  "ACA",
+  "XEX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:steel_plate"
+  },
+  "G": {
+   "item": "modtek:argon_canister"
+  },
+  "A": {
+   "item": "modtek:electrode_graphite"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "E": {
+   "item": "modtek:energy_cube_t1"
+  }
+ },
+ "result": {
+  "item": "modtek:module_welder",
+  "count": 1
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "B B",
+  " G ",
+  "B B"
+ ],
+ "key": {
+  "B": {
+   "item": "modtek:reinforced_steel_beam"
+  },
+  "G": {
+   "item": "modtek:borosilicate_glass"
+  }
+ },
+ "result": {
+  "item": "modtek:surgical_frame",
+  "count": 4
+ }
+}

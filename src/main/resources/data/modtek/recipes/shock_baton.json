@@ -1,0 +1,24 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "  S",
+  " H ",
+  "C  "
+ ],
+ "key": {
+  "S": {
+   "item": "modtek:copper_contact_strip"
+  },
+  "H": {
+   "item": "modtek:instrument_housing"
+  },
+  "C": {
+   "item": "modtek:hardened_shaft"
+  }
+ },
+ "result": {
+  "item": "modtek:shock_baton",
+  "count": 1
+ }
+}

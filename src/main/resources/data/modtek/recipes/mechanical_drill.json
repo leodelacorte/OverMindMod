@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  " H ",
+  "BDB",
+  "RCR"
+ ],
+ "key": {
+  "H": {
+   "item": "modtek:hardened_shaft"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  },
+  "B": {
+   "item": "modtek:bearing_ring"
+  },
+  "R": {
+   "item": "modtek:thin_structural_beam"
+  },
+  "C": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:mechanical_drill",
+  "count": 1
+ }
+}

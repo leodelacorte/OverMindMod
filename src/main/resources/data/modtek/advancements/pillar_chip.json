@@ -1,0 +1,23 @@
+{
+ "parent": "modtek:first_implant",
+ "display": {
+  "icon": {
+   "item": "modtek:photonic_chip"
+  },
+  "title": {
+   "translate": "advancement.modtek.pillar_chip.title"
+  },
+  "description": {
+   "translate": "advancement.modtek.pillar_chip.desc"
+  },
+  "frame": "challenge",
+  "show_toast": false,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

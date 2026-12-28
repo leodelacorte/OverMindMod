@@ -1,0 +1,13 @@
+{
+ "loader": "forge:obj",
+ "model": "modtek:models/block/neural_bench_soquete.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "0": "modtek:block/neural_bench",
+  "particle": "modtek:block/neural_bench"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/peltier/gerar_peltier.py",
+ "textures": {
+  "0": "modtek:block/peltier_generator",
+  "particle": "modtek:block/peltier_generator"
+ },
+ "render_type": "minecraft:cutout",
+ "loader": "forge:obj",
+ "model": "modtek:models/block/peltier_generator_needle_hot_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

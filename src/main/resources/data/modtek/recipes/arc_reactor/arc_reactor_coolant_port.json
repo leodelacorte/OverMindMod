@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "modtek:arc_reactor_base"
+  },
+  {
+   "item": "minecraft:bucket"
+  },
+  {
+   "item": "minecraft:copper_ingot"
+  }
+ ],
+ "result": {
+  "item": "modtek:arc_reactor_coolant_port",
+  "count": 1
+ }
+}

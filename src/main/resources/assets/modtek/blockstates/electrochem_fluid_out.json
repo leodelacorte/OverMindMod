@@ -1,0 +1,1 @@
+{ "variants": { "formed=false": { "model": "modtek:block/electrochem_fluid_out" }, "formed=true": { "model": "modtek:block/electrochem_fluid_out" } } }

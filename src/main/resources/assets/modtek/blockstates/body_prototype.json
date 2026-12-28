@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/body_prototype"
+  },
+  "facing=south": {
+   "model": "modtek:block/body_prototype",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "modtek:block/body_prototype",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "modtek:block/body_prototype",
+   "y": 270
+  }
+ }
+}

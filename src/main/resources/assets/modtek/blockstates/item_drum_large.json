@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/item_drum_large"
+  },
+  "facing=south": {
+   "model": "modtek:block/item_drum_large",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "modtek:block/item_drum_large",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "modtek:block/item_drum_large",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "credit": "ModTek - tools/supercritico/gerar_supercritico.py",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "modtek:block/sc_rotor_coil",
+  "steel": "modtek:block/sc_rotor_steel",
+  "coil": "modtek:block/sc_rotor_coil",
+  "brass": "modtek:block/sc_rotor_brass",
+  "gold": "modtek:block/sc_rotor_gold"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/supercritical_rotor_core_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

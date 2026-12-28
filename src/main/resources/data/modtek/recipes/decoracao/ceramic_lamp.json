@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  " P ",
+  "PGP",
+  " P "
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:ceramic_panel"
+  },
+  "G": {
+   "item": "minecraft:glowstone"
+  }
+ },
+ "result": {
+  "item": "modtek:ceramic_lamp",
+  "count": 4
+ }
+}

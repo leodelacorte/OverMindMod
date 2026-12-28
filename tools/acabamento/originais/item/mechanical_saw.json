@@ -1,0 +1,855 @@
+{
+ "loader": "forge:composite",
+ "children": {
+  "cubos": {
+   "texture_size": [
+    128,
+    128
+   ],
+   "textures": {
+    "0": "modtek:block/mechanical_saw",
+    "particle": "modtek:block/mechanical_saw"
+   },
+   "elements": [
+    {
+     "name": "corpo",
+     "from": [
+      1,
+      0,
+      8
+     ],
+     "to": [
+      15,
+      8,
+      15.5
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.5,
+        2.25,
+        4.0,
+        4.25
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        5.0,
+        2.25,
+        8.5,
+        4.25
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        0.375,
+        6.75,
+        2.25,
+        8.75
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        6.75,
+        6.75,
+        8.625,
+        8.75
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        13.0,
+        2.25,
+        9.5,
+        0.375
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        11.625,
+        9.25,
+        15.125,
+        11.125
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "bochecha",
+     "from": [
+      10,
+      0,
+      1.5
+     ],
+     "to": [
+      15,
+      8,
+      8
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.5,
+        2.25,
+        1.75,
+        4.25
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        9.875,
+        9.25,
+        11.125,
+        11.25
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        2.25,
+        6.75,
+        3.875,
+        8.75
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        7.75,
+        9.25,
+        9.375,
+        11.25
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        4.25,
+        11.75,
+        5.5,
+        13.375
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        6.0,
+        11.75,
+        7.25,
+        13.375
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "friso",
+     "from": [
+      10,
+      8,
+      1
+     ],
+     "to": [
+      15,
+      8.5,
+      2
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        9.125,
+        15.375,
+        10.375,
+        15.5
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        9.125,
+        15.375,
+        10.375,
+        15.5
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        11.875,
+        15.375,
+        12.125,
+        15.5
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        11.875,
+        15.375,
+        12.125,
+        15.5
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        2.375,
+        15.375,
+        3.625,
+        15.625
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        2.375,
+        15.375,
+        3.625,
+        15.625
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "bochecha",
+     "from": [
+      1,
+      0,
+      1.5
+     ],
+     "to": [
+      6,
+      8,
+      8
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2.75,
+        2.25,
+        4.0,
+        4.25
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        9.875,
+        9.25,
+        11.125,
+        11.25
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        7.75,
+        9.25,
+        9.375,
+        11.25
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        5.125,
+        6.75,
+        6.75,
+        8.75
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        4.25,
+        11.75,
+        5.5,
+        13.375
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        6.0,
+        11.75,
+        7.25,
+        13.375
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "friso",
+     "from": [
+      1,
+      8,
+      1
+     ],
+     "to": [
+      6,
+      8.5,
+      2
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        9.125,
+        15.375,
+        10.375,
+        15.5
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        9.125,
+        15.375,
+        10.375,
+        15.5
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        11.875,
+        15.375,
+        12.125,
+        15.5
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        11.875,
+        15.375,
+        12.125,
+        15.5
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        2.375,
+        15.375,
+        3.625,
+        15.625
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        2.375,
+        15.375,
+        3.625,
+        15.625
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "calha",
+     "from": [
+      6,
+      0,
+      1.5
+     ],
+     "to": [
+      10,
+      1,
+      8
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        4.125,
+        15.375,
+        5.125,
+        15.625
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        4.125,
+        15.375,
+        5.125,
+        15.625
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        0.25,
+        15.375,
+        1.875,
+        15.625
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        0.25,
+        15.375,
+        1.875,
+        15.625
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        7.75,
+        11.75,
+        8.75,
+        13.375
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        7.75,
+        11.75,
+        8.75,
+        13.375
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "tampo",
+     "from": [
+      1,
+      8,
+      8
+     ],
+     "to": [
+      15,
+      9,
+      15.5
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        8.25,
+        14.125,
+        11.75,
+        14.375
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        8.25,
+        14.125,
+        11.75,
+        14.375
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        12.25,
+        14.125,
+        14.125,
+        14.375
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        12.25,
+        14.125,
+        14.125,
+        14.375
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        0.25,
+        11.75,
+        3.75,
+        13.625
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        0.25,
+        11.75,
+        3.75,
+        13.625
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "saida",
+     "from": [
+      5,
+      3,
+      15.49
+     ],
+     "to": [
+      11,
+      8.01,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        9.25,
+        11.75,
+        10.75,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        9.25,
+        11.75,
+        10.75,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        11.25,
+        11.75,
+        11.375,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        11.25,
+        11.75,
+        11.375,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        7.125,
+        15.375,
+        8.625,
+        15.5
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        7.125,
+        15.375,
+        8.625,
+        15.5
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "boca",
+     "from": [
+      6,
+      3.5,
+      15.5
+     ],
+     "to": [
+      10,
+      7.5,
+      16.5
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        11.875,
+        11.75,
+        12.875,
+        12.75
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        11.875,
+        11.75,
+        12.875,
+        12.75
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        13.375,
+        11.75,
+        13.625,
+        12.75
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        13.375,
+        11.75,
+        13.625,
+        12.75
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        5.625,
+        15.375,
+        6.625,
+        15.625
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        5.625,
+        15.375,
+        6.625,
+        15.625
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "poste_luz",
+     "from": [
+      11.5,
+      6.5,
+      1.2
+     ],
+     "to": [
+      13.5,
+      9.5,
+      1.5
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.25,
+        14.125,
+        0.75,
+        14.875
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        0.25,
+        14.125,
+        0.75,
+        14.875
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        2.125,
+        14.125,
+        2.2,
+        14.875
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        2.125,
+        14.125,
+        2.2,
+        14.875
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        10.875,
+        15.375,
+        11.375,
+        15.45
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        10.875,
+        15.375,
+        11.375,
+        15.45
+       ],
+       "texture": "#0"
+      }
+     }
+    }
+   ]
+  },
+  "lamina": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/mechanical_saw_lamina.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/mechanical_saw",
+    "particle": "modtek:block/mechanical_saw"
+   }
+  },
+  "guarda": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/mechanical_saw_guarda.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/mechanical_saw",
+    "particle": "modtek:block/mechanical_saw"
+   }
+  },
+  "luz_icone": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/mechanical_saw_luz_icone.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/mechanical_saw",
+    "particle": "modtek:block/mechanical_saw"
+   }
+  }
+ },
+ "credit": "ModTek Era 1 - gerado por tools/automacao/mechanical_saw/gerar_mechanical_saw.py",
+ "textures": {
+  "particle": "modtek:block/mechanical_saw"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  }
+ },
+ "render_type": "minecraft:cutout"
+}

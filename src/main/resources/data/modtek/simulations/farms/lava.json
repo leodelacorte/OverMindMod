@@ -1,0 +1,16 @@
+{
+ "name": "Fazenda de Lava",
+ "description": "A lava de cima pinga pela estalactite e enche os caldeirões: combustível infinito.",
+ "tags": [
+  "lava",
+  "combustivel",
+  "caldeirao",
+  "energia",
+  "farm",
+  "fazenda"
+ ],
+ "notes": [
+  "Recolha com balde quando o caldeirão estiver cheio.",
+  "É lenta: cerca de 1 balde por caldeirão a cada dia do jogo."
+ ]
+}

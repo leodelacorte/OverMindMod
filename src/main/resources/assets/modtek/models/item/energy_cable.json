@@ -1,0 +1,16 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "j": "modtek:block/energy_cable_jacket",
+  "p": "modtek:block/energy_cable_plug",
+  "g": "modtek:block/energy_cable_glow",
+  "particle": "modtek:block/energy_cable_jacket"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/item/energy_cable_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

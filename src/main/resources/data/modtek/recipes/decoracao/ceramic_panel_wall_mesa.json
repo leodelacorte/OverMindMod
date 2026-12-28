@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PPP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:ceramic_panel"
+  }
+ },
+ "result": {
+  "item": "modtek:ceramic_panel_wall",
+  "count": 6
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PXP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:drive_10tb"
+  },
+  "X": {
+   "item": "modtek:precipitated_crystal"
+  }
+ },
+ "result": {
+  "item": "modtek:drive_50tb",
+  "count": 1
+ }
+}

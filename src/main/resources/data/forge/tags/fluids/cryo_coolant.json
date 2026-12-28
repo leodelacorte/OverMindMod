@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "modtek:cryo_coolant",
+    "modtek:cryo_coolant_flowing"
+  ]
+}

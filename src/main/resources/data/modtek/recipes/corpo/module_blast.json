@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XTX",
+  "ICI",
+  "XEX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:titanium_plate"
+  },
+  "T": {
+   "item": "minecraft:tnt"
+  },
+  "I": {
+   "item": "modtek:exotic_isotope"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "E": {
+   "item": "modtek:energy_cube_t2"
+  }
+ },
+ "result": {
+  "item": "modtek:module_blast",
+  "count": 1
+ }
+}

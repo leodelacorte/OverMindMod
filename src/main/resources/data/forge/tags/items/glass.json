@@ -1,0 +1,9 @@
+{
+    "replace":  false,
+    "values":  [
+                   "modtek:borosilicate_glass",
+                   "modtek:ceramic_glass",
+                   "modtek:titanium_glass",
+                   "modtek:workshop_glass"
+               ]
+}

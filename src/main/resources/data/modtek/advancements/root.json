@@ -1,0 +1,16 @@
+{
+  
+  "display": {
+    "icon": { "item": "modtek:generator_manual" },
+    "title": { "translate": "advancement.modtek.root.title" },
+    "description": { "translate": "advancement.modtek.root.desc" },
+    "frame": "task",
+    "background": "modtek:textures/block/mb_steel.png",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": [ "modtek:generator_manual", "modtek:zinc_ore", "modtek:tin_ore", "modtek:engineering_workbench", "minecraft:copper_ingot" ] } ] } }
+  }
+}

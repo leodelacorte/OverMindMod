@@ -1,0 +1,18 @@
+{
+ "type": "modtek:lathe",
+ "input": {
+  "tag": "forge:ingots/iron"
+ },
+ "count": 1,
+ "profile": "shaft",
+ "tier": 1,
+ "time": 6,
+ "result": {
+  "item": "modtek:precision_shaft",
+  "count": 1
+ },
+ "byproduct": {
+  "item": "modtek:metal_shavings"
+ },
+ "chance": 0.5
+}

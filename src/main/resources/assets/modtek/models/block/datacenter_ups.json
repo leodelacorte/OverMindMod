@@ -1,0 +1,17 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/era3/datacenter_ups/gerar_datacenter_ups.py",
+ "textures": {
+  "0": "modtek:block/datacenter_ups",
+  "particle": "modtek:block/datacenter_ups",
+  "tela": "modtek:block/ups_display",
+  "ac": "modtek:block/acabamento"
+ },
+ "render_type": "minecraft:cutout",
+ "loader": "forge:obj",
+ "model": "modtek:models/block/datacenter_ups_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

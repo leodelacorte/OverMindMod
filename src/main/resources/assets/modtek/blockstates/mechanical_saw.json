@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/mechanical_saw"
+  },
+  "facing=south": {
+   "model": "modtek:block/mechanical_saw",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "modtek:block/mechanical_saw",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "modtek:block/mechanical_saw",
+   "y": 270
+  }
+ }
+}

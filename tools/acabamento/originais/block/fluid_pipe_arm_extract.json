@@ -1,0 +1,68 @@
+{
+ "textures": {
+  "p": "modtek:block/fluid_pipe_glass",
+  "e": "modtek:block/fluid_pipe_extract",
+  "particle": "modtek:block/fluid_pipe_ring"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    6,
+    2
+   ],
+   "to": [
+    10,
+    10,
+    6
+   ],
+   "faces": {
+    "east": {
+     "texture": "#p"
+    },
+    "west": {
+     "texture": "#p"
+    },
+    "up": {
+     "texture": "#p"
+    },
+    "down": {
+     "texture": "#p"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    5,
+    0
+   ],
+   "to": [
+    11,
+    11,
+    2.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#e"
+    },
+    "south": {
+     "texture": "#e"
+    },
+    "east": {
+     "texture": "#e"
+    },
+    "west": {
+     "texture": "#e"
+    },
+    "up": {
+     "texture": "#e"
+    },
+    "down": {
+     "texture": "#e"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:translucent"
+}

@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "active=false,facing=north,has_crystal=false": {
+   "model": "modtek:block/piezo_generator"
+  },
+  "active=false,facing=north,has_crystal=true": {
+   "model": "modtek:block/piezo_generator_crystal"
+  },
+  "active=true,facing=north,has_crystal=false": {
+   "model": "modtek:block/piezo_generator"
+  },
+  "active=true,facing=north,has_crystal=true": {
+   "model": "modtek:block/piezo_generator_crystal"
+  },
+  "active=false,facing=east,has_crystal=false": {
+   "model": "modtek:block/piezo_generator",
+   "y": 90
+  },
+  "active=false,facing=east,has_crystal=true": {
+   "model": "modtek:block/piezo_generator_crystal",
+   "y": 90
+  },
+  "active=true,facing=east,has_crystal=false": {
+   "model": "modtek:block/piezo_generator",
+   "y": 90
+  },
+  "active=true,facing=east,has_crystal=true": {
+   "model": "modtek:block/piezo_generator_crystal",
+   "y": 90
+  },
+  "active=false,facing=south,has_crystal=false": {
+   "model": "modtek:block/piezo_generator",
+   "y": 180
+  },
+  "active=false,facing=south,has_crystal=true": {
+   "model": "modtek:block/piezo_generator_crystal",
+   "y": 180
+  },
+  "active=true,facing=south,has_crystal=false": {
+   "model": "modtek:block/piezo_generator",
+   "y": 180
+  },
+  "active=true,facing=south,has_crystal=true": {
+   "model": "modtek:block/piezo_generator_crystal",
+   "y": 180
+  },
+  "active=false,facing=west,has_crystal=false": {
+   "model": "modtek:block/piezo_generator",
+   "y": 270
+  },
+  "active=false,facing=west,has_crystal=true": {
+   "model": "modtek:block/piezo_generator_crystal",
+   "y": 270
+  },
+  "active=true,facing=west,has_crystal=false": {
+   "model": "modtek:block/piezo_generator",
+   "y": 270
+  },
+  "active=true,facing=west,has_crystal=true": {
+   "model": "modtek:block/piezo_generator_crystal",
+   "y": 270
+  }
+ }
+}

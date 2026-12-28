@@ -1,0 +1,14 @@
+{
+ "type": "modtek:resonant_crushing",
+ "input": {
+  "item": "minecraft:quartz_block"
+ },
+ "count": 1,
+ "profile": "crush",
+ "tier": 1,
+ "time": 2,
+ "result": {
+  "item": "minecraft:quartz",
+  "count": 4
+ }
+}

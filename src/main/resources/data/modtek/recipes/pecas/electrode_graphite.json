@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "C",
+  "C",
+  "U"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:coal"
+  },
+  "U": {
+   "tag": "forge:ingots/copper"
+  }
+ },
+ "result": {
+  "item": "modtek:electrode_graphite",
+  "count": 2
+ }
+}

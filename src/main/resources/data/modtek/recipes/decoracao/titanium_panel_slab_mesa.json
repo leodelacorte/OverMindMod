@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:titanium_panel"
+  }
+ },
+ "result": {
+  "item": "modtek:titanium_panel_slab",
+  "count": 6
+ }
+}

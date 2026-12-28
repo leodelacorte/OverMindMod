@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "PHP",
+  "BXB",
+  "PRP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:steel_plate"
+  },
+  "H": {
+   "item": "modtek:hardened_shaft"
+  },
+  "B": {
+   "item": "modtek:bearing_ring"
+  },
+  "X": {
+   "item": "minecraft:amethyst_block"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:resonant_hammer",
+  "count": 1
+ }
+}

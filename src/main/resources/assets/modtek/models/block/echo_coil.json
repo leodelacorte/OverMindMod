@@ -1,0 +1,16 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/era3/echo_coil/gerar_echo_coil.py",
+ "textures": {
+  "0": "modtek:block/echo_coil",
+  "particle": "modtek:block/echo_coil",
+  "ac": "modtek:block/acabamento"
+ },
+ "render_type": "minecraft:cutout",
+ "loader": "forge:obj",
+ "model": "modtek:models/block/echo_coil_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

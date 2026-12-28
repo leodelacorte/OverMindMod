@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "modtek:accelerator_casing"
+  },
+  {
+   "item": "minecraft:bucket"
+  },
+  {
+   "item": "minecraft:blue_ice"
+  }
+ ],
+ "result": {
+  "item": "modtek:accelerator_coolant_port",
+  "count": 1
+ }
+}

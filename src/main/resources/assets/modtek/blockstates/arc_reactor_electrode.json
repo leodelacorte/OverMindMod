@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "vertical_direction=up": {
+   "model": "modtek:block/arc_reactor_electrode"
+  },
+  "vertical_direction=down": {
+   "model": "modtek:block/arc_reactor_electrode",
+   "x": 180
+  }
+ }
+}

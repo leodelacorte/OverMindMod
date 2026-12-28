@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XHX",
+  "FCF",
+  "XHX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:titanium_plate"
+  },
+  "H": {
+   "item": "modtek:titanium_shaft"
+  },
+  "F": {
+   "item": "modtek:atomized_fuel"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  }
+ },
+ "result": {
+  "item": "modtek:module_turbo",
+  "count": 1
+ }
+}

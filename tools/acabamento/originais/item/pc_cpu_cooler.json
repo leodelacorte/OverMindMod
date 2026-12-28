@@ -1,0 +1,105 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "textures": {
+  "particle": "modtek:item/pc_cpu_cooler"
+ },
+ "base": {
+  "parent": "modtek:block/pc_case_standard_cooler",
+  "display": {
+   "firstperson_righthand": {
+    "rotation": [
+     10,
+     135,
+     0
+    ],
+    "translation": [
+     2.893,
+     -3.84,
+     2.495
+    ],
+    "scale": [
+     1.6364,
+     1.6364,
+     1.6364
+    ]
+   },
+   "thirdperson_righthand": {
+    "rotation": [
+     50,
+     135,
+     0
+    ],
+    "translation": [
+     2.25,
+     -1.727,
+     -0.433
+    ],
+    "scale": [
+     1.2727,
+     1.2727,
+     1.2727
+    ]
+   },
+   "ground": {
+    "rotation": [
+     10,
+     135,
+     0
+    ],
+    "translation": [
+     1.928,
+     -1.893,
+     1.663
+    ],
+    "scale": [
+     1.0909,
+     1.0909,
+     1.0909
+    ]
+   },
+   "fixed": {
+    "rotation": [
+     0,
+     135,
+     0
+    ],
+    "translation": [
+     3.536,
+     -6.5,
+     4.243
+    ],
+    "scale": [
+     2.0,
+     2.0,
+     2.0
+    ]
+   },
+   "head": {
+    "rotation": [
+     10,
+     135,
+     0
+    ],
+    "translation": [
+     3.214,
+     7.511,
+     2.772
+    ],
+    "scale": [
+     1.8182,
+     1.8182,
+     1.8182
+    ]
+   }
+  }
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "modtek:item/pc_cpu_cooler"
+   }
+  }
+ }
+}

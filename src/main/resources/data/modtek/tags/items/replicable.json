@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:diamond",
+    "minecraft:emerald",
+    "minecraft:netherite_scrap",
+    "minecraft:gold_ingot",
+    "minecraft:quartz",
+    "minecraft:amethyst_shard",
+    "modtek:titanium_ingot",
+    "modtek:precipitated_crystal",
+    "modtek:silicon"
+  ]
+}

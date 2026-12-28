@@ -1,0 +1,77 @@
+{
+ "render_type": "minecraft:translucent",
+ "textures": {
+  "p": "modtek:block/item_pipe",
+  "particle": "modtek:block/item_pipe"
+ },
+ "elements": [
+  {
+   "from": [
+    5.5,
+    5.5,
+    5.5
+   ],
+   "to": [
+    10.5,
+    10.5,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#p",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      5.0
+     ]
+    },
+    "south": {
+     "texture": "#p",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "#p",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "#p",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "#p",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      5.0
+     ]
+    },
+    "down": {
+     "texture": "#p",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      5.0
+     ]
+    }
+   }
+  }
+ ]
+}

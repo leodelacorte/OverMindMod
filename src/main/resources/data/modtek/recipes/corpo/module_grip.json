@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XSX",
+  "SCS",
+  "XMX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:steel_plate"
+  },
+  "S": {
+   "item": "minecraft:slime_ball"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "M": {
+   "item": "modtek:coil_magnet"
+  }
+ },
+ "result": {
+  "item": "modtek:module_grip",
+  "count": 1
+ }
+}

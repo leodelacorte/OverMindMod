@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "modtek:block/titanium_beam"
+  },
+  "axis=z": {
+   "model": "modtek:block/titanium_beam_horizontal",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "modtek:block/titanium_beam_horizontal",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

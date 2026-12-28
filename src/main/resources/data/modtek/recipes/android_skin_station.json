@@ -1,0 +1,30 @@
+{
+  "type": "modtek:assembly",
+  "category": "misc",
+  "pattern": [
+    "DGD",
+    "MHM",
+    "PPP"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:cyan_dye"
+    },
+    "G": {
+      "item": "modtek:borosilicate_glass"
+    },
+    "M": {
+      "item": "modtek:micrometric_screw"
+    },
+    "H": {
+      "item": "modtek:instrument_housing"
+    },
+    "P": {
+      "item": "modtek:steel_plate"
+    }
+  },
+  "result": {
+    "item": "modtek:android_skin_station",
+    "count": 1
+  }
+}

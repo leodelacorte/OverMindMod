@@ -1,0 +1,105 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "textures": {
+  "particle": "modtek:item/ram_32gb"
+ },
+ "base": {
+  "parent": "modtek:block/pc_case_standard_ram_t2",
+  "display": {
+   "firstperson_righthand": {
+    "rotation": [
+     10,
+     30,
+     -90
+    ],
+    "translation": [
+     -0.897,
+     7.724,
+     8.57
+    ],
+    "scale": [
+     1.5,
+     1.5,
+     1.5
+    ]
+   },
+   "thirdperson_righthand": {
+    "rotation": [
+     50,
+     30,
+     -90
+    ],
+    "translation": [
+     -0.698,
+     2.126,
+     8.968
+    ],
+    "scale": [
+     1.1667,
+     1.1667,
+     1.1667
+    ]
+   },
+   "ground": {
+    "rotation": [
+     10,
+     30,
+     -90
+    ],
+    "translation": [
+     -0.598,
+     5.816,
+     5.714
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "fixed": {
+    "rotation": [
+     0,
+     30,
+     -90
+    ],
+    "translation": [
+     -1.096,
+     8.708,
+     9.101
+    ],
+    "scale": [
+     1.8333,
+     1.8333,
+     1.8333
+    ]
+   },
+   "head": {
+    "rotation": [
+     10,
+     30,
+     -90
+    ],
+    "translation": [
+     -0.997,
+     20.36,
+     9.523
+    ],
+    "scale": [
+     1.6667,
+     1.6667,
+     1.6667
+    ]
+   }
+  }
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "modtek:item/ram_32gb"
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "modtek:datacenter_rack",
+  "display": {
+    "icon": {
+      "item": "modtek:ai_terminal"
+    },
+    "title": {
+      "translate": "advancement.modtek.ai_online.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.ai_online.desc"
+    },
+    "frame": "goal",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

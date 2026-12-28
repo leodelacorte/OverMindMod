@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:smelting",
+ "ingredient": {
+  "item": "modtek:zinc_dust"
+ },
+ "result": "modtek:zinc_ingot",
+ "experience": 0.5,
+ "cookingtime": 200
+}

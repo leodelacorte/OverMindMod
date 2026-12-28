@@ -1,0 +1,23 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  " P ",
+  "PCP",
+  " R "
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:iron_plate"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:routine_disc"
+ }
+}

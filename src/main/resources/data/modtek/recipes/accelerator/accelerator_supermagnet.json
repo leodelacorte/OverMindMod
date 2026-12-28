@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "TDT",
+  "ICI",
+  "TDT"
+ ],
+ "key": {
+  "T": {
+   "tag": "forge:ingots/titanium"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  },
+  "I": {
+   "item": "minecraft:blue_ice"
+  },
+  "C": {
+   "item": "modtek:accelerator_casing"
+  }
+ },
+ "result": {
+  "item": "modtek:accelerator_supermagnet",
+  "count": 1
+ }
+}

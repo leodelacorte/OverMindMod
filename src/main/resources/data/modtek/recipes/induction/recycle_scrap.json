@@ -1,0 +1,15 @@
+{
+ "type": "modtek:induction_melting",
+ "ingredients": [
+  {
+   "item": "modtek:metal_scrap",
+   "count": 4
+  }
+ ],
+ "temperature": 1200,
+ "time": 8,
+ "mold": true,
+ "result": {
+  "item": "minecraft:iron_ingot"
+ }
+}

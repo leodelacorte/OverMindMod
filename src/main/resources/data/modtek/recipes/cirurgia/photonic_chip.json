@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XCX",
+  "IMI",
+  "XCX"
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:prismarine_crystals"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "I": {
+   "item": "modtek:exotic_isotope"
+  },
+  "M": {
+   "item": "modtek:motherboard_base"
+  }
+ },
+ "result": {
+  "item": "modtek:photonic_chip",
+  "count": 1
+ }
+}

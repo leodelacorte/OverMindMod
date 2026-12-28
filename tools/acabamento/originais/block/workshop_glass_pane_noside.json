@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/template_glass_pane_noside",
+ "textures": {
+  "pane": "modtek:block/workshop_glass",
+  "edge": "modtek:block/workshop_glass_pane_top",
+  "particle": "modtek:block/workshop_glass"
+ },
+ "render_type": "minecraft:translucent"
+}

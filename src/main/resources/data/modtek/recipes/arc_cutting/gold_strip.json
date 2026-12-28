@@ -1,0 +1,18 @@
+{
+ "type": "modtek:arc_cutting",
+ "input": {
+  "tag": "forge:ingots/gold"
+ },
+ "count": 1,
+ "profile": "strips",
+ "tier": 1,
+ "time": 5,
+ "result": {
+  "item": "modtek:copper_contact_strip",
+  "count": 8
+ },
+ "byproduct": {
+  "item": "modtek:metal_scrap"
+ },
+ "chance": 0.3
+}

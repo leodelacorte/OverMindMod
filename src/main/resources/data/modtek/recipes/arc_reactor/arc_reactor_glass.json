@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "GAG",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "item": "modtek:borosilicate_glass"
+  },
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  }
+ },
+ "result": {
+  "item": "modtek:arc_reactor_glass",
+  "count": 8
+ }
+}

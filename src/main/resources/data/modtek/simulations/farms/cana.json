@@ -1,0 +1,16 @@
+{
+ "name": "Fazenda de Cana (8 colunas)",
+ "description": "O observador vê a cana chegar a 3 de altura, os pistões cortam e a água leva ao baú.",
+ "tags": [
+  "cana",
+  "acucar",
+  "papel",
+  "sugar",
+  "farm",
+  "fazenda"
+ ],
+ "notes": [
+  "A redstone liga os 8 pistões juntos: cada planta madura colhe a fileira.",
+  "O baú fica na ponta do canal."
+ ]
+}

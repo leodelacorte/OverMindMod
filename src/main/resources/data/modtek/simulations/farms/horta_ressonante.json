@@ -1,0 +1,16 @@
+{
+ "name": "Horta Ressonante 9×9",
+ "description": "O Sino Debulhador no centro colhe só o que está maduro, replanta e guarda no baú embaixo dele.",
+ "tags": [
+  "horta",
+  "sino",
+  "acustica",
+  "colheita",
+  "farm",
+  "fazenda"
+ ],
+ "notes": [
+  "Afine um Diapasão na planta madura e passe a frequência para o sino.",
+  "O sino precisa de FE: ligue um cabo por cima."
+ ]
+}

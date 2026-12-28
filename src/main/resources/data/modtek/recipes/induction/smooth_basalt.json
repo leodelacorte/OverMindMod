@@ -1,0 +1,16 @@
+{
+ "type": "modtek:induction_melting",
+ "ingredients": [
+  {
+   "item": "minecraft:basalt",
+   "count": 4
+  }
+ ],
+ "temperature": 1150,
+ "time": 8,
+ "mold": false,
+ "result": {
+  "item": "minecraft:smooth_basalt",
+  "count": 4
+ }
+}

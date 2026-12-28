@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "  S",
+  " S ",
+  "F  "
+ ],
+ "key": {
+  "S": {
+   "tag": "forge:ingots/steel"
+  },
+  "F": {
+   "item": "minecraft:flint"
+  }
+ },
+ "result": {
+  "item": "modtek:lathe_bit_steel",
+  "count": 1
+ }
+}

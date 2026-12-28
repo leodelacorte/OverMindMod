@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XPX",
+  "HCH",
+  "XLX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:steel_plate"
+  },
+  "P": {
+   "item": "minecraft:sticky_piston"
+  },
+  "H": {
+   "item": "modtek:hardened_shaft"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "L": {
+   "item": "modtek:grapple_hook"
+  }
+ },
+ "result": {
+  "item": "modtek:module_claw",
+  "count": 1
+ }
+}

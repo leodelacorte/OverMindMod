@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/template_glass_pane_noside_alt",
+ "textures": {
+  "pane": "modtek:block/titanium_glass",
+  "edge": "modtek:block/titanium_glass_pane_top",
+  "particle": "modtek:block/titanium_glass"
+ },
+ "render_type": "minecraft:translucent"
+}

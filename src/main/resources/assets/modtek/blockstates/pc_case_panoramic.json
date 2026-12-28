@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,populated=false,powered=false": {
+   "model": "modtek:block/pc_case_panoramic"
+  },
+  "facing=north,populated=false,powered=true": {
+   "model": "modtek:block/pc_case_panoramic"
+  },
+  "facing=north,populated=true,powered=false": {
+   "model": "modtek:block/pc_case_panoramic"
+  },
+  "facing=north,populated=true,powered=true": {
+   "model": "modtek:block/pc_case_panoramic"
+  },
+  "facing=east,populated=false,powered=false": {
+   "model": "modtek:block/pc_case_panoramic",
+   "y": 90
+  },
+  "facing=east,populated=false,powered=true": {
+   "model": "modtek:block/pc_case_panoramic",
+   "y": 90
+  },
+  "facing=east,populated=true,powered=false": {
+   "model": "modtek:block/pc_case_panoramic",
+   "y": 90
+  },
+  "facing=east,populated=true,powered=true": {
+   "model": "modtek:block/pc_case_panoramic",
+   "y": 90
+  },
+  "facing=south,populated=false,powered=false": {
+   "model": "modtek:block/pc_case_panoramic",
+   "y": 180
+  },
+  "facing=south,populated=false,powered=true": {
+   "model": "modtek:block/pc_case_panoramic",
+   "y": 180
+  },
+  "facing=south,populated=true,powered=false": {
+   "model": "modtek:block/pc_case_panoramic",
+   "y": 180
+  },
+  "facing=south,populated=true,powered=true": {
+   "model": "modtek:block/pc_case_panoramic",
+   "y": 180
+  },
+  "facing=west,populated=false,powered=false": {
+   "model": "modtek:block/pc_case_panoramic",
+   "y": 270
+  },
+  "facing=west,populated=false,powered=true": {
+   "model": "modtek:block/pc_case_panoramic",
+   "y": 270
+  },
+  "facing=west,populated=true,powered=false": {
+   "model": "modtek:block/pc_case_panoramic",
+   "y": 270
+  },
+  "facing=west,populated=true,powered=true": {
+   "model": "modtek:block/pc_case_panoramic",
+   "y": 270
+  }
+ }
+}

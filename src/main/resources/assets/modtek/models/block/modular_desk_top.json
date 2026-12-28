@@ -1,0 +1,16 @@
+{
+ "credit": "ModTek Era 3 - tools/datacenter/gerar_datacenter.py",
+ "textures": {
+  "top": "modtek:block/dc_desk_top",
+  "leg": "modtek:block/dc_desk_leg",
+  "tray": "modtek:block/dc_desk_tray",
+  "particle": "modtek:block/dc_desk_top"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/modular_desk_top_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

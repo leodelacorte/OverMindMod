@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": { "p": "modtek:block/fiber_optic_cable_t2_plug", "g": "modtek:block/fiber_optic_cable_t2_glow", "particle": "modtek:block/fiber_optic_cable_t2_glow" },
+  "elements": [
+    { "from": [6.75,6.75,2], "to": [9.25,9.25,14], "shade": false, "faces": {
+      "east":{"uv":[0,3,16,13],"texture":"#g"},"west":{"uv":[0,3,16,13],"texture":"#g"},
+      "up":{"uv":[0,3,16,13],"rotation":90,"texture":"#g"},"down":{"uv":[0,3,16,13],"rotation":90,"texture":"#g"}
+    }},
+    { "from": [5.5,5.5,0], "to": [10.5,10.5,2.5], "faces": {
+      "north":{"uv":[0,0,16,16],"texture":"#p"},"south":{"uv":[0,0,16,16],"texture":"#p"},
+      "east":{"uv":[0,0,8,16],"texture":"#p"},"west":{"uv":[0,0,8,16],"texture":"#p"},
+      "up":{"uv":[0,0,16,8],"texture":"#p"},"down":{"uv":[0,0,16,8],"texture":"#p"}
+    }},
+    { "from": [5.5,5.5,13.5], "to": [10.5,10.5,16], "faces": {
+      "north":{"uv":[0,0,16,16],"texture":"#p"},"south":{"uv":[0,0,16,16],"texture":"#p"},
+      "east":{"uv":[0,0,8,16],"texture":"#p"},"west":{"uv":[0,0,8,16],"texture":"#p"},
+      "up":{"uv":[0,0,16,8],"texture":"#p"},"down":{"uv":[0,0,16,8],"texture":"#p"}
+    }}
+  ]
+}

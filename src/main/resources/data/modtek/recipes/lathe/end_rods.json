@@ -1,0 +1,18 @@
+{
+ "type": "modtek:lathe",
+ "input": {
+  "item": "minecraft:blaze_rod"
+ },
+ "count": 1,
+ "profile": "pin",
+ "tier": 2,
+ "time": 8,
+ "result": {
+  "item": "minecraft:end_rod",
+  "count": 2
+ },
+ "byproduct": {
+  "item": "modtek:metal_shavings"
+ },
+ "chance": 0.4
+}

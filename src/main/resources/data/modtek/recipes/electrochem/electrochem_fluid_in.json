@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "modtek:electrochem_tank_base"
+  },
+  {
+   "item": "minecraft:bucket"
+  },
+  {
+   "item": "minecraft:copper_ingot"
+  }
+ ],
+ "result": {
+  "item": "modtek:electrochem_fluid_in",
+  "count": 1
+ }
+}

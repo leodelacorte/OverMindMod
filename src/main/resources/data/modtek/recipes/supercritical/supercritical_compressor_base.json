@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SBS",
+  "CPC",
+  "SBS"
+ ],
+ "key": {
+  "S": {
+   "tag": "forge:ingots/steel"
+  },
+  "B": {
+   "tag": "forge:ingots/brass"
+  },
+  "C": {
+   "item": "minecraft:copper_ingot"
+  },
+  "P": {
+   "item": "minecraft:piston"
+  }
+ },
+ "result": {
+  "item": "modtek:supercritical_compressor_base",
+  "count": 4
+ }
+}

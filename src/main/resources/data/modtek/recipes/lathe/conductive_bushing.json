@@ -1,0 +1,18 @@
+{
+ "type": "modtek:lathe",
+ "input": {
+  "tag": "forge:ingots/copper"
+ },
+ "count": 1,
+ "profile": "bushing",
+ "tier": 1,
+ "time": 6,
+ "result": {
+  "item": "modtek:conductive_bushing",
+  "count": 2
+ },
+ "byproduct": {
+  "item": "modtek:metal_shavings"
+ },
+ "chance": 0.5
+}

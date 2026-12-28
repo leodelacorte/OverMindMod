@@ -1,0 +1,33 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "GSG",
+  "PTP",
+  "BRB"
+ ],
+ "key": {
+  "G": {
+   "item": "modtek:borosilicate_glass"
+  },
+  "S": {
+   "item": "modtek:precision_shaft"
+  },
+  "P": {
+   "item": "modtek:steel_plate"
+  },
+  "T": {
+   "item": "modtek:fluid_tank"
+  },
+  "B": {
+   "item": "modtek:bronze_ingot"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:leaching_vat",
+  "count": 1
+ }
+}

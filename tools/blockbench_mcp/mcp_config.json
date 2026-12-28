@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "modtek-blockbench": {
+      "command": "node",
+      "args": [
+        "C:/Users/leode/Downloads/Mod tek/tools/blockbench_mcp/blockbench_mcp_server.mjs"
+      ]
+    }
+  }
+}

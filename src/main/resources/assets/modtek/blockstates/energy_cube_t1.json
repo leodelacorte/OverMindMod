@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/energy_cube_t1"
+  },
+  "facing=east": {
+   "model": "modtek:block/energy_cube_t1",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modtek:block/energy_cube_t1",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modtek:block/energy_cube_t1",
+   "y": 270
+  }
+ }
+}

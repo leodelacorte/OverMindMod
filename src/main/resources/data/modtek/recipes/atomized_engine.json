@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "PVP",
+  "BSB",
+  "PFP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:iron_plate"
+  },
+  "V": {
+   "item": "modtek:steel_vent_grille"
+  },
+  "B": {
+   "item": "modtek:conductive_bushing"
+  },
+  "S": {
+   "item": "modtek:precision_shaft"
+  },
+  "F": {
+   "item": "minecraft:furnace"
+  }
+ },
+ "result": {
+  "item": "modtek:atomized_engine",
+  "count": 1
+ }
+}

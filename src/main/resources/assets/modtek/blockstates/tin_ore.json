@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "modtek:block/tin_ore"
+      },
+      {
+        "model": "modtek:block/tin_ore",
+        "y": 90
+      },
+      {
+        "model": "modtek:block/tin_ore",
+        "y": 180
+      },
+      {
+        "model": "modtek:block/tin_ore",
+        "y": 270
+      }
+    ]
+  }
+}

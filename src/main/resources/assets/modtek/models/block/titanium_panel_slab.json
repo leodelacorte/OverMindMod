@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "modtek:block/titanium_panel",
+  "top": "modtek:block/titanium_panel",
+  "side": "modtek:block/titanium_panel"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "modtek:electrochem_exhaust"
+  },
+  {
+   "item": "minecraft:hopper"
+  }
+ ],
+ "result": {
+  "item": "modtek:electrochem_plate_feeder",
+  "count": 1
+ }
+}

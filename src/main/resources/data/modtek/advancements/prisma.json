@@ -1,0 +1,22 @@
+{
+  "parent": "modtek:pillar_chip",
+  "display": {
+    "icon": {
+      "item": "modtek:photon_prism"
+    },
+    "title": {
+      "translate": "advancement.modtek.prisma.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.prisma.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "type": "modtek:leaching",
+ "input": [
+  {
+   "item": "modtek:deepslate_titanium_ore"
+  }
+ ],
+ "acid": 200,
+ "result": {
+  "item": "modtek:titanium_concentrate",
+  "count": 2
+ }
+}

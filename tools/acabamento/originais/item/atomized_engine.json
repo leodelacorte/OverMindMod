@@ -1,0 +1,674 @@
+{
+ "loader": "forge:composite",
+ "children": {
+  "cubos": {
+   "texture_size": [
+    128,
+    128
+   ],
+   "textures": {
+    "0": "modtek:block/atomized_engine",
+    "particle": "modtek:block/atomized_engine"
+   },
+   "elements": [
+    {
+     "name": "carter",
+     "from": [
+      1.5,
+      2,
+      4
+     ],
+     "to": [
+      14.5,
+      10,
+      14.5
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.625,
+        1.75,
+        3.875,
+        3.75
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        5.125,
+        1.75,
+        8.375,
+        3.75
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        0.625,
+        6.25,
+        3.25,
+        8.25
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        5.75,
+        6.25,
+        8.375,
+        8.25
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        12.875,
+        3.25,
+        9.625,
+        0.625
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        0.25,
+        9.25,
+        3.5,
+        11.875
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "berco",
+     "from": [
+      0.5,
+      0,
+      1
+     ],
+     "to": [
+      15.5,
+      2,
+      15.5
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        9.375,
+        12.375,
+        13.125,
+        12.875
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        9.375,
+        12.375,
+        13.125,
+        12.875
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        0.25,
+        14.875,
+        3.875,
+        15.375
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        0.25,
+        14.875,
+        3.875,
+        15.375
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        9.25,
+        4.75,
+        13.0,
+        8.375
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        9.25,
+        4.75,
+        13.0,
+        8.375
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "pe",
+     "from": [
+      13,
+      -0.01,
+      0.5
+     ],
+     "to": [
+      16,
+      2.5,
+      3.5
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        5.25,
+        12.375,
+        6.0,
+        13.125
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        5.25,
+        12.375,
+        6.0,
+        13.125
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "pe",
+     "from": [
+      13,
+      -0.01,
+      13
+     ],
+     "to": [
+      16,
+      2.5,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        5.25,
+        12.375,
+        6.0,
+        13.125
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        5.25,
+        12.375,
+        6.0,
+        13.125
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "pe",
+     "from": [
+      0,
+      -0.01,
+      0.5
+     ],
+     "to": [
+      3,
+      2.5,
+      3.5
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        5.25,
+        12.375,
+        6.0,
+        13.125
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        5.25,
+        12.375,
+        6.0,
+        13.125
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "pe",
+     "from": [
+      0,
+      -0.01,
+      13
+     ],
+     "to": [
+      3,
+      2.5,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        8.125,
+        12.375,
+        8.875,
+        13.0
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        5.25,
+        12.375,
+        6.0,
+        13.125
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        5.25,
+        12.375,
+        6.0,
+        13.125
+       ],
+       "texture": "#0"
+      }
+     }
+    },
+    {
+     "name": "cinta",
+     "from": [
+      1,
+      8.5,
+      12
+     ],
+     "to": [
+      15,
+      10.01,
+      13.5
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        4.375,
+        14.875,
+        7.875,
+        15.25
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        4.375,
+        14.875,
+        7.875,
+        15.25
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        8.375,
+        14.875,
+        8.75,
+        15.25
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        8.375,
+        14.875,
+        8.75,
+        15.25
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        4.375,
+        14.875,
+        7.875,
+        15.25
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        4.375,
+        14.875,
+        7.875,
+        15.25
+       ],
+       "texture": "#0"
+      }
+     }
+    }
+   ]
+  },
+  "fixo": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/atomized_engine_fixo.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/atomized_engine",
+    "particle": "modtek:block/atomized_engine"
+   }
+  },
+  "volante": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/atomized_engine_volante.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/atomized_engine",
+    "particle": "modtek:block/atomized_engine"
+   }
+  },
+  "pistao_a": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/atomized_engine_pistao_a.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/atomized_engine",
+    "particle": "modtek:block/atomized_engine"
+   }
+  },
+  "pistao_b": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/atomized_engine_pistao_b.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/atomized_engine",
+    "particle": "modtek:block/atomized_engine"
+   }
+  },
+  "luz_icone": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/atomized_engine_luz_icone.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/atomized_engine",
+    "particle": "modtek:block/atomized_engine"
+   }
+  }
+ },
+ "credit": "ModTek Era 1 - gerado por tools/beleza/atomized_engine/gerar_atomized_engine.py",
+ "textures": {
+  "particle": "modtek:block/atomized_engine"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  }
+ },
+ "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XGX",
+  "ACA",
+  "XQX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:steel_plate"
+  },
+  "G": {
+   "item": "minecraft:ender_eye"
+  },
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "Q": {
+   "item": "modtek:piezo_crystal"
+  }
+ },
+ "result": {
+  "item": "modtek:module_vision",
+  "count": 1
+ }
+}

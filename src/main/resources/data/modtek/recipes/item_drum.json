@@ -1,0 +1,21 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "P P",
+  "PCP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:iron_plate"
+  },
+  "C": {
+   "item": "minecraft:barrel"
+  }
+ },
+ "result": {
+  "item": "modtek:item_drum",
+  "count": 1
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/era3/pc_monitor/gerar_pc_monitor.py",
+ "textures": {
+  "0": "modtek:block/pc_monitor",
+  "particle": "modtek:block/pc_monitor",
+  "tela": "modtek:block/monitor_screen",
+  "ac": "modtek:block/acabamento"
+ },
+ "render_type": "minecraft:cutout",
+ "loader": "forge:obj",
+ "model": "modtek:models/block/pc_monitor_on_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

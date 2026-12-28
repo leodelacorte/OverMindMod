@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BPB",
+  "CXC",
+  "BRB"
+ ],
+ "key": {
+  "B": {
+   "tag": "forge:ingots/brass"
+  },
+  "P": {
+   "item": "minecraft:glass_pane"
+  },
+  "C": {
+   "item": "minecraft:comparator"
+  },
+  "X": {
+   "item": "modtek:arc_reactor_base"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:arc_reactor_controller",
+  "count": 1
+ }
+}

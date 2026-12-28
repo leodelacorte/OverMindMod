@@ -1,0 +1,18 @@
+{
+ "type": "modtek:lathe",
+ "input": {
+  "tag": "forge:ingots/iron"
+ },
+ "count": 1,
+ "profile": "bearing",
+ "tier": 1,
+ "time": 10,
+ "result": {
+  "item": "modtek:bearing_ring",
+  "count": 2
+ },
+ "byproduct": {
+  "item": "modtek:metal_shavings"
+ },
+ "chance": 0.5
+}

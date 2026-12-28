@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "MMM",
+  "MMM"
+ ],
+ "key": {
+  "M": {
+   "item": "modtek:brass_plate"
+  }
+ },
+ "result": {
+  "item": "modtek:ceramic_trapdoor",
+  "count": 2
+ }
+}

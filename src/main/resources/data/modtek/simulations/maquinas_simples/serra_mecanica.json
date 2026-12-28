@@ -1,0 +1,14 @@
+{
+ "name": "Serra Mecânica",
+ "description": "Corta a árvore inteira na frente dela e junta as toras.",
+ "tags": [
+  "serra",
+  "madeira",
+  "arvore",
+  "maquina",
+  "era 1"
+ ],
+ "notes": [
+  "Plante uma muda na frente: ela corta quando a árvore cresce."
+ ]
+}

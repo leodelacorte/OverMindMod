@@ -1,0 +1,24 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "BRB",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:titanium_plate"
+  },
+  "B": {
+   "item": "modtek:reinforced_steel_beam"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:surgical_base",
+  "count": 4
+ }
+}

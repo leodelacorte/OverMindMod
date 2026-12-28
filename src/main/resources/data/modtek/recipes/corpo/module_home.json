@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XEX",
+  "LCL",
+  "XIX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:titanium_plate"
+  },
+  "E": {
+   "item": "minecraft:ender_eye"
+  },
+  "L": {
+   "item": "minecraft:lodestone"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "I": {
+   "item": "modtek:exotic_isotope"
+  }
+ },
+ "result": {
+  "item": "modtek:module_home",
+  "count": 1
+ }
+}

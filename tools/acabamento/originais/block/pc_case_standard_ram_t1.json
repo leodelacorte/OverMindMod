@@ -1,0 +1,83 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/pc/gerar_pc.py",
+ "texture_size": [
+  512,
+  512
+ ],
+ "textures": {
+  "0": "modtek:block/pc_case_standard",
+  "particle": "modtek:block/pc_case_standard"
+ },
+ "elements": [
+  {
+   "name": "pente",
+   "from": [
+    11.5,
+    8,
+    3.5
+   ],
+   "to": [
+    14,
+    14,
+    4.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      13.1875,
+      2.25,
+      13.625,
+      3.25
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      13.75,
+      2.25,
+      14.1875,
+      3.25
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      7.75,
+      5.1875,
+      7.8125,
+      5.5625
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      7.75,
+      5.1875,
+      7.8125,
+      5.5625
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      7.25,
+      6.0625,
+      7.40625,
+      6.125
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      7.53125,
+      6.0625,
+      7.6875,
+      6.125
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

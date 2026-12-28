@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "GGG",
+  "GMG",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "M": {
+   "item": "modtek:iron_plate"
+  }
+ },
+ "result": {
+  "item": "modtek:workshop_glass",
+  "count": 8
+ }
+}

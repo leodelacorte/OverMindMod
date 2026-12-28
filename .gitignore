@@ -1,0 +1,18 @@
+build/
+.gradle/
+run/
+run-test/
+_arquivo_projeto_antigo/
+_backup_modelos/
+referencias/
+tools/sons/ouvir/
+__pycache__/
+*.pyc
+*.jpeg
+*.log
+
+# Segredos e ferramentas locais: nunca commitar
+**/token.txt
+.mcp.json
+blockbench-mcp/
+run-fotos/

@@ -1,0 +1,2 @@
+tamanho: 0, mcmeta: 0, sem_uso: 0, icone_sem_contorno: 0
+

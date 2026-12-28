@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "modtek:block/supercritical_rotor_core"
+  },
+  "formed=true": {
+   "model": "modtek:block/supercritical_rotor_core_formed"
+  }
+ }
+}

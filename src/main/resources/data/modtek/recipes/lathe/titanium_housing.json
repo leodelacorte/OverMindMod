@@ -1,0 +1,18 @@
+{
+ "type": "modtek:lathe",
+ "input": {
+  "tag": "forge:ingots/titanium"
+ },
+ "count": 1,
+ "profile": "housing",
+ "tier": 2,
+ "time": 14,
+ "result": {
+  "item": "modtek:instrument_housing",
+  "count": 3
+ },
+ "byproduct": {
+  "item": "modtek:metal_shavings"
+ },
+ "chance": 0.3
+}

@@ -1,0 +1,18 @@
+{
+ "type": "modtek:arc_cutting",
+ "input": {
+  "item": "modtek:steel_plate"
+ },
+ "count": 1,
+ "profile": "perforated",
+ "tier": 2,
+ "time": 10,
+ "result": {
+  "item": "modtek:steel_vent_grille",
+  "count": 1
+ },
+ "byproduct": {
+  "item": "modtek:metal_scrap"
+ },
+ "chance": 0.4
+}

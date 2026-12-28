@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GWG",
+  "WRW",
+  "GDG"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gold_nugget"
+  },
+  "W": {
+   "item": "modtek:silicon_wafer"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "D": {
+   "item": "minecraft:green_dye"
+  }
+ },
+ "result": {
+  "item": "modtek:cpu_tier1",
+  "count": 1
+ }
+}

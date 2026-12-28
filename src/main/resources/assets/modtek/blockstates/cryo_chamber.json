@@ -1,0 +1,43 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "part": "left"
+   },
+   "apply": {
+    "model": "modtek:block/cryo_chamber"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "part": "left"
+   },
+   "apply": {
+    "model": "modtek:block/cryo_chamber",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "part": "left"
+   },
+   "apply": {
+    "model": "modtek:block/cryo_chamber",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "part": "left"
+   },
+   "apply": {
+    "model": "modtek:block/cryo_chamber",
+    "y": 270
+   }
+  }
+ ]
+}

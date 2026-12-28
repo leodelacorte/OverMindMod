@@ -1,0 +1,15 @@
+{
+ "loader": "forge:composite",
+ "credit": "ModTek - tools/beleza/gerar_fase1.py",
+ "textures": {
+  "particle": "modtek:block/cryo_chamber"
+ },
+ "children": {
+  "cubos": {
+   "parent": "modtek:block/cryo_chamber_cubos"
+  },
+  "fixo": {
+   "parent": "modtek:block/cryo_chamber_fixo"
+  }
+ }
+}

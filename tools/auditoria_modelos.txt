@@ -1,0 +1,79 @@
+Auditoria de modelos (grade: 57, densidade: 0, colisao: 1, lisa: 3)
+
+energy_cable
+  - grade: block/energy_cable tem 4 medidas fora do meio pixel
+  - grade: block/energy_cable_arm tem 8 medidas fora do meio pixel
+  - grade: block/energy_cable_plug tem 8 medidas fora do meio pixel
+  - grade: block/energy_cable_straight tem 8 medidas fora do meio pixel
+energy_cable_t2
+  - grade: block/energy_cable_t2 tem 4 medidas fora do meio pixel
+  - grade: block/energy_cable_t2_arm tem 8 medidas fora do meio pixel
+  - grade: block/energy_cable_t2_plug tem 8 medidas fora do meio pixel
+  - grade: block/energy_cable_t2_straight tem 8 medidas fora do meio pixel
+energy_cable_t3
+  - grade: block/energy_cable_t3 tem 4 medidas fora do meio pixel
+  - grade: block/energy_cable_t3_arm tem 8 medidas fora do meio pixel
+  - grade: block/energy_cable_t3_plug tem 8 medidas fora do meio pixel
+  - grade: block/energy_cable_t3_straight tem 8 medidas fora do meio pixel
+energy_cable_t4
+  - grade: block/energy_cable_t4 tem 4 medidas fora do meio pixel
+  - grade: block/energy_cable_t4_arm tem 8 medidas fora do meio pixel
+  - grade: block/energy_cable_t4_plug tem 8 medidas fora do meio pixel
+  - grade: block/energy_cable_t4_straight tem 8 medidas fora do meio pixel
+fiber_optic_cable
+  - grade: block/fiber_optic_cable tem 10 medidas fora do meio pixel
+  - grade: block/fiber_optic_cable_arm tem 4 medidas fora do meio pixel
+  - grade: block/fiber_optic_cable_plug tem 4 medidas fora do meio pixel
+  - grade: block/fiber_optic_cable_straight tem 4 medidas fora do meio pixel
+fiber_optic_cable_t2
+  - grade: block/fiber_optic_cable_t2 tem 10 medidas fora do meio pixel
+  - grade: block/fiber_optic_cable_t2_arm tem 4 medidas fora do meio pixel
+  - grade: block/fiber_optic_cable_t2_plug tem 4 medidas fora do meio pixel
+  - grade: block/fiber_optic_cable_t2_straight tem 4 medidas fora do meio pixel
+fiber_optic_cable_t3
+  - grade: block/fiber_optic_cable_t3 tem 10 medidas fora do meio pixel
+  - grade: block/fiber_optic_cable_t3_arm tem 4 medidas fora do meio pixel
+  - grade: block/fiber_optic_cable_t3_plug tem 4 medidas fora do meio pixel
+  - grade: block/fiber_optic_cable_t3_straight tem 4 medidas fora do meio pixel
+fiber_optic_cable_t4
+  - grade: block/fiber_optic_cable_t4 tem 10 medidas fora do meio pixel
+  - grade: block/fiber_optic_cable_t4_arm tem 4 medidas fora do meio pixel
+  - grade: block/fiber_optic_cable_t4_plug tem 4 medidas fora do meio pixel
+  - grade: block/fiber_optic_cable_t4_straight tem 4 medidas fora do meio pixel
+fluid_tank
+  - lisa: so 3 elementos
+network_cable
+  - grade: block/network_cable tem 6 medidas fora do meio pixel
+  - grade: block/network_cable_arm tem 5 medidas fora do meio pixel
+  - grade: block/network_cable_arm_active tem 8 medidas fora do meio pixel
+  - grade: block/network_cable_plug tem 9 medidas fora do meio pixel
+  - grade: block/network_cable_plug_active tem 13 medidas fora do meio pixel
+  - grade: block/network_cable_straight tem 6 medidas fora do meio pixel
+network_cable_t2
+  - grade: block/network_cable_t2 tem 6 medidas fora do meio pixel
+  - grade: block/network_cable_t2_arm tem 5 medidas fora do meio pixel
+  - grade: block/network_cable_t2_arm_active tem 8 medidas fora do meio pixel
+  - grade: block/network_cable_t2_plug tem 9 medidas fora do meio pixel
+  - grade: block/network_cable_t2_plug_active tem 13 medidas fora do meio pixel
+  - grade: block/network_cable_t2_straight tem 6 medidas fora do meio pixel
+network_cable_t3
+  - grade: block/network_cable_t3 tem 6 medidas fora do meio pixel
+  - grade: block/network_cable_t3_arm tem 5 medidas fora do meio pixel
+  - grade: block/network_cable_t3_arm_active tem 8 medidas fora do meio pixel
+  - grade: block/network_cable_t3_plug tem 9 medidas fora do meio pixel
+  - grade: block/network_cable_t3_plug_active tem 13 medidas fora do meio pixel
+  - grade: block/network_cable_t3_straight tem 6 medidas fora do meio pixel
+network_cable_t4
+  - grade: block/network_cable_t4 tem 6 medidas fora do meio pixel
+  - grade: block/network_cable_t4_arm tem 5 medidas fora do meio pixel
+  - grade: block/network_cable_t4_arm_active tem 8 medidas fora do meio pixel
+  - grade: block/network_cable_t4_plug tem 9 medidas fora do meio pixel
+  - grade: block/network_cable_t4_plug_active tem 13 medidas fora do meio pixel
+  - grade: block/network_cable_t4_straight tem 6 medidas fora do meio pixel
+resonant_bell
+  - lisa: so 3 elementos
+security_camera
+  - lisa: so 3 elementos
+surgical_chamber
+  - grade: block/surgical_chamber tem 3 medidas fora do meio pixel
+  - colisao: modelo nao enche o bloco mas a colisao e um cubo inteiro

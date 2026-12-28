@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "BDB",
+  "DXD",
+  "BRB"
+ ],
+ "key": {
+  "B": {
+   "item": "modtek:brass_plate"
+  },
+  "D": {
+   "item": "modtek:circuit_die"
+  },
+  "X": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:efficiency_upgrade",
+  "count": 1
+ }
+}

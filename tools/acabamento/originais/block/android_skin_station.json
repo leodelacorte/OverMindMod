@@ -1,0 +1,15 @@
+{
+ "loader": "forge:composite",
+ "credit": "ModTek - tools/beleza/gerar_fase1.py",
+ "textures": {
+  "particle": "modtek:block/android_skin_station"
+ },
+ "children": {
+  "cubos": {
+   "parent": "modtek:block/android_skin_station_cubos"
+  },
+  "fixo": {
+   "parent": "modtek:block/android_skin_station_fixo"
+  }
+ }
+}

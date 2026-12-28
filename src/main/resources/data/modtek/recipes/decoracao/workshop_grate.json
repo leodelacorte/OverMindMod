@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "modtek:workshop_panel"
+ },
+ "result": "modtek:workshop_grate",
+ "count": 2
+}

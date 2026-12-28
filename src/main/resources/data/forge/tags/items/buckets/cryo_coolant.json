@@ -1,0 +1,6 @@
+{
+    "replace":  false,
+    "values":  [
+                   "modtek:cryo_coolant_bucket"
+               ]
+}

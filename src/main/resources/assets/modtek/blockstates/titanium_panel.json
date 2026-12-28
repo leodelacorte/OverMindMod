@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "modtek:block/titanium_panel",
+    "weight": 6
+   },
+   {
+    "model": "modtek:block/titanium_panel_2",
+    "weight": 2
+   },
+   {
+    "model": "modtek:block/titanium_panel_3",
+    "weight": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+    "replace":  false,
+    "values":  [
+                   "#forge:plates/brass",
+                   "#forge:plates/copper",
+                   "#forge:plates/iron",
+                   "#forge:plates/silicon",
+                   "#forge:plates/steel",
+                   "#forge:plates/titanium"
+               ]
+}

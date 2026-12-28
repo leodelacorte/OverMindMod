@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/atomized_engine"
+  },
+  "facing=south": {
+   "model": "modtek:block/atomized_engine",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "modtek:block/atomized_engine",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "modtek:block/atomized_engine",
+   "y": 270
+  }
+ }
+}

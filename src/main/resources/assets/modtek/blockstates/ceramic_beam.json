@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "modtek:block/ceramic_beam"
+  },
+  "axis=z": {
+   "model": "modtek:block/ceramic_beam_horizontal",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "modtek:block/ceramic_beam_horizontal",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

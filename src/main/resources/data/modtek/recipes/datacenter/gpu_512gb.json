@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PXP",
+  " R "
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:gpu_256gb"
+  },
+  "X": {
+   "item": "modtek:exotic_isotope"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  }
+ },
+ "result": {
+  "item": "modtek:gpu_512gb",
+  "count": 1
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "modtek:ceramic_panel"
+ },
+ "result": "modtek:ceramic_panel_wall",
+ "count": 1
+}

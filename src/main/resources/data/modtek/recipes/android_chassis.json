@@ -1,0 +1,30 @@
+{
+  "type": "modtek:assembly",
+  "category": "misc",
+  "pattern": [
+    "HIH",
+    "BDB",
+    "S S"
+  ],
+  "key": {
+    "H": {
+      "item": "modtek:hardened_shaft"
+    },
+    "I": {
+      "item": "modtek:instrument_housing"
+    },
+    "B": {
+      "item": "modtek:armored_bearing"
+    },
+    "D": {
+      "item": "modtek:neural_drive"
+    },
+    "S": {
+      "item": "modtek:titanium_shaft"
+    }
+  },
+  "result": {
+    "item": "modtek:android_chassis",
+    "count": 1
+  }
+}

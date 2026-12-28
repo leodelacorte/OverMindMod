@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PXP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:drive_5tb"
+  },
+  "X": {
+   "item": "minecraft:diamond"
+  }
+ },
+ "result": {
+  "item": "modtek:drive_10tb",
+  "count": 1
+ }
+}

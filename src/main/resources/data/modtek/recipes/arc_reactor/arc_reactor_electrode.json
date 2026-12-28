@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " T ",
+  "CRC",
+  "SQS"
+ ],
+ "key": {
+  "T": {
+   "item": "minecraft:lightning_rod"
+  },
+  "C": {
+   "item": "minecraft:copper_ingot"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  },
+  "S": {
+   "tag": "forge:ingots/steel"
+  },
+  "Q": {
+   "item": "minecraft:quartz"
+  }
+ },
+ "result": {
+  "item": "modtek:arc_reactor_electrode",
+  "count": 1
+ }
+}

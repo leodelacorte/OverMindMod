@@ -1,0 +1,14 @@
+{
+ "type": "modtek:resonant_crushing",
+ "input": {
+  "item": "minecraft:blaze_rod"
+ },
+ "count": 1,
+ "profile": "crush",
+ "tier": 1,
+ "time": 3,
+ "result": {
+  "item": "minecraft:blaze_powder",
+  "count": 4
+ }
+}

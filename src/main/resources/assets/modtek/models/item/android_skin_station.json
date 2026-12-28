@@ -1,0 +1,182 @@
+{
+ "loader": "forge:composite",
+ "children": {
+  "cubos": {
+   "textures": {
+    "0": "modtek:block/android_skin_station",
+    "particle": "modtek:block/android_skin_station",
+    "ac": "modtek:block/acabamento"
+   },
+   "loader": "forge:obj",
+   "model": "modtek:models/item/android_skin_station_cubos_assado.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "luz": "luz: tools/acabamento/luz.py",
+   "render_type": "minecraft:cutout"
+  },
+  "fixo": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/android_skin_station_fixo.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/android_skin_station",
+    "particle": "modtek:block/android_skin_station"
+   }
+  },
+  "braco": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/android_skin_station_braco.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/android_skin_station",
+    "particle": "modtek:block/android_skin_station"
+   }
+  },
+  "vidro": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/android_skin_station_vidro.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:translucent",
+   "textures": {
+    "0": "modtek:block/android_skin_station",
+    "particle": "modtek:block/android_skin_station"
+   }
+  }
+ },
+ "credit": "ModTek Era 1 - gerado por tools/beleza/android_skin_station/gerar_android_skin_station.py",
+ "textures": {
+  "particle": "modtek:block/android_skin_station"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  }
+ },
+ "render_type": "minecraft:cutout",
+ "transform": {
+  "origin": "corner",
+  "scale": [
+   0.32,
+   0.32,
+   0.32
+  ],
+  "translation": [
+   0.34,
+   0.02,
+   0.34
+  ]
+ },
+ "luz": "luz: tools/acabamento/luz.py"
+}

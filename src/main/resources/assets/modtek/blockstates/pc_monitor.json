@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "active=false,connected=false,facing=north": {
+   "model": "modtek:block/pc_monitor"
+  },
+  "active=false,connected=true,facing=north": {
+   "model": "modtek:block/pc_monitor"
+  },
+  "active=true,connected=false,facing=north": {
+   "model": "modtek:block/pc_monitor_on"
+  },
+  "active=true,connected=true,facing=north": {
+   "model": "modtek:block/pc_monitor_on"
+  },
+  "active=false,connected=false,facing=east": {
+   "model": "modtek:block/pc_monitor",
+   "y": 90
+  },
+  "active=false,connected=true,facing=east": {
+   "model": "modtek:block/pc_monitor",
+   "y": 90
+  },
+  "active=true,connected=false,facing=east": {
+   "model": "modtek:block/pc_monitor_on",
+   "y": 90
+  },
+  "active=true,connected=true,facing=east": {
+   "model": "modtek:block/pc_monitor_on",
+   "y": 90
+  },
+  "active=false,connected=false,facing=south": {
+   "model": "modtek:block/pc_monitor",
+   "y": 180
+  },
+  "active=false,connected=true,facing=south": {
+   "model": "modtek:block/pc_monitor",
+   "y": 180
+  },
+  "active=true,connected=false,facing=south": {
+   "model": "modtek:block/pc_monitor_on",
+   "y": 180
+  },
+  "active=true,connected=true,facing=south": {
+   "model": "modtek:block/pc_monitor_on",
+   "y": 180
+  },
+  "active=false,connected=false,facing=west": {
+   "model": "modtek:block/pc_monitor",
+   "y": 270
+  },
+  "active=false,connected=true,facing=west": {
+   "model": "modtek:block/pc_monitor",
+   "y": 270
+  },
+  "active=true,connected=false,facing=west": {
+   "model": "modtek:block/pc_monitor_on",
+   "y": 270
+  },
+  "active=true,connected=true,facing=west": {
+   "model": "modtek:block/pc_monitor_on",
+   "y": 270
+  }
+ }
+}

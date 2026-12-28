@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "modtek:block/surgical_base"
+  },
+  "formed=true": {
+   "model": "modtek:block/surgical_base"
+  }
+ }
+}

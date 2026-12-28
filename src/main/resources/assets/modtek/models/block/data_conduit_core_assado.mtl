@@ -1,0 +1,18 @@
+newmtl m_chassis
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #chassis
+forge_TintIndex -1
+
+newmtl m_ti
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #ti
+forge_TintIndex -1
+
+newmtl m_cyan
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #cyan
+forge_TintIndex -1
+

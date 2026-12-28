@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "modtek:workshop_panel_wall",
+  "modtek:ceramic_panel_wall",
+  "modtek:titanium_panel_wall"
+ ]
+}

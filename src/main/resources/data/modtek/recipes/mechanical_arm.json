@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  " X ",
+  "RSR",
+  "ICI"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:micrometric_screw"
+  },
+  "R": {
+   "item": "modtek:bearing_ring"
+  },
+  "S": {
+   "item": "modtek:precision_shaft"
+  },
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "C": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:mechanical_arm",
+  "count": 1
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "modtek:accelerator_casing"
+  },
+  {
+   "item": "minecraft:hopper"
+  },
+  {
+   "tag": "forge:ingots/titanium"
+  }
+ ],
+ "result": {
+  "item": "modtek:accelerator_item_port",
+  "count": 1
+ }
+}

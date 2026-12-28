@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "BHB",
+  "SXS",
+  "BRB"
+ ],
+ "key": {
+  "B": {
+   "item": "modtek:thin_structural_beam"
+  },
+  "H": {
+   "item": "modtek:instrument_housing"
+  },
+  "S": {
+   "item": "modtek:precision_shaft"
+  },
+  "X": {
+   "item": "modtek:bearing_ring"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:wind_turbine",
+  "count": 1
+ }
+}

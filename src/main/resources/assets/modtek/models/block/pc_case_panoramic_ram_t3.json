@@ -1,0 +1,15 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/pc/gerar_pc.py",
+ "textures": {
+  "0": "modtek:block/pc_case_panoramic",
+  "particle": "modtek:block/pc_case_panoramic"
+ },
+ "render_type": "minecraft:cutout",
+ "loader": "forge:obj",
+ "model": "modtek:models/block/pc_case_panoramic_ram_t3_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "CMC",
+  "CCC"
+ ],
+ "key": {
+  "C": {
+   "item": "modtek:network_cable"
+  },
+  "M": {
+   "item": "minecraft:gold_ingot"
+  }
+ },
+ "result": {
+  "item": "modtek:network_cable_t2",
+  "count": 8
+ }
+}

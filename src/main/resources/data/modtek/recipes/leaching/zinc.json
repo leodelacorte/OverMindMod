@@ -1,0 +1,13 @@
+{
+ "type": "modtek:leaching",
+ "input": [
+  {
+   "item": "modtek:zinc_ore"
+  }
+ ],
+ "acid": 200,
+ "result": {
+  "item": "modtek:zinc_concentrate",
+  "count": 2
+ }
+}

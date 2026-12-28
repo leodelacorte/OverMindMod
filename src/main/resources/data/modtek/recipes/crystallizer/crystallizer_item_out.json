@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "modtek:crystallizer_base"
+  },
+  {
+   "item": "minecraft:hopper"
+  },
+  {
+   "tag": "forge:ingots/brass"
+  }
+ ],
+ "result": {
+  "item": "modtek:crystallizer_item_out",
+  "count": 1
+ }
+}

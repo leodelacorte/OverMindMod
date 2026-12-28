@@ -1,0 +1,14 @@
+{
+ "name": "Recicladora de Ácido",
+ "description": "Transforma ácido gasto de volta em ácido industrial; o vapor sai pela chaminé.",
+ "tags": [
+  "acido",
+  "quimica",
+  "reciclagem",
+  "maquina",
+  "era 1"
+ ],
+ "notes": [
+  "Entrada e saída de fluido pelos lados (configure na tela)."
+ ]
+}

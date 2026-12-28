@@ -1,0 +1,18 @@
+{
+ "type": "modtek:arc_cutting",
+ "input": {
+  "item": "modtek:iron_plate"
+ },
+ "count": 1,
+ "profile": "profile",
+ "tier": 1,
+ "time": 7,
+ "result": {
+  "item": "modtek:thin_structural_beam",
+  "count": 2
+ },
+ "byproduct": {
+  "item": "modtek:metal_scrap"
+ },
+ "chance": 0.4
+}

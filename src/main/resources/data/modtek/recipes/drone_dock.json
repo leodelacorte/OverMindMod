@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "TCT",
+  "SDS",
+  "TBT"
+ ],
+ "key": {
+  "T": {
+   "item": "modtek:titanium_ingot"
+  },
+  "C": {
+   "item": "modtek:silicon"
+  },
+  "S": {
+   "item": "modtek:reinforced_steel_beam"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  },
+  "B": {
+   "item": "modtek:energy_cube_t1"
+  }
+ },
+ "result": {
+  "item": "modtek:drone_dock",
+  "count": 1
+ }
+}

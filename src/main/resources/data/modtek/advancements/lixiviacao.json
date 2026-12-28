@@ -1,0 +1,22 @@
+{
+  "parent": "modtek:martelo",
+  "display": {
+    "icon": {
+      "item": "modtek:leaching_vat"
+    },
+    "title": {
+      "translate": "advancement.modtek.lixiviacao.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.lixiviacao.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

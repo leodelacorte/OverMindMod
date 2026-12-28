@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "QQQ",
+  "T T",
+  "T T"
+ ],
+ "key": {
+  "Q": {
+   "item": "minecraft:quartz_slab"
+  },
+  "T": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "modtek:modular_desk",
+  "count": 1
+ }
+}

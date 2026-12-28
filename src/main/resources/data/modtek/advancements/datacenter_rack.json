@@ -1,0 +1,23 @@
+{
+  "parent": "modtek:multiblock_era2",
+  "display": {
+    "icon": {
+      "item": "modtek:datacenter_rack"
+    },
+    "title": {
+      "translate": "advancement.modtek.datacenter_rack.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.datacenter_rack.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

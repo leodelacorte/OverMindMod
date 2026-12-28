@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "modtek:block/large_piezo_bud"
+  },
+  "facing=down": {
+   "model": "modtek:block/large_piezo_bud",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "modtek:block/large_piezo_bud",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "modtek:block/large_piezo_bud",
+   "x": 90,
+   "y": 180
+  },
+  "facing=east": {
+   "model": "modtek:block/large_piezo_bud",
+   "x": 90,
+   "y": 90
+  },
+  "facing=west": {
+   "model": "modtek:block/large_piezo_bud",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

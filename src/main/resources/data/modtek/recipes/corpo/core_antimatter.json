@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "IMI",
+  "ICI",
+  "IDI"
+ ],
+ "key": {
+  "I": {
+   "item": "modtek:exotic_isotope"
+  },
+  "M": {
+   "item": "modtek:accelerator_supermagnet"
+  },
+  "C": {
+   "item": "modtek:core_arc"
+  },
+  "D": {
+   "item": "modtek:drive_50tb"
+  }
+ },
+ "result": {
+  "item": "modtek:core_antimatter",
+  "count": 1
+ }
+}

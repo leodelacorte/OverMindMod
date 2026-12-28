@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XKX",
+  "ECE",
+  "XKX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:steel_plate"
+  },
+  "K": {
+   "item": "modtek:copper_contact_strip"
+  },
+  "E": {
+   "item": "modtek:energy_cube_t1"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  }
+ },
+ "result": {
+  "item": "modtek:module_charger",
+  "count": 1
+ }
+}

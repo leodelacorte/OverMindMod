@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "MMM",
+  "MMM"
+ ],
+ "key": {
+  "M": {
+   "item": "modtek:titanium_plate"
+  }
+ },
+ "result": {
+  "item": "modtek:titanium_trapdoor",
+  "count": 2
+ }
+}

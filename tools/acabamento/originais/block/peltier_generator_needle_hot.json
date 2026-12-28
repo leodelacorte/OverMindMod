@@ -1,0 +1,84 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/peltier/gerar_peltier.py",
+ "texture_size": [
+  256,
+  256
+ ],
+ "textures": {
+  "0": "modtek:block/peltier_generator",
+  "particle": "modtek:block/peltier_generator"
+ },
+ "elements": [
+  {
+   "name": "ponteiro",
+   "from": [
+    15.5,
+    11,
+    11
+   ],
+   "to": [
+    16,
+    12.5,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.375,
+      4.0,
+      4.4375,
+      4.1875
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      4.375,
+      4.0,
+      4.4375,
+      4.1875
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      4.375,
+      4.0,
+      4.4375,
+      4.1875
+     ],
+     "texture": "#0",
+     "cullface": "east"
+    },
+    "west": {
+     "uv": [
+      4.375,
+      4.0,
+      4.4375,
+      4.1875
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      9.5,
+      4.4375,
+      9.5625,
+      4.5
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      9.5,
+      4.4375,
+      9.5625,
+      4.5
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

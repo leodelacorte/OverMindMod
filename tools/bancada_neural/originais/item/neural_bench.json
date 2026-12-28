@@ -1,0 +1,338 @@
+{
+ "loader": "forge:composite",
+ "children": {
+  "cubos": {
+   "texture_size": [
+    512,
+    512
+   ],
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   },
+   "elements": [
+    {
+     "name": "travessa",
+     "from": [
+      2,
+      1,
+      9.5
+     ],
+     "to": [
+      14,
+      2.5,
+      13.5
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        4.875,
+        3.4375,
+        5.625,
+        3.53125
+       ],
+       "texture": "#0"
+      },
+      "south": {
+       "uv": [
+        4.875,
+        3.4375,
+        5.625,
+        3.53125
+       ],
+       "texture": "#0"
+      },
+      "east": {
+       "uv": [
+        7.5625,
+        3.4375,
+        7.8125,
+        3.53125
+       ],
+       "texture": "#0"
+      },
+      "west": {
+       "uv": [
+        7.5625,
+        3.4375,
+        7.8125,
+        3.53125
+       ],
+       "texture": "#0"
+      },
+      "up": {
+       "uv": [
+        13.15625,
+        2.5,
+        13.90625,
+        2.75
+       ],
+       "texture": "#0"
+      },
+      "down": {
+       "uv": [
+        13.15625,
+        2.5,
+        13.90625,
+        2.75
+       ],
+       "texture": "#0"
+      }
+     }
+    }
+   ]
+  },
+  "fixo": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/neural_bench_fixo.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "carro": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/neural_bench_carro.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "bico": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/neural_bench_bico.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "nucleo_base": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/neural_bench_nucleo_base.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "nucleo_topo": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/neural_bench_nucleo_topo.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "nucleo_dir": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/neural_bench_nucleo_dir.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "nucleo_esq": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/neural_bench_nucleo_esq.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "nucleo_fundo": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/neural_bench_nucleo_fundo.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "vidro": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/neural_bench_vidro.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:translucent",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "reserva": {
+   "loader": "forge:obj",
+   "model": "modtek:models/item/neural_bench_reserva.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:translucent",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  }
+ },
+ "credit": "ModTek Era 1 - gerado por tools/bancada_neural/neural_bench/gerar_neural_bench.py",
+ "textures": {
+  "particle": "modtek:block/neural_bench"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  }
+ },
+ "render_type": "minecraft:cutout",
+ "transform": {
+  "origin": "corner",
+  "scale": [
+   0.38,
+   0.38,
+   0.38
+  ],
+  "translation": [
+   0.5,
+   0.08,
+   0.31
+  ]
+ }
+}

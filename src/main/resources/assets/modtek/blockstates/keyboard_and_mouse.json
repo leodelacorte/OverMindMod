@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/keyboard_and_mouse"
+  },
+  "facing=east": {
+   "model": "modtek:block/keyboard_and_mouse",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modtek:block/keyboard_and_mouse",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modtek:block/keyboard_and_mouse",
+   "y": 270
+  }
+ }
+}

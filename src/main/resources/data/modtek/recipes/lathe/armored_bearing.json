@@ -1,0 +1,18 @@
+{
+ "type": "modtek:lathe",
+ "input": {
+  "tag": "forge:ingots/steel"
+ },
+ "count": 1,
+ "profile": "bearing",
+ "tier": 2,
+ "time": 16,
+ "result": {
+  "item": "modtek:armored_bearing",
+  "count": 2
+ },
+ "byproduct": {
+  "item": "modtek:metal_shavings"
+ },
+ "chance": 0.5
+}

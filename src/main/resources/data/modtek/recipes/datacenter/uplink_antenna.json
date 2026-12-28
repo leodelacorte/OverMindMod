@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " E ",
+  "IDI",
+  "TRT"
+ ],
+ "key": {
+  "E": {
+   "item": "minecraft:ender_eye"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "D": {
+   "item": "minecraft:daylight_detector"
+  },
+  "T": {
+   "tag": "forge:ingots/titanium"
+  },
+  "R": {
+   "item": "modtek:network_router"
+  }
+ },
+ "result": {
+  "item": "modtek:uplink_antenna",
+  "count": 1
+ }
+}

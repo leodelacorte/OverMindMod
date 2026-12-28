@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/creative_source"
+  },
+  "facing=east": {
+   "model": "modtek:block/creative_source",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modtek:block/creative_source",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modtek:block/creative_source",
+   "y": 270
+  }
+ }
+}

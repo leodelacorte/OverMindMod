@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["TCT", "GEG", "TDT"],
+  "key": {
+    "T": { "item": "modtek:titanium_ingot" },
+    "C": { "item": "modtek:cpu_tier2" },
+    "G": { "item": "modtek:borosilicate_glass" },
+    "E": { "item": "modtek:exotic_isotope" },
+    "D": { "item": "modtek:datacenter_rack" }
+  },
+  "result": { "item": "modtek:surgical_chamber", "count": 1 }
+}

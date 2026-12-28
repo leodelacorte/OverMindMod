@@ -1,0 +1,13 @@
+{
+ "type": "modtek:leaching",
+ "input": [
+  {
+   "item": "modtek:tin_ore"
+  }
+ ],
+ "acid": 200,
+ "result": {
+  "item": "modtek:tin_concentrate",
+  "count": 2
+ }
+}

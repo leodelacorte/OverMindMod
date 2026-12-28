@@ -1,0 +1,51 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "x": "1",
+    "y": "0",
+    "z": "1"
+   },
+   "apply": {
+    "model": "modtek:block/android_skin_station"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "x": "1",
+    "y": "0",
+    "z": "1"
+   },
+   "apply": {
+    "model": "modtek:block/android_skin_station",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "x": "1",
+    "y": "0",
+    "z": "1"
+   },
+   "apply": {
+    "model": "modtek:block/android_skin_station",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "x": "1",
+    "y": "0",
+    "z": "1"
+   },
+   "apply": {
+    "model": "modtek:block/android_skin_station",
+    "y": 270
+   }
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "x": "1",
+    "y": "0"
+   },
+   "apply": {
+    "model": "modtek:block/neural_bench"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "x": "1",
+    "y": "0"
+   },
+   "apply": {
+    "model": "modtek:block/neural_bench",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "x": "1",
+    "y": "0"
+   },
+   "apply": {
+    "model": "modtek:block/neural_bench",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "x": "1",
+    "y": "0"
+   },
+   "apply": {
+    "model": "modtek:block/neural_bench",
+    "y": 270
+   }
+  }
+ ]
+}

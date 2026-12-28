@@ -1,0 +1,18 @@
+{
+ "type": "modtek:lathe",
+ "input": {
+  "tag": "forge:ingots/copper"
+ },
+ "count": 1,
+ "profile": "pin",
+ "tier": 1,
+ "time": 4,
+ "result": {
+  "item": "modtek:contact_pin",
+  "count": 4
+ },
+ "byproduct": {
+  "item": "modtek:metal_shavings"
+ },
+ "chance": 0.5
+}

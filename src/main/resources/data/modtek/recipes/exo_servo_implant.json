@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["TCT", "AEA", "TST"],
+  "key": {
+    "T": { "item": "modtek:titanium_silicon_ingot" },
+    "C": { "item": "modtek:axial_bearing_t3" },
+    "A": { "item": "minecraft:rabbit_foot" },
+    "E": { "item": "modtek:exotic_isotope" },
+    "S": { "item": "modtek:silicon" }
+  },
+  "result": { "item": "modtek:exo_servo_implant", "count": 1 }
+}

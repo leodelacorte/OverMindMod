@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PXP",
+  " R "
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:gpu_16gb"
+  },
+  "X": {
+   "item": "minecraft:copper_ingot"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  }
+ },
+ "result": {
+  "item": "modtek:gpu_32gb",
+  "count": 1
+ }
+}

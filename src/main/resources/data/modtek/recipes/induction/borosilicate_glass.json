@@ -1,0 +1,16 @@
+{
+  "type": "modtek:induction_melting",
+  "ingredients": [
+    {
+      "item": "minecraft:sand",
+      "count": 1
+    }
+  ],
+  "temperature": 1200,
+  "time": 10,
+  "mold": false,
+  "result": {
+    "item": "modtek:borosilicate_glass",
+    "count": 1
+  }
+}

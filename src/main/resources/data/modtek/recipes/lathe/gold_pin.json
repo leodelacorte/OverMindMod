@@ -1,0 +1,18 @@
+{
+ "type": "modtek:lathe",
+ "input": {
+  "tag": "forge:ingots/gold"
+ },
+ "count": 1,
+ "profile": "pin",
+ "tier": 1,
+ "time": 5,
+ "result": {
+  "item": "modtek:contact_pin",
+  "count": 6
+ },
+ "byproduct": {
+  "item": "modtek:metal_shavings"
+ },
+ "chance": 0.3
+}

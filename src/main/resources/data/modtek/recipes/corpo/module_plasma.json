@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XNX",
+  "MCM",
+  "XAX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:titanium_plate"
+  },
+  "N": {
+   "item": "modtek:neon_canister"
+  },
+  "M": {
+   "item": "modtek:coil_magnet"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "A": {
+   "item": "modtek:electrode_tungsten"
+  }
+ },
+ "result": {
+  "item": "modtek:module_plasma",
+  "count": 1
+ }
+}

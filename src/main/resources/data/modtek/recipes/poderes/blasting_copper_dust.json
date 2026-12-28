@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:blasting",
+ "ingredient": {
+  "item": "modtek:copper_dust"
+ },
+ "result": "minecraft:copper_ingot",
+ "experience": 0.5,
+ "cookingtime": 100
+}

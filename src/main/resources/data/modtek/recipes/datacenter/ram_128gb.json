@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PXP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:ram_64gb"
+  },
+  "X": {
+   "tag": "forge:ingots/titanium"
+  }
+ },
+ "result": {
+  "item": "modtek:ram_128gb",
+  "count": 1
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["MRM", "RPR", "MRM"],
+  "key": {
+    "M": { "item": "modtek:titanium_ingot" },
+    "R": { "item": "minecraft:redstone" },
+    "P": { "item": "modtek:energy_cube_t2" }
+  },
+  "result": { "item": "modtek:energy_cube_t3", "count": 1 }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  " CB",
+  " SC",
+  "P  "
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:chain"
+  },
+  "B": {
+   "item": "modtek:bearing_ring"
+  },
+  "S": {
+   "item": "modtek:precision_shaft"
+  },
+  "P": {
+   "item": "modtek:steel_plate"
+  }
+ },
+ "result": {
+  "item": "modtek:grapple_hook",
+  "count": 1
+ }
+}

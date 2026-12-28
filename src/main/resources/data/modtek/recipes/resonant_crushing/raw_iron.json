@@ -1,0 +1,18 @@
+{
+ "type": "modtek:resonant_crushing",
+ "input": {
+  "item": "minecraft:raw_iron"
+ },
+ "count": 1,
+ "profile": "crush",
+ "tier": 1,
+ "time": 4,
+ "result": {
+  "item": "modtek:iron_dust",
+  "count": 2
+ },
+ "byproduct": {
+  "item": "modtek:rock_grit"
+ },
+ "chance": 0.3
+}

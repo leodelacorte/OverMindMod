@@ -1,0 +1,17 @@
+{
+ "name": "Fornalha Automática (4 fornos)",
+ "description": "Minério nos baús de cima, combustível nos de trás: tudo fundido sai num baú só.",
+ "tags": [
+  "forno",
+  "fornalha",
+  "fundir",
+  "smelter",
+  "automatica",
+  "farm",
+  "fazenda"
+ ],
+ "notes": [
+  "Baús altos: o que vai fundir. Baús de trás: carvão.",
+  "A saída fica no baú da ponta, embaixo."
+ ]
+}

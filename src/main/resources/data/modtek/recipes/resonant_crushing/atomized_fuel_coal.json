@@ -1,0 +1,14 @@
+{
+ "type": "modtek:resonant_crushing",
+ "input": {
+  "item": "minecraft:coal"
+ },
+ "count": 1,
+ "profile": "crush",
+ "tier": 1,
+ "time": 3,
+ "result": {
+  "item": "modtek:atomized_fuel",
+  "count": 2
+ }
+}

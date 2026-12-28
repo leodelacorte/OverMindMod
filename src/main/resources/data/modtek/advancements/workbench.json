@@ -1,0 +1,16 @@
+{
+  "parent": "modtek:root",
+  "display": {
+    "icon": { "item": "modtek:engineering_workbench" },
+    "title": { "translate": "advancement.modtek.workbench.title" },
+    "description": { "translate": "advancement.modtek.workbench.desc" },
+    "frame": "task",
+    
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": [ "modtek:engineering_workbench" ] } ] } }
+  }
+}

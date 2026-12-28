@@ -1,0 +1,18 @@
+{
+ "type": "modtek:arc_cutting",
+ "input": {
+  "item": "minecraft:iron_block"
+ },
+ "count": 1,
+ "profile": "strips",
+ "tier": 1,
+ "time": 8,
+ "result": {
+  "item": "minecraft:iron_bars",
+  "count": 32
+ },
+ "byproduct": {
+  "item": "modtek:metal_scrap"
+ },
+ "chance": 0.4
+}

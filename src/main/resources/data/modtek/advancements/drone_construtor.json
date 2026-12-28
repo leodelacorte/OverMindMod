@@ -1,0 +1,22 @@
+{
+  "parent": "modtek:ai_online",
+  "display": {
+    "icon": {
+      "item": "modtek:drone_dock"
+    },
+    "title": {
+      "translate": "advancement.modtek.drone_construtor.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.drone_construtor.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

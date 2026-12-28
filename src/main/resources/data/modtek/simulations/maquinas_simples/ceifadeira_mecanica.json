@@ -1,0 +1,14 @@
+{
+ "name": "Ceifadeira Mecânica",
+ "description": "Colhe a plantação madura na frente dela e replanta sozinha.",
+ "tags": [
+  "ceifadeira",
+  "fazenda",
+  "trigo",
+  "maquina",
+  "era 1"
+ ],
+ "notes": [
+  "Só colhe o que está maduro; o resto espera."
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "textures": {
+  "j": "modtek:block/energy_cable_t3_jacket",
+  "g": "modtek:block/energy_cable_t3_glow",
+  "particle": "modtek:block/energy_cable_t3_jacket"
+ },
+ "render_type": "minecraft:cutout",
+ "loader": "forge:obj",
+ "model": "modtek:models/block/energy_cable_t3_straight_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

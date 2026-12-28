@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "PRP",
+  "CBC",
+  "PDP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:contact_pin"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "B": {
+   "item": "modtek:motherboard_base"
+  },
+  "D": {
+   "item": "minecraft:green_dye"
+  }
+ },
+ "result": {
+  "item": "modtek:motherboard_item",
+  "count": 1
+ }
+}

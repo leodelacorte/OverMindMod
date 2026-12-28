@@ -1,0 +1,18 @@
+{
+ "type": "modtek:lathe",
+ "input": {
+  "tag": "forge:ingots/brass"
+ },
+ "count": 1,
+ "profile": "thread",
+ "tier": 1,
+ "time": 5,
+ "result": {
+  "item": "modtek:micrometric_screw",
+  "count": 6
+ },
+ "byproduct": {
+  "item": "modtek:metal_shavings"
+ },
+ "chance": 0.5
+}

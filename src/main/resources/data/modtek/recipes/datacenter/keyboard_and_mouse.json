@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "IWI"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:stone_button"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "W": {
+   "item": "modtek:silicon_wafer"
+  }
+ },
+ "result": {
+  "item": "modtek:keyboard_and_mouse",
+  "count": 1
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["I I", " B ", " I "],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "B": { "item": "modtek:brass_ingot" }
+  },
+  "result": { "item": "modtek:engineering_wrench", "count": 1 }
+}

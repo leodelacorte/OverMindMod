@@ -1,0 +1,39 @@
+{
+  "type": "modtek:assembly",
+  "category": "misc",
+  "pattern": [
+    "FOC",
+    "DNE",
+    "TAT"
+  ],
+  "key": {
+    "F": {
+      "item": "modtek:photonic_chip"
+    },
+    "O": {
+      "item": "modtek:operating_lamp"
+    },
+    "C": {
+      "item": "modtek:cymatic_chip"
+    },
+    "D": {
+      "item": "modtek:neural_drive"
+    },
+    "N": {
+      "item": "modtek:neural_link_implant"
+    },
+    "E": {
+      "item": "modtek:echo_chip"
+    },
+    "T": {
+      "item": "modtek:titanium_plate"
+    },
+    "A": {
+      "item": "modtek:precision_arm"
+    }
+  },
+  "result": {
+    "item": "modtek:advanced_surgery_station",
+    "count": 1
+  }
+}

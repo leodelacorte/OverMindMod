@@ -1,0 +1,23 @@
+{
+ "parent": "modtek:surgical_chamber",
+ "display": {
+  "icon": {
+   "item": "modtek:neural_link_implant"
+  },
+  "title": {
+   "translate": "advancement.modtek.first_implant.title"
+  },
+  "description": {
+   "translate": "advancement.modtek.first_implant.desc"
+  },
+  "frame": "challenge",
+  "show_toast": false,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

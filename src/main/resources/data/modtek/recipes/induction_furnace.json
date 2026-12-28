@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["ICI", "CFC", "BRB"],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "C": { "item": "minecraft:copper_ingot" },
+    "F": { "item": "minecraft:blast_furnace" },
+    "B": { "item": "minecraft:bricks" },
+    "R": { "item": "minecraft:redstone_block" }
+  },
+  "result": { "item": "modtek:induction_furnace", "count": 1 }
+}

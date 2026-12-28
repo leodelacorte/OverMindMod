@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GXG",
+  "TMT",
+  "TCT"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "X": {
+   "item": "modtek:exotic_isotope"
+  },
+  "T": {
+   "tag": "forge:ingots/titanium"
+  },
+  "M": {
+   "item": "modtek:motherboard_item"
+  },
+  "C": {
+   "item": "modtek:cpu_tier1"
+  }
+ },
+ "result": {
+  "item": "modtek:ai_terminal",
+  "count": 1
+ }
+}

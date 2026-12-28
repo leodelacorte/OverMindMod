@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XBX",
+  "HCH",
+  "XBX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:steel_plate"
+  },
+  "B": {
+   "item": "modtek:armored_bearing"
+  },
+  "H": {
+   "item": "modtek:hardened_shaft"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  }
+ },
+ "result": {
+  "item": "modtek:module_servo",
+  "count": 1
+ }
+}

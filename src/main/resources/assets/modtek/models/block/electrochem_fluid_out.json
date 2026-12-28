@@ -1,0 +1,16 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "modtek:block/ec_fluid_out",
+  "bottom": "modtek:block/ec_tank_top",
+  "side": "modtek:block/ec_fluid_out",
+  "top": "modtek:block/ec_tank_top"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/electrochem_fluid_out_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

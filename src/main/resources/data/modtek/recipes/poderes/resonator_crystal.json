@@ -1,0 +1,21 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "AQA",
+  " A "
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "Q": {
+   "item": "minecraft:quartz"
+  }
+ },
+ "result": {
+  "item": "modtek:resonator_crystal",
+  "count": 2
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "modtek:rock_grit"
+  },
+  {
+   "item": "modtek:rock_grit"
+  },
+  {
+   "item": "modtek:rock_grit"
+  },
+  {
+   "item": "modtek:rock_grit"
+  }
+ ],
+ "result": {
+  "item": "minecraft:gravel"
+ }
+}

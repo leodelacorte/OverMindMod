@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab_top",
+ "textures": {
+  "bottom": "modtek:block/ceramic_panel",
+  "top": "modtek:block/ceramic_panel",
+  "side": "modtek:block/ceramic_panel"
+ }
+}

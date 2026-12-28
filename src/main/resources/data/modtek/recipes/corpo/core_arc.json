@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "TAT",
+  "NSN",
+  "TET"
+ ],
+ "key": {
+  "T": {
+   "item": "modtek:titanium_silicon_ingot"
+  },
+  "A": {
+   "item": "modtek:electrode_tungsten"
+  },
+  "N": {
+   "item": "modtek:noble_gas_canister"
+  },
+  "S": {
+   "item": "modtek:core_supercapacitor"
+  },
+  "E": {
+   "item": "modtek:energy_cube_t4"
+  }
+ },
+ "result": {
+  "item": "modtek:core_arc",
+  "count": 1
+ }
+}

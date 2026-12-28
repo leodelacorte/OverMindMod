@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "active=false": {
+   "model": "modtek:block/holo_projector"
+  },
+  "active=true": {
+   "model": "modtek:block/holo_projector_on"
+  }
+ }
+}

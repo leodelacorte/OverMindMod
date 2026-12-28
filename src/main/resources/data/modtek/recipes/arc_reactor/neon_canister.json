@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " B ",
+  "IXI",
+  " I "
+ ],
+ "key": {
+  "B": {
+   "tag": "forge:ingots/brass"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "X": {
+   "item": "minecraft:blaze_powder"
+  }
+ },
+ "result": {
+  "item": "modtek:neon_canister",
+  "count": 2
+ }
+}

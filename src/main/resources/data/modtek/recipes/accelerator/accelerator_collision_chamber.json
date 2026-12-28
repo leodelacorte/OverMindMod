@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "TGT",
+  "NEN",
+  "TGT"
+ ],
+ "key": {
+  "T": {
+   "tag": "forge:ingots/titanium"
+  },
+  "G": {
+   "item": "modtek:borosilicate_glass"
+  },
+  "N": {
+   "item": "minecraft:netherite_ingot"
+  },
+  "E": {
+   "item": "minecraft:end_crystal"
+  }
+ },
+ "result": {
+  "item": "modtek:accelerator_collision_chamber",
+  "count": 1
+ }
+}

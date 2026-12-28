@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XMX",
+  "QCQ",
+  "XEX"
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:titanium_plate"
+  },
+  "M": {
+   "item": "modtek:coil_magnet"
+  },
+  "Q": {
+   "item": "modtek:piezo_crystal"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "E": {
+   "item": "modtek:energy_cube_t2"
+  }
+ },
+ "result": {
+  "item": "modtek:module_shield",
+  "count": 1
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,online=false,training=false": {
+   "model": "modtek:block/ai_terminal"
+  },
+  "facing=north,online=false,training=true": {
+   "model": "modtek:block/ai_terminal"
+  },
+  "facing=north,online=true,training=false": {
+   "model": "modtek:block/ai_terminal"
+  },
+  "facing=north,online=true,training=true": {
+   "model": "modtek:block/ai_terminal"
+  },
+  "facing=east,online=false,training=false": {
+   "model": "modtek:block/ai_terminal",
+   "y": 90
+  },
+  "facing=east,online=false,training=true": {
+   "model": "modtek:block/ai_terminal",
+   "y": 90
+  },
+  "facing=east,online=true,training=false": {
+   "model": "modtek:block/ai_terminal",
+   "y": 90
+  },
+  "facing=east,online=true,training=true": {
+   "model": "modtek:block/ai_terminal",
+   "y": 90
+  },
+  "facing=south,online=false,training=false": {
+   "model": "modtek:block/ai_terminal",
+   "y": 180
+  },
+  "facing=south,online=false,training=true": {
+   "model": "modtek:block/ai_terminal",
+   "y": 180
+  },
+  "facing=south,online=true,training=false": {
+   "model": "modtek:block/ai_terminal",
+   "y": 180
+  },
+  "facing=south,online=true,training=true": {
+   "model": "modtek:block/ai_terminal",
+   "y": 180
+  },
+  "facing=west,online=false,training=false": {
+   "model": "modtek:block/ai_terminal",
+   "y": 270
+  },
+  "facing=west,online=false,training=true": {
+   "model": "modtek:block/ai_terminal",
+   "y": 270
+  },
+  "facing=west,online=true,training=false": {
+   "model": "modtek:block/ai_terminal",
+   "y": 270
+  },
+  "facing=west,online=true,training=true": {
+   "model": "modtek:block/ai_terminal",
+   "y": 270
+  }
+ }
+}

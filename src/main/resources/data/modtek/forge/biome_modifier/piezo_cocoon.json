@@ -1,0 +1,6 @@
+{
+ "type": "forge:add_features",
+ "biomes": "#minecraft:is_overworld",
+ "features": "modtek:piezo_cocoon",
+ "step": "local_modifications"
+}

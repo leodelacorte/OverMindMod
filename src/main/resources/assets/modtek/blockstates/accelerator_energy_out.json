@@ -1,0 +1,1 @@
+{ "variants": { "formed=false": { "model": "modtek:block/accelerator_energy_out" }, "formed=true": { "model": "modtek:block/accelerator_energy_out" } } }

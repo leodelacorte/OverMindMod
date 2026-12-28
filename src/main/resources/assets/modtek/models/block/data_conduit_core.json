@@ -1,0 +1,16 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "chassis": "modtek:block/chassis_dark",
+  "ti": "modtek:block/titanium_white",
+  "cyan": "modtek:block/solid_light_cyan",
+  "particle": "modtek:block/solid_light_cyan"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/data_conduit_core_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

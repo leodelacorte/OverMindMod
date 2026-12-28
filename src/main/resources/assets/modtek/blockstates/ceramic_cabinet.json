@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/ceramic_cabinet"
+  },
+  "facing=east": {
+   "model": "modtek:block/ceramic_cabinet",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modtek:block/ceramic_cabinet",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modtek:block/ceramic_cabinet",
+   "y": 270
+  }
+ }
+}

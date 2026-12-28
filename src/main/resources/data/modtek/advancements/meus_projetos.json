@@ -1,0 +1,22 @@
+{
+  "parent": "modtek:ai_online",
+  "display": {
+    "icon": {
+      "item": "modtek:blueprint_scanner"
+    },
+    "title": {
+      "translate": "advancement.modtek.meus_projetos.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.meus_projetos.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "TFT",
+  "VIV",
+  "TCT"
+ ],
+ "key": {
+  "T": {
+   "tag": "forge:ingots/titanium"
+  },
+  "F": {
+   "item": "modtek:pc_cpu_cooler"
+  },
+  "V": {
+   "item": "modtek:steel_vent_grille"
+  },
+  "I": {
+   "item": "minecraft:blue_ice"
+  },
+  "C": {
+   "item": "minecraft:copper_ingot"
+  }
+ },
+ "result": {
+  "item": "modtek:rack_cooler",
+  "count": 1
+ }
+}

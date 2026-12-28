@@ -1,0 +1,30 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "XHX",
+  "BCB",
+  " D "
+ ],
+ "key": {
+  "X": {
+   "item": "modtek:steel_plate"
+  },
+  "H": {
+   "item": "modtek:hardened_shaft"
+  },
+  "B": {
+   "item": "modtek:armored_bearing"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "D": {
+   "item": "modtek:lathe_bit_diamond"
+  }
+ },
+ "result": {
+  "item": "modtek:module_drill",
+  "count": 1
+ }
+}

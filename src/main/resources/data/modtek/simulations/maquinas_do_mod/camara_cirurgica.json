@@ -1,0 +1,15 @@
+{
+ "name": "Câmara Cirúrgica",
+ "description": "Multibloco 3x4x3 da Fase 4: a IA do Data-Center opera e instala chips.",
+ "tags": [
+  "cirurgia",
+  "chip",
+  "implante",
+  "era 3",
+  "multibloco"
+ ],
+ "notes": [
+  "A frente (porta) e o centro ficam vazios: o paciente entra e fica no meio.",
+  "Ligue o controlador por cabo/fibra a um Data-Center com IA v3.0+ e resfriamento."
+ ]
+}

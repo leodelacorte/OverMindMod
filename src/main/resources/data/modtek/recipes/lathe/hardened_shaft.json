@@ -1,0 +1,18 @@
+{
+ "type": "modtek:lathe",
+ "input": {
+  "tag": "forge:ingots/steel"
+ },
+ "count": 1,
+ "profile": "shaft",
+ "tier": 2,
+ "time": 12,
+ "result": {
+  "item": "modtek:hardened_shaft",
+  "count": 1
+ },
+ "byproduct": {
+  "item": "modtek:metal_shavings"
+ },
+ "chance": 0.5
+}

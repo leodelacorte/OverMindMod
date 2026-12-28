@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "modtek:atomized_fuel"
+  },
+  {
+   "item": "modtek:atomized_fuel"
+  },
+  {
+   "item": "minecraft:blaze_powder"
+  }
+ ],
+ "result": {
+  "item": "modtek:pure_fuel",
+  "count": 2
+ }
+}

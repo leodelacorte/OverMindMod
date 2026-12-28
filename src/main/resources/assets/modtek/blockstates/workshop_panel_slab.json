@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "modtek:block/workshop_panel_slab"
+  },
+  "type=top": {
+   "model": "modtek:block/workshop_panel_slab_top"
+  },
+  "type=double": {
+   "model": "modtek:block/workshop_panel"
+  }
+ }
+}

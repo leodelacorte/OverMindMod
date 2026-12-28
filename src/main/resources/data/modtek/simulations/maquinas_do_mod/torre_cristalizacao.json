@@ -1,0 +1,13 @@
+{
+ "name": "Torre de Cristalização Reativa",
+ "description": "Multibloco 3x6x3 da Era 2. O controlador fica no centro da frente da base, virado para fora.",
+ "tags": [
+  "cristal",
+  "era 2",
+  "multibloco",
+  "energia"
+ ],
+ "notes": [
+  "Centro das camadas 1 a 4 fica vazio (coluna de solução)."
+ ]
+}

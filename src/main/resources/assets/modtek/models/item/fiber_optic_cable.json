@@ -1,0 +1,15 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "p": "modtek:block/fiber_optic_cable_plug",
+  "g": "modtek:block/fiber_optic_cable_glow",
+  "particle": "modtek:block/fiber_optic_cable_glow"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/item/fiber_optic_cable_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

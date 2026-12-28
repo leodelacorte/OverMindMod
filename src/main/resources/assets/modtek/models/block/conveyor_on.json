@@ -1,0 +1,15 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/esteira/gerar_esteira.py",
+ "textures": {
+  "0": "modtek:block/conveyor",
+  "particle": "modtek:block/conveyor",
+  "lona": "modtek:block/conveyor_belt_on"
+ },
+ "loader": "forge:obj",
+ "model": "modtek:models/block/conveyor_on_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

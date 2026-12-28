@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "BDB",
+  "DXD",
+  "BRB"
+ ],
+ "key": {
+  "B": {
+   "item": "modtek:brass_plate"
+  },
+  "D": {
+   "item": "modtek:circuit_die"
+  },
+  "X": {
+   "item": "minecraft:sugar"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:speed_upgrade",
+  "count": 1
+ }
+}

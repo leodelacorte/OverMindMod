@@ -1,0 +1,13 @@
+{
+ "type": "modtek:leaching",
+ "input": [
+  {
+   "item": "minecraft:raw_copper"
+  }
+ ],
+ "acid": 200,
+ "result": {
+  "item": "modtek:copper_concentrate",
+  "count": 2
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "textures": {
+  "j": "modtek:block/network_cable_t3_jacket",
+  "p": "modtek:block/network_cable_t3_plug_on",
+  "g": "modtek:block/network_cable_t3_glow",
+  "particle": "modtek:block/network_cable_t3_jacket"
+ },
+ "render_type": "minecraft:cutout",
+ "loader": "forge:obj",
+ "model": "modtek:models/block/network_cable_t3_plug_active_assado.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "luz": "luz: tools/acabamento/luz.py"
+}

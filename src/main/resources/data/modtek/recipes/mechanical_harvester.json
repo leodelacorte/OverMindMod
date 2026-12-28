@@ -1,0 +1,33 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "PSP",
+  "BWB",
+  "RCR"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:iron_plate"
+  },
+  "S": {
+   "item": "modtek:precision_shaft"
+  },
+  "B": {
+   "item": "modtek:bearing_ring"
+  },
+  "W": {
+   "item": "minecraft:wheat"
+  },
+  "R": {
+   "item": "modtek:thin_structural_beam"
+  },
+  "C": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:mechanical_harvester",
+  "count": 1
+ }
+}

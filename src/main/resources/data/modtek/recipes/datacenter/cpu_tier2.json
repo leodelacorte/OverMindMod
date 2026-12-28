@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "TWT",
+  "WXW",
+  "TCT"
+ ],
+ "key": {
+  "T": {
+   "tag": "forge:ingots/titanium"
+  },
+  "W": {
+   "item": "modtek:silicon_wafer"
+  },
+  "X": {
+   "item": "modtek:exotic_isotope"
+  },
+  "C": {
+   "item": "modtek:cpu_tier1"
+  }
+ },
+ "result": {
+  "item": "modtek:cpu_tier2",
+  "count": 1
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/iron_bars_post_ends",
+ "render_type": "minecraft:cutout_mipped",
+ "textures": {
+  "particle": "modtek:block/workshop_railing",
+  "bars": "modtek:block/workshop_railing",
+  "edge": "modtek:block/workshop_railing"
+ }
+}

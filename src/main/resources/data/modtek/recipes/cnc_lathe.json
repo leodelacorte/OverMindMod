@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["SBS", "IPI", "SSS"],
+  "key": {
+    "S": { "item": "modtek:carbon_steel_ingot" },
+    "B": { "item": "modtek:brass_ingot" },
+    "I": { "item": "minecraft:iron_ingot" },
+    "P": { "item": "minecraft:piston" }
+  },
+  "result": { "item": "modtek:cnc_lathe", "count": 1 }
+}

@@ -1,0 +1,15 @@
+{
+ "loader": "forge:composite",
+ "credit": "ModTek - tools/beleza/gerar_fase1.py",
+ "textures": {
+  "particle": "modtek:block/item_drum"
+ },
+ "children": {
+  "cubos": {
+   "parent": "modtek:block/item_drum_cubos"
+  },
+  "fixo": {
+   "parent": "modtek:block/item_drum_fixo"
+  }
+ }
+}

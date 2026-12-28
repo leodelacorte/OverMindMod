@@ -1,0 +1,22 @@
+{
+  "parent": "modtek:workbench",
+  "display": {
+    "icon": {
+      "item": "modtek:cnc_lathe"
+    },
+    "title": {
+      "translate": "advancement.modtek.primeira_peca.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.primeira_peca.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

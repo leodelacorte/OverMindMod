@@ -1,0 +1,18 @@
+newmtl m_front
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #front
+forge_TintIndex -1
+
+newmtl m_side
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #side
+forge_TintIndex -1
+
+newmtl m_top
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #top
+forge_TintIndex -1
+

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PXP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:drive_1tb"
+  },
+  "X": {
+   "tag": "forge:ingots/titanium"
+  }
+ },
+ "result": {
+  "item": "modtek:drive_5tb",
+  "count": 1
+ }
+}

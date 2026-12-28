@@ -1,0 +1,18 @@
+{
+ "type": "modtek:arc_cutting",
+ "input": {
+  "tag": "forge:ingots/brass"
+ },
+ "count": 1,
+ "profile": "perforated",
+ "tier": 1,
+ "time": 8,
+ "result": {
+  "item": "modtek:steel_vent_grille",
+  "count": 2
+ },
+ "byproduct": {
+  "item": "modtek:metal_scrap"
+ },
+ "chance": 0.3
+}

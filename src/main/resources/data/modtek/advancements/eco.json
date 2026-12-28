@@ -1,0 +1,22 @@
+{
+  "parent": "modtek:pillar_chip",
+  "display": {
+    "icon": {
+      "item": "modtek:echo_coil"
+    },
+    "title": {
+      "translate": "advancement.modtek.eco.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.eco.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

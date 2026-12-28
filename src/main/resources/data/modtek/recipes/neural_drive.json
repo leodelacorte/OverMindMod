@@ -1,0 +1,27 @@
+{
+  "type": "modtek:assembly",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "BCB",
+    " T "
+  ],
+  "key": {
+    "P": {
+      "item": "modtek:contact_pin"
+    },
+    "B": {
+      "item": "modtek:conductive_bushing"
+    },
+    "C": {
+      "item": "modtek:circuit_die"
+    },
+    "T": {
+      "item": "modtek:titanium_plate"
+    }
+  },
+  "result": {
+    "item": "modtek:neural_drive",
+    "count": 1
+  }
+}

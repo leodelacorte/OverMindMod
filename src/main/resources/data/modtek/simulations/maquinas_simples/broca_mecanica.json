@@ -1,0 +1,13 @@
+{
+ "name": "Broca Mecânica",
+ "description": "Quebra o bloco na frente dela e guarda o que sair. Gira mais rápido com módulo de velocidade.",
+ "tags": [
+  "broca",
+  "mineracao",
+  "maquina",
+  "era 1"
+ ],
+ "notes": [
+  "A ponta fica virada para o bloco que vai ser quebrado."
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "textures": {
+  "particle": "modtek:item/pc_psu"
+ },
+ "base": {
+  "parent": "modtek:block/pc_case_standard_psu",
+  "display": {
+   "firstperson_righthand": {
+    "rotation": [
+     10,
+     115,
+     0
+    ],
+    "translation": [
+     -3.219,
+     8.489,
+     8.55
+    ],
+    "scale": [
+     1.5,
+     1.5,
+     1.5
+    ]
+   },
+   "thirdperson_righthand": {
+    "rotation": [
+     50,
+     115,
+     0
+    ],
+    "translation": [
+     -2.504,
+     2.591,
+     9.339
+    ],
+    "scale": [
+     1.1667,
+     1.1667,
+     1.1667
+    ]
+   },
+   "ground": {
+    "rotation": [
+     10,
+     115,
+     0
+    ],
+    "translation": [
+     -2.146,
+     6.326,
+     5.7
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "fixed": {
+    "rotation": [
+     0,
+     115,
+     0
+    ],
+    "translation": [
+     -3.934,
+     9.625,
+     8.915
+    ],
+    "scale": [
+     1.8333,
+     1.8333,
+     1.8333
+    ]
+   },
+   "head": {
+    "rotation": [
+     10,
+     115,
+     0
+    ],
+    "translation": [
+     -3.577,
+     21.21,
+     9.501
+    ],
+    "scale": [
+     1.6667,
+     1.6667,
+     1.6667
+    ]
+   }
+  }
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "modtek:item/pc_psu"
+   }
+  }
+ }
+}

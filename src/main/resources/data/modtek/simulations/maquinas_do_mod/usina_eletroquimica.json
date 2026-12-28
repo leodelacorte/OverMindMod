@@ -1,0 +1,14 @@
+{
+ "name": "Usina Eletroquímica",
+ "description": "Multibloco 5x4x3 da Era 2: banho ácido com placas de metal (pilha gigante).",
+ "tags": [
+  "acido",
+  "pilha",
+  "bateria",
+  "era 2",
+  "multibloco"
+ ],
+ "notes": [
+  "O tanque interno (3x2x1) fica vazio para o banho."
+ ]
+}

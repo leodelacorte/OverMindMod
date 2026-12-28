@@ -1,0 +1,270 @@
+{
+ "credit": "ModTek - tools/piezo/gerar_cristais.py",
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:translucent",
+ "ambientocclusion": false,
+ "textures": {
+  "c": "modtek:block/piezo_crystal",
+  "particle": "modtek:block/small_piezo_bud"
+ },
+ "elements": [
+  {
+   "from": [
+    6.5,
+    0,
+    6.5
+   ],
+   "to": [
+    9.5,
+    2.5,
+    9.5
+   ],
+   "shade": true,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      6,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "south": {
+     "uv": [
+      0,
+      6,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "east": {
+     "uv": [
+      0,
+      6,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "west": {
+     "uv": [
+      0,
+      6,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "down": {
+     "uv": [
+      0,
+      14,
+      16,
+      16
+     ],
+     "texture": "#c",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "from": [
+    7.25,
+    2.5,
+    7.25
+   ],
+   "to": [
+    8.75,
+    4,
+    8.75
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      0,
+      12,
+      4
+     ],
+     "texture": "#c"
+    },
+    "south": {
+     "uv": [
+      4,
+      0,
+      12,
+      4
+     ],
+     "texture": "#c"
+    },
+    "east": {
+     "uv": [
+      4,
+      0,
+      12,
+      4
+     ],
+     "texture": "#c"
+    },
+    "west": {
+     "uv": [
+      4,
+      0,
+      12,
+      4
+     ],
+     "texture": "#c"
+    },
+    "up": {
+     "uv": [
+      4,
+      0,
+      12,
+      4
+     ],
+     "texture": "#c"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    0,
+    8.5
+   ],
+   "to": [
+    7,
+    1.5,
+    10.5
+   ],
+   "shade": true,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      6,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "south": {
+     "uv": [
+      0,
+      6,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "east": {
+     "uv": [
+      0,
+      6,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "west": {
+     "uv": [
+      0,
+      6,
+      16,
+      16
+     ],
+     "texture": "#c"
+    },
+    "down": {
+     "uv": [
+      0,
+      14,
+      16,
+      16
+     ],
+     "texture": "#c",
+     "cullface": "down"
+    }
+   },
+   "rotation": {
+    "angle": 22.5,
+    "axis": "x",
+    "origin": [
+     6,
+     0,
+     9.5
+    ]
+   }
+  },
+  {
+   "from": [
+    5.5,
+    1.5,
+    9
+   ],
+   "to": [
+    6.5,
+    2.5,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      0,
+      12,
+      4
+     ],
+     "texture": "#c"
+    },
+    "south": {
+     "uv": [
+      4,
+      0,
+      12,
+      4
+     ],
+     "texture": "#c"
+    },
+    "east": {
+     "uv": [
+      4,
+      0,
+      12,
+      4
+     ],
+     "texture": "#c"
+    },
+    "west": {
+     "uv": [
+      4,
+      0,
+      12,
+      4
+     ],
+     "texture": "#c"
+    },
+    "up": {
+     "uv": [
+      4,
+      0,
+      12,
+      4
+     ],
+     "texture": "#c"
+    }
+   },
+   "rotation": {
+    "angle": 22.5,
+    "axis": "x",
+    "origin": [
+     6,
+     0,
+     9.5
+    ]
+   }
+  }
+ ]
+}

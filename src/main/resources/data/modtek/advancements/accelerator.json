@@ -1,0 +1,23 @@
+{
+  "parent": "modtek:multiblock_era2",
+  "display": {
+    "icon": {
+      "item": "modtek:accelerator_controller"
+    },
+    "title": {
+      "translate": "advancement.modtek.accelerator.title"
+    },
+    "description": {
+      "translate": "advancement.modtek.accelerator.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
