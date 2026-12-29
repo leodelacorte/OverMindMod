@@ -63,6 +63,6 @@ Ela nunca cria item nem semente, e só constrói com aprovação e com os materi
 5. Visual e sons.
 6. Medição e IA.
 
-## Falta decidir
-- O carro anda **por cima** (pórtico, proposta) ou **no chão** como um trator pequeno?
-- A farm modular substitui a Ceifadeira no Diário ou vira uma etapa nova depois dela?
+## Decidido (2026-12-29)
+- O carro anda **por cima**, como um pórtico.
+- A farm modular é uma **etapa nova** no Diário; a Ceifadeira continua.
