@@ -259,3 +259,9 @@ Forma nova: as 5 da etapa 1, a Bancada Neural e as 14 pecas de computadores e IA
 ## Robo Trabalhador (2026-12-28)
 Casco claro, faixa laranja, tela no rosto e olhos na cor do chip da IA. Gerado por `python tools/robo/trabalhador.py`
 (modelos de cubos + textura `block/worker_robot.png`); as pecas sao animadas em `WorkerRobotRenderer`.
+
+## Blocos soltos "oficina tek" (2026-12-29)
+Piloto: Reator de Arco, `python tools/reator_arco/pintar_blocos.py` (rodar DEPOIS de `era2/repintar_blocos.py`, que sobrescreve as `ar_*`).
+- Rampas de 5 tons com sombra fria e brilho quente; sem degradê e sem a moldura de 4 rebites igual em tudo.
+- Ouro e cobre só onde há função; violeta só onde há energia. A parede emenda entre blocos (faixa de aço em cima, rodapé embaixo).
+- Desenhar em cima do relevo do modelo `_assado`: portas = miolo 16x16 (8 a 23) com sulco de 4 px; controlador visível de 4 a 27; tampa com 4 fendas.
