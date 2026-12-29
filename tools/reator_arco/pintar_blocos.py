@@ -1,6 +1,6 @@
 """
 Pixel art dos blocos soltos do Reator de Arco, estilo "oficina tek" (32x32, sem degrade):
-corpo de aco indigo, ouro/cobre so onde ha funcao, violeta so onde ha energia. Rampas de 5 tons com sombra fria e
+estrutura de ferro escuro, indigo so nos paineis, ouro/cobre so onde ha funcao, violeta so onde ha energia. Rampas de 5 tons com sombra fria e
 brilho quente; cada bloco tem o seu desenho (sem a moldura de 4 rebites) e a base emenda com a vizinha.
 Os desenhos encaixam no relevo dos modelos "_assado". So troca os PNG (mesmo tamanho e mesma UV): modelos, colisao e FPS nao mudam.
 
@@ -21,6 +21,7 @@ def ramp(*hexes):
 
 #             funda     sombra    base      luz       brilho
 I = ramp("1f1a45", "372f78", "4f45a0", "6d64c0", "a39ce0")      # aco indigo
+F = ramp("161826", "292d40", "41475c", "626a82", "98a1b6")      # ferro escuro (estrutura)
 S = ramp("2c3148", "545d7c", "7f8aa6", "aab4c8", "dfe5ec")      # aco escovado
 G = ramp("5e3426", "a0662c", "d69a3c", "f2c860", "fff0b4")      # ouro
 C = ramp("4f2130", "8e4030", "c86a3c", "ea9a5c", "ffd09a")      # cobre
@@ -88,60 +89,62 @@ class Arte:
                 self.px(x, y, R[4 if luz > .85 else 3 if luz > .3 else 2 if luz > -.35 else 1 if luz > -.85 else 0])
 
 
-# ------------------------------------------------------------------ carcaca comum das portas: emenda com a base
+# ------------------------------------------------------------------ carcaca comum
 def carcaca():
-    """Faixa de aco em cima, chapa indigo, rodape escuro. Sem moldura dos lados: a parede fica continua."""
+    """Faixa de aco em cima, colunas e rodape de ferro escuro, painel indigo no meio. A parede fica continua."""
     a = Arte(I[2])
     a.r(0, 0, 31, 0, S[4]); a.r(0, 1, 31, 2, S[2]); a.r(0, 3, 31, 3, S[0])
-    a.r(0, 4, 31, 4, I[3])
-    a.r(0, 26, 31, 26, I[0]); a.r(0, 27, 31, 27, I[3]); a.r(0, 28, 31, 30, I[1]); a.r(0, 31, 31, 31, I[0])
-    a.r(0, 4, 0, 25, I[3]); a.r(31, 4, 31, 25, I[0])                # emenda de chapa, uma por bloco
-    a.manchas([(3, 1, 5), (14, 2, 7), (25, 1, 4)], S[3])
-    a.manchas([(2, 7, 3), (27, 11, 3), (2, 20, 2), (28, 22, 2)], I[3])
-    a.manchas([(2, 23, 3), (27, 8, 2), (28, 17, 3)], I[1])
-    a.manchas([(5, 29, 4), (20, 30, 6)], I[2])
+    a.r(10, 0, 10, 2, S[1]); a.r(11, 0, 11, 2, S[4])                 # emenda da faixa
+    a.r(0, 26, 31, 26, F[3]); a.r(0, 27, 31, 30, F[1]); a.r(0, 31, 31, 31, F[0])
+    for x in (0, 28):
+        a.chapa(x, 4, x + 3, 25, F)
+        a.rebite(x + 1, 6, S); a.rebite(x + 1, 22, S)
+        a.px(x, 25, F[4]); a.px(x, 24, F[4])                         # quina gasta, onde se esbarra
+    a.r(20, 26, 23, 26, F[4]); a.px(21, 27, F[3]); a.px(22, 27, F[2])   # lasca no rodape
+    a.r(4, 4, 27, 4, I[0]); a.r(4, 5, 27, 5, I[3]); a.r(4, 25, 27, 25, I[0])
     return a
 
 
 def base_side():
     """Relevo do modelo: colunas de 4 px nos lados e painel afundado entre as linhas 6 e 25."""
     a = carcaca()
-    for x in (0, 28):                                                # colunas que seguram o peso
-        a.chapa(x, 4, x + 3, 25, I)
-        a.rebite(x + 1, 7, S); a.rebite(x + 1, 21, S)
-    a.r(4, 6, 27, 6, I[0])
-    a.vao(8, 8, 23, 23, I)
-    for y in (10, 14, 18):                                           # aletas com a energia vazando por tras
-        a.r(9, y, 22, y, I[4]); a.r(9, y + 1, 22, y + 1, I[2]); a.r(9, y + 2, 22, y + 2, V[1] if y != 14 else V[2])
-        a.r(13, y + 2, 18, y + 2, V[2] if y != 14 else V[3])
-    a.r(9, 21, 22, 21, I[4]); a.r(9, 22, 22, 22, I[1])
+    a.r(4, 6, 27, 6, I[4])
+    a.r(7, 8, 24, 23, F[0]); a.r(7, 23, 24, 23, F[3]); a.r(24, 8, 24, 23, F[3]); a.r(8, 9, 23, 22, K[0])
+    for y in (9, 14, 19):                                            # tres aletas grossas de ferro
+        a.r(8, y, 23, y, F[4]); a.r(8, y + 1, 23, y + 1, F[1])
+    for y in (11, 16):                                               # a energia no vao: clara no centro, some nas pontas
+        for x0, x1, t in ((9, 22, 0), (10, 21, 1), (12, 19, 2), (14, 17, 3)):
+            a.r(x0, y, x1, y + 2, V[t])
+        a.r(14, y + 1, 17, y + 1, V[4])
+        a.r(9, y + 2, 22, y + 2, V[0]); a.r(12, y + 2, 19, y + 2, V[1])
+    a.r(9, 21, 22, 22, K[1])
     return a
 
 
 def base_top():
-    """Piso de chapa antiderrapante: quatro placas com ressaltos alternados."""
-    a = Arte(I[2])
-    for bx in (0, 16):
-        for by in (0, 16):
-            a.r(bx, by, bx + 15, by, I[3]); a.r(bx, by, bx, by + 15, I[3])
-            a.r(bx, by + 15, bx + 15, by + 15, I[0]); a.r(bx + 15, by, bx + 15, by + 15, I[0])
-            a.px(bx, by, I[4])
-            for j in range(3):
-                for i in range(3):
-                    x, y = bx + 3 + i * 4, by + 3 + j * 4
-                    if (i + j) % 2 == 0:
-                        a.px(x, y + 1, I[3]); a.px(x + 1, y, I[4]); a.px(x + 1, y + 1, I[1])
-                    else:
-                        a.px(x, y, I[4]); a.px(x + 1, y + 1, I[3]); a.px(x, y + 1, I[1])
-    a.rebite(15, 15, G)                                              # parafuso central que prende as quatro
+    """Piso: tres placas com poucos ressaltos grandes e uma tampa de inspecao em indigo."""
+    a = Arte(F[2])
+    for bx, by in ((0, 0), (16, 0), (0, 16), (16, 16)):
+        R = I if (bx, by) == (16, 16) else F
+        a.chapa(bx, by, bx + 15, by + 15, R)
+        a.r(bx, by, bx + 15, by, R[3])
+        if R is I:                                                   # tampa: rebaixo, parafusos e puxador
+            a.r(bx + 3, by + 3, bx + 12, by + 12, I[1]); a.r(bx + 3, by + 3, bx + 12, by + 3, I[0]); a.r(bx + 3, by + 12, bx + 12, by + 12, I[3])
+            a.r(bx + 5, by + 7, bx + 10, by + 8, G[2]); a.r(bx + 5, by + 7, bx + 10, by + 7, G[3]); a.r(bx + 5, by + 9, bx + 10, by + 9, I[0])
+            continue
+        for x, y, deitado in ((3, 4, 1), (10, 3, 0), (4, 9, 0), (9, 11, 1)):
+            w, h = (4, 2) if deitado else (2, 4)
+            a.r(bx + x, by + y, bx + x + w - 1, by + y + h - 1, F[3])
+            a.r(bx + x, by + y, bx + x + w - 1, by + y, F[4])
+            a.r(bx + x, by + y + h, bx + x + w - 1, by + y + h, F[1])
+    a.r(0, 13, 0, 15, F[4]); a.r(1, 15, 2, 15, F[2])                 # quina gasta
     return a
 
 
 def cap_side():
     """Radiador: aletas de aco, tubo de cobre atravessando, tampa grossa em cima."""
     a = Arte(K[1])
-    a.r(0, 0, 31, 0, I[4]); a.r(0, 1, 31, 3, I[2]); a.r(0, 4, 31, 4, I[0])
-    a.manchas([(4, 2, 6), (19, 2, 5)], I[3])
+    a.r(0, 0, 31, 0, I[4]); a.r(0, 1, 31, 3, I[2]); a.r(0, 3, 31, 3, I[1]); a.r(0, 4, 31, 4, I[0])
     for x in range(0, 32, 4):
         a.r(x, 5, x, 27, S[3]); a.r(x + 1, 5, x + 1, 27, S[1])
         a.px(x, 5, S[4]); a.px(x, 6, S[4])
@@ -150,9 +153,10 @@ def cap_side():
     for y in (10, 19):
         for k, t in enumerate((3, 2, 2, 1)):
             a.r(0, y + k, 31, y + k, C[t])
-        a.manchas([(3, y, 3), (15, y, 4), (26, y, 3)], C[4])
         a.r(0, y + 4, 31, y + 4, K[0])
-    a.r(0, 28, 31, 28, I[3]); a.r(0, 29, 31, 30, I[1]); a.r(0, 31, 31, 31, I[0])
+        a.chapa(14, y - 1, 17, y + 4, F, 3)                          # abracadeira
+        a.r(12, y, 13, y, C[4]); a.r(18, y, 19, y, C[4])             # brilho so ao lado dela
+    a.r(0, 28, 31, 28, F[3]); a.r(0, 29, 31, 30, F[1]); a.r(0, 31, 31, 31, F[0])
     return a
 
 
@@ -160,7 +164,7 @@ def cap_top():
     """Relevo do modelo: moldura de 3 px, tres ripas e quatro fendas fundas. Nas fendas aparecem aletas e a serpentina quente."""
     a = Arte(I[2])
     a.r(0, 0, 31, 0, I[4]); a.r(0, 0, 0, 31, I[3]); a.r(0, 31, 31, 31, I[0]); a.r(31, 1, 31, 31, I[0])
-    a.manchas([(6, 1, 6), (20, 1, 5), (12, 30, 7)], I[3])
+    a.r(0, 0, 3, 0, S[3]); a.r(0, 0, 0, 2, S[3])                     # quina gasta
     for x0, x1 in ((7, 9), (15, 17), (22, 24)):                      # ripas de aco
         a.r(x0, 3, x1, 28, S[2]); a.r(x0, 3, x0, 28, S[4]); a.r(x1, 3, x1, 28, S[1])
         for y in (4, 26):
@@ -184,8 +188,8 @@ def cap_bottom():
             a.r(bx, by + 14, bx + 14, by + 14, W[1]); a.r(bx + 14, by + 1, bx + 14, by + 14, W[1])
             a.r(bx + 5, by + 5, bx + 9, by + 9, W[1]); a.r(bx + 5, by + 9, bx + 9, by + 9, W[3]); a.r(bx + 9, by + 5, bx + 9, by + 9, W[3])
             a.chapa(bx + 6, by + 6, bx + 8, by + 8, S)
-    a.manchas([(2, 3, 4), (20, 2, 3), (26, 11, 3), (3, 19, 3), (22, 27, 4)], W[3])
-    a.manchas([(9, 12, 3), (18, 12, 2), (10, 18, 3), (27, 20, 2)], W[1])
+    a.px(12, 1, W[0]); a.px(12, 2, W[0]); a.px(11, 3, W[1]); a.px(11, 4, W[1])   # uma trinca fina, um ladrilho so
+    a.px(17, 29, W[1]); a.px(17, 28, W[1]); a.px(18, 29, W[1])                   # queimado no canto
     return a
 
 
@@ -210,84 +214,83 @@ def controller(on, k=0):
     else:
         a.manchas([(8, 7, 5), (7, 8, 4), (6, 9, 3)], K[4])           # reflexo no vidro apagado
         a.r(23, 14, 24, 15, (196, 62, 66)); a.px(23, 14, (246, 128, 112))
-    a.r(4, 19, 27, 19, I[0]); a.r(4, 20, 27, 20, I[4]); a.r(4, 21, 27, 27, I[1])   # mesa de comando
+    a.r(4, 19, 27, 19, F[0]); a.r(4, 20, 27, 20, F[4]); a.r(4, 21, 27, 27, F[1])   # mesa de comando
     for i, R in enumerate((Y, V, G)):
         x = 5 + i * 4
         a.r(x, 22, x + 2, 24, R[2] if on else R[1]); a.r(x, 22, x + 2, 22, R[4] if on else R[2]); a.r(x, 25, x + 2, 25, K[0])
-    a.r(17, 23, 26, 23, K[0]); a.r(17, 24, 26, 24, I[3])             # alavanca no trilho
+    a.r(17, 23, 26, 23, K[0]); a.r(17, 24, 26, 24, F[3])             # alavanca no trilho
     x = 23 if on else 18
     a.chapa(x, 21, x + 2, 26, G)
     return a
 
 
 def controller_side():
-    """Lateral de servico: tampa com macaneta, dois conduites e etiqueta."""
+    """Lateral de servico: um cano grosso de cobre e a tampa com etiqueta e macaneta."""
     a = carcaca()
-    for x, R in ((3, C), (7, G)):
-        a.r(x, 4, x, 26, R[3]); a.r(x + 1, 4, x + 1, 26, R[2]); a.r(x + 2, 4, x + 2, 26, R[0])
-        for y in (8, 20):
-            a.chapa(x - 1, y, x + 2, y + 2, S)
-    a.chapa(12, 6, 29, 24, I)
-    a.r(14, 8, 27, 8, I[1])
-    for y in (18, 20, 22):
-        a.r(15, y, 26, y, K[1]); a.r(15, y + 1, 26, y + 1, I[3])
-    a.r(15, 10, 21, 15, W[3]); a.r(15, 15, 21, 15, W[1])
-    a.r(16, 11, 20, 11, V[1]); a.r(16, 13, 19, 13, W[0])
-    a.chapa(25, 10, 26, 15, G)
+    a.r(5, 4, 5, 25, C[3]); a.r(6, 4, 7, 25, C[2]); a.r(8, 4, 8, 25, C[0])
+    for y in (8, 19):
+        a.chapa(4, y, 9, y + 2, S)
+    a.chapa(11, 6, 26, 24, I)
+    for y in (18, 21):
+        a.r(13, y, 24, y + 1, K[0]); a.r(13, y + 2, 24, y + 2, I[3])
+    a.r(13, 9, 19, 14, W[3]); a.r(13, 14, 19, 14, W[1])
+    a.r(14, 10, 18, 11, V[1]); a.r(14, 13, 17, 13, W[0])
+    a.chapa(22, 9, 23, 15, G)
     return a
 
 
 def porta(R):
-    """Relevo do modelo nas portas: miolo saltado de 16x16 (8 a 23) no meio de um sulco de 4 px."""
+    """Relevo do modelo nas portas: miolo saltado de 16x16 (8 a 23) e um sulco de 4 px, que vira o colarinho da peca."""
     a = carcaca()
-    a.r(0, 26, 31, 27, I[2])
-    a.r(4, 4, 27, 27, K[2]); a.r(4, 4, 27, 5, K[0]); a.r(4, 4, 5, 27, K[1])
-    for x in (4, 26):
-        for y in (4, 26):
+    a.r(4, 4, 27, 27, R[1])
+    a.r(4, 4, 27, 4, R[0]); a.r(4, 4, 4, 27, R[0]); a.r(4, 27, 27, 27, R[3]); a.r(27, 5, 27, 27, R[2])
+    a.r(7, 24, 24, 24, R[0]); a.r(24, 8, 24, 24, R[0])               # sombra do miolo no colarinho
+    for x in (5, 25):
+        for y in (5, 25):
             a.rebite(x, y, S)
-    for y in (4, 25):                                                # abracadeiras atravessando o sulco
-        a.r(14, y, 17, y + 2, R[2]); a.r(14, y, 17, y, R[4]); a.r(17, y + 1, 17, y + 2, R[1])
-    for x in (4, 25):
-        a.r(x, 14, x + 2, 17, R[2]); a.r(x, 14, x + 2, 14, R[4]); a.r(x, 17, x + 2, 17, R[1])
     return a
 
 
 def coolant_port():
-    """Boca redonda de cobre com vidro de gelo no fundo."""
+    """Boca redonda de cobre, grossa, com o liquido gelado no fundo."""
     a = porta(C)
-    a.chapa(8, 8, 23, 23, I, 1)
-    a.disco(7.9, C, 5.2)
-    a.disco(5.2, Y, 4.1)
-    a.disco(4.1, K, plano=K[0])
-    a.disco(3.2, Y, plano=Y[0], cy=16.6)
-    a.manchas([(14, 16, 4), (15, 18, 2)], Y[1]); a.manchas([(14, 15, 2)], Y[3])
+    a.chapa(8, 8, 23, 23, F)
+    a.disco(8, C, 4.9)
+    a.disco(4.9, K, plano=K[0])
+    a.disco(4.2, Y, plano=Y[1], cy=16.8)
+    a.r(13, 13, 18, 13, Y[2]); a.r(13, 14, 14, 15, Y[4]); a.px(15, 14, Y[3]); a.px(13, 16, Y[3])
+    a.px(17, 17, Y[3]); a.px(16, 19, Y[2]); a.r(14, 20, 17, 20, Y[0])  # bolhas
     return a
 
 
 def gas_port():
-    """Valvula de gas: placa de aco e volante de ouro. Nao se confunde com a boca de fluido."""
-    a = porta(S)
+    """Valvula de gas: volante grosso de ouro sobre fundo escuro."""
+    a = porta(F)
     a.chapa(8, 8, 23, 23, S)
-    a.disco(6.9, K, plano=K[1])
-    a.r(15, 11, 16, 20, G[2]); a.r(15, 11, 15, 20, G[3])             # raios do volante
-    a.r(11, 15, 20, 16, G[2]); a.r(11, 15, 20, 15, G[3])
-    a.disco(6.9, G, 5)
-    a.r(14, 14, 17, 17, V[2]); a.r(14, 17, 17, 17, V[0]); a.r(14, 14, 17, 14, V[3]); a.r(15, 15, 16, 15, V[4])
+    a.disco(7.6, K, plano=K[0])
+    a.r(15, 10, 15, 21, G[3]); a.r(16, 10, 16, 21, G[1])
+    a.r(10, 15, 21, 15, G[3]); a.r(10, 16, 21, 16, G[1])
+    a.disco(7.6, G, 5.6)
+    a.r(14, 14, 17, 17, V[2]); a.r(14, 17, 17, 17, V[0]); a.r(14, 14, 17, 14, V[3]); a.r(15, 15, 16, 16, V[4])
     return a
 
 
 def energy_port():
-    """Tomada: isolador de ceramica, dois contatos de ouro e o raio aceso."""
-    a = porta(G)
-    a.chapa(8, 8, 23, 23, W)
-    a.vao(10, 10, 21, 21, W, K[1])
-    for x in (11, 19):
-        a.chapa(x, 12, x + 1, 19, G)
-    raio = ["...##", "..##.", ".##..", ".####", "...##", "..##.", ".##..", ".#..."]
+    """Tomada: isolador de ceramica e um raio grande."""
+    a = porta(W)
+    a.chapa(8, 8, 23, 23, F)
+    a.r(9, 9, 22, 22, K[0]); a.r(9, 22, 22, 22, F[3])
+    raio = ["....####", "...####.", "..####..", ".####...", ".#######", "...####.", "..####..", "..###...", ".###....", ".##....."]
     for j, l in enumerate(raio):
         for i, c in enumerate(l):
             if c == "#":
-                a.px(13 + i, 12 + j, V[4] if j < 3 else V[3] if j < 5 else V[2])
+                a.px(11 + i, 11 + j, V[2])
+                if i == 0 or l[i - 1] != "#":
+                    a.px(11 + i, 11 + j, V[4])
+                elif i + 1 == len(l) or l[i + 1] != "#":
+                    a.px(11 + i, 11 + j, V[1])
+                elif l[i - 2] != "#":
+                    a.px(11 + i, 11 + j, V[3])
     return a
 
 
@@ -311,10 +314,11 @@ def flange():
     a = Arte(C[2])
     a.chapa(0, 0, 31, 31, C)
     a.r(3, 3, 28, 3, C[1]); a.r(3, 3, 3, 28, C[1]); a.r(3, 28, 28, 28, C[3]); a.r(28, 3, 28, 28, C[3])
-    a.manchas([(6, 8, 7), (17, 6, 5), (20, 14, 6), (5, 18, 5), (13, 23, 8), (22, 25, 4)], C[3])
-    a.manchas([(8, 9, 4), (21, 15, 4), (9, 14, 3), (15, 24, 5), (6, 25, 4)], C[1])
+    a.r(4, 15, 27, 15, C[1]); a.r(4, 16, 27, 16, C[3])               # emenda no meio
     for x, y in ((5, 5), (25, 5), (5, 25), (25, 25)):
+        a.r(x - 1, y - 1, x + 2, y + 2, C[1])                        # cobre escurecido em volta do parafuso
         a.rebite(x, y, G)
+    a.r(0, 28, 0, 31, C[4]); a.r(1, 31, 3, 31, C[3])                 # quina gasta
     return a
 
 
@@ -324,19 +328,20 @@ def insulator():
     for y0 in range(0, N, 8):
         for k, c in enumerate((W[4], W[3], W[3], W[2], W[2], W[1], W[0], K[3])):
             a.r(0, y0 + k, 31, y0 + k, c)
-        a.manchas([((y0 * 3 + 4) % 26, y0 + 2, 4), ((y0 * 5 + 17) % 26, y0 + 3, 3)], W[4])
+        a.r(6, y0 + 1, 6 + 5, y0 + 1, W[4])                      # reflexo alinhado em todos os aneis
     return a
 
 
 def tip():
-    """Ponta de tungstenio: aco frio que esquenta ate o violeta."""
+    """Ponta de tungstenio: chapa usinada em faixas, com o canto queimado pelo arco."""
     a = Arte(S[2])
     a.chapa(0, 0, 31, 31, S)
-    for y in range(4, 28, 5):
-        a.manchas([(3 + y % 7, y, 9), (17 + y % 5, y + 2, 8)], S[3])
-        a.manchas([(5 + y % 6, y + 1, 6), (19 + y % 4, y + 3, 5)], S[1])
-    for x, y in ((3, 3), (27, 3), (3, 27), (27, 27)):
-        a.rebite(x, y, V)
+    for y in (8, 16, 24):
+        a.r(1, y, 30, y, S[1]); a.r(1, y + 1, 30, y + 1, S[3])
+    for x0, y0, sx, sy in ((1, 1, 1, 1), (30, 1, -1, 1), (1, 30, 1, -1), (30, 30, -1, -1)):
+        for i in range(6):
+            for j in range(6 - i):
+                a.px(x0 + sx * i, y0 + sy * j, V[1] if i + j < 2 else S[0] if i + j < 4 else S[1])
     return a
 
 
