@@ -1,12 +1,4 @@
 {
-  "block.modtek.drone_bench": "Bancada de Drones",
-  "item.modtek.assembly_drone": "Drone de Montagem",
-  "item.modtek.motor_stator": "Estator de Motor",
-  "item.modtek.motor_rotor": "Motor sem Rolamentos",
-  "item.modtek.drive_motor": "Motor de Acionamento",
-  "tooltip.modtek.drone_bench": "Abasteça pelos lados. Chapa de aço + 2 bobinas → +eixo → +2 rolamentos = motor. Clique com um drone para acelerar.",
-  "message.modtek.bench.empty": "Bancada sem peças · %s drones",
-  "message.modtek.bench.state": "Encaixa: %s (%s) · %s drones",
   "block.modtek.belt_splitter": "Divisor de Esteira",
   "tooltip.modtek.belt_splitter": "Alterna entre frente, esquerda e direita.",
   "block.modtek.belt_filter": "Filtro de Esteira",

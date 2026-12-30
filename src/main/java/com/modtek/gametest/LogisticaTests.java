@@ -107,20 +107,4 @@ public final class LogisticaTests {
         var plate = BuiltInRegistries.ITEM.get(new ResourceLocation("modtek", "iron_plate"));
         h.succeedWhen(() -> h.assertTrue(out.countItem(plate) == 4, "chapas: " + out.countItem(plate)));
     }
-
-    @GameTest(template = BOX, timeoutTicks = 1200)
-    public static void linhaDeDronesMontaMotores(GameTestHelper h) {
-        Direction east = dir(h, 1, 0);
-        var mod = (java.util.function.Function<String, net.minecraft.world.item.Item>) id -> BuiltInRegistries.ITEM.get(new ResourceLocation("modtek", id));
-        chest(h, new BlockPos(1, 2, 4)).setItem(0, new ItemStack(mod.apply("steel_plate"), 3));
-        belt(h, ModBlocks.CONVEYOR.get(), new BlockPos(2, 2, 4), east);
-        String[] parts = {"coil_magnet", "precision_shaft", "bearing_ring"};
-        for (int i = 0; i < 3; i++) {
-            chest(h, new BlockPos(3 + i, 2, 3)).setItem(0, new ItemStack(mod.apply(parts[i]), 16));
-            belt(h, ModBlocks.DRONE_BENCH.get(), new BlockPos(3 + i, 2, 4), east);
-        }
-        ((LogisticsBlockEntity) h.getBlockEntity(new BlockPos(3, 2, 4))).addDrone();
-        ChestBlockEntity out = chest(h, new BlockPos(6, 2, 4));
-        h.succeedWhen(() -> h.assertTrue(out.countItem(mod.apply("drive_motor")) == 3, "motores: " + out.countItem(mod.apply("drive_motor"))));
-    }
 }

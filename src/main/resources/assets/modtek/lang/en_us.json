@@ -1,12 +1,4 @@
 {
-  "block.modtek.drone_bench": "Drone Bench",
-  "item.modtek.assembly_drone": "Assembly Drone",
-  "item.modtek.motor_stator": "Motor Stator",
-  "item.modtek.motor_rotor": "Motor Without Bearings",
-  "item.modtek.drive_motor": "Drive Motor",
-  "tooltip.modtek.drone_bench": "Feed it from the sides. Steel plate + 2 coils → +shaft → +2 bearings = motor. Click with a drone to speed up.",
-  "message.modtek.bench.empty": "Bench has no parts · %s drones",
-  "message.modtek.bench.state": "Fits: %s (%s) · %s drones",
   "block.modtek.belt_splitter": "Belt Splitter",
   "tooltip.modtek.belt_splitter": "Alternates front, left and right.",
   "block.modtek.belt_filter": "Belt Filter",
