@@ -2,11 +2,11 @@ package com.modtek.factory.client;
 
 import com.modtek.core.client.Fx;
 import com.modtek.factory.QuarryBlockEntity;
-import com.modtek.hardware.client.HwPaint;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -15,6 +15,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** O portico da pedreira: quatro postes, trilhos, a ponte que anda, o carrinho e a broca descendo ate o bloco. */
 public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
+    /** Altura de baixo das vigas e da cabeca da broca, em pixels, e quanto ela aumenta para encher o buraco de 9x9. */
+    private static final double TOP = 40, HEAD = 29;
+    private static final float BIG = 1.25f;
+
     @Override
     public void render(QuarryBlockEntity be, float partial, PoseStack pose, MultiBufferSource buf, int light, int overlay) {
         BlockPos o = be.getBlockPos();
@@ -26,37 +30,30 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
         var state = be.getBlockState();
         float time = (be.getLevel().getGameTime() % 24000) + partial;
         boolean on = be.working();
-        // o carro do motor: desce acelerando, bate no fundo, volta depressa e respira (ciclo de 40 ticks)
+        boolean lit = on || be.stuck();                                                   // apagada = parada
+        String lamp = on ? "on" : "erro";
+        float glow = .78f + .22f * Mth.sin(time * .25f);
+        // a broca: desce acelerando, bate no fundo, volta depressa e respira (ciclo de 40 ticks)
         be.engage = Mth.clamp(be.engage + (on ? 1 : -1) * Minecraft.getInstance().getDeltaFrameTime() * .05f, 0, 1);
         float phase = time % 40;
         float stroke = phase < 24 ? (float) Math.pow(phase / 24, 3) : phase < 28 ? 1 : phase < 36 ? 1 - Mth.sin((phase - 28) / 8 * Mth.HALF_PI) : 0;
-        float down = stroke * 4 * be.engage;
+        float lift = (1 - stroke) * 6 * be.engage;
         float turn = Fx.ramp(be, on, 24, be.getLevel().getGameTime() + partial);           // acelera ao ligar e freia ao parar
-        if (on && phase >= 24 && phase < 28) strike(be, down);
         pose.pushPose();
         Fx.face(pose, f);
-        if (on || be.stuck())                                                             // apagada = parada
-            Fx.part(pose, buf, state, on ? "quarry_luz_on" : "quarry_luz_erro", Fx.FULL, overlay);
-        pose.pushPose();
-        pose.translate(0, -down / 16, 0);
-        Fx.part(pose, buf, state, "quarry_motor", light, overlay);
-        if (on || be.stuck()) Fx.part(pose, buf, state, on ? "quarry_anel_on" : "quarry_anel_erro", Fx.FULL, overlay, 0xFFFFFF,
-                .78f + .22f * Mth.sin(time * .25f), net.minecraft.client.renderer.RenderType.cutout());
-        Moving.part(pose, buf, state, "quarry_broca", light, overlay, Axis.YP, turn, 8, 16, 8);
+        if (lit) Fx.part(pose, buf, state, "quarry_luz_" + lamp, Fx.FULL, overlay, 0xFFFFFF, glow, RenderType.cutout());
+        Moving.item(pose, buf, be.getLevel(), be.shown(), 8, 21, 8, .4f, ((be.getLevel().getGameTime() % 360) + partial) * 2, light, overlay);
         pose.popPose();
-        Moving.item(pose, buf, be.getLevel(), be.shown(), 13.75, 12, 2.75, .35f, ((be.getLevel().getGameTime() % 360) + partial) * 2, light, overlay);
-        pose.popPose();
-        HwPaint g = new HwPaint(pose, buf, light);
-        double top = 36;                                                                  // a viga vai de top a top + 6, acima do motor
         for (double x : new double[]{x0, x1}) for (double z : new double[]{z0, z1}) {
-            for (double h = 0; h < top; h += 16)
-                piece(pose, buf, state, "quarry_poste", light, overlay, x - 8, h, z - 8, 1, Math.min(16, top - h) / 16, 1);
-            g.light(x, top + 6, -z, 2, 2, 2, be.working() ? 0xFFB030 : be.finished() ? 0x35D6F0 : 0xFF4040);
+            for (double h = 0; h < TOP; h += 16)
+                piece(pose, buf, state, "quarry_poste", light, overlay, x - 8, h, z - 8, 1, Math.min(16, TOP - h) / 16, 1);
+            piece(pose, buf, state, "quarry_pe", light, overlay, x - 8, 0, z - 8, 1, 1, 1);
+            piece(pose, buf, state, "quarry_capitel", light, overlay, x - 8, TOP, z - 8, 1, 1, 1);
         }
-        beamX(pose, buf, state, light, overlay, x0, x1, top, z0);
-        beamX(pose, buf, state, light, overlay, x0, x1, top, z1);
-        beamZ(pose, buf, state, light, overlay, z0, z1, top, x0);
-        beamZ(pose, buf, state, light, overlay, z0, z1, top, x1);
+        beamX(pose, buf, state, light, overlay, x0, x1, TOP, z0);
+        beamX(pose, buf, state, light, overlay, x0, x1, TOP, z1);
+        beamZ(pose, buf, state, light, overlay, z0, z1, TOP, x0);
+        beamZ(pose, buf, state, light, overlay, z0, z1, TOP, x1);
         BlockPos t = be.target();
         double tx = (t.getX() - o.getX()) * 16 + 8, ty = (t.getY() - o.getY()) * 16 + 16, tz = (t.getZ() - o.getZ()) * 16 + 8;
         if (Double.isNaN(be.headX)) {
@@ -68,31 +65,37 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
         be.headX = Mth.lerp(k, be.headX, tx);
         be.headY = Mth.lerp(k, be.headY, ty);
         be.headZ = Mth.lerp(k, be.headZ, tz);
-        double x = be.headX, z = be.headZ, y = Math.min(be.headY, top - 16);
-        beamX(pose, buf, state, light, overlay, x0, x1, top + 1, z);                        // a ponte
-        piece(pose, buf, state, "quarry_carro", light, overlay, x - 8, top + 7, z - 8, 1, 1, 1);
-        for (double h = y + 12; h < top + 1; h += 16)
-            piece(pose, buf, state, "quarry_eixo", light, overlay, x - 8, h, z - 8, 1, Math.min(16, top + 1 - h) / 16, 1);
-        float spin = be.working() ? ((be.getLevel().getGameTime() % 24000) + partial) * 40 : 0;
+        if (on && phase >= 24 && phase < 28) strike(be, t);
+        double x = be.headX, z = be.headZ, y = Math.min(be.headY + lift, TOP - HEAD * BIG);
+        beamX(pose, buf, state, light, overlay, x0, x1, TOP + .4, z);                       // a ponte
+        piece(pose, buf, state, "quarry_carro", light, overlay, x - 8, TOP + 9.9, z - 8, 1, 1, 1);
+        if (lit) {
+            pose.pushPose();
+            pose.translate((x - 8) / 16, (TOP + 9.9) / 16, (z - 8) / 16);
+            Fx.part(pose, buf, state, "quarry_carro_" + lamp, Fx.FULL, overlay, 0xFFFFFF, glow, RenderType.cutout());
+            pose.popPose();
+        }
+        for (double h = y + HEAD * BIG - 1; h < TOP + 1; h += 16)
+            piece(pose, buf, state, "quarry_eixo", light, overlay, x - 8, h, z - 8, 1, Math.min(16, TOP + 1 - h) / 16, 1);
         pose.pushPose();
         pose.translate(x / 16, y / 16, z / 16);
-        pose.mulPose(Axis.YP.rotationDegrees(spin));
+        pose.mulPose(Axis.YP.rotationDegrees(turn));
+        pose.scale(BIG, BIG, BIG);
         pose.translate(-.5, 0, -.5);
         Fx.part(pose, buf, state, "quarry_cabeca", light, overlay);
         pose.popPose();
     }
 
-    /** Uma faisca por batida, na boca do poco. */
-    private static void strike(QuarryBlockEntity be, float down) {
+    /** Uma chuva de faiscas por batida, onde a ponta encosta. */
+    private static void strike(QuarryBlockEntity be, BlockPos p) {
         long cycle = be.getLevel().getGameTime() / 40;
         if (be.strike == cycle) return;
         be.strike = cycle;
         var r = be.getLevel().random;
-        BlockPos p = be.getBlockPos();
-        for (int i = 0; i < 8; i++)
+        for (int i = 0; i < 10; i++)
             be.getLevel().addParticle(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
-                    p.getX() + .5 + (r.nextFloat() - .5) * .4, p.getY() + .68, p.getZ() + .5 + (r.nextFloat() - .5) * .4,
-                    (r.nextFloat() - .5) * .5, .15 + r.nextFloat() * .2, (r.nextFloat() - .5) * .5);
+                    p.getX() + .5 + (r.nextFloat() - .5) * .6, p.getY() + 1.1, p.getZ() + .5 + (r.nextFloat() - .5) * .6,
+                    (r.nextFloat() - .5) * .6, .15 + r.nextFloat() * .25, (r.nextFloat() - .5) * .6);
     }
 
     /** Uma peca do portico, com o canto do modelo em (x, h, z) pixels a partir do bloco. */
