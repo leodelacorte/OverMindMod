@@ -89,6 +89,9 @@ public final class AntQueen {
             int lack = n - nest.stock(item);
             if (!made.contains(item) && lack > 0) out.add(Component.translatable("ai.modtek.queen.lack", lack, item.getDescription()));
         });
+        if (nest.count(AntRole.CARRIER) > 0) nest.needs(new int[LineRecipes.ALL.size()]).keySet().stream()
+                .filter(item -> Weights.of(new net.minecraft.world.item.ItemStack(item)) > nest.strongest())
+                .forEach(item -> out.add(Component.translatable("ai.modtek.queen.heavy", item.getDescription(), AntSpec.kg(Weights.of(new net.minecraft.world.item.ItemStack(item))), AntSpec.kg(nest.strongest()))));
         if (nest.benches().isEmpty()) out.add(Component.translatable("ai.modtek.queen.no_bench"));
         if (nest.count(AntRole.CARRIER) == 0 || nest.count(AntRole.ASSEMBLER) == 0) out.add(Component.translatable("ai.modtek.queen.no_ants"));
     }

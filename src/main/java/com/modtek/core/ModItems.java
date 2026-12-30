@@ -259,6 +259,7 @@ public final class ModItems {
     public static final RegistryObject<Item> ANT_ASSEMBLER = ITEMS.register("ant_assembler", () -> new com.modtek.colony.AntItem(com.modtek.colony.AntRole.ASSEMBLER));
     public static final RegistryObject<BlockItem> ANT_NEST = block(ModBlocks.ANT_NEST);
     public static final RegistryObject<BlockItem> ANT_BENCH = block(ModBlocks.ANT_BENCH);
+    public static final RegistryObject<BlockItem> ANT_FORGE = block(ModBlocks.ANT_FORGE);
     public static final RegistryObject<BlockItem> ITEM_PIPE = block(ModBlocks.ITEM_PIPE);
     public static final RegistryObject<BlockItem> FLUID_PIPE = block(ModBlocks.FLUID_PIPE);
 

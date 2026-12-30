@@ -18,6 +18,11 @@ A IA é a rainha; as formigas fazem a fábrica.
 - **Produtos:** Motor de Acionamento; Módulo de Velocidade, Eficiência e Alcance (via Placa de Controle: chapa de latão + 2
   circuitos, depois + açúcar, ametista ou pérola).
 
+## Forja, peso e tamanhos
+Peso da formiga = tamanho (1, 3, 8) × material; carga = peso × força (cobre 4, ferro 5, latão 4, aço 7, titânio 10). Latão monta
+50% mais rápido; pesada anda menos e gasta mais FE. Olhos: ciano trabalhando, amarelo esperando, vermelho sem energia.
+Pesos dos itens em `colony/Weights.java`. Falta: várias formigas carregando um item pesado juntas.
+
 ## Falta
 Data center limitando a colônia, chip mudando o
 temperamento, mineradora e zeladora, câmara para produtos especiais, guia do jogo.

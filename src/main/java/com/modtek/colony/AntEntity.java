@@ -26,9 +26,11 @@ import org.jetbrains.annotations.Nullable;
 
 /** Robo-formiga. A Carregadora leva itens; a Montadora trabalha nas bancadas. Quem manda e o Formigueiro. */
 public class AntEntity extends PathfinderMob {
-    public static final int LOAD = 8;
+    /** Cor dos olhos: o que ela esta fazendo. */
+    public static final int BUSY = 0, IDLE = 1, NO_POWER = 2;
 
-    private static final EntityDataAccessor<Integer> ROLE = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> SPEC = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<ItemStack> CARRY = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.ITEM_STACK);
 
     @Nullable private BlockPos nest, goal;
@@ -52,19 +54,34 @@ public class AntEntity extends PathfinderMob {
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
-        entityData.define(ROLE, 0);
+        entityData.define(SPEC, AntSpec.basic(AntRole.CARRIER).code());
+        entityData.define(STATE, IDLE);
         entityData.define(CARRY, ItemStack.EMPTY);
     }
 
-    public AntRole role() { return AntRole.values()[Math.floorMod(entityData.get(ROLE), AntRole.values().length)]; }
+    public AntSpec spec() { return AntSpec.of(entityData.get(SPEC)); }
+    public AntRole role() { return spec().role(); }
+    public int state() { return entityData.get(STATE); }
     public ItemStack carried() { return entityData.get(CARRY); }
     @Nullable public BlockPos nest() { return nest; }
     @Nullable public BlockPos goal() { return goal; }
     private void carry(ItemStack s) { entityData.set(CARRY, s); }
 
-    public void join(BlockPos nest, AntRole role) {
+    public void join(BlockPos nest, AntSpec spec) {
         this.nest = nest.immutable();
-        entityData.set(ROLE, role.ordinal());
+        entityData.set(SPEC, spec.code());
+        refreshDimensions();
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (SPEC.equals(key)) refreshDimensions();
+    }
+
+    @Override
+    public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
+        return super.getDimensions(pose).scale(spec().size().scale);
     }
 
     /** Sai da colonia; o que carregava fica no chao. */
@@ -87,7 +104,7 @@ public class AntEntity extends PathfinderMob {
             stepped = here;
             home.tread(here);
         }
-        getNavigation().setSpeedModifier(home.pace(here));
+        getNavigation().setSpeedModifier(home.pace(here) * spec().speed());
         if (rest > 0) {
             rest--;
             return;
@@ -114,7 +131,14 @@ public class AntEntity extends PathfinderMob {
         return false;
     }
 
+    private boolean feed(AntNestBlockEntity home) {
+        boolean ok = home.feed(spec().fe());
+        entityData.set(STATE, ok ? BUSY : NO_POWER);
+        return ok;
+    }
+
     private void idle(int ticks) {
+        entityData.set(STATE, IDLE);
         goal = null;
         from = to = null;
         rest = ticks;
@@ -130,15 +154,16 @@ public class AntEntity extends PathfinderMob {
             }
         }
         if (bench == null) {
+            entityData.set(STATE, IDLE);
             goal = null;
             if (!near(home.getBlockPos())) walk(home.getBlockPos());
             else rest = 10;
             return;
         }
-        if (!home.feed()) return;
+        if (!feed(home)) return;
         if (walk(bench.getBlockPos())) {
             getLookControl().setLookAt(goal.getX() + .5, goal.getY() + 1, goal.getZ() + .5);
-            home.made(bench.work());
+            home.made(bench.work(spec().craftPower()));
             if (tickCount % 5 == 0) sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, goal.getX() + .5, goal.getY() + 1, goal.getZ() + .5, 3, .15, .05, .15, .02);
         }
     }
@@ -146,11 +171,12 @@ public class AntEntity extends PathfinderMob {
     // ------------------------------------------------------------------ carregadora
     private void haul(ServerLevel sl, AntNestBlockEntity home) {
         if (from == null && carried().isEmpty() && !plan(sl, home)) {
+            entityData.set(STATE, IDLE);
             if (!near(home.getBlockPos())) walk(home.getBlockPos());
             else rest = 10;
             return;
         }
-        if (!home.feed()) return;
+        if (!feed(home)) return;
         if (carried().isEmpty()) {
             if (walk(from)) grab(sl, home);
         } else {
@@ -168,7 +194,7 @@ public class AntEntity extends PathfinderMob {
             LineRecipes.Step r = b.step();
             if (r == null) continue;
             for (Item item : new Item[]{r.baseItem(), r.partItem()}) {
-                if (b.wants(new ItemStack(item)) == 0) continue;
+                if (b.wants(new ItemStack(item)) == 0 || Weights.fits(spec(), new ItemStack(item)) == 0) continue;       // pesado demais para ela
                 BlockPos src = null;
                 for (AntBenchBlockEntity o : benches) if (o != b && o.output().is(item)) src = o.getBlockPos();
                 if (src == null) for (BlockPos p : home.stores()) if (holds(home.store(p), item)) {
@@ -183,7 +209,7 @@ public class AntEntity extends PathfinderMob {
             }
         }
         for (AntBenchBlockEntity b : benches) {
-            if (b.output().isEmpty()) continue;
+            if (b.output().isEmpty() || Weights.fits(spec(), b.output()) == 0) continue;
             BlockPos dst = storeFor(home, b.output());
             if (dst == null) continue;
             from = b.getBlockPos();
@@ -215,10 +241,11 @@ public class AntEntity extends PathfinderMob {
     private void grab(ServerLevel sl, AntNestBlockEntity home) {
         ItemStack got = ItemStack.EMPTY;
         if (sl.getBlockEntity(from) instanceof AntBenchBlockEntity b) {
-            if (want != null && b.output().is(want)) got = b.takeOutput(LOAD);
+            if (want != null && b.output().is(want)) got = b.takeOutput(Weights.fits(spec(), b.output()));
         } else {
             IItemHandler h = home.store(from);
-            int max = to != null && sl.getBlockEntity(to) instanceof AntBenchBlockEntity b && want != null ? Math.min(LOAD, b.wants(new ItemStack(want))) : LOAD;
+            int can = want == null ? 0 : Weights.fits(spec(), new ItemStack(want));
+            int max = to != null && sl.getBlockEntity(to) instanceof AntBenchBlockEntity b && want != null ? Math.min(can, b.wants(new ItemStack(want))) : can;
             if (h != null) for (int i = 0; i < h.getSlots() && got.isEmpty(); i++) if (h.getStackInSlot(i).is(want)) got = h.extractItem(i, max, false);
         }
         if (got.isEmpty()) idle(10);
@@ -255,7 +282,7 @@ public class AntEntity extends PathfinderMob {
     @Override
     public void addAdditionalSaveData(CompoundTag t) {
         super.addAdditionalSaveData(t);
-        t.putInt("Role", role().ordinal());
+        t.putInt("Spec", spec().code());
         if (nest != null) t.put("Nest", NbtUtils.writeBlockPos(nest));
         t.put("Carry", carried().save(new CompoundTag()));
     }
@@ -263,7 +290,7 @@ public class AntEntity extends PathfinderMob {
     @Override
     public void readAdditionalSaveData(CompoundTag t) {
         super.readAdditionalSaveData(t);
-        entityData.set(ROLE, t.getInt("Role"));
+        entityData.set(SPEC, t.contains("Spec") ? t.getInt("Spec") : AntSpec.basic(AntRole.values()[Math.floorMod(t.getInt("Role"), AntRole.values().length)]).code());
         nest = t.contains("Nest") ? NbtUtils.readBlockPos(t.getCompound("Nest")) : null;
         carry(ItemStack.of(t.getCompound("Carry")));
     }

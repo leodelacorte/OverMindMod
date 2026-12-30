@@ -32,7 +32,7 @@ public class AntNestBlock extends Block implements EntityBlock {
         if (!held.isEmpty() && !motor && !(held.getItem() instanceof AntItem)) return InteractionResult.PASS;
         if (!l.isClientSide) {
             if (held.getItem() instanceof AntItem ant) {
-                if (nest.addAnt(ant.role) && !p.getAbilities().instabuild) held.shrink(1);
+                if (nest.addAnt(ant.spec(held)) && !p.getAbilities().instabuild) held.shrink(1);
             } else if (motor) {
                 if (nest.expand() && !p.getAbilities().instabuild) held.shrink(1);
             } else if (p.isShiftKeyDown()) {

@@ -16,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
 
 /** Bancada das montadoras: cada uma faz uma etapa, escolhida clicando nela com a peca de encaixe. */
 public class AntBenchBlockEntity extends BlockEntity {
-    public static final int WORK = 80, BASE_MAX = 4;
+    public static final int WORK = 800, BASE_MAX = 4;
 
     private int job = -1, progress;
     private ItemStack base = ItemStack.EMPTY, part = ItemStack.EMPTY, out = ItemStack.EMPTY;
@@ -62,10 +62,12 @@ public class AntBenchBlockEntity extends BlockEntity {
     }
 
     /** Um tick de montadora trabalhando. */
-    public ItemStack work() {
+    public ItemStack work(int power) {
         if (!ready() || level == null) return ItemStack.EMPTY;
-        if (++progress < WORK) {
-            if (progress == 1) changed();
+        boolean first = progress == 0;
+        progress += power;
+        if (progress < WORK) {
+            if (first) changed();
             return ItemStack.EMPTY;
         }
         LineRecipes.Step r = step();

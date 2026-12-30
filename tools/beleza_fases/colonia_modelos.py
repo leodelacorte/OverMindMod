@@ -59,16 +59,31 @@ def formiga(cor):
     return f
 
 
-def corpo(cor):
-    return ([box(5, 4, 1, 11, 9, 5, "aco"), box(5.5, 6, 0.6, 7, 7.5, 1.2, "luz"), box(9, 6, 0.6, 10.5, 7.5, 1.2, "luz"),
-             box(5.5, 9, 1.5, 6.3, 13, 2.3, "grafite"), box(9.7, 9, 1.5, 10.5, 13, 2.3, "grafite"),
-             box(6, 4.5, 5, 10, 8, 9, cor), box(4, 4, 9, 12, 10, 16, "aco"), box(6, 10, 10, 10, 10.6, 15, cor)])
+def corpo(extra):
+    """Cabeca com mandibulas, cintura fina e abdomen arredondado em degraus. A cor vem do material (tingida no jogo)."""
+    return ([box(5, 4, 1, 11, 9, 5, "aco"), box(5.5, 9, 1.5, 10.5, 10, 4.5, "aco"),
+             box(5, 3, -1, 6.3, 4.5, 1.5, "grafite"), box(9.7, 3, -1, 11, 4.5, 1.5, "grafite"),
+             box(7, 5, 5, 9, 7, 6, "grafite"),
+             box(5.5, 4, 6, 10.5, 8.5, 9, "ferro"),
+             box(7.2, 5, 9, 8.8, 6.5, 10, "grafite"),
+             box(5, 4.5, 10, 11, 10, 16, "aco"), box(4, 5.5, 10.8, 12, 9, 15.2, "aco"), box(5.8, 10, 11, 10.2, 11, 15, "aco"),
+             box(6, 5, 16, 10, 8.5, 17, "ferro")] + extra)
 
 
 def main():
-    modelo("ant_carrier_body", corpo("cobre"))
-    modelo("ant_assembler_body", corpo("latao") + [box(3.5, 3, -1, 5, 5, 3, "grafite"), box(11, 3, -1, 12.5, 5, 3, "grafite")])
-    modelo("ant_leg", [box(1.5, 4.5, 7.5, 7, 5.5, 8.5, "grafite"), box(1.5, 0, 7.5, 2.5, 4.5, 8.5, "grafite")])
+    modelo("ant_carrier_body", corpo([box(4.5, 10, 10.5, 5.5, 12, 15.5, "grafite"), box(10.5, 10, 10.5, 11.5, 12, 15.5, "grafite")]))
+    modelo("ant_assembler_body", corpo([box(3.5, 3, -2.5, 5, 4.5, 4, "latao"), box(11, 3, -2.5, 12.5, 4.5, 4, "latao"),
+                                        box(6.5, 8.5, 6.5, 9.5, 10.5, 8.5, "latao")]))
+    modelo("ant_eyes", [box(4.8, 6.5, 0.6, 6.8, 8.3, 2, "luz"), box(9.2, 6.5, 0.6, 11.2, 8.3, 2, "luz"),
+                        box(6.5, 6, 16.9, 9.5, 7.5, 17.3, "luz")])
+    modelo("ant_antenna", [box(7.6, 9, 7.6, 8.4, 13, 8.4, "grafite"), box(7.6, 12.4, 5.5, 8.4, 13.2, 8.4, "grafite"),
+                           box(7.4, 12.2, 4.8, 8.6, 13.4, 5.8, "ferro")])
+    modelo("ant_leg_up", [box(3.5, 4.5, 7.5, 8, 5.5, 8.5, "grafite"), box(3, 4.5, 7.3, 4.2, 8, 8.7, "grafite")])
+    modelo("ant_leg_low", [box(1, 7, 7.5, 4, 8, 8.5, "grafite"), box(0.5, 0, 7.5, 1.5, 7.5, 8.5, "grafite"),
+                           box(0, 0, 7.2, 2, 1, 8.8, "ferro")])
+    modelo("ant_forge", [box(0, 0, 0, 16, 5, 16, "grafite"), box(2, 5, 2, 14, 9, 14, "ferro"),
+                         box(1, 9, 1, 5, 14, 15, "grafite"), box(11, 9, 1, 15, 14, 15, "grafite"), box(5, 9, 11, 11, 14, 15, "grafite"),
+                         box(5, 9, 3, 11, 10, 11, "luz"), box(1, 14, 1, 15, 15, 15, "latao"), box(6, 15, 6, 10, 16, 10, "cobre")])
     modelo("ant_nest", [box(0, 0, 0, 16, 4, 16, "grafite"), box(1.5, 4, 1.5, 14.5, 8, 14.5, "ferro"), box(3.5, 8, 3.5, 12.5, 12, 12.5, "cobre"),
                         box(5.5, 12, 5.5, 10.5, 15, 10.5, "latao"), box(6.5, 15, 6.5, 9.5, 16, 9.5, "luz"),
                         box(5.5, 4, 1, 10.5, 7, 1.5, "grade"), box(5.5, 4, 14.5, 10.5, 7, 15, "grade")])

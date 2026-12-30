@@ -1,74 +1,75 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
+  "ferro": "modtek:block/bz_ferro",
   "grafite": "modtek:block/bz_grafite",
-  "particle": "modtek:block/bz_grafite"
+  "particle": "modtek:block/bz_ferro"
  },
  "render_type": "minecraft:cutout",
  "elements": [
   {
    "from": [
-    1.5,
-    4.5,
+    1,
+    7,
     7.5
    ],
    "to": [
-    7,
-    5.5,
+    4,
+    8,
     8.5
    ],
    "faces": {
     "north": {
      "texture": "#grafite",
      "uv": [
-      9,
-      10.5,
-      14.5,
-      11.5
+      12,
+      8,
+      15,
+      9
      ]
     },
     "south": {
      "texture": "#grafite",
      "uv": [
-      1.5,
-      10.5,
-      7.0,
-      11.5
+      1,
+      8,
+      4,
+      9
      ]
     },
     "west": {
      "texture": "#grafite",
      "uv": [
       7.5,
-      10.5,
+      8,
       8.5,
-      11.5
+      9
      ]
     },
     "east": {
      "texture": "#grafite",
      "uv": [
       7.5,
-      10.5,
+      8,
       8.5,
-      11.5
+      9
      ]
     },
     "up": {
      "texture": "#grafite",
      "uv": [
-      1.5,
+      1,
       7.5,
-      7.0,
+      4,
       8.5
      ]
     },
     "down": {
      "texture": "#grafite",
      "uv": [
-      1.5,
+      1,
       7.5,
-      7.0,
+      4,
       8.5
      ]
     }
@@ -76,31 +77,31 @@
   },
   {
    "from": [
-    1.5,
+    0.5,
     0,
     7.5
    ],
    "to": [
-    2.5,
-    4.5,
+    1.5,
+    7.5,
     8.5
    ],
    "faces": {
     "north": {
      "texture": "#grafite",
      "uv": [
-      13.5,
-      11.5,
       14.5,
+      8.5,
+      15.5,
       16.0
      ]
     },
     "south": {
      "texture": "#grafite",
      "uv": [
+      0.5,
+      8.5,
       1.5,
-      11.5,
-      2.5,
       16.0
      ]
     },
@@ -108,7 +109,7 @@
      "texture": "#grafite",
      "uv": [
       7.5,
-      11.5,
+      8.5,
       8.5,
       16.0
      ]
@@ -117,7 +118,7 @@
      "texture": "#grafite",
      "uv": [
       7.5,
-      11.5,
+      8.5,
       8.5,
       16.0
      ]
@@ -125,19 +126,87 @@
     "up": {
      "texture": "#grafite",
      "uv": [
-      1.5,
+      0.5,
       7.5,
-      2.5,
+      1.5,
       8.5
      ]
     },
     "down": {
      "texture": "#grafite",
      "uv": [
-      1.5,
+      0.5,
       7.5,
-      2.5,
+      1.5,
       8.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    7.2
+   ],
+   "to": [
+    2,
+    1,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#ferro",
+     "uv": [
+      14,
+      15,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#ferro",
+     "uv": [
+      0,
+      15,
+      2,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#ferro",
+     "uv": [
+      7.2,
+      15,
+      8.8,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#ferro",
+     "uv": [
+      7.2,
+      15,
+      8.8,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#ferro",
+     "uv": [
+      0,
+      7.2,
+      2,
+      8.8
+     ]
+    },
+    "down": {
+     "texture": "#ferro",
+     "uv": [
+      0,
+      7.2,
+      2,
+      8.8
      ]
     }
    }

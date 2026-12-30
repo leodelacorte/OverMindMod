@@ -30,9 +30,10 @@ import org.jetbrains.annotations.Nullable;
 
 /** O Formigueiro: guarda a energia da colonia, conta as formigas e enxerga as bancadas e os baus em volta. */
 public class AntNestBlockEntity extends BlockEntity {
-    public static final int RANGE = 8, BASE_ANTS = 6, MAX_ANTS = 16, ANT_FE = 4;
+    public static final int RANGE = 8, BASE_ANTS = 6, MAX_ANTS = 16;
 
-    private final int[] ants = new int[AntRole.values().length];
+    /** As formigas da colonia, cada uma pelo codigo do {@link AntSpec}. */
+    private final List<Integer> roster = new ArrayList<>();
     private final MachineEnergyStorage energy = new MachineEnergyStorage(100_000, 2_000, this::setChanged);
     private LazyOptional<net.minecraftforge.energy.IEnergyStorage> energyCap = LazyOptional.of(() -> energy);
     private final List<BlockPos> benches = new ArrayList<>(), stores = new ArrayList<>();
@@ -48,54 +49,47 @@ public class AntNestBlockEntity extends BlockEntity {
 
     public AntNestBlockEntity(BlockPos pos, BlockState s) { super(ModBlockEntities.ANT_NEST.get(), pos, s); }
 
-    public int count(AntRole r) { return ants[r.ordinal()]; }
+    public int count(AntRole r) { return (int) roster.stream().filter(c -> AntSpec.of(c).role() == r).count(); }
 
-    public int total() {
-        int n = 0;
-        for (int c : ants) n += c;
-        return n;
-    }
+    public int total() { return roster.size(); }
+
+    /** A carga da carregadora mais forte, em kg. */
+    public double strongest() { return roster.stream().map(AntSpec::of).filter(a -> a.role() == AntRole.CARRIER).mapToDouble(AntSpec::capacity).max().orElse(0); }
 
     public void charge(int fe) { energy.receiveEnergy(fe, false); }
 
     /** Uma formiga trabalhando gasta a energia do formigueiro; sem energia ela para. */
-    public boolean feed() {
-        if (energy.getEnergyStored() < ANT_FE) return false;
-        energy.setStored(energy.getEnergyStored() - ANT_FE);
+    public boolean feed(int fe) {
+        if (energy.getEnergyStored() < fe) return false;
+        energy.setStored(energy.getEnergyStored() - fe);
         return true;
     }
 
-    public boolean addAnt(AntRole role) {
+    public boolean addAnt(AntRole role) { return addAnt(AntSpec.basic(role)); }
+
+    public boolean addAnt(AntSpec spec) {
         if (!(level instanceof ServerLevel sl) || total() >= capacity()) return false;
         AntEntity a = ModEntities.ANT.get().create(sl);
         if (a == null) return false;
         a.moveTo(worldPosition.getX() + .5, worldPosition.getY() + 1, worldPosition.getZ() + .5, sl.random.nextFloat() * 360, 0);
-        a.join(worldPosition, role);
+        a.join(worldPosition, spec);
         sl.addFreshEntity(a);
-        ants[role.ordinal()]++;
+        roster.add(spec.code());
         setChanged();
         return true;
     }
 
-    /** Tira uma formiga (a ultima classe primeiro) e devolve o item dela. */
+    /** Tira a ultima formiga que entrou e devolve o item dela. */
     public ItemStack removeAnt() {
-        for (int i = ants.length - 1; i >= 0; i--) {
-            if (ants[i] == 0) continue;
-            AntRole role = AntRole.values()[i];
-            for (AntEntity a : nearby()) {
-                if (a.role() != role) continue;
-                a.leave();
-                break;
-            }
-            ants[i]--;
-            setChanged();
-            return new ItemStack(item(role));
+        if (roster.isEmpty()) return ItemStack.EMPTY;
+        int code = roster.remove(roster.size() - 1);
+        for (AntEntity a : nearby()) {
+            if (a.spec().code() != code) continue;
+            a.leave();
+            break;
         }
-        return ItemStack.EMPTY;
-    }
-
-    private static net.minecraft.world.item.Item item(AntRole r) {
-        return r == AntRole.CARRIER ? com.modtek.core.ModItems.ANT_CARRIER.get() : com.modtek.core.ModItems.ANT_ASSEMBLER.get();
+        setChanged();
+        return AntItem.stack(AntSpec.of(code), 1);
     }
 
     private List<AntEntity> nearby() {
@@ -105,8 +99,8 @@ public class AntNestBlockEntity extends BlockEntity {
     public void dismiss() {
         if (level == null || level.isClientSide) return;
         nearby().forEach(AntEntity::leave);
-        for (AntRole r : AntRole.values()) if (ants[r.ordinal()] > 0) Block.popResource(level, worldPosition, new ItemStack(item(r), ants[r.ordinal()]));
-        java.util.Arrays.fill(ants, 0);
+        for (int code : roster) Block.popResource(level, worldPosition, AntItem.stack(AntSpec.of(code), 1));
+        roster.clear();
     }
 
     public int capacity() { return Math.min(MAX_ANTS, BASE_ANTS + extra); }
@@ -326,7 +320,7 @@ public class AntNestBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag t) {
         super.saveAdditional(t);
-        t.putIntArray("Ants", ants);
+        t.putIntArray("Roster", roster.stream().mapToInt(Integer::intValue).toArray());
         t.putInt("Energy", energy.getEnergyStored());
         t.putInt("Order", order);
         t.putInt("Extra", extra);
@@ -338,8 +332,11 @@ public class AntNestBlockEntity extends BlockEntity {
     @Override
     public void load(CompoundTag t) {
         super.load(t);
-        int[] a = t.getIntArray("Ants");
-        for (int i = 0; i < ants.length; i++) ants[i] = i < a.length ? a[i] : 0;
+        roster.clear();
+        for (int c : t.getIntArray("Roster")) roster.add(c);
+        int[] old = t.getIntArray("Ants");                                          // colonias de antes da Forja: ferro, medias
+        for (int i = 0; i < Math.min(old.length, AntRole.values().length); i++)
+            for (int k = 0; k < old[i]; k++) roster.add(AntSpec.basic(AntRole.values()[i]).code());
         energy.setStored(t.getInt("Energy"));
         order = Math.max(0, t.getInt("Order"));
         extra = Math.max(0, t.getInt("Extra"));

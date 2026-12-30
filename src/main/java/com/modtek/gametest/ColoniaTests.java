@@ -2,6 +2,9 @@ package com.modtek.gametest;
 
 import com.modtek.ModTek;
 import com.modtek.colony.AntBenchBlockEntity;
+import com.modtek.colony.AntItem;
+import com.modtek.colony.AntSpec;
+import com.modtek.colony.Weights;
 import com.modtek.colony.AntNestBlockEntity;
 import com.modtek.colony.AntQueen;
 import com.modtek.colony.AntRole;
@@ -107,6 +110,23 @@ public final class ColoniaTests {
             for (BlockPos p : BlockPos.betweenClosed(h.absolutePos(new BlockPos(0, 2, 0)), h.absolutePos(new BlockPos(11, 3, 9)))) best = Math.max(best, nest.wear(p));
             h.assertTrue(best > 0 && nest.pace(h.absolutePos(at.above(20))) == 1.0, "sem trilha: " + best);
         });
+    }
+
+    /** Peso: pequena de cobre nao levanta o motor; a grande de aco leva quatro. O item forjado guarda o que e. */
+    @GameTest(template = BOX, batch = "peso")
+    public static void pesoETamanhoDecidemACarga(GameTestHelper h) {
+        AntSpec small = new AntSpec(AntRole.CARRIER, AntSpec.Material.COPPER, AntSpec.Size.SMALL);
+        AntSpec big = new AntSpec(AntRole.CARRIER, AntSpec.Material.STEEL, AntSpec.Size.LARGE);
+        ItemStack motor = new ItemStack(mod("drive_motor"));
+        h.assertTrue(Weights.fits(small, motor) == 0 && Weights.fits(big, motor) == 4, "motor: " + Weights.fits(small, motor) + "/" + Weights.fits(big, motor));
+        ItemStack item = AntItem.stack(big, 1);
+        h.assertTrue(((AntItem) item.getItem()).spec(item).equals(big) && AntSpec.of(small.code()).equals(small), "a forja perdeu o material");
+        BlockPos at = new BlockPos(4, 2, 4);
+        h.setBlock(at, ModBlocks.ANT_NEST.get());
+        AntNestBlockEntity nest = (AntNestBlockEntity) h.getBlockEntity(at);
+        h.assertTrue(nest.addAnt(big) && nest.strongest() == 56, "forca: " + nest.strongest());
+        h.assertTrue(((AntItem) nest.removeAnt().getItem()).role == AntRole.CARRIER && nest.total() == 0, "a formiga nao voltou");
+        h.succeed();
     }
 
     private static String estado(GameTestHelper h, AntNestBlockEntity nest, ChestBlockEntity chest) {

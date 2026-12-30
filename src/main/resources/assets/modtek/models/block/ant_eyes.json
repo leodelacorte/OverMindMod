@@ -1,0 +1,214 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "luz": "modtek:block/bz_luz",
+  "particle": "modtek:block/bz_luz"
+ },
+ "render_type": "minecraft:cutout",
+ "elements": [
+  {
+   "from": [
+    4.8,
+    6.5,
+    0.6
+   ],
+   "to": [
+    6.8,
+    8.3,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#luz",
+     "uv": [
+      9.2,
+      7.7,
+      11.2,
+      9.5
+     ]
+    },
+    "south": {
+     "texture": "#luz",
+     "uv": [
+      4.8,
+      7.7,
+      6.8,
+      9.5
+     ]
+    },
+    "west": {
+     "texture": "#luz",
+     "uv": [
+      0.6,
+      7.7,
+      2.0,
+      9.5
+     ]
+    },
+    "east": {
+     "texture": "#luz",
+     "uv": [
+      14,
+      7.7,
+      15.4,
+      9.5
+     ]
+    },
+    "up": {
+     "texture": "#luz",
+     "uv": [
+      4.8,
+      0.6,
+      6.8,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "#luz",
+     "uv": [
+      4.8,
+      14,
+      6.8,
+      15.4
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    9.2,
+    6.5,
+    0.6
+   ],
+   "to": [
+    11.2,
+    8.3,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#luz",
+     "uv": [
+      4.8,
+      7.7,
+      6.8,
+      9.5
+     ]
+    },
+    "south": {
+     "texture": "#luz",
+     "uv": [
+      9.2,
+      7.7,
+      11.2,
+      9.5
+     ]
+    },
+    "west": {
+     "texture": "#luz",
+     "uv": [
+      0.6,
+      7.7,
+      2.0,
+      9.5
+     ]
+    },
+    "east": {
+     "texture": "#luz",
+     "uv": [
+      14,
+      7.7,
+      15.4,
+      9.5
+     ]
+    },
+    "up": {
+     "texture": "#luz",
+     "uv": [
+      9.2,
+      0.6,
+      11.2,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "#luz",
+     "uv": [
+      9.2,
+      14,
+      11.2,
+      15.4
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    6,
+    16.9
+   ],
+   "to": [
+    9.5,
+    7.5,
+    17.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#luz",
+     "uv": [
+      6.5,
+      8.5,
+      9.5,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "#luz",
+     "uv": [
+      6.5,
+      8.5,
+      9.5,
+      10.0
+     ]
+    },
+    "west": {
+     "texture": "#luz",
+     "uv": [
+      0.9,
+      8.5,
+      1.3,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "#luz",
+     "uv": [
+      14.7,
+      8.5,
+      15.1,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "#luz",
+     "uv": [
+      6.5,
+      0.9,
+      9.5,
+      1.3
+     ]
+    },
+    "down": {
+     "texture": "#luz",
+     "uv": [
+      6.5,
+      14.7,
+      9.5,
+      15.1
+     ]
+    }
+   }
+  }
+ ]
+}
