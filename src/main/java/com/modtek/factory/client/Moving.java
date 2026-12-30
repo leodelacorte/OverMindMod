@@ -5,26 +5,22 @@ import java.util.List;
 import com.modtek.core.client.Fx;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Pecas que giram nas maquinas da fabrica. As posicoes sao as mesmas de tools/beleza_fases/fabrica_bonita.py. */
+/** Pecas que giram nas maquinas da fabrica (modelos parciais de tools/fabrica/gerar_fabrica.py, onde estao os pivos). */
 public final class Moving {
-    public static final List<String> PARTS = List.of("fab_engrenagem", "fab_rolo", "fab_aspersor", "fab_holo", "fab_tambor");
+    public static final List<String> PARTS = List.of("quarry_tambor", "quarry_polia", "quarry_broca", "warehouse_roda",
+            "warehouse_holo", "animal_pen_aspersor", "mob_grinder_rolo_a", "mob_grinder_rolo_b");
 
     private Moving() {}
 
-    /** Desenha a peca com o centro em (x, y, z) pixels, virada {@code yaw} e girada {@code deg} no proprio eixo. */
+    /** Desenha a peca girada {@code deg} graus em volta do eixo que passa por (x, y, z), em pixels do modelo. */
     static void part(PoseStack pose, MultiBufferSource buf, BlockState state, String name, int light, int overlay,
-                     float x, float y, float z, float yaw, Axis axis, float deg, float k) {
+                     Axis axis, float deg, float x, float y, float z) {
         pose.pushPose();
-        pose.translate(x / 16f, y / 16f, z / 16f);
-        pose.mulPose(Axis.YP.rotationDegrees(yaw));
-        pose.mulPose(axis.rotationDegrees(deg));
-        pose.scale(k, k, k);
-        pose.translate(-.5f, -.5f, -.5f);
-        Fx.part(pose, buf, state, name, name.equals("fab_holo") ? LightTexture.FULL_BRIGHT : light, overlay);
+        Fx.spin(pose, axis, deg, x, y, z);
+        Fx.part(pose, buf, state, name, light, overlay);
         pose.popPose();
     }
 }

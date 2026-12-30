@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** O portico da pedreira: quatro postes, trilhos, a ponte que anda, o carrinho e a broca descendo ate o bloco. */
 public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
-    private static final int STEEL = 0x8A95AC, DARK = 0x333A4A, ORANGE = 0xF08A1C, CHROME = 0xD8DEE8;
+    private static final int STEEL = 0x6E788E, DARK = 0x343A48, ORANGE = 0xC89B54, CHROME = 0x9CA8BC;
 
     @Override
     public void render(QuarryBlockEntity be, float partial, PoseStack pose, MultiBufferSource buf, int light, int overlay) {
@@ -26,9 +26,9 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
         float spun = be.working() ? (be.getLevel().getGameTime() % 24000) + partial : 0;
         pose.pushPose();
         com.modtek.core.client.Fx.face(pose, f);
-        Moving.part(pose, buf, state, "fab_tambor", light, overlay, 8, 7, 3.5f, 0, com.mojang.math.Axis.XP, spun * 12, 1);
-        Moving.part(pose, buf, state, "fab_engrenagem", light, overlay, 15.6f, 7, 11.5f, 90, com.mojang.math.Axis.ZP, spun * 6, .9f);
-        Moving.part(pose, buf, state, "fab_engrenagem", light, overlay, .4f, 7, 11.5f, 90, com.mojang.math.Axis.ZP, -spun * 6, .9f);
+        Moving.part(pose, buf, state, "quarry_tambor", light, overlay, com.mojang.math.Axis.XP, spun * 12, 8, 6, 2);
+        Moving.part(pose, buf, state, "quarry_polia", light, overlay, com.mojang.math.Axis.XP, spun * 12, 8, 22, 8);
+        Moving.part(pose, buf, state, "quarry_broca", light, overlay, com.mojang.math.Axis.YP, spun * 20, 8, 16, 5.5f);
         pose.popPose();
         HwPaint g = new HwPaint(pose, buf, light);
         double top = 40;
