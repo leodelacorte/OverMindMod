@@ -133,9 +133,10 @@ def armazem():
 
 
 # ---------------------------------------------------------------- estante
-PES = {"nw": (0, 0), "ne": (14.5, 0), "sw": (0, 14.5), "se": (14.5, 14.5)}
+# o export espelha o X (x no jogo = 16 - x daqui): o "oeste" do jogo e desenhado do lado de x grande
+PES = {"nw": (14.5, 0), "ne": (0, 0), "sw": (14.5, 14.5), "se": (0, 14.5)}
 # emenda para o lado da vizinha: (x da tabua, z da tabua)
-LIGAS = {"north": ((.5, 15.5), (0, .5)), "south": ((.5, 15.5), (15.5, 16)), "west": ((0, .5), (.5, 15.5)), "east": ((15.5, 16), (.5, 15.5))}
+LIGAS = {"north": ((.5, 15.5), (0, .5)), "south": ((.5, 15.5), (15.5, 16)), "west": ((15.5, 16), (.5, 15.5)), "east": ((0, .5), (.5, 15.5))}
 NIVEIS = ((0, 1), (7.5, 8.5), (15, 16))
 
 
