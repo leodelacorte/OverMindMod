@@ -223,14 +223,6 @@
       }
     ]
   },
-  "echo_coil.loop": {
-    "sounds": [
-      {
-        "name": "modtek:echo_coil/loop",
-        "stream": false
-      }
-    ]
-  },
   "electrochem.loop": {
     "sounds": [
       {
@@ -387,14 +379,6 @@
     "sounds": [
       {
         "name": "modtek:leaching_vat/stop",
-        "stream": false
-      }
-    ]
-  },
-  "light_loom.loop": {
-    "sounds": [
-      {
-        "name": "modtek:light_loom/loop",
         "stream": false
       }
     ]
@@ -603,30 +587,6 @@
     "sounds": [
       {
         "name": "modtek:peltier/stop",
-        "stream": false
-      }
-    ]
-  },
-  "photon_prism.loop": {
-    "sounds": [
-      {
-        "name": "modtek:photon_prism/loop",
-        "stream": false
-      }
-    ]
-  },
-  "photon_prism.start": {
-    "sounds": [
-      {
-        "name": "modtek:photon_prism/start",
-        "stream": false
-      }
-    ]
-  },
-  "photon_prism.stop": {
-    "sounds": [
-      {
-        "name": "modtek:photon_prism/stop",
         "stream": false
       }
     ]

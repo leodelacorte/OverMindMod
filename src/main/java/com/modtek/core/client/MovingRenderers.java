@@ -84,7 +84,7 @@ public final class MovingRenderers {
     private static boolean active(BlockEntity be) {
         BlockState s = be.getBlockState();
         if (s.hasProperty(DcMachineBlock.ACTIVE)) return s.getValue(DcMachineBlock.ACTIVE);
-        return s.hasProperty(LightLoomBlock.ACTIVE) && s.getValue(LightLoomBlock.ACTIVE);
+        return false;
     }
 
     /** Som ambiente do bloco (loop que segue a intensidade 0..1; some sozinho quando o bloco sai). */

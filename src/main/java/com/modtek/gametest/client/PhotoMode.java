@@ -136,7 +136,7 @@ public final class PhotoMode {
             else if (ONLY.equals("bancada_etapa1")) closeups("engineering_workbench", "cnc_lathe", "arc_cutter", "induction_furnace", "resonant_hammer", "conveyor", "mechanical_arm", "mechanical_saw", "mechanical_drill", "mechanical_harvester", "atomized_engine", "peltier_generator", "piezo_generator", "wind_turbine", "item_drum");
             else if (ONLY.equals("bancada_poder")) aiPowers();
             else if (ONLY.equals("bancada_robos")) workers();
-            else if (ONLY.equals("bancada_etapa5a")) closeups("laser_quarry", "matter_synthesizer", "acid_recycler", "cryo_plant", "leaching_vat", "drone_dock", "transport_pad", "item_drum_large", "creative_source", "energy_cube_t1", "energy_cube_t2", "energy_cube_t3", "energy_cube_t4", "fluid_tank", "echo_coil", "light_loom", "photon_prism", "resonant_bell");
+            else if (ONLY.equals("bancada_etapa5a")) closeups("laser_quarry", "matter_synthesizer", "acid_recycler", "cryo_plant", "leaching_vat", "drone_dock", "transport_pad", "item_drum_large", "creative_source", "energy_cube_t1", "energy_cube_t2", "energy_cube_t3", "energy_cube_t4", "fluid_tank");
             else if (ONLY.equals("bancada_etapa5c")) {
                 closeups("drone_dock");
                 plants();
@@ -1188,7 +1188,7 @@ public final class PhotoMode {
     }
 
     private static void everything() {
-        closeups("laser_quarry", "matter_synthesizer", "acid_recycler", "cryo_plant", "leaching_vat", "drone_dock", "transport_pad", "item_drum_large", "creative_source", "energy_cube_t1", "energy_cube_t2", "energy_cube_t3", "energy_cube_t4", "fluid_tank", "ai_terminal", "datacenter_rack", "datacenter_ups", "rack_cooler", "network_router", "infinite_network_core", "uplink_antenna", "security_camera", "pc_case_standard", "pc_case_panoramic", "pc_monitor", "keyboard_and_mouse", "modular_desk", "holo_projector", "light_loom", "photon_prism", "echo_coil", "resonant_bell", "android_skin_station", "advanced_surgery_station", "cryo_chamber", "body_prototype", "operating_lamp", "precision_arm", "surgical_base", "surgical_frame");
+        closeups("laser_quarry", "matter_synthesizer", "acid_recycler", "cryo_plant", "leaching_vat", "drone_dock", "transport_pad", "item_drum_large", "creative_source", "energy_cube_t1", "energy_cube_t2", "energy_cube_t3", "energy_cube_t4", "fluid_tank", "ai_terminal", "datacenter_rack", "datacenter_ups", "rack_cooler", "network_router", "infinite_network_core", "uplink_antenna", "security_camera", "pc_case_standard", "pc_case_panoramic", "pc_monitor", "keyboard_and_mouse", "modular_desk", "holo_projector", "android_skin_station", "advanced_surgery_station", "cryo_chamber", "body_prototype", "operating_lamp", "precision_arm", "surgical_base", "surgical_frame");
         plants();
         cables();
         List<Item> plain = new ArrayList<>();

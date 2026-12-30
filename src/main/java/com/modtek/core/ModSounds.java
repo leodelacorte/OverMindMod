@@ -28,7 +28,7 @@ public final class ModSounds {
             "accelerator.loop", "accelerator.start", "accelerator.stop", "accelerator.collision",
             "peltier.loop", "wind_turbine.loop", "piezo_generator.strike", "cnc_lathe.loop", "arc_cutter.loop",
             "surgery.loop", "surgery.start", "surgery.done", "surgery.fail",
-            "photonic.weave", "photon_prism.loop", "resonant_hammer.loop",
+            "photonic.weave", "resonant_hammer.loop",
             "mechanical_arm.loop", "mechanical_arm.grab", "mechanical_arm.drop", "mechanical_drill.loop", "mechanical_saw.loop",
             "mechanical_harvester.loop", "laser_quarry.loop", "laser_quarry.hit", "matter_synthesizer.loop", "matter_synthesizer.done",
             "leaching_vat.loop", "leaching_vat.done", "acid_recycler.loop", "cryo_plant.loop", "drone.hover",
