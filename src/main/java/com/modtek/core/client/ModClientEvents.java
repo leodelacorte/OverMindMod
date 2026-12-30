@@ -45,6 +45,7 @@ public final class ModClientEvents {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlockEntities.ROBOT_ARM.get(), ctx -> new com.modtek.factory.client.RobotArmRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.CNC_LATHE.get(), CncLatheRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.RESONANT_HAMMER.get(), com.modtek.machines.shaping.client.ResonantHammerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SURGICAL_CHAMBER.get(), com.modtek.surgery.client.SurgicalChamberRenderer::new);
@@ -107,6 +108,7 @@ public final class ModClientEvents {
         com.modtek.ai.bench.client.BenchRenderer.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id("neural_bench_" + n)));
         com.modtek.robotics.client.WorkerRobotRenderer.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
         com.modtek.core.client.MovingRenderers.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
+        com.modtek.factory.client.RobotArmRenderer.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
         for (String n : new String[]{"cnc_lathe_barra", "cnc_lathe_peca", "arc_cutter_chapa"}) event.register(com.modtek.core.client.Fx.id(n));
         event.register(CncLatheRenderer.SPINDLE);
         event.register(CncLatheRenderer.CARRIAGE);

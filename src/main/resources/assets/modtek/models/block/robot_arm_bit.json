@@ -1,0 +1,147 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "cromo": "modtek:block/bz_cromo",
+  "prata": "modtek:block/bz_prata",
+  "particle": "modtek:block/bz_cromo"
+ },
+ "render_type": "minecraft:cutout",
+ "elements": [
+  {
+   "from": [
+    7.2,
+    -2,
+    7.2
+   ],
+   "to": [
+    8.8,
+    1,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cromo",
+     "uv": [
+      7.2,
+      13,
+      8.8,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#cromo",
+     "uv": [
+      7.2,
+      13,
+      8.8,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#cromo",
+     "uv": [
+      7.2,
+      13,
+      8.8,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#cromo",
+     "uv": [
+      7.2,
+      13,
+      8.8,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#cromo",
+     "uv": [
+      7.2,
+      7.2,
+      8.8,
+      8.8
+     ]
+    },
+    "down": {
+     "texture": "#cromo",
+     "uv": [
+      7.2,
+      7.2,
+      8.8,
+      8.8
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    -2,
+    7.4
+   ],
+   "to": [
+    10,
+    -1,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#prata",
+     "uv": [
+      6,
+      1,
+      10,
+      2
+     ]
+    },
+    "south": {
+     "texture": "#prata",
+     "uv": [
+      6,
+      1,
+      10,
+      2
+     ]
+    },
+    "west": {
+     "texture": "#prata",
+     "uv": [
+      7.4,
+      1,
+      8.6,
+      2
+     ]
+    },
+    "east": {
+     "texture": "#prata",
+     "uv": [
+      7.4,
+      1,
+      8.6,
+      2
+     ]
+    },
+    "up": {
+     "texture": "#prata",
+     "uv": [
+      6,
+      7.4,
+      10,
+      8.6
+     ]
+    },
+    "down": {
+     "texture": "#prata",
+     "uv": [
+      6,
+      7.4,
+      10,
+      8.6
+     ]
+    }
+   }
+  }
+ ]
+}

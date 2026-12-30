@@ -255,6 +255,7 @@ public final class ModItems {
     public static final RegistryObject<Item> MOTOR_STATOR = ITEMS.register("motor_stator", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> MOTOR_ROTOR = ITEMS.register("motor_rotor", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> DRIVE_MOTOR = ITEMS.register("drive_motor", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<BlockItem> ROBOT_ARM = block(ModBlocks.ROBOT_ARM);
     public static final RegistryObject<BlockItem> ITEM_PIPE = block(ModBlocks.ITEM_PIPE);
     public static final RegistryObject<BlockItem> FLUID_PIPE = block(ModBlocks.FLUID_PIPE);
 

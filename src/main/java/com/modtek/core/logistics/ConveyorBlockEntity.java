@@ -44,6 +44,8 @@ public class ConveyorBlockEntity extends BlockEntity {
     public static final class Load {
         public ItemStack stack;
         public float pos, prev, side, prevSide;
+        /** Ticks em que um braco robotico mantem a pilha parada no meio do bloco. */
+        public int hold;
 
         Load(ItemStack stack, float pos, float side) {
             this.stack = stack;
@@ -88,6 +90,37 @@ public class ConveyorBlockEntity extends BlockEntity {
 
     public List<Load> loads() { return loads; }
 
+    /** Segura (ou solta, com 0) uma pilha; o aviso vai para o cliente. */
+    public void hold(Load a, int ticks) {
+        boolean send = ticks == 0 || a.hold < 20;
+        if (!send) return;
+        a.hold = ticks;
+        changed();
+    }
+
+    /** Tira (parte de) uma pilha da lona. */
+    public ItemStack take(Load a, int max) {
+        if (!loads.contains(a)) return ItemStack.EMPTY;
+        ItemStack out = a.stack.split(max);
+        if (a.stack.isEmpty()) loads.remove(a);
+        changed();
+        return out;
+    }
+
+    /** A pilha vira outra coisa no mesmo lugar (um braco terminou de trabalhar nela). */
+    public void swap(Load a, ItemStack s) {
+        a.stack = s;
+        a.hold = 0;
+        changed();
+    }
+
+    /** Um braco encostado puxa energia da linha: um cabo so move tudo. */
+    public int drain(int max) {
+        int n = Math.min(max, energy.getEnergyStored());
+        if (n > 0) spend(n);
+        return n;
+    }
+
     public int stored() { return energy.getEnergyStored(); }
 
     public void charge(int fe) { energy.receiveEnergy(fe, false); }
@@ -106,8 +139,10 @@ public class ConveyorBlockEntity extends BlockEntity {
         for (Load a : loads) {
             a.prev = a.pos;
             a.prevSide = a.side;
+            float stop = a.hold > 0 ? .5f : stopFor(a);
+            if (a.hold > 0) a.hold--;
             if (on) {
-                a.pos = Math.max(a.pos, Math.min(Math.min(limit, stopFor(a)), a.pos + SPEED));
+                a.pos = Math.max(a.pos, Math.min(Math.min(limit, stop), a.pos + SPEED));
                 a.side = Math.abs(a.side) < .07f ? 0 : a.side - Math.signum(a.side) * .06f;
             }
             limit = a.pos - GAP;
@@ -296,6 +331,7 @@ public class ConveyorBlockEntity extends BlockEntity {
             CompoundTag c = a.stack.save(new CompoundTag());
             c.putFloat("Pos", a.pos);
             c.putFloat("Side", a.side);
+            c.putInt("Hold", a.hold);
             l.add(c);
         }
         t.put("Loads", l);
@@ -309,7 +345,10 @@ public class ConveyorBlockEntity extends BlockEntity {
         for (Tag x : t.getList("Loads", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) x;
             ItemStack s = ItemStack.of(c);
-            if (!s.isEmpty() && loads.size() < 4) loads.add(new Load(s, c.getFloat("Pos"), c.getFloat("Side")));
+            if (s.isEmpty() || loads.size() >= 4) continue;
+            Load a = new Load(s, c.getFloat("Pos"), c.getFloat("Side"));
+            a.hold = c.getInt("Hold");
+            loads.add(a);
         }
     }
 

@@ -1,0 +1,155 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "branco": "modtek:block/bz_branco",
+  "particle": "modtek:block/bz_branco"
+ },
+ "render_type": "minecraft:cutout",
+ "elements": [
+  {
+   "from": [
+    2.5220000000000002,
+    6,
+    2.5220000000000002
+   ],
+   "to": [
+    13.478,
+    7,
+    13.478
+   ],
+   "faces": {
+    "north": {
+     "texture": "#branco",
+     "uv": [
+      2.522,
+      9,
+      13.478,
+      10
+     ]
+    },
+    "south": {
+     "texture": "#branco",
+     "uv": [
+      2.522,
+      9,
+      13.478,
+      10
+     ]
+    },
+    "west": {
+     "texture": "#branco",
+     "uv": [
+      2.522,
+      9,
+      13.478,
+      10
+     ]
+    },
+    "east": {
+     "texture": "#branco",
+     "uv": [
+      2.522,
+      9,
+      13.478,
+      10
+     ]
+    },
+    "up": {
+     "texture": "#branco",
+     "uv": [
+      2.522,
+      2.522,
+      13.478,
+      13.478
+     ]
+    },
+    "down": {
+     "texture": "#branco",
+     "uv": [
+      2.522,
+      2.522,
+      13.478,
+      13.478
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.5220000000000002,
+    6.02,
+    2.5220000000000002
+   ],
+   "to": [
+    13.478,
+    6.98,
+    13.478
+   ],
+   "faces": {
+    "north": {
+     "texture": "#branco",
+     "uv": [
+      2.522,
+      9.02,
+      13.478,
+      9.98
+     ]
+    },
+    "south": {
+     "texture": "#branco",
+     "uv": [
+      2.522,
+      9.02,
+      13.478,
+      9.98
+     ]
+    },
+    "west": {
+     "texture": "#branco",
+     "uv": [
+      2.522,
+      9.02,
+      13.478,
+      9.98
+     ]
+    },
+    "east": {
+     "texture": "#branco",
+     "uv": [
+      2.522,
+      9.02,
+      13.478,
+      9.98
+     ]
+    },
+    "up": {
+     "texture": "#branco",
+     "uv": [
+      2.522,
+      2.522,
+      13.478,
+      13.478
+     ]
+    },
+    "down": {
+     "texture": "#branco",
+     "uv": [
+      2.522,
+      2.522,
+      13.478,
+      13.478
+     ]
+    }
+   },
+   "rotation": {
+    "axis": "y",
+    "angle": 45,
+    "origin": [
+     8,
+     6,
+     8
+    ]
+   }
+  }
+ ]
+}

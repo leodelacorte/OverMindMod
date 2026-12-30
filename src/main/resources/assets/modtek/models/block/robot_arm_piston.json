@@ -1,0 +1,147 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "cromo": "modtek:block/bz_cromo",
+  "preto": "modtek:block/bz_preto",
+  "particle": "modtek:block/bz_cromo"
+ },
+ "render_type": "minecraft:cutout",
+ "elements": [
+  {
+   "from": [
+    6.8,
+    8,
+    6.8
+   ],
+   "to": [
+    9.2,
+    18,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#preto",
+     "uv": [
+      6.8,
+      6,
+      9.2,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#preto",
+     "uv": [
+      6.8,
+      6,
+      9.2,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#preto",
+     "uv": [
+      6.8,
+      6,
+      9.2,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#preto",
+     "uv": [
+      6.8,
+      6,
+      9.2,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#preto",
+     "uv": [
+      6.8,
+      6.8,
+      9.2,
+      9.2
+     ]
+    },
+    "down": {
+     "texture": "#preto",
+     "uv": [
+      6.8,
+      6.8,
+      9.2,
+      9.2
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.4,
+    17,
+    7.4
+   ],
+   "to": [
+    8.6,
+    24,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cromo",
+     "uv": [
+      7.4,
+      8,
+      8.6,
+      15
+     ]
+    },
+    "south": {
+     "texture": "#cromo",
+     "uv": [
+      7.4,
+      8,
+      8.6,
+      15
+     ]
+    },
+    "west": {
+     "texture": "#cromo",
+     "uv": [
+      7.4,
+      8,
+      8.6,
+      15
+     ]
+    },
+    "east": {
+     "texture": "#cromo",
+     "uv": [
+      7.4,
+      8,
+      8.6,
+      15
+     ]
+    },
+    "up": {
+     "texture": "#cromo",
+     "uv": [
+      7.4,
+      7.4,
+      8.6,
+      8.6
+     ]
+    },
+    "down": {
+     "texture": "#cromo",
+     "uv": [
+      7.4,
+      7.4,
+      8.6,
+      8.6
+     ]
+    }
+   }
+  }
+ ]
+}

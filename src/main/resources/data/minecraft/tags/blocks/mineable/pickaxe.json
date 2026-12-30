@@ -132,6 +132,7 @@
   "modtek:precision_arm",
   "modtek:rack_cooler",
   "modtek:resonant_hammer",
+  "modtek:robot_arm",
   "modtek:security_camera",
   "modtek:supercritical_compressor_base",
   "modtek:supercritical_controller",
