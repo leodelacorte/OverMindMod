@@ -52,6 +52,19 @@ public class PenBlockEntity extends BlockEntity {
 
     private boolean grinder() { return getBlockState().getBlock() instanceof PenBlock p && p.grinder; }
 
+    private boolean powered;
+
+    /** Para as pecas pararem quando falta energia. */
+    public boolean powered() { return powered; }
+
+    @Override
+    public CompoundTag getUpdateTag() { return saveWithoutMetadata(); }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
     public void charge(int fe) { energy.receiveEnergy(fe, false); }
 
     public AABB area() {
@@ -85,7 +98,13 @@ public class PenBlockEntity extends BlockEntity {
     public void tick() {
         if (!(level instanceof ServerLevel sl) || level.getGameTime() % 20 != 0) return;
         collect();
-        if (energy.getEnergyStored() < FE) return;
+        boolean now = energy.getEnergyStored() >= FE;
+        if (now != powered) {
+            powered = now;
+            setChanged();
+            sl.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+        if (!now) return;
         if (grinder()) grind(sl);
         else tend(sl);
     }
@@ -172,12 +191,14 @@ public class PenBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag t) {
         super.saveAdditional(t);
         t.putInt("Energy", energy.getEnergyStored());
+        t.putBoolean("Powered", powered);
     }
 
     @Override
     public void load(CompoundTag t) {
         super.load(t);
         energy.setStored(t.getInt("Energy"));
+        powered = t.getBoolean("Powered");
     }
 
     @Override

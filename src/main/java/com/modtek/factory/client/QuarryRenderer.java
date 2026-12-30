@@ -22,6 +22,14 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
         BlockPos a = o.relative(f).relative(f.getClockWise(), -n / 2), b = o.relative(f, n).relative(f.getClockWise(), n / 2);
         double x0 = (Math.min(a.getX(), b.getX()) - o.getX()) * 16, x1 = (Math.max(a.getX(), b.getX()) - o.getX() + 1) * 16;
         double z0 = (Math.min(a.getZ(), b.getZ()) - o.getZ()) * 16, z1 = (Math.max(a.getZ(), b.getZ()) - o.getZ() + 1) * 16;
+        var state = be.getBlockState();
+        float spun = be.working() ? (be.getLevel().getGameTime() % 24000) + partial : 0;
+        pose.pushPose();
+        com.modtek.core.client.Fx.face(pose, f);
+        Moving.part(pose, buf, state, "fab_tambor", light, overlay, 8, 7, 3.5f, 0, com.mojang.math.Axis.XP, spun * 12, 1);
+        Moving.part(pose, buf, state, "fab_engrenagem", light, overlay, 15.6f, 7, 11.5f, 90, com.mojang.math.Axis.ZP, spun * 6, .9f);
+        Moving.part(pose, buf, state, "fab_engrenagem", light, overlay, .4f, 7, 11.5f, 90, com.mojang.math.Axis.ZP, -spun * 6, .9f);
+        pose.popPose();
         HwPaint g = new HwPaint(pose, buf, light);
         double top = 40;
         // em coordenadas do pincel, v = -z
