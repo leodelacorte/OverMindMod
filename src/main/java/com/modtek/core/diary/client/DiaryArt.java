@@ -42,6 +42,7 @@ final class DiaryArt {
             case LATHE -> new Scene("lathe_bit_steel minecraft:iron_ingot", "cnc_lathe", "precision_shaft", false, true);
             case BENCH -> new Scene("precision_shaft bearing_ring brass_ingot", "engineering_workbench", "mechanical_arm", false, false);
             case PROTO -> new Scene("precision_shaft*2 bearing_ring*2 brass_ingot*2", "body_prototype", "", false, false);
+            case FARM -> new Scene("farm_rail", "farm_station", "minecraft:wheat", false, true);
             case AUTOMATE -> new Scene("minecraft:chest", "mechanical_arm", "induction_furnace", false, true);
             case PLANT -> new Scene("minecraft:chest", "crystallizer_controller", "raio", false, false);
             case RACK -> new Scene("motherboard_item cpu_tier1 ram_16gb drive_500gb", "datacenter_rack", "rack_cooler", true, true);

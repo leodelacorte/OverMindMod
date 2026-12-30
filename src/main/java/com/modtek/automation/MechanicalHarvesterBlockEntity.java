@@ -92,7 +92,7 @@ public class MechanicalHarvesterBlockEntity extends UtilityMachine {
 
     /** Estado depois de colher, ou null se ainda nao da para colher. */
     @Nullable
-    private static BlockState harvested(ServerLevel level, BlockPos p, BlockState st) {
+    static BlockState harvested(ServerLevel level, BlockPos p, BlockState st) {
         Block b = st.getBlock();
         if (b instanceof CropBlock crop) return crop.isMaxAge(st) ? crop.getStateForAge(0) : null;
         if (b instanceof NetherWartBlock) return st.getValue(NetherWartBlock.AGE) >= 3 ? st.setValue(NetherWartBlock.AGE, 0) : null;

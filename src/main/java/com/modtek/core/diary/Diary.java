@@ -62,6 +62,7 @@ public final class Diary {
         BENCH("assemble", WORKSHOP, "engineering_workbench", "engineering_workbench mechanical_arm engineering_wrench", "speed_upgrade*1"),
         PROTO("prototype", WORKSHOP, "body_prototype", "body_prototype precision_shaft bearing_ring brass_ingot", "carbon_steel_ingot*4"),
         AUTOMATE("automate", WORKSHOP, "mechanical_arm", "mechanical_arm engineering_wrench minecraft:chest mechanical_drill", "item_pipe*12 efficiency_upgrade*1"),
+        FARM("farm", WORKSHOP, "farm_station", "farm_station farm_rail farm_head_blade farm_head_planter farm_head_collector", "farm_beam*1"),
         PLANT("form", MIND, "crystallizer_controller", "crystallizer_controller supercritical_controller electrochem_controller", "energy_cable_t2*8 silicon_wafer*2"),
         RACK("rack", MIND, "datacenter_rack", "datacenter_rack motherboard_item cpu_tier1 ram_16gb drive_500gb rack_cooler", "network_cable*8 ram_16gb*1"),
         CORE("ai_core", MIND, "neural_bench", "neural_bench silicon_wafer minecraft:gold_ingot industrial_acid_bucket ai_core", "contact_pin*4 minecraft:gold_ingot*2"),
@@ -135,6 +136,13 @@ public final class Diary {
         if (!t.getBoolean("Story")) {                                              // mundo de antes da historia unica: nao volta para a oficina
             t.putBoolean("Story", true);
             if (done(t, Step.AUTOMATE)) t.putBoolean(Step.PROTO.name(), true);
+        }
+        if (!t.getBoolean("Farm")) {                                               // quem ja passou da oficina nao volta pela farm
+            t.putBoolean("Farm", true);
+            if (done(t, Step.PLANT)) {
+                t.putBoolean(Step.FARM.name(), true);
+                t.putBoolean(PAID + Step.FARM.name(), true);
+            }
         }
         if (!t.getBoolean("Stamps")) {                                             // mundo de antes dos carimbos: o que esta feito ja foi pago
             t.putBoolean("Stamps", true);

@@ -2,6 +2,8 @@ package com.modtek.gametest;
 
 import com.modtek.ModTek;
 import com.modtek.automation.AutoAssemblerBlock;
+import com.modtek.automation.FarmStationBlock;
+import com.modtek.automation.FarmStationBlockEntity;
 import com.modtek.automation.AutoAssemblerBlockEntity;
 import com.modtek.automation.MechanicalDrillBlock;
 import com.modtek.automation.MechanicalHarvesterBlock;
@@ -175,6 +177,33 @@ public final class CadeiaTests {
         h.assertTrue(m.perMinute(20_400) == 5 && m.perMinute(21_200) == 2 && m.perMinute(22_000) == 0,
                 "medidor: " + m.perMinute(20_400) + " " + m.perMinute(21_200) + " " + m.perMinute(22_000));
         h.succeed();
+    }
+
+    /** Trilhos, carro com Lamina e Coletora: o trigo maduro vai parar na saida da Estacao. */
+    @GameTest(template = BOX, timeoutTicks = 400)
+    public static void farmColheComOCarro(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 6);
+        Direction f = dir(h, 0, -1), r = f.getClockWise();
+        set(h, at, ModBlocks.FARM_STATION.get().defaultBlockState().setValue(FarmStationBlock.FACING, f.getOpposite()));
+        BlockPos abs = h.absolutePos(at);
+        for (int i = 1; i <= 2; i++) {
+            h.getLevel().setBlock(abs.relative(f, i), ModBlocks.FARM_RAIL.get().defaultBlockState(), 3);
+            for (int c = 1; c <= 3; c++) {
+                BlockPos crop = abs.relative(f, i).relative(r, c);
+                h.getLevel().setBlock(crop.below(), Blocks.FARMLAND.defaultBlockState(), 2);
+                h.getLevel().setBlock(crop, ((CropBlock) Blocks.WHEAT).getStateForAge(7), 2);
+            }
+        }
+        UtilityMachine m = (UtilityMachine) h.getBlockEntity(at);
+        m.items().setStackInSlot(FarmStationBlockEntity.HEAD_A, new ItemStack(ModItems.FARM_HEAD_BLADE.get()));
+        m.items().setStackInSlot(FarmStationBlockEntity.HEAD_B, new ItemStack(ModItems.FARM_HEAD_COLLECTOR.get()));
+        power(h, at);
+        h.succeedWhen(() -> {
+            int wheat = 0;
+            for (int s = FarmStationBlockEntity.OUT; s < FarmStationBlockEntity.SLOTS; s++)
+                if (m.items().getStackInSlot(s).is(Items.WHEAT)) wheat += m.items().getStackInSlot(s).getCount();
+            h.assertTrue(wheat == 6, "trigo colhido: " + wheat + ", " + m.status());
+        });
     }
 
     @GameTest(template = BOX, timeoutTicks = 800)

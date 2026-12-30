@@ -1,0 +1,19 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "PHP"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:iron_plate"
+  },
+  "H": {
+   "item": "minecraft:hopper"
+  }
+ },
+ "result": {
+  "item": "modtek:farm_head_collector",
+  "count": 1
+ }
+}

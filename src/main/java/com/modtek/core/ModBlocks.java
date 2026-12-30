@@ -477,6 +477,10 @@ public final class ModBlocks {
             () -> new com.modtek.automation.MechanicalHarvesterBlock(tech().noOcclusion()));
     public static final RegistryObject<com.modtek.automation.AutoAssemblerBlock> AUTO_ASSEMBLER = BLOCKS.register("auto_assembler",
             () -> new com.modtek.automation.AutoAssemblerBlock(tech().noOcclusion()));
+    public static final RegistryObject<com.modtek.automation.FarmStationBlock> FARM_STATION = BLOCKS.register("farm_station",
+            () -> new com.modtek.automation.FarmStationBlock(tech().noOcclusion()));
+    public static final RegistryObject<com.modtek.automation.FarmRailBlock> FARM_RAIL = BLOCKS.register("farm_rail",
+            () -> new com.modtek.automation.FarmRailBlock(tech().noOcclusion()));
     public static final RegistryObject<com.modtek.robotics.DroneDockBlock> DRONE_DOCK = BLOCKS.register("drone_dock",
             () -> new com.modtek.robotics.DroneDockBlock(tech().lightLevel(s -> 6)));
 

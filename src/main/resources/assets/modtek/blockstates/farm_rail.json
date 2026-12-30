@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/farm_rail"
+  },
+  "facing=east": {
+   "model": "modtek:block/farm_rail",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modtek:block/farm_rail",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modtek:block/farm_rail",
+   "y": 270
+  }
+ }
+}

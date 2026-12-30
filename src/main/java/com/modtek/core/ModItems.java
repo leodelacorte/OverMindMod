@@ -290,6 +290,13 @@ public final class ModItems {
     public static final RegistryObject<BlockItem> MECHANICAL_DRILL = block(ModBlocks.MECHANICAL_DRILL);
     public static final RegistryObject<BlockItem> MECHANICAL_HARVESTER = block(ModBlocks.MECHANICAL_HARVESTER);
     public static final RegistryObject<BlockItem> AUTO_ASSEMBLER = block(ModBlocks.AUTO_ASSEMBLER);
+    public static final RegistryObject<BlockItem> FARM_STATION = block(ModBlocks.FARM_STATION);
+    public static final RegistryObject<BlockItem> FARM_RAIL = block(ModBlocks.FARM_RAIL);
+    public static final RegistryObject<Item> FARM_HEAD_BLADE = ITEMS.register("farm_head_blade", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> FARM_HEAD_PLANTER = ITEMS.register("farm_head_planter", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> FARM_HEAD_SPRINKLER = ITEMS.register("farm_head_sprinkler", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> FARM_HEAD_COLLECTOR = ITEMS.register("farm_head_collector", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> FARM_BEAM = ITEMS.register("farm_beam", () -> new Item(new Item.Properties()));
     public static final RegistryObject<BlockItem> DRONE_DOCK = block(ModBlocks.DRONE_DOCK);
 
     // ---------------- Endgame AAA: Power Sinks, Quimica, UPS, Redstone, Camera, Ferramentas ----------------

@@ -1,0 +1,19 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "SHS"
+ ],
+ "key": {
+  "S": {
+   "item": "modtek:steel_plate"
+  },
+  "H": {
+   "item": "modtek:hardened_shaft"
+  }
+ },
+ "result": {
+  "item": "modtek:farm_head_blade",
+  "count": 1
+ }
+}

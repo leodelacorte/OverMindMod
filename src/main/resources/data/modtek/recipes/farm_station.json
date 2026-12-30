@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "BSB",
+  "ACA",
+  "BSB"
+ ],
+ "key": {
+  "B": {
+   "item": "modtek:bearing_ring"
+  },
+  "S": {
+   "item": "modtek:steel_plate"
+  },
+  "A": {
+   "item": "modtek:precision_shaft"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  }
+ },
+ "result": {
+  "item": "modtek:farm_station",
+  "count": 1
+ }
+}

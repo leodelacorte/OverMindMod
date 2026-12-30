@@ -68,7 +68,7 @@ public final class GuiFrames {
 
     public static Family of(String machine) {
         return switch (machine) {
-            case "mechanical_arm", "mechanical_drill", "mechanical_harvester", "mechanical_saw" -> Family.MADEIRA;
+            case "mechanical_arm", "mechanical_drill", "mechanical_harvester", "mechanical_saw", "farm_station" -> Family.MADEIRA;
             case "atomized_engine" -> Family.TIJOLO;
             case "acid_recycler", "cryo_plant", "leaching_vat" -> Family.TANQUE;
             default -> Family.AZUL;

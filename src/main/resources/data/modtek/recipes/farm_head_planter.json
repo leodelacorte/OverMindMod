@@ -1,0 +1,20 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "PP",
+  "CC"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:copper_plate"
+  },
+  "C": {
+   "item": "modtek:contact_pin"
+  }
+ },
+ "result": {
+  "item": "modtek:farm_head_planter",
+  "count": 1
+ }
+}

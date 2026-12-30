@@ -66,3 +66,8 @@ Ela nunca cria item nem semente, e só constrói com aprovação e com os materi
 ## Decidido (2026-12-29)
 - O carro anda **por cima**, como um pórtico.
 - A farm modular é uma **etapa nova** no Diário; a Ceifadeira continua.
+
+## Situação (fase B)
+Escrita **sem compilar nem rodar**. Diferenças do desenho: cabeças (2), silo (7 slots, um por fileira) e saída (9) ficam **dentro da Estação**;
+o trilho é uma linha só, à frente dela, e a plantação fica à direita (largura 3, +2 por Viga, até 7); a água é um bloco encostado na Estação (lado ou baixo).
+Ficou de fora: Estação Mk2 (3 cabeças), dois carros no mesmo trilho (o ciclo completo pede duas fazendas) e a meta de produção da IA v4.

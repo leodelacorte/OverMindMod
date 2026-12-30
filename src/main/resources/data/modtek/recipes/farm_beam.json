@@ -1,0 +1,19 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "RMR"
+ ],
+ "key": {
+  "R": {
+   "item": "modtek:thin_structural_beam"
+  },
+  "M": {
+   "item": "modtek:micrometric_screw"
+  }
+ },
+ "result": {
+  "item": "modtek:farm_beam",
+  "count": 1
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "top": "modtek:block/farm_station_top",
+  "front": "modtek:block/farm_station_front",
+  "side": "modtek:block/farm_station_side"
+ }
+}
