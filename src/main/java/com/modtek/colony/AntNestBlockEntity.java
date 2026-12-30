@@ -41,6 +41,10 @@ public class AntNestBlockEntity extends BlockEntity {
     private long seen = Long.MIN_VALUE;
     /** Motores que a rainha ainda deve, e vagas extras compradas com motor. */
     private int order, extra;
+    private String product = "drive_motor";
+    /** Trilhas: quanto cada bloco ja foi pisado. Quanto mais usada, mais rapido andam. */
+    private final Map<BlockPos, Integer> trail = new HashMap<>();
+    private static final int WEAR_MAX = 100, TRAIL_MAX = 256;
 
     public AntNestBlockEntity(BlockPos pos, BlockState s) { super(ModBlockEntities.ANT_NEST.get(), pos, s); }
 
@@ -118,15 +122,22 @@ public class AntNestBlockEntity extends BlockEntity {
     // ------------------------------------------------------------------ o pedido da rainha
     public int order() { return order; }
 
-    public void order(int motors) {
-        order = Math.max(0, motors);
+    public net.minecraft.world.item.Item product() {
+        return net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(com.modtek.ModTek.id(product));
+    }
+
+    public void order(int amount) { order(product, amount); }
+
+    public void order(String what, int amount) {
+        product = what;
+        order = Math.max(0, amount);
         setChanged();
         if (order > 0) manage();
     }
 
     /** Uma montadora terminou uma peca. */
     public void made(ItemStack s) {
-        if (order == 0 || s.isEmpty() || !s.is(LineRecipes.ALL.get(LineRecipes.ALL.size() - 1).resultItem())) return;
+        if (order == 0 || s.isEmpty() || !s.is(product())) return;
         order = Math.max(0, order - s.getCount());
         setChanged();
         if (order == 0) for (AntBenchBlockEntity b : benches()) b.retool(null, this::stash);
@@ -180,12 +191,52 @@ public class AntNestBlockEntity extends BlockEntity {
     /** Quantas vezes cada etapa ainda precisa acontecer para fechar o pedido. */
     public int[] demand() {
         int[] d = new int[LineRecipes.ALL.size()];
-        int need = order;
-        for (int i = d.length - 1; i >= 0; i--) {
-            d[i] = need;
-            need = Math.max(0, need - stock(LineRecipes.ALL.get(i).baseItem()));
-        }
+        needs(d);
         return d;
+    }
+
+    /** O que o pedido consome, item por item; {@code times} recebe quantas vezes cada etapa roda. */
+    public Map<net.minecraft.world.item.Item, Integer> needs(int[] times) {
+        Map<net.minecraft.world.item.Item, Integer> need = new java.util.LinkedHashMap<>();
+        if (order == 0) return need;
+        net.minecraft.world.item.Item target = product();
+        need.put(target, order);
+        for (int i = LineRecipes.ALL.size() - 1; i >= 0; i--) {
+            LineRecipes.Step r = LineRecipes.ALL.get(i);
+            int want = need.getOrDefault(r.resultItem(), 0);
+            if (want > 0 && r.resultItem() != target) want -= stock(r.resultItem());
+            if (want <= 0) continue;
+            times[i] = want;
+            need.merge(r.baseItem(), want, Integer::sum);
+            need.merge(r.partItem(), want * r.count(), Integer::sum);
+        }
+        return need;
+    }
+
+    // ------------------------------------------------------------------ trilhas de luz
+    public void tread(BlockPos p) {
+        Integer w = trail.get(p);
+        if (w == null && trail.size() >= TRAIL_MAX) return;
+        trail.put(p.immutable(), Math.min(WEAR_MAX, (w == null ? 0 : w) + 2));
+    }
+
+    public int wear(BlockPos p) { return trail.getOrDefault(p, 0); }
+
+    /** Velocidade de andar aqui: de 1,0 (chao novo) a 1,6 (trilha batida). */
+    public double pace(BlockPos p) { return 1.0 + .6 * wear(p) / WEAR_MAX; }
+
+    private void glow(ServerLevel sl) {
+        if (sl.getGameTime() % 600 == 0) {                                              // o que ninguem usa apaga
+            trail.replaceAll((p, w) -> w - 6);
+            trail.values().removeIf(w -> w <= 0);
+            setChanged();
+        }
+        if (sl.getGameTime() % 10 != 0) return;
+        trail.forEach((p, w) -> {
+            if (w >= 10 && sl.random.nextInt(WEAR_MAX) < w)
+                sl.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.2f, .9f, 1f), .4f + .6f * w / WEAR_MAX),
+                        p.getX() + .5, p.getY() + .08, p.getZ() + .5, 1, .2, 0, .2, 0);
+        });
     }
 
     /** A rainha distribui as etapas pelas bancadas: quem nao tem o que fazer muda de servico. */
@@ -226,10 +277,12 @@ public class AntNestBlockEntity extends BlockEntity {
 
     public void tick() {
         if (order > 0 && level.getGameTime() % 20 == 0) manage();
+        if (level instanceof ServerLevel sl) glow(sl);
     }
 
     public Component report() {
-        return Component.translatable("message.modtek.nest", count(AntRole.CARRIER), count(AntRole.ASSEMBLER), total(), capacity(), order, energy.getEnergyStored());
+        return Component.translatable("message.modtek.nest", count(AntRole.CARRIER), count(AntRole.ASSEMBLER), total(), capacity(),
+                order == 0 ? Component.literal("-") : Component.literal(order + "× ").append(product().getDescription()), energy.getEnergyStored());
     }
 
     private void look() {
@@ -277,6 +330,9 @@ public class AntNestBlockEntity extends BlockEntity {
         t.putInt("Energy", energy.getEnergyStored());
         t.putInt("Order", order);
         t.putInt("Extra", extra);
+        t.putString("Product", product);
+        t.putLongArray("Trail", trail.keySet().stream().mapToLong(BlockPos::asLong).toArray());
+        t.putIntArray("Wear", trail.keySet().stream().mapToInt(trail::get).toArray());
     }
 
     @Override
@@ -287,6 +343,11 @@ public class AntNestBlockEntity extends BlockEntity {
         energy.setStored(t.getInt("Energy"));
         order = Math.max(0, t.getInt("Order"));
         extra = Math.max(0, t.getInt("Extra"));
+        product = t.contains("Product") ? t.getString("Product") : "drive_motor";
+        trail.clear();
+        long[] at = t.getLongArray("Trail");
+        int[] wear = t.getIntArray("Wear");
+        for (int i = 0; i < Math.min(at.length, wear.length); i++) trail.put(BlockPos.of(at[i]), wear[i]);
     }
 
     @Override

@@ -14,17 +14,25 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * A rainha: a IA do PC manda na colonia. "faz 10 motores", "cria 2 formigas carregadoras", "colonia", "cancela o pedido
+ * A rainha: a IA do PC manda na colonia. "faz 10 motores", "faz 2 modulos de velocidade", "cria 2 formigas carregadoras", "colonia", "cancela o pedido
  * da colonia". So codigo local, por palavras.
  */
 public final class AntQueen {
     public static final int RANGE = 32, MAX_ORDER = 999;
 
-    private static final Pattern ORDER = Pattern.compile("\\b(?:quero|queria|preciso de|preciso|produza|produz|produzir|fabrique|fabrica|fabricar|faca|faz|fazer|i want|i need|make|produce|build)\\s+(\\d{1,4}|um|uma|a|one)\\s+(?:de\\s+)?(?:motor(?:es)?(?: de acionamento)?|drive motors?)\\b");
+    private static final Pattern ORDER = Pattern.compile("\\b(?:quero|queria|preciso de|preciso|produza|produz|produzir|fabrique|fabrica|fabricar|faca|faz|fazer|i want|i need|make|produce|build)\\s+(\\d{1,4}|um|uma|a|one)\\s+(?:de\\s+)?"
+            + "(motor(?:es)?(?: de acionamento)?|drive motors?|modulos? de (?:velocidade|eficiencia|alcance)|(?:speed|efficiency|range) (?:modules?|upgrades?))\\b");
+
+    private static String product(String words) {
+        if (words.contains("veloc") || words.startsWith("speed")) return "speed_upgrade";
+        if (words.contains("efici") || words.startsWith("effic")) return "efficiency_upgrade";
+        if (words.contains("alcance") || words.startsWith("range")) return "range_upgrade";
+        return "drive_motor";
+    }
     private static final Pattern BIRTH = Pattern.compile("\\b(?:cria|crie|criar|gera|gere|nova|novas|new|spawn|hatch)\\b.*?(carregadora|montadora|carrier|assembler)");
     private static final Pattern NUMBER = Pattern.compile("\\b(\\d{1,2})\\b");
     private static final Pattern STATUS = Pattern.compile("^(?:(?:como (?:esta|vai|anda)|status d[ae]?) )?(?:a |as )?(?:colonia|formigas|rainha|colony|ants)\\W*$");
-    private static final Pattern CANCEL = Pattern.compile("\\b(?:cancela|cancelar|cancel|para|pare|stop)\\b.*\\b(?:colonia|formigas|motor(?:es)?|colony|ants)\\b");
+    private static final Pattern CANCEL = Pattern.compile("\\b(?:cancela|cancelar|cancel|para|pare|stop)\\b.*\\b(?:colonia|formigas|motor(?:es)?|modulos?|colony|ants)\\b");
 
     private AntQueen() {}
 
@@ -42,8 +50,8 @@ public final class AntQueen {
         List<Component> out = new ArrayList<>();
         if (asked) {
             String n = order.group(1);
-            nest.order(Math.min(MAX_ORDER, Character.isDigit(n.charAt(0)) ? Integer.parseInt(n) : 1));
-            out.add(Component.translatable("ai.modtek.queen.order", nest.order()));
+            nest.order(product(order.group(2)), Math.min(MAX_ORDER, Character.isDigit(n.charAt(0)) ? Integer.parseInt(n) : 1));
+            out.add(Component.translatable("ai.modtek.queen.order", nest.order(), nest.product().getDescription()));
             missing(nest, out);
         } else if (born) {
             hatch(nest, birth.group(1).startsWith("carr") ? AntRole.CARRIER : AntRole.ASSEMBLER, t, out);
@@ -76,13 +84,11 @@ public final class AntQueen {
 
     /** O que falta nos baus para fechar o pedido, e se ha formiga para trabalhar. */
     private static void missing(AntNestBlockEntity nest, List<Component> out) {
-        int[] d = nest.demand();
-        for (int i = 0; i < LineRecipes.ALL.size(); i++) {
-            LineRecipes.Step r = LineRecipes.ALL.get(i);
-            int lack = d[i] * r.count() - nest.stock(r.partItem());
-            if (lack > 0) out.add(Component.translatable("ai.modtek.queen.lack", lack, r.partItem().getDescription()));
-            if (i == 0 && d[0] > nest.stock(r.baseItem())) out.add(Component.translatable("ai.modtek.queen.lack", d[0] - nest.stock(r.baseItem()), r.baseItem().getDescription()));
-        }
+        var made = LineRecipes.ALL.stream().map(LineRecipes.Step::resultItem).collect(java.util.stream.Collectors.toSet());
+        nest.needs(new int[LineRecipes.ALL.size()]).forEach((item, n) -> {
+            int lack = n - nest.stock(item);
+            if (!made.contains(item) && lack > 0) out.add(Component.translatable("ai.modtek.queen.lack", lack, item.getDescription()));
+        });
         if (nest.benches().isEmpty()) out.add(Component.translatable("ai.modtek.queen.no_bench"));
         if (nest.count(AntRole.CARRIER) == 0 || nest.count(AntRole.ASSEMBLER) == 0) out.add(Component.translatable("ai.modtek.queen.no_ants"));
     }

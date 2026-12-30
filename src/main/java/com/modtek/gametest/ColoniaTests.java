@@ -83,6 +83,32 @@ public final class ColoniaTests {
         });
     }
 
+    /** Outro produto, em duas etapas, e as formigas deixam trilha por onde passam. */
+    @GameTest(template = BOX, timeoutTicks = 3600, batch = "modulo")
+    public static void rainhaFazModuloEAbreTrilha(GameTestHelper h) {
+        for (int x = 0; x < 12; x++) for (int z = 0; z < 10; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        BlockPos store = new BlockPos(3, 2, 2);
+        h.setBlock(store, Blocks.CHEST);
+        ChestBlockEntity chest = (ChestBlockEntity) h.getBlockEntity(store);
+        chest.setItem(0, new ItemStack(mod("brass_plate")));
+        chest.setItem(1, new ItemStack(mod("circuit_die"), 2));
+        chest.setItem(2, new ItemStack(net.minecraft.world.item.Items.SUGAR, 2));
+        for (int i = 0; i < 2; i++) h.setBlock(new BlockPos(3 + i * 2, 2, 6), ModBlocks.ANT_BENCH.get());
+        BlockPos at = new BlockPos(8, 2, 4);
+        h.setBlock(at, ModBlocks.ANT_NEST.get());
+        AntNestBlockEntity nest = (AntNestBlockEntity) h.getBlockEntity(at);
+        h.onEachTick(() -> nest.charge(500));
+        for (int i = 0; i < 2; i++) h.assertTrue(nest.addAnt(AntRole.CARRIER) && nest.addAnt(AntRole.ASSEMBLER), "formiga nao nasceu");
+        h.assertTrue(AntQueen.hear(h.getLevel(), h.absolutePos(at), "faz 1 modulo de velocidade") != null && nest.order() == 1, "pedido: " + nest.order());
+        h.succeedWhen(() -> {
+            boolean done = nest.order() == 0 && chest.countItem(mod("speed_upgrade")) == 1;
+            if (!done) h.assertTrue(false, "faltam " + nest.order() + estado(h, nest, chest));
+            int best = 0;
+            for (BlockPos p : BlockPos.betweenClosed(h.absolutePos(new BlockPos(0, 2, 0)), h.absolutePos(new BlockPos(11, 3, 9)))) best = Math.max(best, nest.wear(p));
+            h.assertTrue(best > 0 && nest.pace(h.absolutePos(at.above(20))) == 1.0, "sem trilha: " + best);
+        });
+    }
+
     private static String estado(GameTestHelper h, AntNestBlockEntity nest, ChestBlockEntity chest) {
         StringBuilder s = new StringBuilder(" | demanda " + java.util.Arrays.toString(nest.demand()) + " | bancadas");
         for (var b : nest.benches()) s.append(" [").append(b.getBlockPos().subtract(h.absolutePos(BlockPos.ZERO)).toShortString()).append(" passo ")

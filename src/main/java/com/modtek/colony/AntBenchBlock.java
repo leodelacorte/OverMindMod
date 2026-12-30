@@ -36,7 +36,7 @@ public class AntBenchBlock extends Block implements EntityBlock {
     public InteractionResult use(BlockState s, Level l, BlockPos pos, Player p, InteractionHand hand, BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND || !(l.getBlockEntity(pos) instanceof AntBenchBlockEntity bench)) return InteractionResult.PASS;
         ItemStack held = p.getItemInHand(hand);
-        LineRecipes.Step pick = LineRecipes.byPart(held);
+        LineRecipes.Step pick = LineRecipes.byPart(held, bench.step());
         if (!held.isEmpty() && pick == null) return InteractionResult.PASS;
         if (!l.isClientSide) {
             if (pick != null) bench.setStep(pick);

@@ -34,6 +34,17 @@ def motor(d):
     d.rectangle([4, 2, 8, 3], COBRE)
 
 
+def placa(d):
+    d.rectangle([1, 3, 14, 12], (44, 118, 82, 255), ESCURO)
+    d.rectangle([6, 5, 9, 8], ESCURO)
+    for x in (3, 12):
+        d.line([x, 5, x, 10], OURO)
+    d.line([3, 10, 12, 10], OURO)
+    for x in (6, 8):
+        d.point((x, 9), CLARO)
+    d.point((11, 5), CIANO)
+
+
 def formiga(cor):
     def f(d):
         for x, a, b in ((4, 2, 1), (8, 8, 2), (11, 14, 13)):
@@ -64,6 +75,7 @@ def main():
     modelo("ant_bench", [box(x, 0, z, x + 2, 9, z + 2, "grafite") for x in (1, 13) for z in (1, 13)]
            + [box(0, 9, 0, 16, 11, 16, "ferro"), box(1, 11, 1, 15, 12, 15, "aco"),
               box(12.5, 12, 1.5, 14, 14, 3, "latao"), box(1.5, 12, 13, 3, 13.5, 14.5, "luz"), box(3, 4, 3, 13, 5, 13, "grade")])
+    icone("control_board", placa)
     icone("motor_stator", estator)
     icone("motor_rotor", rotor)
     icone("drive_motor", motor)

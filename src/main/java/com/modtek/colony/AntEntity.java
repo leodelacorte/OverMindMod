@@ -36,6 +36,7 @@ public class AntEntity extends PathfinderMob {
     @Nullable private BlockPos from, to;
     @Nullable private Item want;
     private int travel, rest;
+    @Nullable private BlockPos stepped;
 
     public AntEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -81,6 +82,12 @@ public class AntEntity extends PathfinderMob {
             leave();
             return;
         }
+        BlockPos here = blockPosition();
+        if (!here.equals(stepped)) {                                                    // abre a trilha por onde passa
+            stepped = here;
+            home.tread(here);
+        }
+        getNavigation().setSpeedModifier(home.pace(here));
         if (rest > 0) {
             rest--;
             return;

@@ -17,20 +17,30 @@ public final class LineRecipes {
         public ItemStack output() { return new ItemStack(resultItem()); }
     }
 
-    /** Motor de Acionamento: chapa, bobinas, eixo, rolamentos. */
+    /** Quem produz vem antes de quem consome: a rainha conta a demanda de tras para frente. So acrescentar no fim. */
     public static final List<Step> ALL = List.of(
             new Step("steel_plate", "coil_magnet", 2, "motor_stator"),
             new Step("motor_stator", "precision_shaft", 1, "motor_rotor"),
-            new Step("motor_rotor", "bearing_ring", 2, "drive_motor"));
+            new Step("motor_rotor", "bearing_ring", 2, "drive_motor"),
+            new Step("brass_plate", "circuit_die", 2, "control_board"),
+            new Step("control_board", "minecraft:sugar", 2, "speed_upgrade"),
+            new Step("control_board", "minecraft:amethyst_shard", 2, "efficiency_upgrade"),
+            new Step("control_board", "minecraft:ender_pearl", 1, "range_upgrade"));
 
     private LineRecipes() {}
 
-    private static Item item(String id) { return ForgeRegistries.ITEMS.getValue(ModTek.id(id)); }
+    private static Item item(String id) {
+        return ForgeRegistries.ITEMS.getValue(id.indexOf(':') < 0 ? ModTek.id(id) : new net.minecraft.resources.ResourceLocation(id));
+    }
 
-    /** A etapa que usa esta peca de encaixe. */
+    /** A proxima etapa, depois de {@code now}, que usa esta peca: clicar de novo passa para a seguinte. */
     @Nullable
-    public static Step byPart(ItemStack part) {
-        for (Step r : ALL) if (part.is(r.partItem())) return r;
+    public static Step byPart(ItemStack part, @Nullable Step now) {
+        int from = now == null ? 0 : ALL.indexOf(now) + 1;
+        for (int i = 0; i < ALL.size(); i++) {
+            Step r = ALL.get((from + i) % ALL.size());
+            if (part.is(r.partItem())) return r;
+        }
         return null;
     }
 }

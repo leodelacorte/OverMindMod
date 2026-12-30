@@ -182,6 +182,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.ANT_CARRIER.get());
                 output.accept(ModItems.ANT_ASSEMBLER.get());
                 output.accept(ModItems.MOTOR_STATOR.get());
+                output.accept(ModItems.CONTROL_BOARD.get());
                 output.accept(ModItems.MOTOR_ROTOR.get());
                 output.accept(ModItems.DRIVE_MOTOR.get());
                 output.accept(ModItems.ITEM_PIPE.get());

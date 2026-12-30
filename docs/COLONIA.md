@@ -14,6 +14,10 @@ A IA é a rainha; as formigas fazem a fábrica.
 - **Rainha (PC):** "faz 10 motores" (ela distribui as etapas pelas bancadas e diz o que falta), "colônia", "cancela os motores",
   "cria 2 formigas carregadoras" (cada uma custa 1 motor). Motor clicado no Formigueiro = +1 vaga (6 a 16).
 
+- **Trilhas de luz:** cada passo deixa rastro (partículas ciano); trilha batida anda até 60% mais rápido e apaga se ninguém usa.
+- **Produtos:** Motor de Acionamento; Módulo de Velocidade, Eficiência e Alcance (via Placa de Controle: chapa de latão + 2
+  circuitos, depois + açúcar, ametista ou pérola).
+
 ## Falta
-Trilhas de luz e aprendizado, data center limitando a colônia, chip mudando o
+Data center limitando a colônia, chip mudando o
 temperamento, mineradora e zeladora, câmara para produtos especiais, guia do jogo.
