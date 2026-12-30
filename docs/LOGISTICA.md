@@ -1,4 +1,8 @@
-# Logística (proposta, ainda não programada)
+# Logística
+
+**Programado (compila e passa nos testes; falta jogar):** divisor, filtro, elevador, ponte, prensa e serra de esteira
+(`core/logistics/Logistics*.java`). O elevador não tem limite de altura. **Falta:** braço de esteira, páginas no guia e a IA
+gerente contar as estações.
 
 Imagem: `logistica.png`. É um esboço das formas, não o visual final.
 
