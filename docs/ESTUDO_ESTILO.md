@@ -24,3 +24,8 @@ nada e copiado). Medidas em 2026-12-30.
   painel de latao com sombra avermelhada.
 - Assinatura: **trilha de circuito** gravada no painel e um **ponto de luz ambar** que acende quando a maquina trabalha.
 - Nas maquinas avancadas e de IA a trilha e a luz podem virar ciano.
+
+## Regra do usuario: NAO mexer nos multiblocos
+Os multiblocos estao bonitos e ficam como estao: modelos, texturas, portas, carcacas e as telas deles
+(acelerador, reator de arco, cristalizador, eletroquimica e camara supercritica).
+O estilo de 16 px e a unificacao de telas valem so para o resto. So o usuario muda esta regra.
