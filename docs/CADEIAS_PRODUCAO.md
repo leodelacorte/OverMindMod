@@ -35,7 +35,7 @@ Um bloco que recebe peças por esteira. A obra sobe em etapas visíveis e, pront
 | Hangar de Drones | 500 | 200 | 200 | mais drones de uma vez |
 | Reator Monumento | 2000 | 1000 | 1000 | geração extra de FE |
 
-Uma Viga deve custar cerca de 8 chapas. O Reator Monumento pede 16 000 chapas: 50 minutos de uma Prensa Industrial.
+Uma Viga deve custar cerca de 8 chapas. O Reator Monumento pede 16 000 chapas: 100 minutos de uma Prensa Industrial.
 
 ### Contratos*
 Pedidos gerados por regras locais em Java (sem internet): "1 000 chapas de latão em 30 minutos". Entrega por esteira; paga itens raros e desbloqueios. É separado do mercado, que é entre jogadores.

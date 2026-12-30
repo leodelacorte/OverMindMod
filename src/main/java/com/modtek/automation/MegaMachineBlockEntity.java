@@ -34,7 +34,7 @@ public class MegaMachineBlockEntity extends UtilityMachine {
     public enum Kind { PRESS, CRUSHER, FURNACE }
 
     public static final int IN = 0, OUT = 9, SLOTS = 18, BATCH = 16;
-    public static final int CAPACITY = 256_000, FE_PER_ITEM = 60, CYCLE = 60;
+    public static final int CAPACITY = 256_000, CYCLE = 120;
 
     /** O que sai de uma peca: quanto gasta, o produto e o subproduto. */
     private record Job(int count, ItemStack result, ItemStack byproduct, float chance) {}
@@ -54,6 +54,15 @@ public class MegaMachineBlockEntity extends UtilityMachine {
     }
 
     /** Para dentro da estrutura (a frente do controlador olha para fora). */
+    /** Cerca de 40% do que a maquina pequena gasta por peca (Martelo: 48 FE/t por 2 a 5 s). */
+    private int fePerItem() {
+        return switch (kind()) {
+            case PRESS -> 2_000;
+            case CRUSHER -> 1_000;
+            case FURNACE -> 400;
+        };
+    }
+
     public Direction inward() {
         return getBlockState().getValue(MegaMachineBlock.FACING).getOpposite();
     }
@@ -152,13 +161,13 @@ public class MegaMachineBlockEntity extends UtilityMachine {
         }
         shownInput = Item.getId(items.getStackInSlot(slot).getItem());
         if (!fits(job.result(), job.result().getCount())) return Status.FULL;
-        if (energy.getEnergyStored() < cost(FE_PER_ITEM)) return Status.NO_POWER;
+        if (energy.getEnergyStored() < cost(fePerItem())) return Status.NO_POWER;
         if (++timer < interval(CYCLE)) return Status.WORKING;
         timer = 0;
         int done = 0, made = 0;
-        while (done < BATCH && items.getStackInSlot(slot).getCount() >= job.count() && energy.getEnergyStored() >= cost(FE_PER_ITEM)
+        while (done < BATCH && items.getStackInSlot(slot).getCount() >= job.count() && energy.getEnergyStored() >= cost(fePerItem())
                 && fits(job.result(), job.result().getCount())) {
-            energy.consume(cost(FE_PER_ITEM));
+            energy.consume(cost(fePerItem()));
             items.extractItem(slot, job.count(), false);
             store(job.result().copy());
             made += job.result().getCount();

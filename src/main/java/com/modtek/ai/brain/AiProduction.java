@@ -108,7 +108,7 @@ public final class AiProduction {
         for (ShapingRecipe r : level.getRecipeManager().getAllRecipesFor(ModRecipes.HAMMER_TYPE.get())) {
             if (!r.result().is(item)) continue;
             boolean plate = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath().endsWith("_plate");
-            return shaping(r, item, ModBlocks.RESONANT_HAMMER.get(), plate ? ModBlocks.MEGA_PRESS.get() : ModBlocks.MEGA_CRUSHER.get(), 320 * r.result().getCount());
+            return shaping(r, item, ModBlocks.RESONANT_HAMMER.get(), plate ? ModBlocks.MEGA_PRESS.get() : ModBlocks.MEGA_CRUSHER.get(), 160 * r.result().getCount());
         }
         for (ShapingRecipe r : level.getRecipeManager().getAllRecipesFor(ModRecipes.LATHE_TYPE.get())) {
             if (r.result().is(item)) return shaping(r, item, ModBlocks.CNC_LATHE.get(), null, 0);
@@ -124,7 +124,7 @@ public final class AiProduction {
             if (!r.getResultItem(level.registryAccess()).is(item)) continue;
             Map<Item, Double> in = new LinkedHashMap<>();
             add(in, r.getIngredients().get(0), 1.0);
-            return new Step(new Node(item, 0, Blocks.FURNACE, 6, ModBlocks.MEGA_FURNACE.get(), 320), in);
+            return new Step(new Node(item, 0, Blocks.FURNACE, 6, ModBlocks.MEGA_FURNACE.get(), 160), in);
         }
         return null;
     }
