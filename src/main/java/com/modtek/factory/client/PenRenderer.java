@@ -21,6 +21,9 @@ public class PenRenderer implements BlockEntityRenderer<PenBlockEntity> {
             Moving.part(pose, buf, state, "mob_grinder_rolo_a", light, overlay, Axis.XP, t * 14, 8, 10.5f, 5);
             Moving.part(pose, buf, state, "mob_grinder_rolo_b", light, overlay, Axis.XP, -t * 14, 8, 10.5f, 11);
         } else Moving.part(pose, buf, state, "animal_pen_aspersor", light, overlay, Axis.YP, t * 4, 4, 13.5f, 11);
+        if (state.getBlock() instanceof PenBlock p && p.grinder)                           // o que caiu gira entre os rolos
+            Moving.item(pose, buf, be.getLevel(), be.shown(), 8, 14.5, 8, .5f, t * 6, light, overlay);
+        else Moving.item(pose, buf, be.getLevel(), be.shown(), 10, 6, 2.5, .4f, 0, light, overlay);
         pose.popPose();
     }
 }

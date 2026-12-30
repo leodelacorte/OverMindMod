@@ -65,6 +65,22 @@ public class PenBlockEntity extends BlockEntity {
         return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 
+    private ItemStack shown = ItemStack.EMPTY;
+
+    /** O ultimo item recolhido, visto no cocho ou entre os rolos. */
+    public ItemStack shown() { return shown; }
+
+    private void show(ItemStack s) {
+        if (s.isEmpty() || ItemStack.isSameItem(s, shown) || level == null) return;
+        shown = s.copyWithCount(1);
+        setChanged();
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    private void puff(ServerLevel sl, net.minecraft.core.particles.ParticleOptions p, int n, double y) {
+        sl.sendParticles(p, worldPosition.getX() + .5, worldPosition.getY() + y, worldPosition.getZ() + .5, n, .2, .1, .2, .02);
+    }
+
     public void charge(int fe) { energy.receiveEnergy(fe, false); }
 
     public AABB area() {
@@ -118,6 +134,9 @@ public class PenBlockEntity extends BlockEntity {
             sl.sendParticles(ParticleTypes.CRIT, m.getX(), m.getY() + 1, m.getZ(), 8, .3, .5, .3, .1);
         }
         sl.playSound(null, worldPosition, SoundEvents.TRIDENT_HIT, SoundSource.BLOCKS, .5f, .7f);
+        sl.playSound(null, worldPosition, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, .5f, .8f);
+        puff(sl, ParticleTypes.SMOKE, 10, 1.1);
+        puff(sl, ParticleTypes.ELECTRIC_SPARK, 8, .8);
     }
 
     /** Tosa, cruza ate {@link #HERD} por especie e abate o que passar disso. */
@@ -146,7 +165,11 @@ public class PenBlockEntity extends BlockEntity {
             for (Animal a : ready) if (eat(a, false)) a.setInLove(null);
             worked = true;
         }
-        if (worked) energy.consume(FE);
+        if (worked) {
+            energy.consume(FE);
+            puff(sl, ParticleTypes.COMPOSTER, 10, 1.2);
+            sl.playSound(null, worldPosition, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, .6f, 1f);
+        }
     }
 
     /** Ha (ou tira) uma porcao da comida deste bicho nos baus. {@code two}: confere se ha para o casal. */
@@ -166,6 +189,7 @@ public class PenBlockEntity extends BlockEntity {
     private void collect() {
         for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, area(), x -> x.isAlive() && x.getAge() > 10)) {
             ItemStack left = e.getItem().copy();
+            show(left);
             for (IItemHandler h : chests()) left = ItemHandlerHelper.insertItemStacked(h, left, false);
             if (left.isEmpty()) e.discard();
             else e.setItem(left);
@@ -173,6 +197,7 @@ public class PenBlockEntity extends BlockEntity {
     }
 
     private void store(ItemStack s) {
+        show(s);
         for (IItemHandler h : chests()) s = ItemHandlerHelper.insertItemStacked(h, s, false);
         if (!s.isEmpty()) Block.popResource(level, worldPosition.above(), s);
     }
@@ -192,6 +217,7 @@ public class PenBlockEntity extends BlockEntity {
         super.saveAdditional(t);
         t.putInt("Energy", energy.getEnergyStored());
         t.putBoolean("Powered", powered);
+        t.put("Shown", shown.save(new CompoundTag()));
     }
 
     @Override
@@ -199,6 +225,7 @@ public class PenBlockEntity extends BlockEntity {
         super.load(t);
         energy.setStored(t.getInt("Energy"));
         powered = t.getBoolean("Powered");
+        shown = ItemStack.of(t.getCompound("Shown"));
     }
 
     @Override

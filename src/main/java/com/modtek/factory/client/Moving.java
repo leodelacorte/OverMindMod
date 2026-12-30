@@ -16,6 +16,19 @@ public final class Moving {
 
     private Moving() {}
 
+    /** Um item de verdade, centrado em (x, y, z) pixels do modelo, com o tamanho {@code k} (1 = um bloco). */
+    static void item(PoseStack pose, MultiBufferSource buf, net.minecraft.world.level.Level level, net.minecraft.world.item.ItemStack stack,
+                     double x, double y, double z, float k, float yaw, int light, int overlay) {
+        if (stack.isEmpty()) return;
+        pose.pushPose();
+        pose.translate(x / 16, y / 16, z / 16);
+        pose.mulPose(Axis.YP.rotationDegrees(yaw));
+        pose.scale(k, k, k);
+        net.minecraft.client.Minecraft.getInstance().getItemRenderer().renderStatic(stack,
+                net.minecraft.world.item.ItemDisplayContext.FIXED, light, overlay, pose, buf, level, 0);
+        pose.popPose();
+    }
+
     /** Desenha a peca girada {@code deg} graus em volta do eixo que passa por (x, y, z), em pixels do modelo. */
     static void part(PoseStack pose, MultiBufferSource buf, BlockState state, String name, int light, int overlay,
                      Axis axis, float deg, float x, float y, float z) {

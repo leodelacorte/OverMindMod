@@ -133,23 +133,53 @@ def armazem():
 
 
 # ---------------------------------------------------------------- estante
-def estante():
+PES = {"nw": (0, 0), "ne": (14.5, 0), "sw": (0, 14.5), "se": (14.5, 14.5)}
+# emenda para o lado da vizinha: (x da tabua, z da tabua)
+LIGAS = {"north": ((.5, 15.5), (0, .5)), "south": ((.5, 15.5), (15.5, 16)), "west": ((0, .5), (.5, 15.5)), "east": ((15.5, 16), (.5, 15.5))}
+NIVEIS = ((0, 1), (7.5, 8.5), (15, 16))
+
+
+def salvar_estante():
+    """Estantes encostadas viram um movel so: o modelo e montado por partes (multipart). Os itens guardados sao
+    desenhados pelo ShelfRenderer; os caixotes ficam so no icone."""
+    familia("mecanica")
     b = Model(1)
-    for x in ((0, 1.5), (14.5, 16)):
-        for z in ((0, 1.5), (14.5, 16)):
-            b.part("montante", "F", x, (0, 16), z)
-    for y in ((0, 1), (7.5, 8.5), (15, 16)):
+    b.group = "base"
+    for y in NIVEIS:
         b.part("prateleira", "M", (.5, 15.5), y, (.5, 15.5))
-        for z in ((0, .5), (15.5, 16)):
-            b.part("borda", "B", (1.5, 14.5), y, z, style="rivet")
+    for k, (x, z) in PES.items():
+        b.group = k
+        b.part("montante", "F", (x, x + 1.5), (0, 16), (z, z + 1.5))
+    for k, (x, z) in LIGAS.items():
+        b.group = k
+        for y in NIVEIS:
+            b.part("emenda", "M", x, y, z)
+    b.group = "enfeite"
     caixote(b, (2, 8), (1, 6), (2, 12))
     caixote(b, (9.5, 14), (1, 5), (4, 14))
     coluna(b, "barril", "B", 4.5, 9, 8.5, 13.5, 2, style="coil")
     coluna(b, "barril", "S", 11.5, 4.5, 8.5, 12.5, 2, style="pipe")
     caixote(b, (8, 14), (8.5, 12), (9, 14))
-    for y in (2.5, 9.5):
-        b.part("etiqueta", "S", (10, 13), (y, y + 1.5), (1, 1.5) if y > 5 else (3, 3.5), style="rivet")
-    return b, make_views(1)
+    b.group = None
+    halves = split_blocks(b)
+    atlas, size, *_ = build_atlas(halves, make_views(1), None, wu=16, hu=16)
+    atlas.save(os.path.join(ASSETS, "textures", "block", "warehouse_shelf.png"))
+    tex, credit = "modtek:block/warehouse_shelf", "ModTek Era 1 - gerado por tools/fabrica/gerar_fabrica.py"
+    for g in ["base", *PES, *LIGAS]:
+        m = model_json([e for e in halves["left"] if e["group"] == g], size, tex, credit, "minecraft:cutout")
+        for e in m["elements"]:
+            for face in e["faces"].values():
+                face.pop("cullface", None)
+        nome = "warehouse_shelf" if g == "base" else "warehouse_shelf_" + g
+        write_json(os.path.join(ASSETS, "models", "block", nome + ".json"), m)
+    icone = item_json({"left": [e for e in halves["left"] if e["group"] not in LIGAS]}, size, tex, credit, "minecraft:cutout")
+    write_json(os.path.join(ASSETS, "models", "item", "warehouse_shelf.json"), icone)
+    partes = [{"apply": {"model": "modtek:block/warehouse_shelf"}}]
+    for k, (a, c) in (("nw", ("north", "west")), ("ne", ("north", "east")), ("sw", ("south", "west")), ("se", ("south", "east"))):
+        partes.append({"when": {a: "false", c: "false"}, "apply": {"model": "modtek:block/warehouse_shelf_" + k}})
+    for k in LIGAS:
+        partes.append({"when": {k: "true"}, "apply": {"model": "modtek:block/warehouse_shelf_" + k}})
+    write_json(os.path.join(ASSETS, "blockstates", "warehouse_shelf.json"), {"multipart": partes})
 
 
 # ---------------------------------------------------------------- curral
@@ -223,7 +253,7 @@ def portico():
     for x, giro in ((4.5, 45), (11.5, -45)):
         b.part("diagonal", "S", (x - .5, x + .5), (.5, 5.5), (7.5, 8.5), rot=("z", giro, (x, 3, 8)))
     for x in ((0, 1), (7.5, 8.5), (15, 16)):
-        b.part("no", "B", x, (0, 6), (7, 9), style="rivet")
+        b.part("no", "F", x, (0, 6), (7, 9), style="rivet")
     b.group = "poste"           # 16 de altura, centrado em x = 8, z = 8
     b.part("coluna", "F", (6.5, 9.5), (0, 16), (6.5, 9.5))
     for y in ((0, 2), (7.5, 8.5)):
@@ -259,7 +289,7 @@ def salvar_portico():
         write_json(os.path.join(ASSETS, "models", "block", "quarry_" + g + ".json"), m)
 
 
-MAQUINAS = {"quarry": pedreira, "warehouse": armazem, "warehouse_shelf": estante, "animal_pen": curral, "mob_grinder": moedor}
+MAQUINAS = {"quarry": pedreira, "warehouse": armazem, "animal_pen": curral, "mob_grinder": moedor}
 
 
 def main():
@@ -268,8 +298,9 @@ def main():
         modelo, views = fazer()
         export(nome, modelo, views, HERE, render_type="minecraft:cutout")
     salvar_portico()
-    # armazem e estante nao tem a propriedade "facing": um estado so
-    for nome in ("warehouse", "warehouse_shelf"):
+    salvar_estante()
+    # o armazem nao tem a propriedade "facing": um estado so
+    for nome in ("warehouse",):
         write_json(os.path.join(ASSETS, "blockstates", nome + ".json"), {"variants": {"": {"model": "modtek:block/" + nome}}})
 
 

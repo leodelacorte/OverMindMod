@@ -437,7 +437,7 @@ public final class ModBlocks {
     public static final RegistryObject<com.modtek.factory.StorageBlock> WAREHOUSE = BLOCKS.register("warehouse",
             () -> new com.modtek.factory.StorageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(st -> 9), false));
     public static final RegistryObject<com.modtek.factory.StorageBlock> WAREHOUSE_SHELF = BLOCKS.register("warehouse_shelf",
-            () -> new com.modtek.factory.StorageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion(), true));
+            () -> new com.modtek.factory.ShelfBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion()));
     public static final RegistryObject<com.modtek.core.logistics.ItemPipeBlock> ITEM_PIPE = BLOCKS.register("item_pipe",
             () -> new com.modtek.core.logistics.ItemPipeBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion()));

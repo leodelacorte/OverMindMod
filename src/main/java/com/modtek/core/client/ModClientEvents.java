@@ -75,6 +75,7 @@ public final class ModClientEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.ANDROID_SKIN_STATION.get(), com.modtek.robotics.client.AndroidSkinStationRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.HW_BENCH.get(), ctx -> new com.modtek.hardware.client.HwRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.QUARRY.get(), ctx -> new com.modtek.factory.client.QuarryRenderer());
+        event.registerBlockEntityRenderer(ModBlockEntities.SHELF.get(), ctx -> new com.modtek.factory.client.ShelfRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.PEN.get(), ctx -> new com.modtek.factory.client.PenRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.WAREHOUSE.get(), ctx -> new com.modtek.factory.client.WarehouseRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.NEURAL_BENCH.get(), com.modtek.ai.bench.client.BenchRenderer::new);

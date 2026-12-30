@@ -97,6 +97,51 @@ public class WarehouseBlockEntity extends BlockEntity {
 
     public WarehouseBlockEntity(BlockPos pos, BlockState s) { super(ModBlockEntities.WAREHOUSE.get(), pos, s); }
 
+    private final List<ItemStack> top = new ArrayList<>();
+
+    /** Os tres itens que o armazem mais tem, para o visor. */
+    public List<ItemStack> top() { return top; }
+
+    public void tick() {
+        if (level == null || level.getGameTime() % 40 != 0) return;
+        List<ItemStack> now = stock().stream().limit(3).map(Entry::item).toList();
+        boolean same = now.size() == top.size();
+        for (int i = 0; same && i < now.size(); i++) same = ItemStack.isSameItemSameTags(now.get(i), top.get(i));
+        if (same) return;
+        top.clear();
+        top.addAll(now);
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+    }
+
+    private void effect(float pitch) {
+        if (!(level instanceof net.minecraft.server.level.ServerLevel sl)) return;
+        sl.sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANT, worldPosition.getX() + .75, worldPosition.getY() + 1.4,
+                worldPosition.getZ() + .25, 14, .15, .15, .15, .4);
+        sl.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.BARREL_OPEN, net.minecraft.sounds.SoundSource.BLOCKS, .5f, pitch);
+    }
+
+    @Override
+    public net.minecraft.nbt.CompoundTag getUpdateTag() {
+        var list = new net.minecraft.nbt.ListTag();
+        for (ItemStack s : top) list.add(s.save(new net.minecraft.nbt.CompoundTag()));
+        var t = new net.minecraft.nbt.CompoundTag();
+        t.put("Top", list);
+        return t;
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void load(net.minecraft.nbt.CompoundTag t) {
+        super.load(t);
+        if (!t.contains("Top")) return;
+        top.clear();
+        for (var s : t.getList("Top", 10)) top.add(ItemStack.of((net.minecraft.nbt.CompoundTag) s));
+    }
+
     public IItemHandler items() { return all; }
 
     public int inventories() {
@@ -162,6 +207,7 @@ public class WarehouseBlockEntity extends BlockEntity {
             given += got.getCount();
             if (!got.isEmpty() && !p.getInventory().add(got)) p.drop(got, false);
         }
+        if (given > 0) effect(1.3f);
         return given;
     }
 
@@ -169,6 +215,7 @@ public class WarehouseBlockEntity extends BlockEntity {
     public void deposit(Player p) {
         var inv = p.getInventory().items;
         for (int i = 9; i < inv.size(); i++) if (!inv.get(i).isEmpty()) inv.set(i, ItemHandlerHelper.insertItemStacked(all, inv.get(i), false));
+        effect(.9f);
     }
 
     @Override

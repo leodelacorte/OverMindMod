@@ -1481,6 +1481,23 @@ public final class PhotoMode {
             }));
             SHOTS.add(new Shot("nova_" + ids[i] + "_b", 20, () -> camera(c, dist, 215, 1.4)));
         }
+        BlockPos fila = new BlockPos(x0 + 8, Y, 10);
+        SHOTS.add(new Shot("estantes", 60, () -> {
+            server(p -> {
+                ServerLevel l = p.serverLevel();
+                Item[] cheio = {Items.IRON_INGOT, Items.GOLD_INGOT, Items.APPLE, Items.OAK_LOG, Items.REDSTONE, Items.DIAMOND, Items.BREAD, Items.COPPER_INGOT};
+                for (int i = 0; i < 4; i++) place(p, fila.offset(i, 0, 0), ModItems.WAREHOUSE_SHELF.get());
+                place(p, fila.offset(4, 0, 0), ModItems.WAREHOUSE.get());
+                for (int i = 0; i < 4; i++) {
+                    BlockEntity be = l.getBlockEntity(fila.offset(i, 0, 0));
+                    int n = i;
+                    if (be != null) be.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(h -> {
+                        for (int s = 0; s < 8; s++) h.insertItem(s, new ItemStack(cheio[(s + n) % cheio.length], 16 + s), false);
+                    });
+                }
+            });
+            camera(new Vec3(fila.getX() + 2.5, Y + .6, 10.5), 4.2, 20, 1.3);
+        }));
         Vec3 meio = new Vec3(x0 + (ids.length - 1) * gap / 2.0 + .5, Y + 1, .5);
         SHOTS.add(new Shot("todas_dia", 60, () -> camera(meio, 17, 12, 8)));
         SHOTS.add(new Shot("todas_noite", 80, () -> {

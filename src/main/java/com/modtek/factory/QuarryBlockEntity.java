@@ -159,7 +159,11 @@ public class QuarryBlockEntity extends BlockEntity {
             if (!wanted(sl, p, s) || !Protection.canBreak(sl, p, s, owner)) continue;
             cursor--;
             energy.consume(cost());
-            pending.addAll(Block.getDrops(s, sl, p, null));
+            var drops = Block.getDrops(s, sl, p, null);
+            if (!drops.isEmpty()) shown = drops.get(0).copyWithCount(1);
+            pending.addAll(drops);
+            sl.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, worldPosition.getX() + .5, worldPosition.getY() + 1.2, worldPosition.getZ() + .5, 0, 0, .06, 0, 1);
+            sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.getX() + .5, p.getY() + 1, p.getZ() + .5, 6, .25, .05, .25, .1);
             sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, s), p.getX() + .5, p.getY() + .5, p.getZ() + .5, 8, .3, .3, .3, .05);
             sl.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             sl.playSound(null, worldPosition, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, .35f, .8f);
@@ -182,6 +186,11 @@ public class QuarryBlockEntity extends BlockEntity {
             pending.removeIf(ItemStack::isEmpty);
         }
     }
+
+    private ItemStack shown = ItemStack.EMPTY;
+
+    /** A ultima coisa cavada, no tampo da maquina. */
+    public ItemStack shown() { return shown; }
 
     public List<ItemStack> pending() { return pending; }
 
@@ -208,6 +217,7 @@ public class QuarryBlockEntity extends BlockEntity {
         t.putBoolean("Ores", ores);
         t.putBoolean("Finished", finished);
         t.putInt("State", state);
+        t.put("Shown", shown.save(new CompoundTag()));
         if (owner != null) t.putUUID("Owner", owner);
         ListTag l = new ListTag();
         pending.forEach(s -> l.add(s.save(new CompoundTag())));
@@ -225,6 +235,7 @@ public class QuarryBlockEntity extends BlockEntity {
         ores = t.getBoolean("Ores");
         finished = t.getBoolean("Finished");
         state = t.getInt("State");
+        shown = ItemStack.of(t.getCompound("Shown"));
         owner = t.hasUUID("Owner") ? t.getUUID("Owner") : null;
         pending.clear();
         for (Tag s : t.getList("Pending", Tag.TAG_COMPOUND)) pending.add(ItemStack.of((CompoundTag) s));

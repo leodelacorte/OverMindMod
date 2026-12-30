@@ -61,7 +61,10 @@ def main():
     era1.familia("mecanica")
     for nome, mat, estilo in (("laranja", "B", "rivet"), ("laranja2", "M", None), ("preto", "F", "rivet"), ("cabo", "F", "under"),
                               ("prata", "S", "pipe"), ("cromo", "S", None), ("faixa", "B", "pipe")):
-        era1.tile_img(mat, 32, 32, estilo).save(f"{A}/textures/block/bz_{nome}.png")
+        im = era1.tile_img(mat, 32, 32, estilo).convert("RGBA")
+        if nome in ("laranja", "faixa"):                             # latao envelhecido: o braco nao grita na fabrica
+            im = Image.merge("RGBA", [c.point(lambda v, k=k: int(v * k)) for c, k in zip(im.split(), (.74, .72, .74, 1))])
+        im.save(f"{A}/textures/block/bz_{nome}.png")
     tex("branco", (236, 244, 250), borda=False, ruido=3)          # recebe a cor do estado
     tex("solda", (255, 150, 30), brilho=True, borda=False)
 

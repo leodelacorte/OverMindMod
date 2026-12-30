@@ -1,0 +1,83 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/fabrica/gerar_fabrica.py",
+ "texture_size": [
+  128,
+  128
+ ],
+ "textures": {
+  "0": "modtek:block/warehouse_shelf",
+  "particle": "modtek:block/warehouse_shelf"
+ },
+ "elements": [
+  {
+   "name": "montante",
+   "from": [
+    14.5,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    1.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      9.25,
+      4.75,
+      9.625,
+      8.75
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      9.25,
+      4.75,
+      9.625,
+      8.75
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      9.25,
+      4.75,
+      9.625,
+      8.75
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      9.25,
+      4.75,
+      9.625,
+      8.75
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      13.875,
+      12.25,
+      14.25,
+      12.625
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      13.875,
+      12.25,
+      14.25,
+      12.625
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

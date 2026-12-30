@@ -32,6 +32,14 @@ public class StorageBlock extends BaseEntityBlock {
     }
 
     @Override
+    @Nullable
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level l, BlockState s,
+            net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        if (l.isClientSide || shelf) return null;
+        return createTickerHelper(type, com.modtek.core.ModBlockEntities.WAREHOUSE.get(), (lv, p, st, be) -> be.tick());
+    }
+
+    @Override
     public RenderShape getRenderShape(BlockState s) { return RenderShape.MODEL; }
 
     @Override
