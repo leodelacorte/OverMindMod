@@ -1,0 +1,26 @@
+# Estudo de estilo (mods de fabrica no estilo Minecraft) e a nossa versao tek
+
+Observado no codigo publico do Create (a arte deles e "todos os direitos reservados": serve so de estudo,
+nada e copiado). Medidas em 2026-12-30.
+
+## O que medimos
+- Textura: a maioria e 16 x 16 (32 e 64 so em atlas de peca movel). Mediana de 11 cores por textura de 16.
+- Modelo: mediana de 3 elementos, 3/4 com ate 6, maximo 25. Cerca de 2 texturas por modelo.
+- Rotacoes so em 45 e 22,5. Poucas pecas com menos de 1 pixel.
+- O nosso: 32 x 32, atlas com centenas de cores, 18 a 73 elementos por maquina.
+
+## Como eles desenham
+1. **Uma carcaca para tudo:** moldura de 2 px + painel rebaixado. A moldura muda o material (pedra, latao, cobre) e a
+   familia inteira se reconhece.
+2. **Luz pintada:** a moldura tem cima clara, baixo escura e cantos mais fechados. A sombra muda de tom (puxa para o
+   vermelho no latao, para o verde na pedra), nao so escurece.
+3. **Painel calmo:** veios ou listras largas com 3 ou 4 tons proximos. Sem rebite, sem chuvisco.
+4. **Contraste por funcao:** o buraco do eixo e preto puro; o que se mexe tem cor propria.
+5. **Forma grande:** bloco cheio ou moldura aberta, com o mecanismo saindo dele (eixo, engrenagem, cabeca).
+6. **Silhueta = funcao:** a prensa tem o pistao em cima, o moinho tem a boca, a furadeira tem a broca.
+
+## A nossa pitada tek
+- Mesma gramatica (16 px, moldura + painel, formas grandes), **nossa paleta**: moldura de aco grafite com sombra arroxeada,
+  painel de latao com sombra avermelhada.
+- Assinatura: **trilha de circuito** gravada no painel e um **ponto de luz ambar** que acende quando a maquina trabalha.
+- Nas maquinas avancadas e de IA a trilha e a luz podem virar ciano.
