@@ -1,0 +1,150 @@
+package com.modtek.gametest;
+
+import com.modtek.ModTek;
+import com.modtek.automation.MechanicalDrillBlock;
+import com.modtek.automation.MechanicalHarvesterBlock;
+import com.modtek.core.ModBlocks;
+import com.modtek.core.ModItems;
+import com.modtek.core.logistics.ConveyorBlock;
+import com.modtek.core.logistics.ConveyorBlockEntity;
+import com.modtek.core.logistics.ItemPipeBlock;
+import com.modtek.core.logistics.PipeMode;
+import com.modtek.core.machine.UtilityMachine;
+import com.modtek.machines.PairPart;
+import com.modtek.machines.furnace.InductionFurnaceBlock;
+import com.modtek.machines.furnace.InductionFurnaceBlockEntity;
+import com.modtek.machines.shaping.ShapingMachineBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+/** Fase A1: cada elo da linha de producao, sem ninguem mexer. Um teste que falha mostra onde a linha trava. */
+@GameTestHolder(ModTek.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class CadeiaTests {
+    private static final String BOX = "caixa_teste";
+
+    private CadeiaTests() {}
+
+    private static Direction dir(GameTestHelper h, int dx, int dz) {
+        BlockPos a = h.absolutePos(BlockPos.ZERO), b = h.absolutePos(new BlockPos(dx, 0, dz));
+        return Direction.fromDelta(b.getX() - a.getX(), 0, b.getZ() - a.getZ());
+    }
+
+    private static void set(GameTestHelper h, BlockPos at, BlockState state) {
+        h.getLevel().setBlock(h.absolutePos(at), state, 3);
+    }
+
+    /** Esteira sempre carregada: aqui o que se testa e o caminho do item, nao a energia. */
+    private static void belt(GameTestHelper h, BlockPos at, Direction d) {
+        set(h, at, ModBlocks.CONVEYOR.get().defaultBlockState().setValue(ConveyorBlock.FACING, d));
+        h.onEachTick(() -> ((ConveyorBlockEntity) h.getBlockEntity(at)).charge(200));
+    }
+
+    private static void power(GameTestHelper h, BlockPos at) {
+        h.onEachTick(() -> h.getBlockEntity(at).getCapability(ForgeCapabilities.ENERGY, null)
+                .ifPresent(e -> e.receiveEnergy(1024, false)));
+    }
+
+    private static ChestBlockEntity chest(GameTestHelper h, BlockPos at) {
+        h.setBlock(at, Blocks.CHEST);
+        return (ChestBlockEntity) h.getBlockEntity(at);
+    }
+
+    private static Item item(String id) {
+        return BuiltInRegistries.ITEM.get(new ResourceLocation("modtek", id));
+    }
+
+    @GameTest(template = BOX, timeoutTicks = 600)
+    public static void brocaAlimentaEsteira(GameTestHelper h) {
+        BlockPos drill = new BlockPos(5, 2, 3), end = new BlockPos(5, 2, 6);
+        set(h, drill, ModBlocks.MECHANICAL_DRILL.get().defaultBlockState().setValue(MechanicalDrillBlock.FACING, dir(h, 0, -1)));
+        ChestBlockEntity out = chest(h, end);
+        belt(h, drill.south(), dir(h, 0, 1));
+        belt(h, drill.south(2), dir(h, 0, 1));
+        power(h, drill);
+        BlockPos rock = h.absolutePos(drill).relative(dir(h, 0, -1));
+        h.onEachTick(() -> {
+            if (h.getLevel().getBlockState(rock).isAir()) h.getLevel().setBlock(rock, Blocks.COBBLESTONE.defaultBlockState(), 3);
+        });
+        h.succeedWhen(() -> h.assertTrue(out.countItem(Items.COBBLESTONE) >= 4, "pedras no bau: " + out.countItem(Items.COBBLESTONE)));
+    }
+
+    @GameTest(template = BOX, timeoutTicks = 1600)
+    public static void esteiraAlimentaTorno(GameTestHelper h) {
+        BlockPos from = new BlockPos(2, 2, 4), lathe = new BlockPos(4, 2, 4), to = new BlockPos(6, 2, 4);
+        chest(h, from).setItem(0, new ItemStack(Items.IRON_INGOT, 4));
+        h.setBlock(lathe, ModBlocks.CNC_LATHE.get());
+        ChestBlockEntity out = chest(h, to);
+        ((ShapingMachineBlockEntity) h.getBlockEntity(lathe)).items()
+                .setStackInSlot(ShapingMachineBlockEntity.TOOL, new ItemStack(ModItems.LATHE_BIT_STEEL.get()));
+        belt(h, new BlockPos(3, 2, 4), dir(h, 1, 0));
+        belt(h, new BlockPos(5, 2, 4), dir(h, 1, 0));
+        power(h, lathe);
+        h.succeedWhen(() -> h.assertTrue(out.countItem(item("precision_shaft")) == 4, "eixos: " + out.countItem(item("precision_shaft"))));
+    }
+
+    /** Po do Martelo ate o lingote: pela lateral a fornalha do jogo so aceita combustivel, entao este pode falhar. */
+    @GameTest(template = BOX, timeoutTicks = 800)
+    public static void esteiraAlimentaFornalha(GameTestHelper h) {
+        BlockPos from = new BlockPos(2, 2, 4), oven = new BlockPos(4, 2, 4), to = new BlockPos(6, 2, 4);
+        chest(h, from).setItem(0, new ItemStack(item("iron_dust"), 2));
+        h.setBlock(oven, Blocks.FURNACE);
+        ((AbstractFurnaceBlockEntity) h.getBlockEntity(oven)).setItem(1, new ItemStack(Items.COAL, 4));
+        ChestBlockEntity out = chest(h, to);
+        belt(h, new BlockPos(3, 2, 4), dir(h, 1, 0));
+        belt(h, new BlockPos(5, 2, 4), dir(h, 1, 0));
+        h.succeedWhen(() -> h.assertTrue(out.countItem(Items.IRON_INGOT) == 2, "lingotes: " + out.countItem(Items.IRON_INGOT)));
+    }
+
+    @GameTest(template = BOX, timeoutTicks = 1600)
+    public static void esteiraAlimentaFornoDeInducao(GameTestHelper h) {
+        BlockPos from = new BlockPos(2, 2, 4), oven = new BlockPos(4, 2, 4), to = new BlockPos(6, 2, 4);
+        ChestBlockEntity in = chest(h, from);
+        in.setItem(0, new ItemStack(Items.IRON_INGOT, 4));
+        in.setItem(1, new ItemStack(Items.CHARCOAL, 2));
+        Direction facing = dir(h, 1, 0);
+        BlockState left = ModBlocks.INDUCTION_FURNACE.get().defaultBlockState().setValue(InductionFurnaceBlock.FACING, facing);
+        set(h, oven, left);
+        h.getLevel().setBlock(h.absolutePos(oven).relative(InductionFurnaceBlock.partnerDirection(left)),
+                left.setValue(InductionFurnaceBlock.PART, PairPart.RIGHT), 3);
+        ((InductionFurnaceBlockEntity) h.getBlockEntity(oven)).items()
+                .setStackInSlot(InductionFurnaceBlockEntity.SLOT_MOLD, new ItemStack(ModItems.INGOT_MOLD.get()));
+        ChestBlockEntity out = chest(h, to);
+        belt(h, new BlockPos(3, 2, 4), dir(h, 1, 0));
+        belt(h, new BlockPos(5, 2, 4), dir(h, 1, 0));
+        power(h, oven);
+        h.succeedWhen(() -> h.assertTrue(out.countItem(item("carbon_steel_ingot")) == 4, "aco: " + out.countItem(item("carbon_steel_ingot"))));
+    }
+
+    @GameTest(template = BOX, timeoutTicks = 800)
+    public static void ceifadeiraTuboBau(GameTestHelper h) {
+        BlockPos harvester = new BlockPos(5, 2, 5), pipe = harvester.south(), to = pipe.south();
+        set(h, harvester, ModBlocks.MECHANICAL_HARVESTER.get().defaultBlockState().setValue(MechanicalHarvesterBlock.FACING, dir(h, 0, -1)));
+        BlockPos crop = h.absolutePos(harvester).relative(dir(h, 0, -1));
+        h.getLevel().setBlock(crop.below(), Blocks.FARMLAND.defaultBlockState(), 2);
+        h.getLevel().setBlock(crop, ((CropBlock) Blocks.WHEAT).getStateForAge(7), 2);
+        ChestBlockEntity out = chest(h, to);
+        Direction back = dir(h, 0, -1), front = back.getOpposite();
+        set(h, pipe, ModBlocks.ITEM_PIPE.get().defaultBlockState()
+                .setValue(ItemPipeBlock.ARMS.get(back), PipeMode.EXTRACT)
+                .setValue(ItemPipeBlock.ARMS.get(front), PipeMode.NORMAL));
+        power(h, harvester);
+        h.succeedWhen(() -> h.assertTrue(out.countItem(Items.WHEAT) >= 1, "trigo no bau: " + out.countItem(Items.WHEAT)
+                + ", guardado na maquina: " + ((UtilityMachine) h.getBlockEntity(harvester)).items().getStackInSlot(0)));
+    }
+}

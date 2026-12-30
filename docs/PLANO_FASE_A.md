@@ -29,3 +29,19 @@ Cada etapa só fecha depois desses dois passarem. A4 também precisa de uma olha
 
 ## Fora desta fase
 Farm modular (`docs/FARM_MODULAR.md`), mega maquinários e a IA gerente completa.
+
+## A1: situação
+Testes escritos em `gametest/CadeiaTests.java` (um por elo da linha). **Ainda não compilados nem rodados.**
+Rodar no PC: `./gradlew runGameTestServer --offline`.
+
+| Teste | Elo |
+|---|---|
+| `brocaAlimentaEsteira` | Broca, esteira, baú |
+| `esteiraAlimentaTorno` | baú, esteira, Torno, esteira, baú |
+| `esteiraAlimentaFornalha` | pó de ferro, fornalha do jogo, lingote |
+| `esteiraAlimentaFornoDeInducao` | ferro e carvão vegetal, Forno de Indução, aço |
+| `ceifadeiraTuboBau` | Ceifadeira, tubo, baú |
+
+Suspeitas pela leitura do código, a confirmar:
+- A esteira entra na fornalha do jogo pela lateral, que só aceita combustível: o pó de ferro deve travar ali.
+- A esteira puxa também o subproduto (limalha, cascalho) junto com a peça; se a máquina seguinte recusar, a linha inteira para.
