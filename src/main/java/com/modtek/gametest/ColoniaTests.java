@@ -196,6 +196,25 @@ public final class ColoniaTests {
         h.succeedWhen(() -> h.assertTrue(!husk.isAlive(), "o monstro ainda tem " + husk.getHealth() + " de vida"));
     }
 
+    /** Bateria vazia: volta ao ninho e enche; duas irmas que se cruzam se cumprimentam. */
+    @GameTest(template = BOX, timeoutTicks = 1200, batch = "bateria")
+    public static void formigaRecarregaECumprimenta(GameTestHelper h) {
+        for (int x = 0; x < 12; x++) for (int z = 0; z < 10; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        BlockPos at = new BlockPos(3, 2, 4);
+        h.setBlock(at, ModBlocks.ANT_NEST.get());
+        AntNestBlockEntity nest = (AntNestBlockEntity) h.getBlockEntity(at);
+        h.onEachTick(() -> nest.charge(500));
+        for (int i = 0; i < 2; i++) h.assertTrue(nest.addAnt(AntRole.CARRIER), "formiga nao nasceu");
+        var ants = h.getLevel().getEntitiesOfClass(com.modtek.colony.AntEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(3),
+                a -> h.absolutePos(at).equals(a.nest()));
+        h.assertTrue(ants.size() == 2, "achei " + ants.size());
+        ants.forEach(a -> a.battery(0));
+        boolean[] met = {false};
+        h.onEachTick(() -> met[0] |= ants.stream().anyMatch(com.modtek.colony.AntEntity::greeting));
+        h.succeedWhen(() -> h.assertTrue(met[0] && ants.stream().allMatch(a -> a.battery() > a.capacity() * 9 / 10),
+                "cumprimento " + met[0] + ", baterias " + ants.get(0).battery() + " " + ants.get(1).battery()));
+    }
+
     private static String estado(GameTestHelper h, AntNestBlockEntity nest, ChestBlockEntity chest) {
         StringBuilder s = new StringBuilder(" | demanda " + java.util.Arrays.toString(nest.demand()) + " | bancadas");
         for (var b : nest.benches()) s.append(" [").append(b.getBlockPos().subtract(h.absolutePos(BlockPos.ZERO)).toShortString()).append(" passo ")

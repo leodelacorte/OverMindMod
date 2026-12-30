@@ -35,6 +35,10 @@ rastro verde: as outras vão por ele, em fila; fica o mais curto e ele evapora e
 Forja: lingotes + redstone + 1 ametista. Ronda o ninho e ataca monstros a até 12 blocos (dano maior em formiga grande e
 forte), gastando FE. Deixa em paz quem tem nome e os neutros. Olhos magenta em alerta.
 
+## Bateria e encontros
+Cada formiga tem bateria (2 min de trabalho). Abaixo de 20% ela volta ao Formigueiro e fica na tomada até encher (olhos verdes).
+Sem energia no ninho, espera de olhos vermelhos. Duas que se cruzam param e tocam as antenas.
+
 ## Falta
 Data center limitando a colônia, chip mudando o
 temperamento, mineradora e zeladora, câmara para produtos especiais, guia do jogo.

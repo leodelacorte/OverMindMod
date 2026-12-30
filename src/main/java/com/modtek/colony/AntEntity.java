@@ -27,7 +27,9 @@ import org.jetbrains.annotations.Nullable;
 /** Robo-formiga. A Carregadora leva itens; a Montadora trabalha nas bancadas. Quem manda e o Formigueiro. */
 public class AntEntity extends PathfinderMob {
     /** Cor dos olhos: o que ela esta fazendo. */
-    public static final int BUSY = 0, IDLE = 1, NO_POWER = 2, ALERT = 3;
+    public static final int BUSY = 0, IDLE = 1, NO_POWER = 2, ALERT = 3, CHARGING = 4;
+    /** FE que o formigueiro passa por tick a cada formiga ligada nele. */
+    public static final int PLUG = 100;
     /** Ate onde do Formigueiro um soldado persegue. */
     public static final int GUARD = 12;
     /** Quantas formigas no maximo seguram o mesmo item. */
@@ -36,6 +38,7 @@ public class AntEntity extends PathfinderMob {
     public static final int GROW = 300;
 
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> GREET = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> AGE = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TEAM = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SPEC = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.INT);
@@ -54,6 +57,10 @@ public class AntEntity extends PathfinderMob {
     /** Soldado: o monstro que ele caca e a espera entre golpes. */
     @Nullable private net.minecraft.world.entity.monster.Monster prey;
     private int bite;
+    /** Bateria (nasce com um quarto), se esta na tomada, e o cumprimento em andamento com a irma. */
+    private int battery = -1, greet, greetRest = 100;
+    private boolean charging;
+    @Nullable private AntEntity friend;
     /** Item caido que ela achou, o caminho que esta fazendo com a carga, e o ponto do ultimo teste de empacamento. */
     @Nullable private net.minecraft.world.entity.item.ItemEntity find;
     private final java.util.List<BlockPos> track = new java.util.ArrayList<>();
@@ -77,6 +84,7 @@ public class AntEntity extends PathfinderMob {
         entityData.define(STATE, IDLE);
         entityData.define(TEAM, 1);
         entityData.define(AGE, 0);
+        entityData.define(GREET, false);
         entityData.define(CARRY, ItemStack.EMPTY);
     }
 
@@ -85,6 +93,12 @@ public class AntEntity extends PathfinderMob {
     public int state() { return entityData.get(STATE); }
     /** Formigas carregando junto com esta (ela inclusa). */
     public int team() { return entityData.get(TEAM); }
+    public boolean greeting() { return entityData.get(GREET); }
+
+    /** Dois minutos de trabalho sem parar. */
+    public int capacity() { return spec().fe() * 2400; }
+    public int battery() { return battery < 0 ? capacity() / 4 : battery; }
+    public void battery(int fe) { battery = Math.max(0, Math.min(capacity(), fe)); }
     /** Ticks que ainda faltam para crescer. */
     public int young() { return entityData.get(AGE); }
     public void young(int ticks) {
@@ -214,6 +228,8 @@ public class AntEntity extends PathfinderMob {
             return;
         }
         updateSwingTime();
+        if (meet()) return;
+        if (recharge(sl, home)) return;
         if (rest > 0) {
             rest--;
             return;
@@ -251,10 +267,83 @@ public class AntEntity extends PathfinderMob {
         return false;
     }
 
+    /** Trabalhar gasta a propria bateria. Com carga na mao ela termina a viagem mesmo na reserva. */
     private boolean feed(AntNestBlockEntity home) {
-        boolean ok = home.feed(spec().fe());
+        boolean ok = battery() >= spec().fe() || !carried().isEmpty();
+        if (ok) battery(battery() - spec().fe());
         entityData.set(STATE, ok ? BUSY : NO_POWER);
         return ok;
+    }
+
+    /** Bateria baixa: larga o que ia fazer (nunca o que ja esta na mao), volta ao ninho e fica na tomada ate encher. */
+    private boolean recharge(ServerLevel sl, AntNestBlockEntity home) {
+        if (!charging) {
+            if (!carried().isEmpty()) return false;
+            boolean low = battery() < (prey != null ? spec().fe() : capacity() / 5);
+            if (!low) return false;
+            charging = true;
+            if (leader != null) {
+                leader.helpers.remove(this);
+                leader.entityData.set(TEAM, leader.helpers.size() + 1);
+                leader = null;
+            }
+            disband();
+            goal = null;
+            from = to = null;
+            find = null;
+            prey = null;
+        }
+        if (!walk(nest)) {
+            entityData.set(STATE, CHARGING);
+            return true;
+        }
+        int fe = Math.min(PLUG, capacity() - battery());
+        if (home.feed(fe)) {
+            battery(battery() + fe);
+            entityData.set(STATE, CHARGING);
+            if (tickCount % 8 == 0) sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX(), getY() + .4, getZ(), 2, .15, .1, .15, .01);
+        } else entityData.set(STATE, NO_POWER);
+        if (battery() >= capacity()) charging = false;
+        return true;
+    }
+
+    /** Duas irmas que se cruzam param e tocam as antenas. */
+    private boolean meet() {
+        if (greet > 0) {
+            if (--greet == 0 || friend == null || !friend.isAlive()) {
+                greet = 0;
+                entityData.set(GREET, false);
+                return false;
+            }
+            getNavigation().stop();
+            getLookControl().setLookAt(friend.getX(), friend.getY() + .3, friend.getZ());
+            setYRot(net.minecraft.util.Mth.approachDegrees(getYRot(), (float) (net.minecraft.util.Mth.atan2(friend.getZ() - getZ(), friend.getX() - getX()) * 57.2958) - 90, 20));
+            yBodyRot = getYRot();
+            return true;
+        }
+        if (greetRest > 0) {
+            greetRest--;
+            return false;
+        }
+        if (tickCount % 5 != 0 || !sociable()) return false;
+        var near = level().getEntitiesOfClass(AntEntity.class, getBoundingBox().inflate(.6, .2, .6), a -> a != this && a.greetRest == 0 && a.sociable());
+        if (near.isEmpty()) return false;
+        greet(near.get(0));
+        near.get(0).greet(this);
+        return true;
+    }
+
+    private boolean sociable() {
+        return greet == 0 && young() == 0 && prey == null && leader == null && helpers.isEmpty() && !charging
+                && (!getNavigation().isDone() || state() == IDLE);
+    }
+
+    private void greet(AntEntity other) {
+        friend = other;
+        greet = 24;
+        greetRest = 600;
+        entityData.set(GREET, true);
+        getNavigation().stop();
     }
 
     @Nullable
@@ -502,6 +591,7 @@ public class AntEntity extends PathfinderMob {
         super.addAdditionalSaveData(t);
         t.putInt("Spec", spec().code());
         t.putInt("Grow", young());
+        t.putInt("Battery", battery());
         if (nest != null) t.put("Nest", NbtUtils.writeBlockPos(nest));
         t.put("Carry", carried().save(new CompoundTag()));
     }
@@ -513,5 +603,6 @@ public class AntEntity extends PathfinderMob {
         nest = t.contains("Nest") ? NbtUtils.readBlockPos(t.getCompound("Nest")) : null;
         carry(ItemStack.of(t.getCompound("Carry")));
         entityData.set(AGE, t.getInt("Grow"));
+        battery = t.contains("Battery") ? t.getInt("Battery") : -1;
     }
 }

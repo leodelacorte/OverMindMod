@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Formiga de seis pernas; a carga vai nas costas. */
 public class AntRenderer extends EntityRenderer<AntEntity> {
     public static final List<String> PARTS = List.of("ant_carrier_body", "ant_assembler_body", "ant_soldier_body", "ant_leg_up", "ant_leg_low", "ant_eyes", "ant_antenna", "ant_queen", "ant_egg");
-    private static final int[] EYES = {0x5CF2FF, 0xFFD040, 0xFF4040, 0xFF30C0};
+    private static final int[] EYES = {0x5CF2FF, 0xFFD040, 0xFF4040, 0xFF30C0, 0x50FF60};
 
     public AntRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);
@@ -72,12 +72,12 @@ public class AntRenderer extends EntityRenderer<AntEntity> {
         float bite = e.getAttackAnim(pt);
         if (bite > 0) ps.translate(0, 0, -.22 * Mth.sin(bite * Mth.PI));                  // o bote
         Fx.part(ps, buf, st, "ant_" + e.role().name().toLowerCase(java.util.Locale.ROOT) + "_body", light, ov, color, 1f, RenderType.cutout());
-        Fx.part(ps, buf, st, "ant_eyes", LightTexture.FULL_BRIGHT, ov, EYES[Mth.clamp(e.state(), 0, 3)], 1f, RenderType.cutout());
+        Fx.part(ps, buf, st, "ant_eyes", LightTexture.FULL_BRIGHT, ov, EYES[Mth.clamp(e.state(), 0, 4)], 1f, RenderType.cutout());
         for (int side = 0; side < 2; side++) {
             ps.pushPose();
             ps.translate((side == 0 ? 6.5 : 9.5) / 16f, 9 / 16f, 2.5 / 16f);
             ps.mulPose(Axis.ZP.rotationDegrees((side == 0 ? 1 : -1) * (24 + Mth.sin(time * .13f + side * 2) * 9)));
-            ps.mulPose(Axis.XP.rotationDegrees(-18 + Mth.sin(time * .17f + side) * 8));
+            ps.mulPose(Axis.XP.rotationDegrees(e.greeting() ? -62 + Mth.sin(time * 1.4f + side * Mth.PI) * 16 : -18 + Mth.sin(time * .17f + side) * 8));      // tocando antenas
             ps.translate(-.5, -9 / 16f, -.5);
             Fx.part(ps, buf, st, "ant_antenna", light, ov, color, 1f, RenderType.cutout());
             ps.popPose();
