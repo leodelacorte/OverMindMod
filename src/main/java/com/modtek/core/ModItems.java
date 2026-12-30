@@ -251,6 +251,13 @@ public final class ModItems {
     public static final RegistryObject<BlockItem> BELT_BRIDGE = block(ModBlocks.BELT_BRIDGE);
     public static final RegistryObject<BlockItem> BELT_PRESS = block(ModBlocks.BELT_PRESS);
     public static final RegistryObject<BlockItem> BELT_SAW = block(ModBlocks.BELT_SAW);
+    public static final RegistryObject<Item> MOTOR_STATOR = ITEMS.register("motor_stator", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> MOTOR_ROTOR = ITEMS.register("motor_rotor", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> DRIVE_MOTOR = ITEMS.register("drive_motor", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ANT_CARRIER = ITEMS.register("ant_carrier", () -> new com.modtek.colony.AntItem(com.modtek.colony.AntRole.CARRIER));
+    public static final RegistryObject<Item> ANT_ASSEMBLER = ITEMS.register("ant_assembler", () -> new com.modtek.colony.AntItem(com.modtek.colony.AntRole.ASSEMBLER));
+    public static final RegistryObject<BlockItem> ANT_NEST = block(ModBlocks.ANT_NEST);
+    public static final RegistryObject<BlockItem> ANT_BENCH = block(ModBlocks.ANT_BENCH);
     public static final RegistryObject<BlockItem> ITEM_PIPE = block(ModBlocks.ITEM_PIPE);
     public static final RegistryObject<BlockItem> FLUID_PIPE = block(ModBlocks.FLUID_PIPE);
 

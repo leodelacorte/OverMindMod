@@ -37,6 +37,10 @@ public final class ModEntities {
                     .fireImmune()
                     .build("ai_android"));
 
+    public static final RegistryObject<EntityType<com.modtek.colony.AntEntity>> ANT = ENTITIES.register("ant",
+            () -> EntityType.Builder.<com.modtek.colony.AntEntity>of(com.modtek.colony.AntEntity::new, MobCategory.MISC)
+                    .sized(0.55f, 0.45f).clientTrackingRange(48).updateInterval(2).fireImmune().build("ant"));
+
     public static final RegistryObject<EntityType<com.modtek.robotics.WorkerRobotEntity>> WORKER_ROBOT = ENTITIES.register("worker_robot",
             () -> EntityType.Builder.<com.modtek.robotics.WorkerRobotEntity>of(com.modtek.robotics.WorkerRobotEntity::new, MobCategory.MISC)
                     .sized(0.7f, 1.05f)
@@ -52,6 +56,7 @@ public final class ModEntities {
 
     @SubscribeEvent
     public static void attributes(EntityAttributeCreationEvent event) {
+        event.put(ANT.get(), com.modtek.colony.AntEntity.createAttributes().build());
         event.put(WORKER_ROBOT.get(), com.modtek.robotics.WorkerRobotEntity.createAttributes().build());
         event.put(AI_ANDROID.get(), AiAndroidEntity.createAttributes().build());
     }

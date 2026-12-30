@@ -1,0 +1,59 @@
+package com.modtek.gametest;
+
+import com.modtek.ModTek;
+import com.modtek.colony.AntBenchBlockEntity;
+import com.modtek.colony.AntNestBlockEntity;
+import com.modtek.colony.AntRole;
+import com.modtek.colony.LineRecipes;
+import com.modtek.core.ModBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+/** A colonia faz o motor inteiro: carregadoras abastecem, montadoras trabalham nas tres bancadas. */
+@GameTestHolder(ModTek.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class ColoniaTests {
+    private static final String BOX = "caixa_teste";
+
+    private ColoniaTests() {}
+
+    private static Item mod(String id) { return BuiltInRegistries.ITEM.get(new ResourceLocation("modtek", id)); }
+
+    @GameTest(template = BOX, timeoutTicks = 3000)
+    public static void colmeiaFazMotores(GameTestHelper h) {
+        for (int x = 0; x < 12; x++) for (int z = 0; z < 10; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        String[] stock = {"steel_plate", "coil_magnet", "precision_shaft", "bearing_ring"};
+        int[] count = {2, 4, 2, 4};
+        ChestBlockEntity[] chests = new ChestBlockEntity[4];
+        for (int i = 0; i < 4; i++) {
+            BlockPos at = new BlockPos(2 + i * 2, 2, 2);
+            h.setBlock(at, Blocks.CHEST);
+            chests[i] = (ChestBlockEntity) h.getBlockEntity(at);
+            chests[i].setItem(0, new ItemStack(mod(stock[i]), count[i]));
+        }
+        for (int i = 0; i < 3; i++) {
+            BlockPos at = new BlockPos(2 + i * 2, 2, 6);
+            h.setBlock(at, ModBlocks.ANT_BENCH.get());
+            ((AntBenchBlockEntity) h.getBlockEntity(at)).setStep(LineRecipes.ALL.get(i));
+        }
+        BlockPos at = new BlockPos(9, 2, 4);
+        h.setBlock(at, ModBlocks.ANT_NEST.get());
+        AntNestBlockEntity nest = (AntNestBlockEntity) h.getBlockEntity(at);
+        h.onEachTick(() -> nest.charge(500));
+        for (int i = 0; i < 2; i++) h.assertTrue(nest.addAnt(AntRole.CARRIER) && nest.addAnt(AntRole.ASSEMBLER), "formiga nao nasceu");
+        h.succeedWhen(() -> {
+            int motors = 0;
+            for (ChestBlockEntity c : chests) motors += c.countItem(mod("drive_motor"));
+            h.assertTrue(motors == 2, "motores guardados: " + motors);
+        });
+    }
+}

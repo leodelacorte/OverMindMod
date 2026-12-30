@@ -1,0 +1,146 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "grafite": "modtek:block/bz_grafite",
+  "particle": "modtek:block/bz_grafite"
+ },
+ "render_type": "minecraft:cutout",
+ "elements": [
+  {
+   "from": [
+    1.5,
+    4.5,
+    7.5
+   ],
+   "to": [
+    7,
+    5.5,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#grafite",
+     "uv": [
+      9,
+      10.5,
+      14.5,
+      11.5
+     ]
+    },
+    "south": {
+     "texture": "#grafite",
+     "uv": [
+      1.5,
+      10.5,
+      7.0,
+      11.5
+     ]
+    },
+    "west": {
+     "texture": "#grafite",
+     "uv": [
+      7.5,
+      10.5,
+      8.5,
+      11.5
+     ]
+    },
+    "east": {
+     "texture": "#grafite",
+     "uv": [
+      7.5,
+      10.5,
+      8.5,
+      11.5
+     ]
+    },
+    "up": {
+     "texture": "#grafite",
+     "uv": [
+      1.5,
+      7.5,
+      7.0,
+      8.5
+     ]
+    },
+    "down": {
+     "texture": "#grafite",
+     "uv": [
+      1.5,
+      7.5,
+      7.0,
+      8.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    0,
+    7.5
+   ],
+   "to": [
+    2.5,
+    4.5,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#grafite",
+     "uv": [
+      13.5,
+      11.5,
+      14.5,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#grafite",
+     "uv": [
+      1.5,
+      11.5,
+      2.5,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "#grafite",
+     "uv": [
+      7.5,
+      11.5,
+      8.5,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#grafite",
+     "uv": [
+      7.5,
+      11.5,
+      8.5,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "#grafite",
+     "uv": [
+      1.5,
+      7.5,
+      2.5,
+      8.5
+     ]
+    },
+    "down": {
+     "texture": "#grafite",
+     "uv": [
+      1.5,
+      7.5,
+      2.5,
+      8.5
+     ]
+    }
+   }
+  }
+ ]
+}

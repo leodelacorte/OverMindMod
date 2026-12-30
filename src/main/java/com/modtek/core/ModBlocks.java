@@ -424,6 +424,10 @@ public final class ModBlocks {
                 BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion(), piece));
     }
 
+    public static final RegistryObject<com.modtek.colony.AntNestBlock> ANT_NEST = BLOCKS.register("ant_nest",
+            () -> new com.modtek.colony.AntNestBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+    public static final RegistryObject<com.modtek.colony.AntBenchBlock> ANT_BENCH = BLOCKS.register("ant_bench",
+            () -> new com.modtek.colony.AntBenchBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion()));
     public static final RegistryObject<com.modtek.core.logistics.ItemPipeBlock> ITEM_PIPE = BLOCKS.register("item_pipe",
             () -> new com.modtek.core.logistics.ItemPipeBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion()));
