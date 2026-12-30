@@ -266,3 +266,6 @@ Piloto: Reator de Arco, `python tools/reator_arco/pintar_blocos.py` (rodar DEPOI
 - Estrutura (colunas, rodapé, piso) em ferro escuro; a cor da usina só nos painéis. Marca só com motivo: quina gasta, parafuso, emenda.
 - Ouro e cobre só onde há função; violeta só onde há energia. A parede emenda entre blocos (faixa de aço em cima, rodapé embaixo).
 - Desenhar em cima do relevo do modelo `_assado`: portas = miolo 16x16 (8 a 23) com sulco de 4 px; controlador visível de 4 a 27; tampa com 4 fendas.
+
+As outras quatro usinas seguem o mesmo desenho (`tools/usinas_tek/pintar_usinas.py`, rodar depois do `repintar_blocos.py`):
+painel gelo (cristalização), tijolo (supercrítica), verde (eletroquímica) e grafite com luz ciano (acelerador).
