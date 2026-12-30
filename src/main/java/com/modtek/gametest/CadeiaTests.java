@@ -98,7 +98,7 @@ public final class CadeiaTests {
         h.succeedWhen(() -> h.assertTrue(out.countItem(item("precision_shaft")) == 4, "eixos: " + out.countItem(item("precision_shaft"))));
     }
 
-    /** Po do Martelo ate o lingote: pela lateral a fornalha do jogo so aceita combustivel, entao este pode falhar. */
+    /** Po do Martelo ate o lingote: a esteira entrega por cima o que assa. */
     @GameTest(template = BOX, timeoutTicks = 800)
     public static void esteiraAlimentaFornalha(GameTestHelper h) {
         BlockPos from = new BlockPos(2, 2, 4), oven = new BlockPos(4, 2, 4), to = new BlockPos(6, 2, 4);
@@ -129,6 +129,16 @@ public final class CadeiaTests {
         belt(h, new BlockPos(5, 2, 4), dir(h, 1, 0));
         power(h, oven);
         h.succeedWhen(() -> h.assertTrue(out.countItem(item("carbon_steel_ingot")) == 4, "aco: " + out.countItem(item("carbon_steel_ingot"))));
+    }
+
+    @GameTest(template = BOX, timeoutTicks = 100)
+    public static void subprodutoVaiParaOBauDoLado(GameTestHelper h) {
+        BlockPos lathe = new BlockPos(4, 2, 4);
+        h.setBlock(lathe, ModBlocks.CNC_LATHE.get());
+        ChestBlockEntity side = chest(h, lathe.north());
+        ((ShapingMachineBlockEntity) h.getBlockEntity(lathe)).items()
+                .setStackInSlot(ShapingMachineBlockEntity.SIDE, new ItemStack(item("metal_shavings"), 3));
+        h.succeedWhen(() -> h.assertTrue(side.countItem(item("metal_shavings")) == 3, "limalha no bau: " + side.countItem(item("metal_shavings"))));
     }
 
     @GameTest(template = BOX, timeoutTicks = 800)

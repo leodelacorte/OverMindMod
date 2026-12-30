@@ -1,6 +1,11 @@
 package com.modtek.core.logistics;
 
 import com.modtek.core.ModBlockEntities;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
+import net.minecraft.world.level.block.entity.BlastFurnaceBlockEntity;
+import net.minecraft.world.level.block.entity.SmokerBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -131,7 +136,7 @@ public class ConveyorBlockEntity extends BlockEntity {
             float side = straight ? 0 : n.facing().getClockWise() == facing() ? -.5f : .5f;      // entra pelo lado e desliza para o meio
             left = n.offer(a.stack, straight ? 0 : .5f, side, false);
         } else {
-            IItemHandler h = handler(to, facing().getOpposite());
+            IItemHandler h = handler(to, entry(to, a.stack));
             if (h != null) left = ItemHandlerHelper.insertItemStacked(h, a.stack.copy(), false);
             else if (level.getBlockState(to).getCollisionShape(level, to).isEmpty()) {
                 ItemEntity e = new ItemEntity(level, worldPosition.getX() + .5 + facing().getStepX() * .7, worldPosition.getY() + .55, worldPosition.getZ() + .5 + facing().getStepZ() * .7, a.stack.copy());
@@ -145,6 +150,16 @@ public class ConveyorBlockEntity extends BlockEntity {
         if (left.isEmpty()) loads.remove(0);
         else a.stack = left;
         changed();
+    }
+
+    /** Face por onde o item entra. Na fornalha do jogo a lateral so aceita combustivel: o que assa entra por cima. */
+    private Direction entry(BlockPos to, ItemStack s) {
+        if (level.getBlockEntity(to) instanceof AbstractFurnaceBlockEntity f) {
+            var type = f instanceof BlastFurnaceBlockEntity ? RecipeType.BLASTING
+                    : f instanceof SmokerBlockEntity ? RecipeType.SMOKING : RecipeType.SMELTING;
+            if (level.getRecipeManager().getRecipeFor(type, new SimpleContainer(s), level).isPresent()) return Direction.UP;
+        }
+        return facing().getOpposite();
     }
 
     /** Puxa do que esta atras pela face de baixo, que e a saida em toda maquina do mod e nas fornalhas. */

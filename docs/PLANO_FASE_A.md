@@ -45,3 +45,10 @@ Rodar no PC: `./gradlew runGameTestServer --offline`.
 Suspeitas pela leitura do código, a confirmar:
 - A esteira entra na fornalha do jogo pela lateral, que só aceita combustível: o pó de ferro deve travar ali.
 - A esteira puxa também o subproduto (limalha, cascalho) junto com a peça; se a máquina seguinte recusar, a linha inteira para.
+
+## A2: situação
+Feito **sem compilar nem rodar**:
+- Esteira: o que assa entra na fornalha do jogo (e no alto-forno e defumador) por cima; combustível continua pela lateral.
+- Torno, Corte e Martelo: com baú ou barril encostado, o subproduto vai para ele e não segue na esteira. Sem baú, nada muda.
+
+Ainda em aberto: o que os testes da A1 mostrarem, e o Forno de Indução recebendo item errado pela esteira.

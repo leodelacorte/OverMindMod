@@ -228,6 +228,7 @@ public abstract class ShapingMachineBlockEntity extends MachineBlockEntity imple
         int before = status;
         if ((level.getGameTime() + worldPosition.asLong()) % 20 == 0) boost = com.modtek.core.machine.NetBoost.of(level, worldPosition);
         status = work(level);
+        if ((level.getGameTime() + worldPosition.asLong()) % 20 == 0) storeScrap(level);
         boolean running = status == WORKING || status == SLOW;
         syncRate(running ? workRate : 0f);
         if (status != before) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
@@ -308,6 +309,18 @@ public abstract class ShapingMachineBlockEntity extends MachineBlockEntity imple
         }
     }
 
+    /** Bau ou barril encostado (lados ou em cima) recebe o subproduto, e a saida de baixo leva so a peca. */
+    private void storeScrap(Level level) {
+        for (Direction d : Direction.values()) {
+            if (d == Direction.DOWN || items.getStackInSlot(SIDE).isEmpty()) continue;
+            net.minecraft.world.level.block.entity.BlockEntity be = level.getBlockEntity(worldPosition.relative(d));
+            if (!(be instanceof net.minecraft.world.level.block.entity.ChestBlockEntity
+                    || be instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity)) continue;
+            be.getCapability(ForgeCapabilities.ITEM_HANDLER, d.getOpposite()).ifPresent(h -> items.setStackInSlot(SIDE,
+                    net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(h, items.getStackInSlot(SIDE).copy(), false)));
+        }
+    }
+
     private void finish(Level level, ShapingRecipe r, ItemStack tool) {
         items.extractItem(IN, r.count(), false);
         com.modtek.core.diary.Diary.near(level, worldPosition, kind() == ShapingKind.LATHE ? "shape" : kind() == ShapingKind.HAMMER ? "hammer" : "cut");
@@ -316,6 +329,7 @@ public abstract class ShapingMachineBlockEntity extends MachineBlockEntity imple
         put(OUT, made);
         float scrap = mode == PRECISE ? 0f : mode == FAST ? Math.min(1f, r.chance() * 2f) : r.chance();
         if (!r.byproduct().isEmpty() && level.random.nextFloat() < scrap) put(SIDE, r.byproduct());
+        storeScrap(level);                                         // na hora, antes que a esteira puxe junto com a peca
         ItemStack t = tool.copy();
         if (t.hurt(mode == FAST ? 2 : 1, level.random, null)) {
             items.setStackInSlot(TOOL, ItemStack.EMPTY);
