@@ -173,6 +173,10 @@ public class HwBenchBlockEntity extends BlockEntity {
         for (Tag s : t.getList("Used", Tag.TAG_COMPOUND)) used.add(ItemStack.of((CompoundTag) s));
     }
 
+    /** A cena em cima da mesa passa da casa mestra. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(2); }
+
     @Override
     public CompoundTag getUpdateTag() { return saveWithoutMetadata(); }
 

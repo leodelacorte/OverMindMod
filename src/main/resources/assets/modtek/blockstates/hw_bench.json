@@ -1,19 +1,47 @@
 {
- "variants": {
-  "facing=north": {
-   "model": "modtek:block/hw_bench"
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "x": "1",
+    "y": "0"
+   },
+   "apply": {
+    "model": "modtek:block/hw_bench"
+   }
   },
-  "facing=east": {
-   "model": "modtek:block/hw_bench",
-   "y": 90
+  {
+   "when": {
+    "facing": "east",
+    "x": "1",
+    "y": "0"
+   },
+   "apply": {
+    "model": "modtek:block/hw_bench",
+    "y": 90
+   }
   },
-  "facing=south": {
-   "model": "modtek:block/hw_bench",
-   "y": 180
+  {
+   "when": {
+    "facing": "south",
+    "x": "1",
+    "y": "0"
+   },
+   "apply": {
+    "model": "modtek:block/hw_bench",
+    "y": 180
+   }
   },
-  "facing=west": {
-   "model": "modtek:block/hw_bench",
-   "y": 270
+  {
+   "when": {
+    "facing": "west",
+    "x": "1",
+    "y": "0"
+   },
+   "apply": {
+    "model": "modtek:block/hw_bench",
+    "y": 270
+   }
   }
- }
+ ]
 }
