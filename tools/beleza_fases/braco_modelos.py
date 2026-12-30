@@ -1,12 +1,17 @@
 """Texturas e modelos do braco robotico. Uso: python braco_modelos.py"""
 import json
 import math
+import os
 import random
+import sys
 
 import numpy as np
 from PIL import Image
 
 from modelos import A, box, modelo
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "era1"))
+import era1  # noqa: E402
 
 rnd = random.Random(7)
 
@@ -52,13 +57,11 @@ def cil_y(x, z, y0, y1, r, t):
 
 
 def main():
-    tex("laranja", (240, 138, 28), linhas=(21,), rebites=True)
-    tex("laranja2", (214, 108, 20), linhas=(9,))
-    tex("preto", (40, 44, 56), linhas=(15,))
-    tex("cabo", (24, 24, 30), borda=False)
-    tex("prata", (188, 198, 214), linhas=(16,), ruido=4)
-    tex("cromo", (230, 238, 248), borda=False, ruido=2)
-    tex("faixa", (246, 196, 40), faixa=(34, 34, 40))
+    # a mesma paleta das outras maquinas (tools/era1): latao, madeira e metal azulado; nada de laranja proprio
+    era1.familia("mecanica")
+    for nome, mat, estilo in (("laranja", "B", "rivet"), ("laranja2", "M", None), ("preto", "F", "rivet"), ("cabo", "F", "under"),
+                              ("prata", "S", "pipe"), ("cromo", "S", None), ("faixa", "B", "pipe")):
+        era1.tile_img(mat, 32, 32, estilo).save(f"{A}/textures/block/bz_{nome}.png")
     tex("branco", (236, 244, 250), borda=False, ruido=3)          # recebe a cor do estado
     tex("solda", (255, 150, 30), brilho=True, borda=False)
 

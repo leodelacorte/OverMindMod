@@ -32,7 +32,7 @@ jobs:
           printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\ntutorialStep:none\npauseOnLostFocus:false\nrenderDistance:6\nsimulationDistance:6\nsoundCategory_master:0.0\nnarrator:0\n' > run-fotos/options.txt
           printf 'earlyWindowControl = false\n' > run-fotos/config/fml.toml
           export LIBGL_ALWAYS_SOFTWARE=1
-          xvfb-run -a -s "-screen 0 1280x720x24" timeout 1500 sh gradlew runFotos -Pso="$(cat tools/fotos/pedido.txt)" 2>&1 | tee saida.log
+          xvfb-run -a -s "-screen 0 1280x720x24" timeout 1500 sh gradlew runFotos -Pso="$(head -n 1 tools/fotos/pedido.txt | tr -d '\r')" 2>&1 | tee saida.log
       - name: Guardar fotos
         if: always()
         run: |

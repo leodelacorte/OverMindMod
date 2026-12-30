@@ -425,17 +425,17 @@ public final class ModBlocks {
     }
 
     public static final RegistryObject<com.modtek.factory.RobotArmBlock> ROBOT_ARM = BLOCKS.register("robot_arm",
-            () -> new com.modtek.factory.RobotArmBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+            () -> new com.modtek.factory.RobotArmBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(st -> 9)));
     public static final RegistryObject<com.modtek.hardware.HwBenchBlock> HW_BENCH = BLOCKS.register("hw_bench",
-            () -> new com.modtek.hardware.HwBenchBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(s -> 6)));
+            () -> new com.modtek.hardware.HwBenchBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(s -> 10)));
     public static final RegistryObject<com.modtek.factory.PenBlock> ANIMAL_PEN = BLOCKS.register("animal_pen",
-            () -> new com.modtek.factory.PenBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion(), false));
+            () -> new com.modtek.factory.PenBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(st -> 9), false));
     public static final RegistryObject<com.modtek.factory.PenBlock> MOB_GRINDER = BLOCKS.register("mob_grinder",
-            () -> new com.modtek.factory.PenBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion(), true));
+            () -> new com.modtek.factory.PenBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(st -> 9), true));
     public static final RegistryObject<com.modtek.factory.QuarryBlock> QUARRY = BLOCKS.register("quarry",
-            () -> new com.modtek.factory.QuarryBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+            () -> new com.modtek.factory.QuarryBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(st -> 9)));
     public static final RegistryObject<com.modtek.factory.StorageBlock> WAREHOUSE = BLOCKS.register("warehouse",
-            () -> new com.modtek.factory.StorageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion(), false));
+            () -> new com.modtek.factory.StorageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(st -> 9), false));
     public static final RegistryObject<com.modtek.factory.StorageBlock> WAREHOUSE_SHELF = BLOCKS.register("warehouse_shelf",
             () -> new com.modtek.factory.StorageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion(), true));
     public static final RegistryObject<com.modtek.core.logistics.ItemPipeBlock> ITEM_PIPE = BLOCKS.register("item_pipe",
@@ -506,23 +506,23 @@ public final class ModBlocks {
     public static final RegistryObject<com.modtek.endgame.LaserQuarryBlock> LASER_QUARRY = BLOCKS.register("laser_quarry",
             () -> new com.modtek.endgame.LaserQuarryBlock(tech().noOcclusion().lightLevel(s -> 9)));
     public static final RegistryObject<com.modtek.chemistry.CryoPlantBlock> CRYO_PLANT = BLOCKS.register("cryo_plant",
-            () -> new com.modtek.chemistry.CryoPlantBlock(tech().noOcclusion().lightLevel(s -> 6)));
+            () -> new com.modtek.chemistry.CryoPlantBlock(tech().noOcclusion().lightLevel(s -> 10)));
     public static final RegistryObject<com.modtek.chemistry.AcidRecyclerBlock> ACID_RECYCLER = BLOCKS.register("acid_recycler",
             () -> new com.modtek.chemistry.AcidRecyclerBlock(tech().noOcclusion().lightLevel(s -> 5)));
     public static final RegistryObject<com.modtek.chemistry.LeachingVatBlock> LEACHING_VAT = BLOCKS.register("leaching_vat",
-            () -> new com.modtek.chemistry.LeachingVatBlock(tech().noOcclusion().lightLevel(s -> 6)));
+            () -> new com.modtek.chemistry.LeachingVatBlock(tech().noOcclusion().lightLevel(s -> 10)));
     public static final RegistryObject<com.modtek.datacenter.DatacenterUpsBlock> DATACENTER_UPS = BLOCKS.register("datacenter_ups",
             () -> new com.modtek.datacenter.DatacenterUpsBlock(tech().lightLevel(s -> 4)));
     public static final RegistryObject<com.modtek.datacenter.SecurityCameraBlock> SECURITY_CAMERA = BLOCKS.register("security_camera",
             () -> new com.modtek.datacenter.SecurityCameraBlock(tech().lightLevel(s -> 4)));
     public static final RegistryObject<com.modtek.ai.bench.NeuralBenchBlock> NEURAL_BENCH = BLOCKS.register("neural_bench",
-            () -> new com.modtek.ai.bench.NeuralBenchBlock(tech().noOcclusion().lightLevel(s -> 6)));
+            () -> new com.modtek.ai.bench.NeuralBenchBlock(tech().noOcclusion().lightLevel(s -> 10)));
     public static final RegistryObject<com.modtek.surgery.BodyPrototypeBlock> BODY_PROTOTYPE = BLOCKS.register("body_prototype",
             () -> new com.modtek.surgery.BodyPrototypeBlock(tech().noOcclusion().lightLevel(s -> 5)));
     public static final RegistryObject<com.modtek.robotics.AndroidSkinStationBlock> ANDROID_SKIN_STATION = BLOCKS.register("android_skin_station",
             () -> new com.modtek.robotics.AndroidSkinStationBlock(tech().noOcclusion().lightLevel(s -> 5)));
     public static final RegistryObject<com.modtek.surgery.AdvancedSurgeryStationBlock> ADVANCED_SURGERY_STATION = BLOCKS.register("advanced_surgery_station",
-            () -> new com.modtek.surgery.AdvancedSurgeryStationBlock(tech().noOcclusion().lightLevel(s -> 6)));
+            () -> new com.modtek.surgery.AdvancedSurgeryStationBlock(tech().noOcclusion().lightLevel(s -> 10)));
     public static final RegistryObject<com.modtek.surgery.CryoChamberBlock> CRYO_CHAMBER = BLOCKS.register("cryo_chamber",
             () -> new com.modtek.surgery.CryoChamberBlock(tech().noOcclusion().lightLevel(s -> 7)));
 

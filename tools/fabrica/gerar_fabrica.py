@@ -213,6 +213,52 @@ def moedor():
     return b, vistas((3, 5))
 
 
+# ---------------------------------------------------------------- portico da pedreira
+def portico():
+    """Pecas que o QuarryRenderer repete e estica. Saem num atlas proprio, fora do bloco e do item."""
+    b = Model(1)
+    b.group = "viga"            # 16 de comprimento em X, de y 0 a 6, centrada em z = 8
+    for y in ((0, 1), (5, 6)):
+        b.part("banzo", "F", (0, 16), y, (6.5, 9.5), styles={"up": "rivet"})
+    for x, giro in ((4.5, 45), (11.5, -45)):
+        b.part("diagonal", "S", (x - .5, x + .5), (.5, 5.5), (7.5, 8.5), rot=("z", giro, (x, 3, 8)))
+    for x in ((0, 1), (7.5, 8.5), (15, 16)):
+        b.part("no", "B", x, (0, 6), (7, 9), style="rivet")
+    b.group = "poste"           # 16 de altura, centrado em x = 8, z = 8
+    b.part("coluna", "F", (6.5, 9.5), (0, 16), (6.5, 9.5))
+    for y in ((0, 2), (7.5, 8.5)):
+        b.part("cinta", "B", (6, 10), y, (6, 10), style="rivet")
+    b.group = "eixo"
+    b.part("eixo", "S", (7, 9), (0, 16), (7, 9), style="pipe")
+    b.group = "carro"           # assenta em cima da viga
+    b.part("caixa", "M", (4, 12), (0, 4), (4, 12))
+    b.part("tampa", "F", (3.5, 12.5), (4, 5), (3.5, 12.5), styles={"up": "rivet"})
+    for x in ((3, 4), (12, 13)):
+        b.part("roda", "B", x, (0, 2), (6, 10), style="rivet")
+    b.group = "cabeca"          # a ponta fica em y = 0
+    b.part("aro", "B", (4.5, 11.5), (3.5, 7), (4.5, 11.5), style="rivet")
+    b.part("corpo", "S", (5.5, 10.5), (1.5, 3.5), (5.5, 10.5), style="knurl")
+    b.part("ponta", "S", (7, 9), (0, 1.5), (7, 9))
+    for x in ((3.5, 4.5), (11.5, 12.5)):
+        b.part("dente", "F", x, (2, 6), (7, 9))
+    b.group = None
+    return b
+
+
+def salvar_portico():
+    familia("mecanica")
+    halves = split_blocks(portico())
+    atlas, size, *_ = build_atlas(halves, make_views(1), None, wu=16, hu=16)
+    atlas.save(os.path.join(ASSETS, "textures", "block", "quarry_portico.png"))
+    for g in ("viga", "poste", "eixo", "carro", "cabeca"):
+        m = model_json([e for e in halves["left"] if e["group"] == g], size, "modtek:block/quarry_portico",
+                       "ModTek Era 1 - gerado por tools/fabrica/gerar_fabrica.py", "minecraft:cutout")
+        for e in m["elements"]:
+            for face in e["faces"].values():
+                face.pop("cullface", None)
+        write_json(os.path.join(ASSETS, "models", "block", "quarry_" + g + ".json"), m)
+
+
 MAQUINAS = {"quarry": pedreira, "warehouse": armazem, "warehouse_shelf": estante, "animal_pen": curral, "mob_grinder": moedor}
 
 
@@ -221,6 +267,7 @@ def main():
         familia("mecanica")
         modelo, views = fazer()
         export(nome, modelo, views, HERE, render_type="minecraft:cutout")
+    salvar_portico()
     # armazem e estante nao tem a propriedade "facing": um estado so
     for nome in ("warehouse", "warehouse_shelf"):
         write_json(os.path.join(ASSETS, "blockstates", nome + ".json"), {"variants": {"": {"model": "modtek:block/" + nome}}})

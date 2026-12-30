@@ -1,0 +1,83 @@
+{
+ "credit": "ModTek Era 1 - gerado por tools/fabrica/gerar_fabrica.py",
+ "texture_size": [
+  128,
+  128
+ ],
+ "textures": {
+  "0": "modtek:block/quarry_portico",
+  "particle": "modtek:block/quarry_portico"
+ },
+ "elements": [
+  {
+   "name": "eixo",
+   "from": [
+    7,
+    0,
+    7
+   ],
+   "to": [
+    9,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.5,
+      4.75,
+      11.0,
+      8.75
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      10.5,
+      4.75,
+      11.0,
+      8.75
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      10.5,
+      4.75,
+      11.0,
+      8.75
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      10.5,
+      4.75,
+      11.0,
+      8.75
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      3.5,
+      13.5,
+      4.0,
+      14.0
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      3.5,
+      13.5,
+      4.0,
+      14.0
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

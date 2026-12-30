@@ -1,19 +1,20 @@
 package com.modtek.factory.client;
 
+import com.modtek.core.client.Fx;
 import com.modtek.factory.QuarryBlockEntity;
 import com.modtek.hardware.client.HwPaint;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** O portico da pedreira: quatro postes, trilhos, a ponte que anda, o carrinho e a broca descendo ate o bloco. */
 public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
-    private static final int STEEL = 0x6E788E, DARK = 0x343A48, ORANGE = 0xC89B54, CHROME = 0x9CA8BC;
-
     @Override
     public void render(QuarryBlockEntity be, float partial, PoseStack pose, MultiBufferSource buf, int light, int overlay) {
         BlockPos o = be.getBlockPos();
@@ -25,23 +26,22 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
         var state = be.getBlockState();
         float spun = be.working() ? (be.getLevel().getGameTime() % 24000) + partial : 0;
         pose.pushPose();
-        com.modtek.core.client.Fx.face(pose, f);
-        Moving.part(pose, buf, state, "quarry_tambor", light, overlay, com.mojang.math.Axis.XP, spun * 12, 8, 6, 2);
-        Moving.part(pose, buf, state, "quarry_polia", light, overlay, com.mojang.math.Axis.XP, spun * 12, 8, 22, 8);
-        Moving.part(pose, buf, state, "quarry_broca", light, overlay, com.mojang.math.Axis.YP, spun * 20, 8, 16, 5.5f);
+        Fx.face(pose, f);
+        Moving.part(pose, buf, state, "quarry_tambor", light, overlay, Axis.XP, spun * 12, 8, 6, 2);
+        Moving.part(pose, buf, state, "quarry_polia", light, overlay, Axis.XP, spun * 12, 8, 22, 8);
+        Moving.part(pose, buf, state, "quarry_broca", light, overlay, Axis.YP, spun * 20, 8, 16, 5.5f);
         pose.popPose();
         HwPaint g = new HwPaint(pose, buf, light);
-        double top = 40;
-        // em coordenadas do pincel, v = -z
+        double top = 24;                                                                  // a viga vai de top a top + 6
         for (double x : new double[]{x0, x1}) for (double z : new double[]{z0, z1}) {
-            g.at(x, 0, -z, 3, top, 3, DARK);
-            g.at(x, 0, -z, 5, 2, 5, STEEL);
-            g.light(x, top, -z, 2, 2, 2, be.working() ? 0x60FF80 : be.finished() ? 0x35D6F0 : 0xFF4040);
+            for (double h = 0; h < top; h += 16)
+                piece(pose, buf, state, "quarry_poste", light, overlay, x - 8, h, z - 8, 1, Math.min(16, top - h) / 16, 1);
+            g.light(x, top + 6, -z, 2, 2, 2, be.working() ? 0xFFB030 : be.finished() ? 0x35D6F0 : 0xFF4040);
         }
-        g.box(x0, top - 3, -z0 - 1.5, x1, top - 1, -z0 + 1.5, ORANGE);
-        g.box(x0, top - 3, -z1 - 1.5, x1, top - 1, -z1 + 1.5, ORANGE);
-        g.box(x0 - 1.5, top - 3, -z1, x0 + 1.5, top - 1, -z0, ORANGE);
-        g.box(x1 - 1.5, top - 3, -z1, x1 + 1.5, top - 1, -z0, ORANGE);
+        beamX(pose, buf, state, light, overlay, x0, x1, top, z0);
+        beamX(pose, buf, state, light, overlay, x0, x1, top, z1);
+        beamZ(pose, buf, state, light, overlay, z0, z1, top, x0);
+        beamZ(pose, buf, state, light, overlay, z0, z1, top, x1);
         BlockPos t = be.target();
         double tx = (t.getX() - o.getX()) * 16 + 8, ty = (t.getY() - o.getY()) * 16 + 16, tz = (t.getZ() - o.getZ()) * 16 + 8;
         if (Double.isNaN(be.headX)) {
@@ -53,20 +53,44 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
         be.headX = Mth.lerp(k, be.headX, tx);
         be.headY = Mth.lerp(k, be.headY, ty);
         be.headZ = Mth.lerp(k, be.headZ, tz);
-        double x = be.headX, z = be.headZ, y = Math.min(be.headY, top - 14);
-        g.box(x0, top - 1, -z - 2, x1, top + 1.5, -z + 2, STEEL);                          // a ponte
-        g.at(x, top + 1.5, -z, 8, 4, 8, ORANGE);                                          // o carrinho
-        g.at(x, top + 5.5, -z, 5, 1.5, 5, DARK);
-        g.at(x, y + 8, -z, 2, top - y - 8, 2, CHROME);                                    // o eixo
-        double spin = be.working() ? (be.getLevel().getGameTime() + partial) * 40 : 0;
-        g.turn(x, 0, -z, spin, () -> {
-            g.at(x, y + 5, -z, 7, 3, 7, DARK);
-            g.at(x, y + 3, -z, 5, 2, 5, STEEL);
-            g.at(x, y + 1.5, -z, 3, 1.5, 3, CHROME);
-            g.at(x, y, -z, 1.2, 1.5, 1.2, CHROME);
-            g.at(x + 3.8, y + 5, -z, 1, 3, 1.4, ORANGE);
-            g.at(x - 3.8, y + 5, -z, 1, 3, 1.4, ORANGE);
-        });
+        double x = be.headX, z = be.headZ, y = Math.min(be.headY, top - 12);
+        beamX(pose, buf, state, light, overlay, x0, x1, top + 1, z);                        // a ponte
+        piece(pose, buf, state, "quarry_carro", light, overlay, x - 8, top + 7, z - 8, 1, 1, 1);
+        for (double h = y + 7; h < top + 1; h += 16)
+            piece(pose, buf, state, "quarry_eixo", light, overlay, x - 8, h, z - 8, 1, Math.min(16, top + 1 - h) / 16, 1);
+        float spin = be.working() ? ((be.getLevel().getGameTime() % 24000) + partial) * 40 : 0;
+        pose.pushPose();
+        pose.translate(x / 16, y / 16, z / 16);
+        pose.mulPose(Axis.YP.rotationDegrees(spin));
+        pose.translate(-.5, 0, -.5);
+        Fx.part(pose, buf, state, "quarry_cabeca", light, overlay);
+        pose.popPose();
+    }
+
+    /** Uma peca do portico, com o canto do modelo em (x, h, z) pixels a partir do bloco. */
+    private static void piece(PoseStack pose, MultiBufferSource buf, BlockState state, String name, int light, int overlay,
+                              double x, double h, double z, double sx, double sy, double sz) {
+        pose.pushPose();
+        pose.translate(x / 16, h / 16, z / 16);
+        pose.scale((float) sx, (float) sy, (float) sz);
+        Fx.part(pose, buf, state, name, light, overlay);
+        pose.popPose();
+    }
+
+    private static void beamX(PoseStack pose, MultiBufferSource buf, BlockState state, int light, int overlay, double a, double b, double h, double z) {
+        for (double s = a; s < b; s += 16)
+            piece(pose, buf, state, "quarry_viga", light, overlay, s, h, z - 8, Math.min(16, b - s) / 16, 1, 1);
+    }
+
+    private static void beamZ(PoseStack pose, MultiBufferSource buf, BlockState state, int light, int overlay, double a, double b, double h, double x) {
+        for (double s = a; s < b; s += 16) {
+            pose.pushPose();
+            pose.translate((x + 8) / 16, h / 16, s / 16);
+            pose.mulPose(Axis.YP.rotationDegrees(-90));                                      // o comprimento (X) vira Z
+            pose.scale((float) (Math.min(16, b - s) / 16), 1, 1);
+            Fx.part(pose, buf, state, "quarry_viga", light, overlay);
+            pose.popPose();
+        }
     }
 
     @Override
