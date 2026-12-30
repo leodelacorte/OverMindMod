@@ -34,6 +34,17 @@ public final class AutoAssemblerRenderer implements BlockEntityRenderer<AutoAsse
         item(be.shownProduct(), 0.4f, pose, buf, light, overlay, be);
         pose.popPose();
 
+        float work = be.speed();                                       // dois bracos que montam enquanto ela trabalha
+        for (int side = 0; side < 2; side++) {
+            float sway = (float) Math.sin(time * 0.25f + side * 3.1f) * work;
+            pose.pushPose();
+            pose.translate(side == 0 ? 0.18f : 0.82f, 0.03f * Math.max(0, sway), side == 0 ? 0.82f : 0.18f);
+            pose.mulPose(Axis.YP.rotationDegrees(45 + 180 * side + 14 * sway));
+            pose.translate(-0.5f, 0, -0.5f);
+            Fx.part(pose, buf, be.getBlockState(), "montadora_braco", light, overlay);
+            pose.popPose();
+        }
+
         UtilityMachine.Status st = be.status();
         if (be.mood() == UtilityMachine.Mood.IDLE) return;
         int color = st == UtilityMachine.Status.WORKING ? 0x6CF08C

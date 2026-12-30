@@ -18,6 +18,8 @@ import com.modtek.core.ModBlocks;
 import com.modtek.core.ModRecipes;
 import com.modtek.machines.shaping.ShapingRecipe;
 import com.modtek.machines.workbench.AssemblyRecipe;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -141,7 +143,7 @@ public final class AiProduction {
     private static Reply report(Plan plan, AiMemory mem, AiSenses senses) {
         List<Component> out = new ArrayList<>();
         out.add(Component.translatable("ai.modtek.tag").append(" ")
-                .append(Component.translatable("ai.modtek.prod.title", mem.orderRate, mem.orderItem.getDescription())));
+                .append(Component.translatable("ai.modtek.prod.title", mem.orderRate, mem.orderItem.getDescription()).withStyle(ChatFormatting.GOLD)));
         if (plan.nodes().isEmpty()) out.add(Component.translatable("ai.modtek.prod.no_machine"));
         Node worst = null;
         double worstShare = 1.0;
@@ -156,10 +158,11 @@ public final class AiProduction {
             int capacity = small * n.smallRate() + big * n.bigRate(), missing = n.perMinute() - capacity;
             Component line = Component.translatable("ai.modtek.prod.line", n.item().getDescription(), n.perMinute(), small + big, now);
             out.add(line);
+            out.add(bar(Math.min(1.0, capacity / (double) Math.max(1, n.perMinute()))));
             if (missing <= 0) continue;
             boolean useBig = n.big() != null && missing > 4 * n.smallRate();
             int add = (int) Math.ceil(missing / (double) (useBig ? n.bigRate() : n.smallRate()));
-            out.add(Component.translatable("ai.modtek.prod.add", add, (useBig ? n.big() : n.small()).getName()));
+            out.add(Component.translatable("ai.modtek.prod.add", add, (useBig ? n.big() : n.small()).getName()).withStyle(ChatFormatting.YELLOW));
             double share = capacity / (double) n.perMinute();
             if (share < worstShare) {
                 worstShare = share;
@@ -167,8 +170,30 @@ public final class AiProduction {
             }
         }
         plan.supply().forEach((i, n) -> out.add(Component.translatable("ai.modtek.prod.supply", n, i.getDescription())));
-        out.add(worst == null ? Component.translatable("ai.modtek.prod.ok") : Component.translatable("ai.modtek.prod.bottleneck", worst.item().getDescription()));
+        out.add(worst == null ? Component.translatable("ai.modtek.prod.ok").withStyle(ChatFormatting.GREEN)
+                : Component.translatable("ai.modtek.prod.bottleneck", worst.item().getDescription()).withStyle(ChatFormatting.RED));
+        if (worst != null) mark(senses, worst);
         return new Reply(out, Effect.NONE, -1);
+    }
+
+    /** Barra de quanto as maquinas montadas dao conta: verde cheia, amarela a meio, vermelha quase vazia. */
+    private static Component bar(double share) {
+        int full = (int) Math.round(share * 20);
+        ChatFormatting color = share >= 1 ? ChatFormatting.GREEN : share >= 0.5 ? ChatFormatting.YELLOW : ChatFormatting.RED;
+        return Component.literal("    " + "\u2588".repeat(full)).withStyle(color)
+                .append(Component.literal("\u2591".repeat(20 - full)).withStyle(ChatFormatting.DARK_GRAY))
+                .append(Component.literal(" " + (int) (share * 100) + "%").withStyle(color));
+    }
+
+    /** Um facho de faiscas sobre cada maquina do elo mais fraco, so para quem perguntou. */
+    private static void mark(AiSenses senses, Node worst) {
+        for (AiSenses.Machine m : senses.machines()) {
+            if (!m.name().equals(worst.small().getName()) && (worst.big() == null || !m.name().equals(worst.big().getName()))) continue;
+            for (int i = 0; i < 12; i++) {
+                senses.player.serverLevel().sendParticles(senses.player, ParticleTypes.END_ROD, true,
+                        m.pos().getX() + 0.5, m.pos().getY() + 1.2 + i * 0.3, m.pos().getZ() + 0.5, 2, 0.05, 0.05, 0.05, 0.002);
+            }
+        }
     }
 
     private static Reply reply(Component line) {

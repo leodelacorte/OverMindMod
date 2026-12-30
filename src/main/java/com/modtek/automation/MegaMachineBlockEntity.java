@@ -193,6 +193,29 @@ public class MegaMachineBlockEntity extends UtilityMachine {
         formed = t.getBoolean("Formed");
     }
 
+    /** Faiscas na prensa, poeira no triturador, chama e fumaca no alto-forno. */
+    @Override
+    protected void particles(Level level, net.minecraft.util.RandomSource r) {
+        if (!formed) return;
+        Direction in = inward();
+        double x = worldPosition.getX() + 0.5 + in.getStepX(), y = worldPosition.getY(), z = worldPosition.getZ() + 0.5 + in.getStepZ();
+        double dx = r.nextDouble() - 0.5, dz = r.nextDouble() - 0.5;
+        switch (kind()) {
+            case PRESS -> {
+                if (Math.abs(Math.sin(angle(1f) * 0.05f)) > 0.93) level.addParticle(net.minecraft.core.particles.ParticleTypes.CRIT,
+                        x + dx, y + 1.1, z + dz, dx, 0.15, dz);
+            }
+            case CRUSHER -> {
+                if (shownInput != 0) level.addParticle(new net.minecraft.core.particles.ItemParticleOption(
+                        net.minecraft.core.particles.ParticleTypes.ITEM, shownInput()), x + dx * 0.4, y + 1.35, z + dz * 0.4, dx * 0.1, 0.08, dz * 0.1);
+            }
+            case FURNACE -> {
+                if (r.nextInt(3) == 0) level.addParticle(net.minecraft.core.particles.ParticleTypes.FLAME, x + dx, y + 1.35, z + dz, 0, 0.02, 0);
+                if (r.nextInt(4) == 0) level.addParticle(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, x + dx * 0.5, y + 1.7, z + dz * 0.5, 0, 0.04, 0);
+            }
+        }
+    }
+
     public ItemStack shownInput() { return new ItemStack(Item.byId(shownInput)); }
 
     @Override

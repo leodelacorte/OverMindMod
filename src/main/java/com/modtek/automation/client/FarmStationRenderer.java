@@ -1,7 +1,7 @@
 package com.modtek.automation.client;
 
 import com.modtek.automation.FarmStationBlockEntity;
-import com.modtek.core.ModBlocks;
+import com.modtek.core.client.Fx;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -28,14 +28,15 @@ public final class FarmStationRenderer implements BlockEntityRenderer<FarmStatio
         float x = 0.5f + f.getStepX() * along, z = 0.5f + f.getStepZ() * along;
         BlockPos over = be.getBlockPos().above().relative(f, Math.round(along));
         int lit = LevelRenderer.getLightColor(be.getLevel(), over);
-        BlockState metal = ModBlocks.FARM_RAIL.get().defaultBlockState(), motor = ModBlocks.FARM_STATION.get().defaultBlockState();
+        BlockState state = be.getBlockState();
+        float yaw = r == Direction.EAST ? 0 : r == Direction.SOUTH ? -90 : r == Direction.WEST ? 180 : 90;   // +x do modelo vira r
 
-        float mx = x + r.getStepX() * width / 2f, mz = z + r.getStepZ() * width / 2f;            // meio da viga
-        boolean alongX = r.getStepX() != 0;
-        box(metal, mx, 1.5f, mz, alongX ? width + 1 : 0.25f, 0.25f, alongX ? 0.25f : width + 1, pose, buf, lit, overlay);
-        box(metal, x, 0.1f, z, 0.2f, 1.4f, 0.2f, pose, buf, lit, overlay);
-        box(metal, x + r.getStepX() * width, 0.1f, z + r.getStepZ() * width, 0.2f, 1.4f, 0.2f, pose, buf, lit, overlay);
-        box(motor, x, 1.45f, z, 0.5f, 0.45f, 0.5f, pose, buf, lit, overlay);
+        for (int c = 0; c <= width; c++) {                                                       // a trelica, casa por casa
+            part("farm_carro_viga", x + r.getStepX() * c, z + r.getStepZ() * c, yaw, state, pose, buf, lit, overlay);
+        }
+        part("farm_carro_poste", x, z, yaw, state, pose, buf, lit, overlay);
+        part("farm_carro_poste", x + r.getStepX() * width, z + r.getStepZ() * width, yaw, state, pose, buf, lit, overlay);
+        part("farm_carro_motor", x, z, yaw, state, pose, buf, lit, overlay);
 
         float spin = be.angle(pt) % 360f;
         for (int c = 0; c < width; c++) {
@@ -53,15 +54,13 @@ public final class FarmStationRenderer implements BlockEntityRenderer<FarmStatio
         }
     }
 
-    /** Bloco esticado: centro em x e z, base em y. */
-    @SuppressWarnings("deprecation")
-    private static void box(BlockState state, float x, float y, float z, float sx, float sy, float sz, PoseStack pose,
-            MultiBufferSource buf, int light, int overlay) {
+    private static void part(String name, float x, float z, float yaw, BlockState state, PoseStack pose, MultiBufferSource buf,
+            int light, int overlay) {
         pose.pushPose();
-        pose.translate(x - sx / 2f, y, z - sz / 2f);
-        boolean flat = state.is(ModBlocks.FARM_RAIL.get());
-        pose.scale(sx, flat ? sy * 8f : sy, sz);                              // o trilho tem 2 px de altura
-        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state, pose, buf, light, overlay);
+        pose.translate(x, 0, z);
+        pose.mulPose(Axis.YP.rotationDegrees(yaw));
+        pose.translate(-0.5f, 0, -0.5f);
+        Fx.part(pose, buf, state, name, light, overlay);
         pose.popPose();
     }
 
