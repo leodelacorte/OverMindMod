@@ -313,7 +313,7 @@ abstract class HwGame {
             int x = (int) Math.floor((u - U0) / CELL), y = (int) Math.floor((V0 - v) / CELL);
             if (score >= 0 || x < 0 || y < 0 || x >= COLS || y >= ROWS) return;
             tile[x][y] = turned(tile[x][y]);
-            spin[x][y] = -0.0 + 90;
+            spin[x][y] = 90;
             clicks++;
             sound(SoundEvents.UI_BUTTON_CLICK.value(), 1.4f);
             flow();

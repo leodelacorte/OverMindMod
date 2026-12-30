@@ -85,7 +85,8 @@ final class HwParts {
         if (f >= 1) {
             g.at(0, 1.7, 0, 13, 1.1, 6.6, DARK);
             g.light(0, 2.8, 3, 11, .1, .4, accent);
-            for (int s = -1; s <= 1; s += 2) {
+            for (int side = -1; side <= 1; side += 2) {
+                int s = side;
                 g.at(s * 3.3, 2.8, 0, 5.4, .15, 5.4, BLACK);
                 g.turn(s * 3.3, 0, 0, time * 220 * s, () -> {
                     for (int k = 0; k < 4; k++) g.turn(s * 3.3, 0, 0, k * 45, () -> g.at(s * 3.3, 2.95, 0, 4.8, .2, .7, STEEL_D));
