@@ -53,7 +53,6 @@ public class MegaMachineBlockEntity extends UtilityMachine {
         return s.is(ModBlocks.MEGA_PRESS.get()) ? Kind.PRESS : s.is(ModBlocks.MEGA_CRUSHER.get()) ? Kind.CRUSHER : Kind.FURNACE;
     }
 
-    /** Para dentro da estrutura (a frente do controlador olha para fora). */
     /** Cerca de 40% do que a maquina pequena gasta por peca (Martelo: 48 FE/t por 2 a 5 s). */
     private int fePerItem() {
         return switch (kind()) {
@@ -63,6 +62,7 @@ public class MegaMachineBlockEntity extends UtilityMachine {
         };
     }
 
+    /** Para dentro da estrutura (a frente do controlador olha para fora). */
     public Direction inward() {
         return getBlockState().getValue(MegaMachineBlock.FACING).getOpposite();
     }

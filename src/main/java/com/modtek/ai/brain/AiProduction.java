@@ -57,6 +57,7 @@ public final class AiProduction {
         boolean asked = m.find();
         boolean status = !asked && mem.orderItem != null && STATUS.matcher(t).find();
         if (!asked && !status) return null;
+        if (asked && m.group(2).matches("(?:mil |k |m )?(?:de )?(?:k|m)?(?:fe|rf|energia|power)\\b.*")) return null;   // energia e meta, nao item
         if (version < VERSION) return reply(Component.translatable("ai.modtek.prod.version"));
         if (senses == null || senses.player == null || !senses.seesBase()) return reply(Component.translatable("ai.modtek.prod.blind"));
         if (asked) {
