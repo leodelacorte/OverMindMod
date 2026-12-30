@@ -47,7 +47,7 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
         Moving.item(pose, buf, be.getLevel(), be.shown(), 13.75, 12, 2.75, .35f, ((be.getLevel().getGameTime() % 360) + partial) * 2, light, overlay);
         pose.popPose();
         HwPaint g = new HwPaint(pose, buf, light);
-        double top = 24;                                                                  // a viga vai de top a top + 6
+        double top = 36;                                                                  // a viga vai de top a top + 6, acima do motor
         for (double x : new double[]{x0, x1}) for (double z : new double[]{z0, z1}) {
             for (double h = 0; h < top; h += 16)
                 piece(pose, buf, state, "quarry_poste", light, overlay, x - 8, h, z - 8, 1, Math.min(16, top - h) / 16, 1);
