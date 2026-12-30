@@ -193,6 +193,7 @@ public final class CadeiaTests {
             h.getLevel().setBlock(abs.relative(f, i), ModBlocks.FARM_RAIL.get().defaultBlockState(), 3);
             for (int c = 1; c <= 3; c++) {
                 BlockPos crop = abs.relative(f, i).relative(r, c);
+                h.getLevel().setBlock(crop.above(2), Blocks.GLOWSTONE.defaultBlockState(), 2);       // sem luz a planta se solta
                 h.getLevel().setBlock(crop.below(), Blocks.FARMLAND.defaultBlockState(), 2);
                 h.getLevel().setBlock(crop, ((CropBlock) Blocks.WHEAT).getStateForAge(7), 2);
             }
