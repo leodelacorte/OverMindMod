@@ -11,9 +11,11 @@ import com.modtek.ai.AiWords;
 import com.modtek.ai.brain.AiLexicon;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
 /** O PC comanda os bracos: "faz 50 motores", "status da fabrica", "cancela a fabrica". So codigo local, por palavras. */
@@ -41,15 +43,36 @@ public final class FactoryOrders {
             return List.of(Component.translatable("ai.modtek.factory.cancel", arms.size()));
         }
         if (status) return report(arms);
-        var found = AiLexicon.find(AiWords.normalize(m.group(2)));
-        if (found.none()) return null;
+        List<Item> found = new ArrayList<>(vanilla(AiWords.normalize(m.group(2))));
+        if (found.isEmpty()) found.addAll(AiLexicon.find(AiWords.normalize(m.group(2))).items());
         String n = m.group(1);
         int want = Math.min(MAX, Character.isDigit(n.charAt(0)) ? Integer.parseInt(n) : 1);
-        for (Item item : found.items()) {
+        for (Item item : found) {
             List<Component> out = order(level, arms, item, want);
             if (out != null) return out;
         }
         return null;
+    }
+
+    /** Itens do jogo base em portugues (o servidor so conhece os nomes em ingles). */
+    private static final String PT = "balde:bucket,tocha:torch,bau:chest,funil:hopper,trilho:rail,pistao:piston,pao:bread,vidraca:glass_pane,"
+            + "escada:ladder,graveto:stick,papel:paper,livro:book,flecha:arrow,fornalha:furnace,bancada:crafting_table,barril:barrel,"
+            + "lanterna:lantern,corrente:chain,balista:crossbow,arco:bow,escudo:shield,tesoura:shears,relogio:clock,bussola:compass,"
+            + "carrinho:minecart,observador:observer,ejetor:dropper,liberador:dispenser,repetidor:repeater,comparador:comparator,alavanca:lever,"
+            + "barra de ferro:iron_bars,porta de ferro:iron_door,bloco de ferro:iron_block,bigorna:anvil,caldeirao:cauldron,tnt:tnt,cama:white_bed";
+
+    /** Nome em portugues do jogo base, ou o nome em ingles de qualquer item; vazio se nenhum. */
+    private static List<Item> vanilla(String asked) {
+        String one = asked.endsWith("oes") ? asked.substring(0, asked.length() - 3) + "ao" : asked.endsWith("s") ? asked.substring(0, asked.length() - 1) : asked;
+        for (String pair : PT.split(",")) {
+            String[] p = pair.split(":");
+            if (p[0].equals(asked) || p[0].equals(one)) return List.of(ForgeRegistries.ITEMS.getValue(new ResourceLocation(p[1])));
+        }
+        for (Item i : ForgeRegistries.ITEMS) {
+            String name = AiWords.normalize(i.getDescription().getString());
+            if (name.equals(asked) || name.equals(one)) return List.of(i);
+        }
+        return List.of();
     }
 
     /** Primeiro os bracos de linha que ja fazem o item (e as etapas antes dele); senao, divide entre os livres. */
