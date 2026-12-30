@@ -26,6 +26,8 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
             "robot_arm_gripper", "robot_arm_finger", "robot_arm_welder", "robot_arm_press", "robot_arm_wrench", "robot_arm_bit");
     /** Alturas e comprimentos em blocos. */
     private static final float SHOULDER = 13 / 16f, UPPER = 18 / 16f, FORE = 16 / 16f, TOOL = 10 / 16f;
+    /** Grossura das pecas moveis. So a secao encolhe: os comprimentos ficam, entao a garra continua alcancando o mesmo ponto. */
+    private static final float SLIM = .62f;
     private static final int[] LIGHTS = {0x35D6F0, 0x60FF80, 0xFFC830, 0xFF4040};
 
     /** Onde o pulso quer estar: giro da base (graus), avanco e altura da PONTA da ferramenta (blocos, a partir do chao do bloco). */
@@ -115,6 +117,7 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
         ps.mulPose(Axis.YP.rotationDegrees(-st.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + p.yaw + spin));
         part(ps, buf, st, "robot_arm_turret", light, ov, 0);
         ps.pushPose();
+        ps.scale(SLIM, 1, SLIM);
         ps.translate(-.5, 0, -.5);
         Fx.part(ps, buf, st, "robot_arm_light", LightTexture.FULL_BRIGHT, ov, LIGHTS[Mth.clamp(be.state(), 0, 3)], 1f, RenderType.cutout());
         ps.popPose();
@@ -124,7 +127,7 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
         ps.pushPose();
         ps.translate(0, py, pz);
         ps.mulPose(Axis.XP.rotationDegrees((float) Mth.atan2(mz - pz, my - py) * Mth.RAD_TO_DEG));
-        ps.scale(1, len, 1);
+        ps.scale(SLIM, len, SLIM);
         ps.translate(-.5, -.5, -.5);
         Fx.part(ps, buf, st, "robot_arm_piston", light, ov);
         ps.popPose();
@@ -145,7 +148,7 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
                 float open = Mth.lerp(Mth.lerp(pt, be.gripPrev, be.grip), 2.4f / 16, .6f / 16);
                 for (int side = -1; side <= 1; side += 2) {
                     ps.pushPose();
-                    ps.translate(side * (open + 1.5f / 16), 0, 0);
+                    ps.translate(side * (open + 1.5f / 16) * SLIM, 0, 0);
                     part(ps, buf, st, "robot_arm_finger", light, ov, .5f);
                     ps.popPose();
                 }
@@ -171,6 +174,7 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
     /** As pecas moveis sao modeladas com o eixo no meio do bloco: (8, 8*pivot*2, 8). */
     private static void part(PoseStack ps, MultiBufferSource buf, BlockState st, String name, int light, int ov, float pivot) {
         ps.pushPose();
+        ps.scale(SLIM, 1, SLIM);
         ps.translate(-.5, -pivot, -.5);
         Fx.part(ps, buf, st, name, light, ov);
         ps.popPose();

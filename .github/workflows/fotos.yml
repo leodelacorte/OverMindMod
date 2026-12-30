@@ -52,7 +52,7 @@ jobs:
           ls run-fotos/video/*.mp4 >/dev/null 2>&1 || exit 0
           for f in run-fotos/video/*.mp4; do echo "file '$PWD/$f'"; done > lista.txt
           mkdir -p docs/video
-          ffmpeg -y -loglevel error -f concat -safe 0 -i lista.txt -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart docs/video/fabrica.mp4
+          ffmpeg -y -loglevel error -f concat -safe 0 -i lista.txt -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart docs/video/fabrica.mp4
           git config user.name "fotos"
           git config user.email "fotos@users.noreply.github.com"
           git add docs/video

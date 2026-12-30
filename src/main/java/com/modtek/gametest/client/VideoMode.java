@@ -412,11 +412,11 @@ final class VideoMode {
             l.setBlock(line.offset(4, 0, 0), Blocks.CHEST.defaultBlockState(), 3);
             charge(l, line);
         };
-        CLIPS.add(new Clip("1_bracos", 60, 12, 55, orbit(Vec3.atBottomCenterOf(line.offset(2, 0, 0)).add(0, .8, -.4), 4.6, 3.8, 150, 210, 2.4, 1.8),
+        CLIPS.add(new Clip("1_bracos", 60, 12, 55, orbit(Vec3.atBottomCenterOf(line.offset(2, 0, 0)).add(0, .7, -.4), 5.2, 4.4, 150, 210, 3.0, 2.4),
                 lineUp, powered(line, 12)));
 
         BlockPos pit = new BlockPos(40, Y, 0);                                       // a pedreira cavando
-        CLIPS.add(new Clip("2_pedreira", 80, 9, 60, orbit(Vec3.atBottomCenterOf(pit.offset(0, 0, 4)).add(0, .6, 0), 9, 8, 120, 60, 5.5, 5), p -> {
+        CLIPS.add(new Clip("2_pedreira", 80, 9, 60, orbit(Vec3.atBottomCenterOf(pit.offset(0, 0, 2)).add(0, .3, 0), 7, 5.8, 65, 115, 4.6, 3.8), p -> {
             ServerLevel l = p.serverLevel();
             ground(l, pit);
             near(p, pit);
@@ -455,7 +455,7 @@ final class VideoMode {
             int n = i;
             fill.add(new Cue(.4 + i * .3, p -> give(p.serverLevel(), store.offset(1 + n % 4, 0, 0), stack(goods[(n + n / 4) % goods.length], 20))));
         }
-        CLIPS.add(new Clip("5_armazem", 60, 9, 55, orbit(Vec3.atBottomCenterOf(store.offset(2, 0, 0)).add(0, .7, 0), 5.2, 3.6, 30, -20, 1.8, 1.2), p -> {
+        CLIPS.add(new Clip("5_armazem", 60, 9, 55, orbit(Vec3.atBottomCenterOf(store.offset(2, 0, 0)).add(0, .6, 0), 7.6, 6.4, 22, -12, 2.6, 2.0), p -> {
             ServerLevel l = p.serverLevel();
             ground(l, store);
             near(p, store);
