@@ -131,7 +131,12 @@ public class RobotArmBlockEntity extends BlockEntity {
         return be == null ? null : be.getCapability(ForgeCapabilities.ITEM_HANDLER, facing()).orElse(null);
     }
 
+    /** So no cliente: quanto a garra esta fechada (0..1), para fechar aos poucos. */
+    public float grip, gripPrev;
+
     public void clientTick() {
+        gripPrev = grip;
+        grip += ((held.isEmpty() ? 0 : 1) - grip) * .4f;
         if (job != Job.NONE && state == 1 && time < job.ticks) time++;
     }
 
@@ -250,7 +255,7 @@ public class RobotArmBlockEntity extends BlockEntity {
                 if (time % 6 == 0) sound(SoundEvents.FIRE_EXTINGUISH, .12f, 2f);
             }
             case PRESS -> {
-                if (time % 8 == 4) {
+                if (time % 8 == 0) {
                     sound(SoundEvents.ANVIL_LAND, .18f, 1.5f);
                     sl.sendParticles(ParticleTypes.CRIT, x, y, z, 10, .2, .02, .2, .2);
                 }

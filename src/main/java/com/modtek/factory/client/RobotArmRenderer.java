@@ -28,29 +28,35 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
     private static final int[] LIGHTS = {0x35D6F0, 0x60FF80, 0xFFC830, 0xFF4040};
 
     /** Onde o pulso quer estar: giro da base (graus), avanco e altura da PONTA da ferramenta (blocos, a partir do chao do bloco). */
-    private record Pose(float yaw, float reach, float tip) {
-        Pose to(Pose b, float f) {
-            float s = f <= 0 ? 0 : f >= 1 ? 1 : f * f * (3 - 2 * f);
-            return new Pose(Mth.lerp(s, yaw, b.yaw), Mth.lerp(s, reach, b.reach), Mth.lerp(s, tip, b.tip));
-        }
+    private record Pose(float yaw, float reach, float tip) {}
+
+    private static final Pose REST = new Pose(0, .55f, 1.15f), BELT = new Pose(0, 1, .6f), CHEST = new Pose(180, 1, .95f);
+
+    private static float smooth(float f) {
+        f = Mth.clamp(f, 0, 1);
+        return f * f * f * (f * (f * 6 - 15) + 10);                                     // arranca e freia sem tranco
     }
 
-    private static final Pose REST = new Pose(0, .55f, 1.15f), BELT_UP = new Pose(0, 1, 1.05f), BELT = new Pose(0, 1, .6f),
-            CHEST_UP = new Pose(180, 1, 1.35f), CHEST = new Pose(180, 1, .95f);
+    /**
+     * Uma viagem em arco entre os ticks {@code a} e {@code b}: sobe e recolhe no meio do caminho (chega de cima) e, ao
+     * chegar, da uma assentada curta como uma peca pesada.
+     */
+    private static Pose move(Pose from, Pose to, float t, float a, float b) {
+        float f = (t - a) / (b - a), s = smooth(f), arc = Mth.sin(Mth.clamp(f, 0, 1) * Mth.PI);
+        float turn = Math.abs(to.yaw - from.yaw) / 180;
+        float after = t - b, settle = after > 0 && after < 8 ? Mth.sin(after * 1.7f) * (float) Math.exp(-after * .55f) * .07f : 0;
+        return new Pose(Mth.lerp(s, from.yaw, to.yaw),
+                Mth.lerp(s, from.reach, to.reach) - arc * (.12f + .3f * turn),
+                Mth.lerp(smooth(f * f * (3 - 2 * f)), from.tip, to.tip) + arc * (.3f + .2f * turn) - settle);
+    }
 
-    /** Pontos-chave (tick, pose) de cada ciclo. */
     private static Pose pose(RobotArmBlockEntity.Job job, float t) {
-        Object[] k = switch (job) {
-            case WORK -> new Object[]{0, REST, 6, CHEST_UP, 10, CHEST, 14, CHEST_UP, 20, BELT_UP, 24, BELT, 48, BELT, 52, BELT_UP, 60, REST};
-            case FEED -> new Object[]{0, REST, 6, CHEST_UP, 10, CHEST, 14, CHEST_UP, 22, BELT_UP, 26, BELT, 29, BELT_UP, 36, REST};
-            case UNLOAD -> new Object[]{0, REST, 6, BELT_UP, 10, BELT, 14, BELT_UP, 22, CHEST_UP, 26, CHEST, 29, CHEST_UP, 36, REST};
-            default -> new Object[]{0, REST, 1, REST};
+        return switch (job) {
+            case WORK -> t < 12 ? move(REST, CHEST, t, 0, 10) : t < 48 ? move(CHEST, BELT, t, 12, 23) : move(BELT, REST, t, 48, 60);
+            case FEED -> t < 12 ? move(REST, CHEST, t, 0, 10) : t < 29 ? move(CHEST, BELT, t, 12, 25) : move(BELT, REST, t, 29, 36);
+            case UNLOAD -> t < 12 ? move(REST, BELT, t, 0, 10) : t < 29 ? move(BELT, CHEST, t, 12, 25) : move(CHEST, REST, t, 29, 36);
+            default -> REST;
         };
-        for (int i = 2; i < k.length; i += 2) {
-            int a = (int) k[i - 2], b = (int) k[i];
-            if (t <= b) return ((Pose) k[i - 1]).to((Pose) k[i + 1], (t - a) / (b - a));
-        }
-        return REST;
     }
 
     @Override
@@ -62,17 +68,32 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
         boolean acting = be.job() == RobotArmBlockEntity.Job.WORK && t > 24 && t < 48 && be.state() == 1;
         float reach = p.reach, tip = p.tip, spin = 0;
         RobotArmBlockEntity.Tool tool = be.tool();
-        if (acting) switch (tool) {
-            case WELDER -> {                                                            // pontos de solda em circulo
-                reach += Mth.sin(time * .9f) * .09f;
-                tip += Mth.sin(time * 2.6f) * .015f;
-                spin = Mth.sin(time * .9f) * 6;
+        if (acting) {
+            float in = smooth((t - 24) / 3) * smooth((48 - t) / 3);                      // o gesto entra e sai aos poucos
+            switch (tool) {
+                case WELDER -> {                                                        // tres pontos: solda, ergue, muda
+                    float k = (t - 24) / 8, i = Mth.floor(k), f = smooth((k - i - .7f) / .3f), ang = (i + f) * 2.1f;
+                    spin = Mth.sin(ang) * 7 * in;
+                    reach += (Mth.cos(ang) * .1f + Mth.sin(time * 2.9f) * .006f) * in;
+                    tip += (Mth.sin(f * Mth.PI) * .12f + Mth.sin(time * 4.1f) * .006f) * in;
+                }
+                case PRESS -> {                                                         // ergue devagar, desce com tudo
+                    float f = t % 8 / 8;
+                    tip += (f < .65f ? smooth(f / .65f) : 1 - (f - .65f) * (f - .65f) / (.35f * .35f)) * .34f * in;
+                }
+                case WRENCH -> {                                                        // vai rosqueando, com um coice a cada volta
+                    tip += (.1f - (t - 24) / 24 * .12f + Math.max(0, Mth.sin(t * 1.05f)) * .05f) * in;
+                    spin = Mth.sin(t * 2.1f) * 2.5f * in;
+                }
+                default -> {}
             }
-            case PRESS -> tip += Math.max(0, Mth.sin(t * Mth.TWO_PI / 8)) * .28f;       // bate e volta
-            case WRENCH -> tip += Mth.sin(time * 1.2f) * .02f;
-            default -> {}
         }
-        if (be.job() == RobotArmBlockEntity.Job.NONE) tip += Mth.sin(time * .05f) * .015f;              // respira
+        if (be.job() == RobotArmBlockEntity.Job.NONE) {                                 // parado: respira e olha em volta
+            tip += Mth.sin(time * .05f) * .02f;
+            spin = Mth.sin(time * .017f + be.getBlockPos().getX()) * 9;
+        }
+        // o pulso atrasa um pouco em relacao ao giro da base, e a peca balanca junto
+        float sway = Mth.clamp((p.yaw - pose(be.job(), Math.max(0, t - 2)).yaw) * .22f, -16, 16);
 
         // ombro e cotovelo, no plano (altura, avanco)
         float wy = tip + TOOL, dy = wy - SHOULDER, d = Mth.clamp(Mth.sqrt(dy * dy + reach * reach), .35f, UPPER + FORE - .02f);
@@ -110,11 +131,12 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
         part(ps, buf, st, "robot_arm_fore", light, ov, .5f);
         ps.translate(0, FORE, 0);
         ps.mulPose(Axis.XP.rotationDegrees(-deg2));                                     // pulso em pe
+        ps.mulPose(Axis.ZP.rotationDegrees(sway));
 
         switch (tool) {
             case GRIPPER -> {
                 part(ps, buf, st, "robot_arm_gripper", light, ov, .5f);
-                float open = be.held().isEmpty() ? 2.2f / 16 : .6f / 16;
+                float open = Mth.lerp(Mth.lerp(pt, be.gripPrev, be.grip), 2.4f / 16, .6f / 16);
                 for (int side = -1; side <= 1; side += 2) {
                     ps.pushPose();
                     ps.translate(side * (open + 1.5f / 16), 0, 0);
