@@ -346,7 +346,7 @@ public class AntNestBlockEntity extends BlockEntity {
     }
 
     public Component report() {
-        return Component.translatable("message.modtek.nest", count(AntRole.CARRIER), count(AntRole.ASSEMBLER), total(), capacity(),
+        return Component.translatable("message.modtek.nest", count(AntRole.CARRIER), count(AntRole.ASSEMBLER), count(AntRole.SOLDIER), total(), capacity(),
                 order == 0 ? Component.literal("-") : Component.literal(order + "× ").append(product().getDescription()), energy.getEnergyStored());
     }
 

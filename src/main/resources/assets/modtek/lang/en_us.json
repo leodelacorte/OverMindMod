@@ -1,4 +1,8 @@
 {
+  "gui.modtek.ant.cost.amethyst": "%s× amethyst shard",
+  "gui.modtek.ant.antrole.soldier": "Soldier",
+  "tooltip.modtek.ant_soldier": "Patrols the nest and attacks monsters within 12 blocks. Click the Ant Nest.",
+  "item.modtek.ant_soldier": "Soldier Ant",
   "block.modtek.ant_forge": "Ant Forge",
   "tooltip.modtek.ant_forge": "Pick role, material and size. Paid with ingots from your inventory.",
   "tooltip.modtek.ant.spec": "%s · %s",
@@ -45,7 +49,7 @@
   "tooltip.modtek.ant_bench": "Click with a fitting part (coil, shaft, bearing, circuit, sugar…) to pick the step. Or ask the queen on the PC.",
   "tooltip.modtek.ant_carrier": "Hauls items between chests and benches. Click on the Ant Nest.",
   "tooltip.modtek.ant_assembler": "Works at the benches. Click on the Ant Nest.",
-  "message.modtek.nest": "Carriers %s · Assemblers %s (%s/%s) · order: %s · %s FE",
+  "message.modtek.nest": "Carriers %s · Assemblers %s · Soldiers %s (%s/%s) · order: %s · %s FE",
   "message.modtek.bench.empty": "Bench has no step",
   "message.modtek.bench.state": "%s + %s× %s = %s",
   "block.modtek.belt_splitter": "Belt Splitter",

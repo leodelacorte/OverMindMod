@@ -74,6 +74,10 @@ def main():
     modelo("ant_carrier_body", corpo([box(4.5, 10, 10.5, 5.5, 12, 15.5, "grafite"), box(10.5, 10, 10.5, 11.5, 12, 15.5, "grafite")]))
     modelo("ant_assembler_body", corpo([box(3.5, 3, -2.5, 5, 4.5, 4, "latao"), box(11, 3, -2.5, 12.5, 4.5, 4, "latao"),
                                         box(6.5, 8.5, 6.5, 9.5, 10.5, 8.5, "latao")]))
+    modelo("ant_soldier_body", corpo([box(2.5, 3, -4, 4.5, 5, 4, "cobre"), box(11.5, 3, -4, 13.5, 5, 4, "cobre"),           # presas
+                                      box(4.5, 3, -4, 6, 4.5, -2.5, "cobre"), box(10, 3, -4, 11.5, 4.5, -2.5, "cobre"),
+                                      box(4.5, 9, 0.8, 11.5, 11, 5.2, "grafite"), box(7.2, 11, 1, 8.8, 14, 2.5, "cobre"),        # elmo e chifre
+                                      box(7.2, 11, 11, 8.8, 13, 12.5, "cobre"), box(7.2, 11, 13.5, 8.8, 12.5, 15, "cobre")]))    # espinhos
     modelo("ant_eyes", [box(4.8, 6.5, 0.6, 6.8, 8.3, 2, "luz"), box(9.2, 6.5, 0.6, 11.2, 8.3, 2, "luz"),
                         box(6.5, 6, 16.9, 9.5, 7.5, 17.3, "luz")])
     modelo("ant_antenna", [box(7.6, 9, 7.6, 8.4, 13, 8.4, "grafite"), box(7.6, 12.4, 5.5, 8.4, 13.2, 8.4, "grafite"),
@@ -105,6 +109,7 @@ def main():
     icone("drive_motor", motor)
     icone("ant_carrier", formiga(COBRE))
     icone("ant_assembler", formiga(OURO))
+    icone("ant_soldier", formiga((214, 74, 62)))
 
 
 if __name__ == "__main__":

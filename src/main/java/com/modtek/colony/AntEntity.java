@@ -27,7 +27,9 @@ import org.jetbrains.annotations.Nullable;
 /** Robo-formiga. A Carregadora leva itens; a Montadora trabalha nas bancadas. Quem manda e o Formigueiro. */
 public class AntEntity extends PathfinderMob {
     /** Cor dos olhos: o que ela esta fazendo. */
-    public static final int BUSY = 0, IDLE = 1, NO_POWER = 2;
+    public static final int BUSY = 0, IDLE = 1, NO_POWER = 2, ALERT = 3;
+    /** Ate onde do Formigueiro um soldado persegue. */
+    public static final int GUARD = 12;
     /** Quantas formigas no maximo seguram o mesmo item. */
     public static final int TEAM_MAX = 4;
     /** Ticks de filhote: nasce pequena e so trabalha depois de crescer. */
@@ -49,6 +51,9 @@ public class AntEntity extends PathfinderMob {
     private final java.util.List<AntEntity> helpers = new java.util.ArrayList<>();
     @Nullable private AntEntity leader;
     private int place;
+    /** Soldado: o monstro que ele caca e a espera entre golpes. */
+    @Nullable private net.minecraft.world.entity.monster.Monster prey;
+    private int bite;
     /** Item caido que ela achou, o caminho que esta fazendo com a carga, e o ponto do ultimo teste de empacamento. */
     @Nullable private net.minecraft.world.entity.item.ItemEntity find;
     private final java.util.List<BlockPos> track = new java.util.ArrayList<>();
@@ -208,12 +213,14 @@ public class AntEntity extends PathfinderMob {
             if (tickCount % 40 == 1) getNavigation().moveTo(nest.getX() + .5 + random.nextInt(5) - 2, nest.getY(), nest.getZ() + .5 + random.nextInt(5) - 2, .7);
             return;
         }
+        updateSwingTime();
         if (rest > 0) {
             rest--;
             return;
         }
         if (leader != null) follow(home);
         else if (role() == AntRole.ASSEMBLER) assemble(sl, home);
+        else if (role() == AntRole.SOLDIER) guard(sl, home);
         else haul(sl, home);
     }
 
@@ -287,6 +294,49 @@ public class AntEntity extends PathfinderMob {
         find = null;
         carry(got);
         to = storeFor(home, got);
+    }
+
+    /** Dano de uma mordida: pesada e de material forte bate mais. */
+    public float damage() { return (float) (2 + spec().weight() * .6 * spec().material().strength / 5); }
+
+    /** Monstro com nome, guardado, ou que so briga se provocado fica em paz. */
+    private boolean hostile(net.minecraft.world.entity.monster.Monster m) {
+        return m.isAlive() && !m.hasCustomName() && !(m instanceof net.minecraft.world.entity.NeutralMob)
+                && m.blockPosition().closerThan(nest, GUARD);
+    }
+
+    /** Soldado: cacar quem chega perto; sem ninguem, rondar o ninho. */
+    private void guard(ServerLevel sl, AntNestBlockEntity home) {
+        if (bite > 0) bite--;
+        if ((prey == null || !hostile(prey)) && tickCount % 10 == 0)
+            prey = sl.getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class, new net.minecraft.world.phys.AABB(nest).inflate(GUARD, 4, GUARD), this::hostile)
+                    .stream().min(java.util.Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
+        if (prey != null && hostile(prey)) {
+            if (!home.feed(spec().fe())) {
+                entityData.set(STATE, NO_POWER);
+                return;
+            }
+            entityData.set(STATE, ALERT);
+            getNavigation().setSpeedModifier(spec().speed() * 1.4);
+            getLookControl().setLookAt(prey);
+            if (tickCount % 5 == 0) getNavigation().moveTo(prey, spec().speed() * 1.4);
+            double reach = prey.getBbWidth() / 2 + getBbWidth() / 2 + .7;
+            if (bite == 0 && distanceToSqr(prey) <= reach * reach) {
+                // sem autor: o monstro nao revida numa formiga que nao morre, e o creeper nao incha perto da base
+                prey.hurt(sl.damageSources().generic(), damage());
+                swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                playSound(net.minecraft.sounds.SoundEvents.SPIDER_HURT, .4f, 1.7f);
+                sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, prey.getX(), prey.getY() + prey.getBbHeight() / 2, prey.getZ(), 6, .2, .2, .2, .1);
+                bite = 15;
+            }
+            return;
+        }
+        prey = null;
+        entityData.set(STATE, IDLE);
+        if (tickCount % 60 == 1) {                                                      // ronda em volta do ninho
+            double a = random.nextDouble() * Math.PI * 2;
+            getNavigation().moveTo(nest.getX() + .5 + Math.cos(a) * 4, nest.getY(), nest.getZ() + .5 + Math.sin(a) * 4, .8);
+        }
     }
 
     private void idle(int ticks) {

@@ -256,6 +256,7 @@ public final class ModItems {
     public static final RegistryObject<Item> MOTOR_ROTOR = ITEMS.register("motor_rotor", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> DRIVE_MOTOR = ITEMS.register("drive_motor", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> ANT_CARRIER = ITEMS.register("ant_carrier", () -> new com.modtek.colony.AntItem(com.modtek.colony.AntRole.CARRIER));
+    public static final RegistryObject<Item> ANT_SOLDIER = ITEMS.register("ant_soldier", () -> new com.modtek.colony.AntItem(com.modtek.colony.AntRole.SOLDIER));
     public static final RegistryObject<Item> ANT_ASSEMBLER = ITEMS.register("ant_assembler", () -> new com.modtek.colony.AntItem(com.modtek.colony.AntRole.ASSEMBLER));
     public static final RegistryObject<BlockItem> ANT_NEST = block(ModBlocks.ANT_NEST);
     public static final RegistryObject<BlockItem> ANT_BENCH = block(ModBlocks.ANT_BENCH);

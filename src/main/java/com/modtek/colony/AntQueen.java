@@ -29,7 +29,7 @@ public final class AntQueen {
         if (words.contains("alcance") || words.startsWith("range")) return "range_upgrade";
         return "drive_motor";
     }
-    private static final Pattern BIRTH = Pattern.compile("\\b(?:cria|crie|criar|gera|gere|nova|novas|new|spawn|hatch)\\b.*?(carregadora|montadora|carrier|assembler)");
+    private static final Pattern BIRTH = Pattern.compile("\\b(?:cria|crie|criar|gera|gere|nova|novas|new|spawn|hatch)\\b.*?(carregadora|montadora|soldad[oa]|carrier|assembler|soldier)");
     private static final Pattern NUMBER = Pattern.compile("\\b(\\d{1,2})\\b");
     private static final Pattern STATUS = Pattern.compile("^(?:(?:como (?:esta|vai|anda)|status d[ae]?) )?(?:a |as )?(?:colonia|formigas|rainha|colony|ants)\\W*$");
     private static final Pattern CANCEL = Pattern.compile("\\b(?:cancela|cancelar|cancel|para|pare|stop)\\b.*\\b(?:colonia|formigas|motor(?:es)?|modulos?|colony|ants)\\b");
@@ -54,7 +54,7 @@ public final class AntQueen {
             out.add(Component.translatable("ai.modtek.queen.order", nest.order(), nest.product().getDescription()));
             missing(nest, out);
         } else if (born) {
-            hatch(nest, birth.group(1).startsWith("carr") ? AntRole.CARRIER : AntRole.ASSEMBLER, t, out);
+            hatch(nest, birth.group(1).startsWith("carr") ? AntRole.CARRIER : birth.group(1).startsWith("sol") ? AntRole.SOLDIER : AntRole.ASSEMBLER, t, out);
         } else if (cancel) {
             nest.order(0);
             out.add(Component.translatable("ai.modtek.queen.cancel"));

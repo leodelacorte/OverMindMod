@@ -26,7 +26,11 @@ public class AntItem extends Item {
     }
 
     public static ItemStack stack(AntSpec a, int count) {
-        Item item = a.role() == AntRole.CARRIER ? com.modtek.core.ModItems.ANT_CARRIER.get() : com.modtek.core.ModItems.ANT_ASSEMBLER.get();
+        Item item = switch (a.role()) {
+            case CARRIER -> com.modtek.core.ModItems.ANT_CARRIER.get();
+            case ASSEMBLER -> com.modtek.core.ModItems.ANT_ASSEMBLER.get();
+            case SOLDIER -> com.modtek.core.ModItems.ANT_SOLDIER.get();
+        };
         ItemStack s = new ItemStack(item, count);
         s.getOrCreateTag().putInt("Ant", a.code());
         return s;

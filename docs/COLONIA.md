@@ -31,6 +31,10 @@ energia), nasce filhote e cresce por 15 s antes de trabalhar.
 Carregadora sem serviço recolhe itens caídos (há mais de 5 s) a até 8 blocos e guarda. O caminho de quem entrega vira
 rastro verde: as outras vão por ele, em fila; fica o mais curto e ele evapora em 1 minuto sem uso.
 
+## Soldado
+Forja: lingotes + redstone + 1 ametista. Ronda o ninho e ataca monstros a até 12 blocos (dano maior em formiga grande e
+forte), gastando FE. Deixa em paz quem tem nome e os neutros. Olhos magenta em alerta.
+
 ## Falta
 Data center limitando a colônia, chip mudando o
 temperamento, mineradora e zeladora, câmara para produtos especiais, guia do jogo.

@@ -41,6 +41,7 @@ public class AntForgeBlock extends Block {
         out.add(new Cost(a.material().ingot, a.size().ingots));
         out.add(new Cost("forge:dusts/redstone", 1));
         if (a.role() == AntRole.ASSEMBLER) out.add(new Cost("forge:ingots/gold", 1));
+        if (a.role() == AntRole.SOLDIER) out.add(new Cost("forge:gems/amethyst", 1));
         return out;
     }
 

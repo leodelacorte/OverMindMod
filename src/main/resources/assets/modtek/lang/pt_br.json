@@ -1,4 +1,8 @@
 {
+  "gui.modtek.ant.cost.amethyst": "%s× ametista",
+  "gui.modtek.ant.antrole.soldier": "Soldado",
+  "tooltip.modtek.ant_soldier": "Ronda o ninho e ataca monstros a até 12 blocos. Clique no Formigueiro.",
+  "item.modtek.ant_soldier": "Formiga Soldado",
   "block.modtek.ant_forge": "Forja de Formigas",
   "tooltip.modtek.ant_forge": "Escolha classe, material e tamanho. Paga com os lingotes da mochila.",
   "tooltip.modtek.ant.spec": "%s · %s",
@@ -45,7 +49,7 @@
   "tooltip.modtek.ant_bench": "Clique com a peça de encaixe (bobina, eixo, rolamento, circuito, açúcar…) para escolher a etapa. Ou peça à rainha no PC.",
   "tooltip.modtek.ant_carrier": "Leva itens entre baús e bancadas. Clique no Formigueiro.",
   "tooltip.modtek.ant_assembler": "Trabalha nas bancadas. Clique no Formigueiro.",
-  "message.modtek.nest": "Carregadoras %s · Montadoras %s (%s/%s) · pedido: %s · %s FE",
+  "message.modtek.nest": "Carregadoras %s · Montadoras %s · Soldados %s (%s/%s) · pedido: %s · %s FE",
   "message.modtek.bench.empty": "Bancada sem etapa",
   "message.modtek.bench.state": "%s + %s× %s = %s",
   "block.modtek.belt_splitter": "Divisor de Esteira",

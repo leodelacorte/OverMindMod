@@ -183,6 +183,19 @@ public final class ColoniaTests {
         });
     }
 
+    /** O soldado mata o monstro que chega perto do ninho. */
+    @GameTest(template = BOX, timeoutTicks = 1200, batch = "soldado")
+    public static void soldadoDefendeONinho(GameTestHelper h) {
+        for (int x = 0; x < 12; x++) for (int z = 0; z < 10; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        BlockPos at = new BlockPos(3, 2, 4);
+        h.setBlock(at, ModBlocks.ANT_NEST.get());
+        AntNestBlockEntity nest = (AntNestBlockEntity) h.getBlockEntity(at);
+        h.onEachTick(() -> nest.charge(500));
+        for (int i = 0; i < 2; i++) h.assertTrue(nest.addAnt(new AntSpec(AntRole.SOLDIER, AntSpec.Material.STEEL, AntSpec.Size.LARGE)), "soldado nao nasceu");
+        var husk = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.HUSK, new BlockPos(8, 2, 4));
+        h.succeedWhen(() -> h.assertTrue(!husk.isAlive(), "o monstro ainda tem " + husk.getHealth() + " de vida"));
+    }
+
     private static String estado(GameTestHelper h, AntNestBlockEntity nest, ChestBlockEntity chest) {
         StringBuilder s = new StringBuilder(" | demanda " + java.util.Arrays.toString(nest.demand()) + " | bancadas");
         for (var b : nest.benches()) s.append(" [").append(b.getBlockPos().subtract(h.absolutePos(BlockPos.ZERO)).toShortString()).append(" passo ")
