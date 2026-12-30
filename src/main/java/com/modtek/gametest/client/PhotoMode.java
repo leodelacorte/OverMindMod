@@ -1468,6 +1468,7 @@ public final class PhotoMode {
                 BlockPos at = new BlockPos(x0 + i * gap, Y, 0);
                 if (it == null || it == Items.AIR) ModTek.LOGGER.error("[FOTO] item errado {}", ids[i]);
                 else place(p, at, it);
+                if (ids[i].equals("quarry")) l.setBlock(at.below(), Blocks.CHEST.defaultBlockState(), 3);     // onde guardar o que cavar
                 feed(l, at);
             }
         })));
