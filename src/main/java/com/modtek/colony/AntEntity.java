@@ -131,7 +131,7 @@ public class AntEntity extends PathfinderMob {
         if (!home.feed()) return;
         if (walk(bench.getBlockPos())) {
             getLookControl().setLookAt(goal.getX() + .5, goal.getY() + 1, goal.getZ() + .5);
-            bench.work();
+            home.made(bench.work());
             if (tickCount % 5 == 0) sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, goal.getX() + .5, goal.getY() + 1, goal.getZ() + .5, 3, .15, .05, .15, .02);
         }
     }

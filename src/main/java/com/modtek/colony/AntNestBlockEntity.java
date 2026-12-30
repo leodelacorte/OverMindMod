@@ -30,7 +30,7 @@ import org.jetbrains.annotations.Nullable;
 
 /** O Formigueiro: guarda a energia da colonia, conta as formigas e enxerga as bancadas e os baus em volta. */
 public class AntNestBlockEntity extends BlockEntity {
-    public static final int RANGE = 8, MAX_ANTS = 12, ANT_FE = 4;
+    public static final int RANGE = 8, BASE_ANTS = 6, MAX_ANTS = 16, ANT_FE = 4;
 
     private final int[] ants = new int[AntRole.values().length];
     private final MachineEnergyStorage energy = new MachineEnergyStorage(100_000, 2_000, this::setChanged);
@@ -39,6 +39,8 @@ public class AntNestBlockEntity extends BlockEntity {
     /** Bancada -> montadora que esta nela. */
     private final Map<BlockPos, UUID> claims = new HashMap<>();
     private long seen = Long.MIN_VALUE;
+    /** Motores que a rainha ainda deve, e vagas extras compradas com motor. */
+    private int order, extra;
 
     public AntNestBlockEntity(BlockPos pos, BlockState s) { super(ModBlockEntities.ANT_NEST.get(), pos, s); }
 
@@ -60,7 +62,7 @@ public class AntNestBlockEntity extends BlockEntity {
     }
 
     public boolean addAnt(AntRole role) {
-        if (!(level instanceof ServerLevel sl) || total() >= MAX_ANTS) return false;
+        if (!(level instanceof ServerLevel sl) || total() >= capacity()) return false;
         AntEntity a = ModEntities.ANT.get().create(sl);
         if (a == null) return false;
         a.moveTo(worldPosition.getX() + .5, worldPosition.getY() + 1, worldPosition.getZ() + .5, sl.random.nextFloat() * 360, 0);
@@ -103,8 +105,117 @@ public class AntNestBlockEntity extends BlockEntity {
         java.util.Arrays.fill(ants, 0);
     }
 
+    public int capacity() { return Math.min(MAX_ANTS, BASE_ANTS + extra); }
+
+    /** Um motor vira uma vaga a mais na colonia. */
+    public boolean expand() {
+        if (capacity() >= MAX_ANTS) return false;
+        extra++;
+        setChanged();
+        return true;
+    }
+
+    // ------------------------------------------------------------------ o pedido da rainha
+    public int order() { return order; }
+
+    public void order(int motors) {
+        order = Math.max(0, motors);
+        setChanged();
+        if (order > 0) manage();
+    }
+
+    /** Uma montadora terminou uma peca. */
+    public void made(ItemStack s) {
+        if (order == 0 || s.isEmpty() || !s.is(LineRecipes.ALL.get(LineRecipes.ALL.size() - 1).resultItem())) return;
+        order = Math.max(0, order - s.getCount());
+        setChanged();
+        if (order == 0) for (AntBenchBlockEntity b : benches()) b.retool(null, this::stash);
+    }
+
+    public ItemStack stash(ItemStack s) {
+        for (BlockPos p : stores()) {
+            IItemHandler h = store(p);
+            if (h != null) s = net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(h, s, false);
+            if (s.isEmpty()) break;
+        }
+        return s;
+    }
+
+    /** Quanto ha deste item nos baus e nas bancadas. */
+    public int stock(net.minecraft.world.item.Item item) {
+        int n = 0;
+        for (BlockPos p : stores()) {
+            IItemHandler h = store(p);
+            if (h != null) for (int i = 0; i < h.getSlots(); i++) if (h.getStackInSlot(i).is(item)) n += h.getStackInSlot(i).getCount();
+        }
+        for (AntBenchBlockEntity b : benches()) for (ItemStack s : new ItemStack[]{b.base(), b.shownPart(), b.output()}) if (s.is(item)) n += s.getCount();
+        return n;
+    }
+
+    /** Tira um item dos baus. */
+    public boolean take(net.minecraft.world.item.Item item) {
+        for (BlockPos p : stores()) {
+            IItemHandler h = store(p);
+            if (h != null) for (int i = 0; i < h.getSlots(); i++) if (h.getStackInSlot(i).is(item) && !h.extractItem(i, 1, false).isEmpty()) return true;
+        }
+        return false;
+    }
+
+    /** Quantas vezes cada etapa ainda precisa acontecer para fechar o pedido. */
+    public int[] demand() {
+        int[] d = new int[LineRecipes.ALL.size()];
+        int need = order;
+        for (int i = d.length - 1; i >= 0; i--) {
+            d[i] = need;
+            need = Math.max(0, need - stock(LineRecipes.ALL.get(i).baseItem()));
+        }
+        return d;
+    }
+
+    /** A rainha distribui as etapas pelas bancadas: quem nao tem o que fazer muda de servico. */
+    private void manage() {
+        if (level == null || level.isClientSide || order == 0) return;
+        int[] d = demand();
+        int[] on = new int[d.length];
+        List<AntBenchBlockEntity> all = benches();
+        for (AntBenchBlockEntity b : all) if (b.step() != null) on[LineRecipes.ALL.indexOf(b.step())]++;
+        for (AntBenchBlockEntity b : all) {
+            if (!b.output().isEmpty()) continue;
+            int now = b.step() == null ? -1 : LineRecipes.ALL.indexOf(b.step());
+            if (now >= 0 && d[now] > 0 && runs(b, now)) continue;
+            int best = -1;
+            boolean bestRuns = false;
+            for (int i = d.length - 1; i >= 0; i--) {
+                if (d[i] == 0) continue;
+                boolean can = runs(null, i);
+                if (best < 0 || can && !bestRuns || can == bestRuns && on[i] < on[best]) {
+                    best = i;
+                    bestRuns = can;
+                }
+            }
+            if (best < 0 || best == now || now >= 0 && d[now] > 0 && !bestRuns) continue;
+            if (now >= 0) on[now]--;
+            on[best]++;
+            b.retool(LineRecipes.ALL.get(best), this::stash);
+        }
+    }
+
+    /** Ha material para esta etapa (nesta bancada, ou em qualquer lugar)? */
+    private boolean runs(@Nullable AntBenchBlockEntity b, int i) {
+        LineRecipes.Step r = LineRecipes.ALL.get(i);
+        if (b != null) {
+            boolean base = !b.base().isEmpty() || stock(r.baseItem()) > 0;
+            return base && (b.shownPart().getCount() >= r.count() || stock(r.partItem()) + b.shownPart().getCount() >= r.count());
+        }
+        return stock(r.baseItem()) > 0 && stock(r.partItem()) >= r.count();
+    }
+
+    public void tick() {
+        if (order > 0 && level.getGameTime() % 20 == 0) manage();
+    }
+
     public Component report() {
-        return Component.translatable("message.modtek.nest", count(AntRole.CARRIER), count(AntRole.ASSEMBLER), energy.getEnergyStored());
+        return Component.translatable("message.modtek.nest", count(AntRole.CARRIER), count(AntRole.ASSEMBLER), total(), capacity(), order, energy.getEnergyStored());
     }
 
     private void look() {
@@ -150,6 +261,8 @@ public class AntNestBlockEntity extends BlockEntity {
         super.saveAdditional(t);
         t.putIntArray("Ants", ants);
         t.putInt("Energy", energy.getEnergyStored());
+        t.putInt("Order", order);
+        t.putInt("Extra", extra);
     }
 
     @Override
@@ -158,6 +271,8 @@ public class AntNestBlockEntity extends BlockEntity {
         int[] a = t.getIntArray("Ants");
         for (int i = 0; i < ants.length; i++) ants[i] = i < a.length ? a[i] : 0;
         energy.setStored(t.getInt("Energy"));
+        order = Math.max(0, t.getInt("Order"));
+        extra = Math.max(0, t.getInt("Extra"));
     }
 
     @Override

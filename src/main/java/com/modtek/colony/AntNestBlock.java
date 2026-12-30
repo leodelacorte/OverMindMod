@@ -28,10 +28,13 @@ public class AntNestBlock extends Block implements EntityBlock {
     public InteractionResult use(BlockState s, Level l, BlockPos pos, Player p, InteractionHand hand, BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND || !(l.getBlockEntity(pos) instanceof AntNestBlockEntity nest)) return InteractionResult.PASS;
         ItemStack held = p.getItemInHand(hand);
-        if (!held.isEmpty() && !(held.getItem() instanceof AntItem)) return InteractionResult.PASS;
+        boolean motor = held.is(com.modtek.core.ModItems.DRIVE_MOTOR.get());
+        if (!held.isEmpty() && !motor && !(held.getItem() instanceof AntItem)) return InteractionResult.PASS;
         if (!l.isClientSide) {
             if (held.getItem() instanceof AntItem ant) {
                 if (nest.addAnt(ant.role) && !p.getAbilities().instabuild) held.shrink(1);
+            } else if (motor) {
+                if (nest.expand() && !p.getAbilities().instabuild) held.shrink(1);
             } else if (p.isShiftKeyDown()) {
                 ItemStack back = nest.removeAnt();
                 if (!back.isEmpty() && !p.getInventory().add(back)) p.drop(back, false);
@@ -51,6 +54,13 @@ public class AntNestBlock extends Block implements EntityBlock {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> tip, TooltipFlag flag) {
         tip.add(Component.translatable("tooltip.modtek.ant_nest").withStyle(ChatFormatting.AQUA));
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level l, BlockState s,
+            net.minecraft.world.level.block.entity.BlockEntityType<T> t) {
+        return l.isClientSide || t != com.modtek.core.ModBlockEntities.ANT_NEST.get() ? null : (lv, p, st, be) -> ((AntNestBlockEntity) be).tick();
     }
 
     @Nullable

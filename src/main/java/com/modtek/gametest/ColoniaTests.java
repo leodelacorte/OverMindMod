@@ -3,6 +3,7 @@ package com.modtek.gametest;
 import com.modtek.ModTek;
 import com.modtek.colony.AntBenchBlockEntity;
 import com.modtek.colony.AntNestBlockEntity;
+import com.modtek.colony.AntQueen;
 import com.modtek.colony.AntRole;
 import com.modtek.colony.LineRecipes;
 import com.modtek.core.ModBlocks;
@@ -54,6 +55,31 @@ public final class ColoniaTests {
             int motors = 0;
             for (ChestBlockEntity c : chests) motors += c.countItem(mod("drive_motor"));
             h.assertTrue(motors == 2, "motores guardados: " + motors);
+        });
+    }
+
+    /** A rainha distribui as etapas sozinha, fecha o pedido e usa um motor para criar formiga. */
+    @GameTest(template = BOX, timeoutTicks = 3600, batch = "rainha")
+    public static void rainhaComandaAColonia(GameTestHelper h) {
+        for (int x = 0; x < 12; x++) for (int z = 0; z < 10; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        BlockPos store = new BlockPos(3, 2, 2);
+        h.setBlock(store, Blocks.CHEST);
+        ChestBlockEntity chest = (ChestBlockEntity) h.getBlockEntity(store);
+        String[] stock = {"steel_plate", "coil_magnet", "precision_shaft", "bearing_ring"};
+        int[] count = {2, 4, 2, 4};
+        for (int i = 0; i < 4; i++) chest.setItem(i, new ItemStack(mod(stock[i]), count[i]));
+        for (int i = 0; i < 2; i++) h.setBlock(new BlockPos(3 + i * 2, 2, 6), ModBlocks.ANT_BENCH.get());
+        BlockPos at = new BlockPos(8, 2, 4);
+        h.setBlock(at, ModBlocks.ANT_NEST.get());
+        AntNestBlockEntity nest = (AntNestBlockEntity) h.getBlockEntity(at);
+        h.onEachTick(() -> nest.charge(500));
+        for (int i = 0; i < 2; i++) h.assertTrue(nest.addAnt(AntRole.CARRIER) && nest.addAnt(AntRole.ASSEMBLER), "formiga nao nasceu");
+        h.assertTrue(AntQueen.hear(h.getLevel(), h.absolutePos(at), "bom dia") == null, "a rainha se meteu numa conversa qualquer");
+        h.assertTrue(AntQueen.hear(h.getLevel(), h.absolutePos(at), "Faz 2 motores") != null && nest.order() == 2, "pedido: " + nest.order());
+        h.succeedWhen(() -> {
+            h.assertTrue(nest.order() == 0 && chest.countItem(mod("drive_motor")) == 2, "faltam " + nest.order() + ", guardados " + chest.countItem(mod("drive_motor")));
+            AntQueen.hear(h.getLevel(), h.absolutePos(at), "cria 1 formiga carregadora");
+            h.assertTrue(nest.count(AntRole.CARRIER) == 3 && chest.countItem(mod("drive_motor")) == 1, "formiga nova: " + nest.count(AntRole.CARRIER));
         });
     }
 }

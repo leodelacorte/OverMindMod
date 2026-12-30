@@ -62,11 +62,11 @@ public class AntBenchBlockEntity extends BlockEntity {
     }
 
     /** Um tick de montadora trabalhando. */
-    public void work() {
-        if (!ready() || level == null) return;
+    public ItemStack work() {
+        if (!ready() || level == null) return ItemStack.EMPTY;
         if (++progress < WORK) {
             if (progress == 1) changed();
-            return;
+            return ItemStack.EMPTY;
         }
         LineRecipes.Step r = step();
         progress = 0;
@@ -75,6 +75,22 @@ public class AntBenchBlockEntity extends BlockEntity {
         if (out.isEmpty()) out = r.output();
         else out.grow(1);
         level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.2f, 1.8f);
+        changed();
+        return r.output();
+    }
+
+    public ItemStack base() { return base; }
+
+    /** A rainha troca a etapa: o que estava na mesa volta para os baus (o que nao couber fica no chao). */
+    public void retool(@Nullable LineRecipes.Step r, java.util.function.UnaryOperator<ItemStack> store) {
+        for (ItemStack s : new ItemStack[]{base, part}) {
+            if (s.isEmpty() || level == null) continue;
+            ItemStack left = store.apply(s.copy());
+            if (!left.isEmpty()) Block.popResource(level, worldPosition, left);
+        }
+        base = part = ItemStack.EMPTY;
+        progress = 0;
+        job = r == null ? -1 : LineRecipes.ALL.indexOf(r);
         changed();
     }
 
