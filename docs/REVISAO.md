@@ -15,3 +15,7 @@ Não achei erro de compilação lendo. Isso **não garante** que compile.
 
 ## Só jogando para saber
 Posição das peças móveis, luz dos modelos novos, colisão e tamanho dos textos no Terminal.
+
+## Compilação no GitHub (depois desta revisão)
+O mod compilou e todos os testes automáticos passaram (`.github/workflows/compilar.yml`). Corrigidos no caminho: a Montadora
+reparte ingrediente repetido entre as casas, e a farm não derruba mais as plantas vizinhas no escuro.
