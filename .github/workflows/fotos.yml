@@ -1,0 +1,54 @@
+# Abre o jogo numa tela virtual e fotografa o mod, so quando tools/fotos/pedido.txt muda.
+# Gratis: repositorio publico em maquina padrao do GitHub. As fotos voltam como commit em docs/fotos/.
+name: fotos
+on:
+  push:
+    branches: ["claude/loving-faraday-3dlpks"]
+    paths: ["tools/fotos/pedido.txt", ".github/workflows/fotos.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: fotos-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - name: Tela virtual
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 imagemagick
+      - name: Fotografar
+        run: |
+          set -o pipefail
+          mkdir -p run-fotos/config
+          printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\ntutorialStep:none\npauseOnLostFocus:false\nrenderDistance:6\nsimulationDistance:6\nsoundCategory_master:0.0\nnarrator:0\n' > run-fotos/options.txt
+          printf 'earlyWindowControl = false\n' > run-fotos/config/fml.toml
+          export LIBGL_ALWAYS_SOFTWARE=1
+          xvfb-run -a -s "-screen 0 1280x720x24" timeout 1500 sh gradlew runFotos -Pso="$(cat tools/fotos/pedido.txt)" 2>&1 | tee saida.log
+      - name: Guardar fotos
+        if: always()
+        run: |
+          ls run-fotos/fotos/*.png >/dev/null 2>&1 || exit 0
+          rm -rf docs/fotos && mkdir -p docs/fotos
+          rm -f run-fotos/fotos/limpa.png
+          for f in run-fotos/fotos/*.png; do convert "$f" -quality 85 "docs/fotos/$(basename "$f" .png).jpg"; done
+          git config user.name "fotos"
+          git config user.email "fotos@users.noreply.github.com"
+          git add docs/fotos
+          git commit -m "Fotos do jogo" || exit 0
+          git pull --rebase && git push
+      - name: Resumo do erro
+        if: failure()
+        run: |
+          grep -nE -A3 "FOTO|What went wrong|Exception|Caused by|GLFW|OpenGL" saida.log | tail -80 > resumo.txt || true
+          [ -s resumo.txt ] || tail -60 saida.log > resumo.txt
+          split -b 3500 resumo.txt parte_
+          for f in $(ls parte_* | head -9); do echo "::error title=$f::$(sed 's/%/%25/g' $f | sed ':a;N;$!ba;s/\n/%0A/g')"; done

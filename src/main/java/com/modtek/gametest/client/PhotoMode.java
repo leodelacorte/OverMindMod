@@ -132,6 +132,10 @@ public final class PhotoMode {
             else if (ONLY.equals("reparo")) repair();
             else if (ONLY.equals("criativo")) creative();
             else if (ONLY.equals("bancada")) bench();
+            else if (ONLY.equals("bancada_novas")) {
+                factory();
+                newMachines();
+            }
             else if (ONLY.equals("bancada_vitrine")) showcase();
             else if (ONLY.equals("bancada_etapa1")) closeups("engineering_workbench", "cnc_lathe", "arc_cutter", "induction_furnace", "resonant_hammer", "conveyor", "mechanical_arm", "mechanical_saw", "mechanical_drill", "mechanical_harvester", "atomized_engine", "peltier_generator", "piezo_generator", "wind_turbine", "item_drum");
             else if (ONLY.equals("bancada_poder")) aiPowers();
@@ -1447,6 +1451,41 @@ public final class PhotoMode {
             mc().setScreen(null);
             server(p -> { for (Item i : new Item[]{ModItems.NEURAL_BENCH.get(), ModItems.AI_CORE.get(), ModItems.CHIP_SENTINEL.get()}) p.getInventory().add(new ItemStack(i)); });
             mc().options.hideGui = false;
+        }));
+    }
+
+    /** As maquinas novas da fabrica ao lado de duas antigas, com energia, de frente, de costas e de noite. */
+    private static void newMachines() {
+        String[] ids = {"mechanical_saw", "quarry", "warehouse", "warehouse_shelf", "animal_pen", "mob_grinder", "robot_arm", "hw_bench"};
+        int x0 = 60, gap = 5;
+        SHOTS.add(new Shot("limpa", 80, () -> server(p -> {
+            prepare(p);
+            ServerLevel l = p.serverLevel();
+            for (int x = -4; x <= ids.length * gap + 2; x++)
+                for (int z = -8; z <= 14; z++) l.setBlock(new BlockPos(x0 + x, Y - 1, z), Blocks.SMOOTH_STONE.defaultBlockState(), 2);
+            for (int i = 0; i < ids.length; i++) {
+                Item it = ForgeRegistries.ITEMS.getValue(ModTek.id(ids[i]));
+                BlockPos at = new BlockPos(x0 + i * gap, Y, 0);
+                if (it == null || it == Items.AIR) ModTek.LOGGER.error("[FOTO] item errado {}", ids[i]);
+                else place(p, at, it);
+                feed(l, at);
+            }
+        })));
+        for (int i = 0; i < ids.length; i++) {
+            BlockPos at = new BlockPos(x0 + i * gap, Y, 0);
+            Vec3 c = new Vec3(at.getX() + .5, Y + .7, .5);
+            double dist = ids[i].equals("hw_bench") ? 4.2 : 2.9;
+            SHOTS.add(new Shot("nova_" + ids[i] + "_a", 20, () -> {
+                server(p -> feed(p.serverLevel(), at));
+                camera(c, dist, 35, 1.4);
+            }));
+            SHOTS.add(new Shot("nova_" + ids[i] + "_b", 20, () -> camera(c, dist, 215, 1.4)));
+        }
+        Vec3 meio = new Vec3(x0 + (ids.length - 1) * gap / 2.0 + .5, Y + 1, .5);
+        SHOTS.add(new Shot("todas_dia", 60, () -> camera(meio, 17, 12, 8)));
+        SHOTS.add(new Shot("todas_noite", 80, () -> {
+            camera(meio, 17, -12, 8);
+            server(p -> p.serverLevel().setDayTime(18000));
         }));
     }
 
