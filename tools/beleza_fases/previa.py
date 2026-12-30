@@ -56,7 +56,7 @@ def cena(pecas, largura, altura, escala, meio):
         return (largura / 2 + (x - z) * cos30 * escala, altura / 2 + ((x + z) * sin30 - y) * escala, x + y + z)
 
     for nome, pos, giro in pecas:
-        m = json.load(open(os.path.join(A, "models", "block", nome + ".json"), encoding="utf-8"))
+        m = nome if isinstance(nome, dict) else json.load(open(os.path.join(A, "models", "block", nome + ".json"), encoding="utf-8"))
         for e in m["elements"]:
             for f, fd in e["faces"].items():
                 pts = cantos(e["from"], e["to"], f)
