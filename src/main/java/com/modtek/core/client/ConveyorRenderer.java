@@ -56,6 +56,10 @@ public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlock
     /** O martelo ou a serra, e o item parado embaixo. */
     private void tool(com.modtek.core.logistics.LogisticsBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
         var piece = be.piece();
+        if (piece == com.modtek.core.logistics.LogisticsPiece.BENCH) {
+            bench(be, pt, ps, buf, light, overlay);
+            return;
+        }
         boolean press = piece == com.modtek.core.logistics.LogisticsPiece.PRESS;
         if (!press && piece != com.modtek.core.logistics.LogisticsPiece.SAW) return;
         float time = be.getLevel().getGameTime() + pt;
@@ -70,6 +74,30 @@ public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlock
         }
         Fx.part(ps, buf, be.getBlockState(), press ? "belt_press_head" : "belt_saw_blade", light, overlay);
         ps.popPose();
+        ItemStack s = be.shownHeld();
+        if (s.isEmpty()) return;
+        ps.pushPose();
+        ps.translate(.5f, ConveyorBlock.TOP + .03f, .5f);
+        ps.mulPose(Axis.XP.rotationDegrees(90));
+        ps.scale(.45f, .45f, .45f);
+        Minecraft.getInstance().getItemRenderer().renderStatic(s, ItemDisplayContext.FIXED, light, overlay, ps, buf, be.getLevel(), 0);
+        ps.popPose();
+    }
+
+    /** Os drones esperam nos cantos e, trabalhando, voam em volta da peca. */
+    private void bench(com.modtek.core.logistics.LogisticsBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
+        float time = be.getLevel().getGameTime() + pt;
+        for (int i = 0; i < be.drones(); i++) {
+            double a = Math.PI * 2 * i / be.drones() + Math.PI / 4 + (be.busy() ? time * .12 : 0);
+            double r = be.busy() ? .3 + .08 * Math.sin(time * .3 + i * 2) : .55;
+            double y = (be.busy() ? .72 : 1.05) + .05 * Math.sin(time * .2 + i);
+            ps.pushPose();
+            ps.translate(.5 + Math.cos(a) * r, y, .5 + Math.sin(a) * r);
+            ps.mulPose(Axis.YP.rotationDegrees((float) -Math.toDegrees(a)));
+            ps.translate(-.5, -.5, -.5);
+            Fx.part(ps, buf, be.getBlockState(), "assembly_drone_fly", light, overlay);
+            ps.popPose();
+        }
         ItemStack s = be.shownHeld();
         if (s.isEmpty()) return;
         ps.pushPose();

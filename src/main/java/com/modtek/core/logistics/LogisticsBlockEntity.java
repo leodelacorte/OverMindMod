@@ -24,12 +24,16 @@ import org.jetbrains.annotations.Nullable;
 
 public class LogisticsBlockEntity extends ConveyorBlockEntity {
     public static final int MARKS = 5, SPAN = 4, STATION_TICKS = 40;
+    public static final int MIN_DRONES = 2, MAX_DRONES = 6, BENCH_WORK = 240, BENCH_FE = 40;
     /** Onde a estacao para o item; a peca pronta sai logo adiante, para nao ser pega de novo. */
     private static final float STOP = .5f, AFTER = .51f;
 
     private final List<ItemStack> marks = new ArrayList<>(MARKS);
     private ItemStack held = ItemStack.EMPTY, done = ItemStack.EMPTY;
     private int next, timer, cut;
+    /** Bancada de drones: a peca que ela encaixa, quantas tem e quantos drones trabalham. */
+    private ItemStack job = ItemStack.EMPTY;
+    private int parts, drones = MIN_DRONES;
     private boolean down, busy;
 
     public LogisticsBlockEntity(BlockPos pos, BlockState s) { super(ModBlockEntities.LOGISTICS.get(), pos, s); }
@@ -134,11 +138,19 @@ public class LogisticsBlockEntity extends ConveyorBlockEntity {
 
     @Override
     protected float stopFor(Load a) {
+        if (piece() == LogisticsPiece.BENCH) {
+            boolean wait = a.pos <= STOP && (LineRecipes.find(a.stack, job) != null || !job.isEmpty() && ItemStack.isSameItem(a.stack, job));
+            return wait ? STOP : 1f;
+        }
         return a.pos <= STOP && recipe(a.stack) != null ? STOP : 1f;
     }
 
     @Override
     protected void operate() {
+        if (piece() == LogisticsPiece.BENCH) {
+            bench();
+            return;
+        }
         if (!station()) return;
         if (held.isEmpty() && done.isEmpty()) {
             for (int i = 0; i < loads().size(); i++) {
@@ -180,7 +192,123 @@ public class LogisticsBlockEntity extends ConveyorBlockEntity {
         }
     }
 
+    // ------------------------------------------------------------------ bancada de drones
+    private void bench() {
+        absorb();
+        if ((level.getGameTime() + worldPosition.asLong()) % 8 == 0) fetch();
+        if (held.isEmpty() && done.isEmpty()) {
+            for (int i = 0; i < loads().size(); i++) {
+                Load a = loads().get(i);
+                LineRecipes.Step r = a.pos == STOP ? LineRecipes.find(a.stack, job) : null;
+                if (r == null || parts < r.count()) continue;
+                held = a.stack.split(1);
+                if (a.stack.isEmpty()) loads().remove(i);
+                changed();
+                break;
+            }
+        }
+        LineRecipes.Step r = LineRecipes.find(held, job);
+        boolean now = r != null && done.isEmpty() && parts >= r.count() && stored() >= BENCH_FE;
+        if (now != busy) {
+            busy = now;
+            changed();
+        }
+        if (now) {
+            spend(BENCH_FE);
+            timer += drones;                                                            // mais drones, mais rapido
+            if (level.getGameTime() % 4 == 0 && level instanceof net.minecraft.server.level.ServerLevel sl)
+                sl.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
+                        worldPosition.getX() + .5, worldPosition.getY() + .6, worldPosition.getZ() + .5, 3, .12, .05, .12, .02);
+            if (timer < BENCH_WORK) return;
+            timer = 0;
+            parts -= r.count();
+            done = r.output();
+            held = ItemStack.EMPTY;
+            level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.2f, 1.8f);
+            changed();
+        } else if (!done.isEmpty() && roomAt(AFTER)) {
+            if (offer(done, AFTER, 0, false).isEmpty()) done = ItemStack.EMPTY;
+        }
+    }
+
+    /** Pecas de encaixe que chegam pela esteira ficam no estoque da bancada. */
+    private void absorb() {
+        for (int i = loads().size() - 1; i >= 0; i--) {
+            ItemStack s = loads().get(i).stack;
+            int took = take(s, s.getCount());
+            if (took == 0) continue;
+            s.shrink(took);
+            if (s.isEmpty()) loads().remove(i);
+            changed();
+        }
+    }
+
+    /** Busca pecas em baus e maquinas dos dois lados. */
+    private void fetch() {
+        for (Direction d : new Direction[]{facing().getClockWise(), facing().getCounterClockWise()}) {
+            BlockPos at = worldPosition.relative(d);
+            var be = level.isLoaded(at) ? level.getBlockEntity(at) : null;
+            if (be == null || be instanceof ConveyorBlockEntity) continue;
+            var h = be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER, d.getOpposite()).orElse(null);
+            if (h == null) continue;
+            for (int i = 0; i < h.getSlots(); i++) {
+                ItemStack s = h.extractItem(i, PULL, true);
+                int fits = room(s, s.getCount());
+                if (fits == 0) continue;
+                take(s, h.extractItem(i, fits, false).getCount());
+                changed();
+                return;
+            }
+        }
+    }
+
+    private int room(ItemStack s, int n) {
+        if (s.isEmpty() || !LineRecipes.isPart(s) || !job.isEmpty() && !ItemStack.isSameItem(s, job)) return 0;
+        return Math.min(n, 64 - parts);
+    }
+
+    private int take(ItemStack s, int n) {
+        int k = room(s, n);
+        if (k > 0) {
+            if (job.isEmpty()) job = s.copyWithCount(1);
+            parts += k;
+        }
+        return k;
+    }
+
+    public int drones() { return drones; }
+
+    public boolean addDrone() {
+        if (drones >= MAX_DRONES) return false;
+        drones++;
+        changed();
+        return true;
+    }
+
+    /** Agachado de mao vazia: tira um drone extra; sem extras, esvazia o estoque para trocar de etapa. */
+    public ItemStack takeBack() {
+        if (drones > MIN_DRONES) {
+            drones--;
+            changed();
+            return new ItemStack(com.modtek.core.ModItems.ASSEMBLY_DRONE.get());
+        }
+        ItemStack out = job.isEmpty() ? ItemStack.EMPTY : job.copyWithCount(parts);
+        job = ItemStack.EMPTY;
+        parts = 0;
+        changed();
+        return out;
+    }
+
+    public Component benchState() {
+        return job.isEmpty() ? Component.translatable("message.modtek.bench.empty", drones)
+                : Component.translatable("message.modtek.bench.state", job.getHoverName(), parts, drones);
+    }
+
     public void dropInside() {
+        if (level != null && !job.isEmpty() && parts > 0) Block.popResource(level, worldPosition, job.copyWithCount(parts));
+        for (int i = MIN_DRONES; i < drones; i++) Block.popResource(level, worldPosition, new ItemStack(com.modtek.core.ModItems.ASSEMBLY_DRONE.get()));
+        parts = 0;
+        drones = MIN_DRONES;
         if (!held.isEmpty()) Block.popResource(level, worldPosition, held);
         if (!done.isEmpty()) Block.popResource(level, worldPosition, done);
         held = done = ItemStack.EMPTY;
@@ -245,6 +373,9 @@ public class LogisticsBlockEntity extends ConveyorBlockEntity {
         super.saveAdditional(t);
         t.putInt("Next", next);
         t.putInt("Cut", cut);
+        t.put("Job", job.save(new CompoundTag()));
+        t.putInt("Parts", parts);
+        t.putInt("Drones", drones);
         t.putBoolean("Down", down);
         t.putBoolean("Busy", busy);
         t.put("Held", held.save(new CompoundTag()));
@@ -259,6 +390,9 @@ public class LogisticsBlockEntity extends ConveyorBlockEntity {
         super.load(t);
         next = Math.floorMod(t.getInt("Next"), 3);
         cut = Math.max(0, t.getInt("Cut"));
+        job = ItemStack.of(t.getCompound("Job"));
+        parts = Math.max(0, t.getInt("Parts"));
+        drones = Math.max(MIN_DRONES, Math.min(MAX_DRONES, t.getInt("Drones")));
         down = t.getBoolean("Down");
         busy = t.getBoolean("Busy");
         held = ItemStack.of(t.getCompound("Held"));

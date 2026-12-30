@@ -419,6 +419,8 @@ public final class ModBlocks {
     public static final RegistryObject<com.modtek.core.logistics.LogisticsBlock> BELT_PRESS = logistics("belt_press", com.modtek.core.logistics.LogisticsPiece.PRESS);
     public static final RegistryObject<com.modtek.core.logistics.LogisticsBlock> BELT_SAW = logistics("belt_saw", com.modtek.core.logistics.LogisticsPiece.SAW);
 
+    public static final RegistryObject<com.modtek.core.logistics.LogisticsBlock> DRONE_BENCH = logistics("drone_bench", com.modtek.core.logistics.LogisticsPiece.BENCH);
+
     private static RegistryObject<com.modtek.core.logistics.LogisticsBlock> logistics(String id, com.modtek.core.logistics.LogisticsPiece piece) {
         return BLOCKS.register(id, () -> new com.modtek.core.logistics.LogisticsBlock(
                 BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion(), piece));

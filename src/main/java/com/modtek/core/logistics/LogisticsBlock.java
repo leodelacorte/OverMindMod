@@ -51,7 +51,18 @@ public class LogisticsBlock extends ConveyorBlock {
         ItemStack held = p.getItemInHand(hand);
         boolean belt = held.getItem() instanceof BlockItem b && b.getBlock() instanceof ConveyorBlock;
         Component said = null;
-        if (piece == LogisticsPiece.FILTER && !belt) {
+        if (piece == LogisticsPiece.BENCH && held.is(com.modtek.core.ModItems.ASSEMBLY_DRONE.get())) {
+            if (!l.isClientSide) {
+                if (be.addDrone() && !p.getAbilities().instabuild) held.shrink(1);
+                said = be.benchState();
+            }
+        } else if (piece == LogisticsPiece.BENCH && held.isEmpty() && p.isShiftKeyDown()) {
+            if (!l.isClientSide) {
+                ItemStack back = be.takeBack();
+                if (!back.isEmpty() && !p.getInventory().add(back)) p.drop(back, false);
+                said = be.benchState();
+            }
+        } else if (piece == LogisticsPiece.FILTER && !belt) {
             if (!l.isClientSide) said = !held.isEmpty() ? be.mark(held) : p.isShiftKeyDown() ? be.clearMarks() : be.marked();
         } else if (held.isEmpty() && p.isShiftKeyDown() && piece == LogisticsPiece.LIFT) {
             if (!l.isClientSide) said = be.toggleLift();

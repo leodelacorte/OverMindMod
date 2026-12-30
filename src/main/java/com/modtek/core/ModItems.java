@@ -251,6 +251,11 @@ public final class ModItems {
     public static final RegistryObject<BlockItem> BELT_BRIDGE = block(ModBlocks.BELT_BRIDGE);
     public static final RegistryObject<BlockItem> BELT_PRESS = block(ModBlocks.BELT_PRESS);
     public static final RegistryObject<BlockItem> BELT_SAW = block(ModBlocks.BELT_SAW);
+    public static final RegistryObject<BlockItem> DRONE_BENCH = block(ModBlocks.DRONE_BENCH);
+    public static final RegistryObject<Item> ASSEMBLY_DRONE = ITEMS.register("assembly_drone", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> MOTOR_STATOR = ITEMS.register("motor_stator", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> MOTOR_ROTOR = ITEMS.register("motor_rotor", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> DRIVE_MOTOR = ITEMS.register("drive_motor", () -> new Item(new Item.Properties()));
     public static final RegistryObject<BlockItem> ITEM_PIPE = block(ModBlocks.ITEM_PIPE);
     public static final RegistryObject<BlockItem> FLUID_PIPE = block(ModBlocks.FLUID_PIPE);
 
