@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ISI",
+  "SRS",
+  "III"
+ ],
+ "key": {
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "S": {
+   "item": "minecraft:iron_sword"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  }
+ },
+ "result": {
+  "item": "modtek:mob_grinder",
+  "count": 1
+ }
+}

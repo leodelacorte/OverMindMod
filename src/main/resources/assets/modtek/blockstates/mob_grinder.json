@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/mob_grinder"
+  },
+  "facing=east": {
+   "model": "modtek:block/mob_grinder",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modtek:block/mob_grinder",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modtek:block/mob_grinder",
+   "y": 270
+  }
+ }
+}

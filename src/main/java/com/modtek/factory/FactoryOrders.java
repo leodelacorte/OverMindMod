@@ -1,0 +1,103 @@
+package com.modtek.factory;
+
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import com.modtek.ai.AiWords;
+import com.modtek.ai.brain.AiLexicon;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import org.jetbrains.annotations.Nullable;
+
+/** O PC comanda os bracos: "faz 50 motores", "status da fabrica", "cancela a fabrica". So codigo local, por palavras. */
+public final class FactoryOrders {
+    public static final int RANGE = 32, MAX = 9999;
+    private static final Pattern ORDER = Pattern.compile("\\b(?:quero|queria|preciso de|preciso|produza|produz|produzir|fabrique|fabrica|fabricar|faca|faz|fazer|i want|i need|make|produce|craft|build)\\s+(\\d{1,4}|um|uma|a|one)\\s+(?:de\\s+)?(.+?)\\W*$");
+    private static final Pattern STATUS = Pattern.compile("^(?:(?:como (?:esta|vai|anda)|status d[ae]?) )?(?:a )?(?:fabrica|bracos|factory|arms)(?: status)?\\W*$");
+    private static final Pattern CANCEL = Pattern.compile("\\b(?:cancela|cancelar|cancel|para|pare|stop)\\b.*\\b(?:fabrica|bracos|factory|arms)\\b");
+
+    private FactoryOrders() {}
+
+    /** A resposta, ou null se a frase nao e sobre os bracos (ou nao ha braco por perto que atenda). */
+    @Nullable
+    public static List<Component> hear(ServerLevel level, BlockPos near, String raw) {
+        String t = Normalizer.normalize(raw.toLowerCase(Locale.ROOT), Normalizer.Form.NFD).replaceAll("\\p{M}", "").trim();
+        boolean rate = t.contains("por minuto") || t.contains("por min") || t.contains("per minute");
+        boolean cancel = CANCEL.matcher(t).find(), status = !cancel && STATUS.matcher(t).find();
+        Matcher m = ORDER.matcher(t);
+        boolean asked = !cancel && !status && !rate && m.find();
+        if (!asked && !cancel && !status) return null;
+        List<RobotArmBlockEntity> arms = arms(level, near);
+        if (arms.isEmpty()) return null;
+        if (cancel) {
+            arms.forEach(RobotArmBlockEntity::cancel);
+            return List.of(Component.translatable("ai.modtek.factory.cancel", arms.size()));
+        }
+        if (status) return report(arms);
+        var found = AiLexicon.find(AiWords.normalize(m.group(2)));
+        if (found.none()) return null;
+        String n = m.group(1);
+        int want = Math.min(MAX, Character.isDigit(n.charAt(0)) ? Integer.parseInt(n) : 1);
+        for (Item item : found.items()) {
+            List<Component> out = order(level, arms, item, want);
+            if (out != null) return out;
+        }
+        return null;
+    }
+
+    /** Primeiro os bracos de linha que ja fazem o item (e as etapas antes dele); senao, divide entre os livres. */
+    @Nullable
+    private static List<Component> order(ServerLevel level, List<RobotArmBlockEntity> arms, Item item, int want) {
+        java.util.Map<Item, Integer> need = new java.util.HashMap<>();
+        need.put(item, want);
+        for (int i = LineRecipes.ALL.size() - 1; i >= 0; i--) {                         // quem consome vem depois de quem produz
+            LineRecipes.Step r = LineRecipes.ALL.get(i);
+            Integer n = need.get(r.resultItem());
+            if (n != null && arms.stream().anyMatch(a -> a.step() == r)) need.merge(r.baseItem(), n, Integer::sum);
+        }
+        int line = 0;
+        for (RobotArmBlockEntity a : arms) {
+            LineRecipes.Step r = a.step();
+            Integer n = r != null ? need.get(r.resultItem()) : a.craft().is(item) && !a.pc() ? Integer.valueOf(want) : null;
+            if (n == null) continue;
+            a.order(null, n);
+            line++;
+        }
+        Component name = item.getDescription();
+        if (line > 0) return List.of(Component.translatable("ai.modtek.factory.line", want, name, line));
+        var crafts = Recipes.of(level, item);
+        List<RobotArmBlockEntity> free = arms.stream().filter(RobotArmBlockEntity::pc).filter(a -> a.quota() <= 0 || a.craft().isEmpty()).toList();
+        if (crafts.isEmpty()) return null;
+        if (free.isEmpty()) return List.of(Component.translatable("ai.modtek.factory.no_arm", name));
+        int per = crafts.get(0).result().getCount(), batches = (want + per - 1) / per, used = Math.min(free.size(), batches);
+        for (int i = 0; i < used; i++) free.get(i).order(item, (batches / used + (i < batches % used ? 1 : 0)) * per);
+        return List.of(Component.translatable("ai.modtek.factory.craft", batches * per, name, used));
+    }
+
+    private static List<Component> report(List<RobotArmBlockEntity> arms) {
+        List<Component> out = new ArrayList<>();
+        long working = arms.stream().filter(a -> a.state() == 1).count(), stuck = arms.stream().filter(a -> a.state() >= 2).count();
+        out.add(Component.translatable("ai.modtek.factory.status", arms.size(), working, stuck));
+        arms.stream().filter(a -> a.quota() > 0).limit(6).forEach(a -> out.add(a.report()));
+        return out;
+    }
+
+    private static List<RobotArmBlockEntity> arms(ServerLevel level, BlockPos near) {
+        List<RobotArmBlockEntity> out = new ArrayList<>();
+        for (int x = (near.getX() - RANGE) >> 4; x <= (near.getX() + RANGE) >> 4; x++)
+            for (int z = (near.getZ() - RANGE) >> 4; z <= (near.getZ() + RANGE) >> 4; z++) {
+                var chunk = level.getChunkSource().getChunkNow(x, z);
+                if (chunk == null) continue;
+                for (BlockEntity be : chunk.getBlockEntities().values())
+                    if (be instanceof RobotArmBlockEntity a && near.distSqr(be.getBlockPos()) <= RANGE * RANGE) out.add(a);
+            }
+        return out;
+    }
+}

@@ -4,7 +4,10 @@ import com.modtek.ModTek;
 import com.modtek.core.ModBlocks;
 import com.modtek.core.logistics.ConveyorBlock;
 import com.modtek.core.logistics.ConveyorBlockEntity;
+import com.modtek.factory.FactoryOrders;
 import com.modtek.factory.LineRecipes;
+import com.modtek.factory.PenBlock;
+import com.modtek.factory.PenBlockEntity;
 import com.modtek.factory.RobotArmBlock;
 import com.modtek.factory.RobotArmBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -109,5 +112,58 @@ public final class BracoTests {
         });
         h.succeedWhen(() -> h.assertTrue(buckets.countItem(Items.BUCKET) == 2 && ingots.countItem(Items.IRON_INGOT) >= 2,
                 "baldes " + buckets.countItem(Items.BUCKET) + " lingotes " + ingots.countItem(Items.IRON_INGOT) + " " + maker.report().getString() + " | " + take.report().getString()));
+    }
+
+    /** O PC divide o pedido entre os bracos livres, que param ao completar. */
+    @GameTest(template = BOX, timeoutTicks = 1200, batch = "pedido")
+    public static void pcDivideOPedido(GameTestHelper h) {
+        Direction south = dir(h, 0, 1);
+        ChestBlockEntity[] out = new ChestBlockEntity[2];
+        RobotArmBlockEntity[] arms = new RobotArmBlockEntity[2];
+        for (int i = 0; i < 2; i++) {
+            chest(h, new BlockPos(2 + i * 3, 2, 2), new ItemStack(Items.IRON_INGOT, 32));
+            arms[i] = arm(h, new BlockPos(2 + i * 3, 2, 3), south);
+            out[i] = chest(h, new BlockPos(2 + i * 3, 2, 4));
+            arms[i].cycle(new ItemStack(mod("control_board")));
+        }
+        h.onEachTick(() -> {
+            for (RobotArmBlockEntity a : arms) a.charge(100);
+        });
+        var said = FactoryOrders.hear(h.getLevel(), h.absolutePos(new BlockPos(3, 2, 3)), "faz 4 baldes");
+        h.assertTrue(said != null && arms[0].quota() == 2 && arms[1].quota() == 2, "pedido: " + (said == null ? "nada" : said.get(0).getString()) + " " + arms[0].quota());
+        h.runAfterDelay(600, () -> {
+            int n = out[0].countItem(Items.BUCKET) + out[1].countItem(Items.BUCKET);
+            h.assertTrue(n == 4 && arms[0].quota() == 0 && arms[1].quota() == 0, "baldes " + n + " " + arms[0].report().getString());
+            h.succeed();
+        });
+    }
+
+    /** Curral: tosa a ovelha e abate o porco que passa do limite. */
+    @GameTest(template = BOX, timeoutTicks = 800, batch = "curral")
+    public static void curralTosaEAbate(GameTestHelper h) {
+        for (int x = 0; x < 12; x++) for (int z = 0; z < 10; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        BlockPos at = new BlockPos(1, 2, 4);
+        h.getLevel().setBlock(h.absolutePos(at), ModBlocks.ANIMAL_PEN.get().defaultBlockState().setValue(PenBlock.FACING, dir(h, 1, 0)), 3);
+        PenBlockEntity pen = (PenBlockEntity) h.getBlockEntity(at);
+        ChestBlockEntity box = chest(h, new BlockPos(1, 2, 3));
+        h.onEachTick(() -> pen.charge(500));
+        h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.SHEEP, new BlockPos(3, 2, 2));
+        for (int i = 0; i < 9; i++) h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.PIG, new BlockPos(4 + i % 3, 2, 3 + i / 3));
+        h.succeedWhen(() -> {
+            int wool = 0, meat = box.countItem(Items.PORKCHOP);
+            for (int i = 0; i < box.getContainerSize(); i++) if (box.getItem(i).is(net.minecraft.tags.ItemTags.WOOL)) wool += box.getItem(i).getCount();
+            h.assertTrue(wool > 0 && meat > 0, "la " + wool + " carne " + meat + " " + pen.report().getString());
+        });
+    }
+
+    @GameTest(template = BOX, timeoutTicks = 600, batch = "moedor")
+    public static void moedorMataOMonstro(GameTestHelper h) {
+        for (int x = 0; x < 12; x++) for (int z = 0; z < 10; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        BlockPos at = new BlockPos(1, 2, 4);
+        h.getLevel().setBlock(h.absolutePos(at), ModBlocks.MOB_GRINDER.get().defaultBlockState().setValue(PenBlock.FACING, dir(h, 1, 0)), 3);
+        PenBlockEntity pen = (PenBlockEntity) h.getBlockEntity(at);
+        h.onEachTick(() -> pen.charge(500));
+        var husk = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.HUSK, new BlockPos(5, 2, 4));
+        h.succeedWhen(() -> h.assertTrue(!husk.isAlive(), "vida " + husk.getHealth()));
     }
 }

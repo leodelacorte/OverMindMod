@@ -60,6 +60,9 @@ public class RobotArmBlockEntity extends BlockEntity {
     /** O que aparece na garra sem estar de fato nela (material sendo usado). */
     private ItemStack shown = ItemStack.EMPTY, craft = ItemStack.EMPTY;
     private Job job = Job.NONE;
+    /** Controlado pelo PC (so faz o que for pedido) e quanto falta do pedido (-1 = sem limite). */
+    private boolean pc;
+    private int quota = -1;
     private int time;
     /** 0 parado, 1 trabalhando, 2 esperando peca ou lugar, 3 sem energia. */
     private int state;
@@ -71,6 +74,41 @@ public class RobotArmBlockEntity extends BlockEntity {
     public int state() { return state; }
     public ItemStack held() { return held.isEmpty() ? shown : held; }
     public ItemStack craft() { return craft; }
+    public boolean pc() { return pc; }
+    public int quota() { return quota; }
+
+    /** O braco passa a esperar pedidos do PC. */
+    public void setPc() {
+        drop();
+        step = -1;
+        filter = craft = ItemStack.EMPTY;
+        pc = true;
+        quota = -1;
+        reset();
+    }
+
+    /** Pedido do PC: fabricar {@code n} de {@code item} (braco livre) ou limitar o que ele ja faz. */
+    public void order(@Nullable Item item, int n) {
+        if (pc && item != null) {
+            craft = new ItemStack(item);
+            filter = ItemStack.EMPTY;
+        }
+        quota = n;
+        reset();
+    }
+
+    public void cancel() {
+        quota = -1;
+        if (pc) craft = ItemStack.EMPTY;
+        reset();
+    }
+
+    private void produced(int n) {
+        if (quota < 0) return;
+        quota = Math.max(0, quota - n);
+        if (quota == 0 && pc) craft = ItemStack.EMPTY;
+        sync();
+    }
     public ItemStack parts() { return parts; }
 
     @Nullable
@@ -89,6 +127,8 @@ public class RobotArmBlockEntity extends BlockEntity {
     public void setStep(@Nullable LineRecipes.Step r) {
         drop();
         step = r == null ? -1 : LineRecipes.ALL.indexOf(r);
+        pc = false;
+        quota = -1;
         filter = craft = ItemStack.EMPTY;
         reset();
     }
@@ -97,6 +137,8 @@ public class RobotArmBlockEntity extends BlockEntity {
         drop();
         step = -1;
         craft = ItemStack.EMPTY;
+        pc = false;
+        quota = -1;
         filter = s.isEmpty() ? ItemStack.EMPTY : s.copyWithCount(1);
         reset();
     }
@@ -106,6 +148,8 @@ public class RobotArmBlockEntity extends BlockEntity {
         drop();
         step = -1;
         filter = ItemStack.EMPTY;
+        pc = false;
+        quota = -1;
         craft = s.copyWithCount(1);
         reset();
     }
@@ -117,6 +161,10 @@ public class RobotArmBlockEntity extends BlockEntity {
     public void cycle(ItemStack in) {
         List<Runnable> options = new ArrayList<>();
         int at = -1;
+        if (in.is(com.modtek.core.ModItems.CONTROL_BOARD.get())) {                  // a placa de controle liga o braco ao PC
+            if (pc) at = 0;
+            options.add(this::setPc);
+        }
         for (LineRecipes.Step r : LineRecipes.ALL) {
             if (!in.is(r.partItem())) continue;
             if (step() == r) at = options.size();
@@ -147,11 +195,13 @@ public class RobotArmBlockEntity extends BlockEntity {
 
     public Component report() {
         LineRecipes.Step r = step();
-        Component what = r != null ? Component.translatable("message.modtek.arm.work", r.partItem().getDescription(), r.count(), r.baseItem().getDescription(), r.resultItem().getDescription())
+        Component what = pc && craft.isEmpty() ? Component.translatable("message.modtek.arm.pc")
+                : r != null ? Component.translatable("message.modtek.arm.work", r.partItem().getDescription(), r.count(), r.baseItem().getDescription(), r.resultItem().getDescription())
                 : !craft.isEmpty() ? Component.translatable("message.modtek.arm.craft", craft.getHoverName())
                 : !filter.isEmpty() ? Component.translatable("message.modtek.arm.feed", filter.getHoverName())
                 : Component.translatable("message.modtek.arm.unload");
-        return Component.translatable("message.modtek.arm", what, Component.translatable("message.modtek.arm.state" + state), energy.getEnergyStored());
+        Component how = quota == 0 ? Component.translatable("message.modtek.arm.done") : Component.translatable("message.modtek.arm.state" + state);
+        return Component.translatable("message.modtek.arm", what, quota > 0 ? Component.translatable("message.modtek.arm.left", how, quota) : how, energy.getEnergyStored());
     }
 
     public void charge(int fe) { energy.receiveEnergy(fe, false); }
@@ -246,7 +296,8 @@ public class RobotArmBlockEntity extends BlockEntity {
             return;
         }
         Job next = null;
-        if (r != null) {
+        if (quota == 0 || pc && craft.isEmpty()) state(0);
+        else if (r != null) {
             ConveyorBlockEntity.Load base = belt == null ? null : base(belt, r);
             if (belt == null) state(2);
             else if (base == null) state(0);
@@ -365,7 +416,10 @@ public class RobotArmBlockEntity extends BlockEntity {
                 ItemStack left = h == null ? made : ItemHandlerHelper.insertItemStacked(h, made, false);
                 if (!left.isEmpty()) Block.popResource(level, worldPosition, left);
             } else time--;
-            if (time == 48) sound(SoundEvents.EXPERIENCE_ORB_PICKUP, .25f, .6f);
+            if (time == 48) {
+                sound(SoundEvents.EXPERIENCE_ORB_PICKUP, .25f, .6f);
+                produced(made.getCount());
+            }
         }
         if (time >= job.ticks) reset();
     }
@@ -403,11 +457,16 @@ public class RobotArmBlockEntity extends BlockEntity {
                 if (a.stack.getCount() == 1) {
                     belt.swap(a, r.output());
                     parts.shrink(r.count());
+                    produced(1);
                 } else if (belt.offer(r.output(), .5f + ConveyorBlockEntity.GAP + .01f, 0, false).isEmpty()) {
                     belt.take(a, 1);
                     parts.shrink(r.count());
+                    produced(1);
                 } else time--;                                                          // sem lugar na frente: espera
-                if (time == 48) sound(SoundEvents.EXPERIENCE_ORB_PICKUP, .25f, .6f);
+                if (time == 48) {
+                sound(SoundEvents.EXPERIENCE_ORB_PICKUP, .25f, .6f);
+                produced(made.getCount());
+            }
             }
         }
         if (time >= job.ticks) reset();
@@ -528,6 +587,8 @@ public class RobotArmBlockEntity extends BlockEntity {
         t.put("Shown", shown.save(new CompoundTag()));
         t.put("Parts", parts.save(new CompoundTag()));
         t.put("Held", held.save(new CompoundTag()));
+        t.putBoolean("Pc", pc);
+        t.putInt("Quota", quota);
         t.putInt("Job", job.ordinal());
         t.putInt("Time", time);
         t.putInt("State", state);
@@ -545,6 +606,8 @@ public class RobotArmBlockEntity extends BlockEntity {
         held = ItemStack.of(t.getCompound("Held"));
         job = Job.values()[Math.floorMod(t.getInt("Job"), Job.values().length)];
         time = t.getInt("Time");
+        pc = t.getBoolean("Pc");
+        quota = t.contains("Quota") ? t.getInt("Quota") : -1;
         state = t.getInt("State");
     }
 

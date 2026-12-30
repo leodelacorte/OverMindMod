@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/animal_pen"
+  },
+  "facing=east": {
+   "model": "modtek:block/animal_pen",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modtek:block/animal_pen",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modtek:block/animal_pen",
+   "y": 270
+  }
+ }
+}

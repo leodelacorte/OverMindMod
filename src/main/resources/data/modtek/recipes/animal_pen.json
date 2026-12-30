@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ISI",
+  "FRF",
+  "III"
+ ],
+ "key": {
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "S": {
+   "item": "minecraft:shears"
+  },
+  "F": {
+   "tag": "minecraft:wooden_fences"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:animal_pen",
+  "count": 1
+ }
+}
