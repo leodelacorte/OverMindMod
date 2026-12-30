@@ -38,6 +38,9 @@ public class FarmStationBlockEntity extends UtilityMachine {
     public static final int MAX_LENGTH = 16, CAPACITY = 64_000;
     public static final int FE_MOVE = 20, FE_BLADE = 40, FE_PLANT = 20, FE_WATER = 10, FE_COLLECT = 10;
 
+    /** Sem avisar as vizinhas: no escuro elas se soltariam e a colheita se espalharia. */
+    private static final int QUIET = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+
     private int timer, row, step = 1, length;
     private Item missing = Items.AIR;
 
@@ -178,7 +181,7 @@ public class FarmStationBlockEntity extends UtilityMachine {
         if (MechanicalHarvesterBlockEntity.harvested(level, p, st) == null || !Protection.canBreak(level, p, st, owner())) return;
         energy.consume(cost(FE_BLADE));
         List<ItemStack> drops = Block.getDrops(st, level, p, null);
-        level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(p, Blocks.AIR.defaultBlockState(), QUIET);
         level.playSound(null, p, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 0.3f, 1.1f);
         if (has(ModItems.FARM_HEAD_COLLECTOR.get())) for (ItemStack d : drops) keep(d);
         else for (ItemStack d : drops) Block.popResource(level, p, d);
@@ -198,7 +201,7 @@ public class FarmStationBlockEntity extends UtilityMachine {
         if (!young.canSurvive(level, p) || !Protection.canBreak(level, p, level.getBlockState(p), owner())) return;
         energy.consume(cost(FE_PLANT));
         items.extractItem(slot, 1, false);
-        level.setBlock(p, young, Block.UPDATE_ALL);
+        level.setBlock(p, young, QUIET);
     }
 
     /** Molha a terra e da um tique extra de crescimento. */
