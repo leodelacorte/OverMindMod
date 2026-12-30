@@ -16,7 +16,7 @@ import net.minecraftforge.fml.DistExecutor;
  */
 public class GeneratorManualItem extends Item {
     public static final String PAGE_KEY = "book.modtek.generators.";
-    public static final int PAGES = 93;
+    public static final int PAGES = 110;
 
     public GeneratorManualItem() {
         super(new Item.Properties().stacksTo(1));

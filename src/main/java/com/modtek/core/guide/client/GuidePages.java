@@ -40,6 +40,11 @@ public final class GuidePages {
         put(79, "holo_projector", "blueprint_scanner", "simulation");
         put(80, "advanced_surgery", "cryo_chamber");
         put(83, "sovereign", "injection");
+        put(95, "robot_arm", "conveyor");
+        put(103, "warehouse");
+        put(105, "quarry");
+        put(107, "animal_pen", "mob_grinder");
+        put(108, "hw_bench");
     }
 
     private GuidePages() {}

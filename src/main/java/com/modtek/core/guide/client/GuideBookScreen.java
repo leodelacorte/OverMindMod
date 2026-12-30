@@ -106,7 +106,9 @@ public class GuideBookScreen extends Screen {
             new Chapter(19, 76, "modtek:android_chassis",
                     new String[]{"modtek:worker_robot", "modtek:android_chassis", "modtek:neural_drive", "modtek:drone_dock", "modtek:blueprint_scanner", "modtek:holo_projector"}),
             new Chapter(20, 80, "modtek:advanced_surgery_station",
-                    new String[]{"modtek:advanced_surgery_station", "modtek:cryo_chamber", "modtek:sovereign_chestplate"})
+                    new String[]{"modtek:advanced_surgery_station", "modtek:cryo_chamber", "modtek:sovereign_chestplate"}),
+            new Chapter(21, 94, "modtek:robot_arm",
+                    new String[]{"modtek:robot_arm", "modtek:conveyor", "modtek:warehouse", "modtek:quarry", "modtek:animal_pen", "modtek:hw_bench"})
     );
 
     /** Laranja e azul puros do jogo somem no papel claro: troca por tinta de caneta com contraste. */
