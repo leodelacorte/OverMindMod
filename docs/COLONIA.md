@@ -23,6 +23,10 @@ Peso da formiga = tamanho (1, 3, 8) × material; carga = peso × força (cobre 4
 50% mais rápido; pesada anda menos e gasta mais FE. Olhos: ciano trabalhando, amarelo esperando, vermelho sem energia.
 Pesos dos itens em `colony/Weights.java`. Item pesado demais para uma: carregadoras paradas se juntam (até 4) e levam juntas.
 
+## Rainha e ovos
+A rainha fica em cima do Formigueiro e olha quem chega. "cria formiga" faz ela pôr um ovo (1 motor): choca em 15 s (só com
+energia), nasce filhote e cresce por 15 s antes de trabalhar.
+
 ## Falta
 Data center limitando a colônia, chip mudando o
 temperamento, mineradora e zeladora, câmara para produtos especiais, guia do jogo.

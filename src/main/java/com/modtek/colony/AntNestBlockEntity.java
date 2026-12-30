@@ -43,6 +43,9 @@ public class AntNestBlockEntity extends BlockEntity {
     /** Motores que a rainha ainda deve, e vagas extras compradas com motor. */
     private int order, extra;
     private String product = "drive_motor";
+    /** Ovos da rainha: {codigo da formiga, ticks para chocar}. */
+    private final List<int[]> eggs = new ArrayList<>();
+    public static final int HATCH = 300;
     /** Trilhas: quanto cada bloco ja foi pisado. Quanto mais usada, mais rapido andam. */
     private final Map<BlockPos, Integer> trail = new HashMap<>();
     private static final int WEAR_MAX = 100, TRAIL_MAX = 256;
@@ -52,6 +55,13 @@ public class AntNestBlockEntity extends BlockEntity {
     public int count(AntRole r) { return (int) roster.stream().filter(c -> AntSpec.of(c).role() == r).count(); }
 
     public int total() { return roster.size(); }
+
+    public int eggs() { return eggs.size(); }
+
+    /** Ticks que faltam para o ovo {@code i} chocar. */
+    public int eggTime(int i) { return eggs.get(i)[1]; }
+
+    public boolean room() { return roster.size() + eggs.size() < capacity(); }
 
     /** O maximo que um grupo de carregadoras levanta junto, em kg. */
     public double strongest() {
@@ -71,15 +81,66 @@ public class AntNestBlockEntity extends BlockEntity {
     public boolean addAnt(AntRole role) { return addAnt(AntSpec.basic(role)); }
 
     public boolean addAnt(AntSpec spec) {
-        if (!(level instanceof ServerLevel sl) || total() >= capacity()) return false;
+        return room() && spawn(spec, 0);
+    }
+
+    private boolean spawn(AntSpec spec, int young) {
+        if (!(level instanceof ServerLevel sl)) return false;
         AntEntity a = ModEntities.ANT.get().create(sl);
         if (a == null) return false;
         a.moveTo(worldPosition.getX() + .5, worldPosition.getY() + 1, worldPosition.getZ() + .5, sl.random.nextFloat() * 360, 0);
         a.join(worldPosition, spec);
+        a.young(young);
         sl.addFreshEntity(a);
         roster.add(spec.code());
         setChanged();
         return true;
+    }
+
+    /** A rainha poe um ovo; a formiga nasce pequena quando ele chocar. */
+    public boolean lay(AntSpec spec) {
+        if (!room()) return false;
+        eggs.add(new int[]{spec.code(), HATCH});
+        sync();
+        return true;
+    }
+
+    /** Os ovos so chocam com o formigueiro com energia. */
+    private void incubate() {
+        for (int i = 0; i < eggs.size(); i++) {
+            int[] e = eggs.get(i);
+            if (e[1] > 0 && feed(1) && --e[1] % 40 == 0) sync();
+            if (e[1] > 0 || !spawn(AntSpec.of(e[0]), AntEntity.GROW)) continue;
+            eggs.remove(i--);
+            level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.TURTLE_EGG_HATCH, net.minecraft.sounds.SoundSource.BLOCKS, .7f, 1.3f);
+            sync();
+        }
+    }
+
+    private void sync() {
+        setChanged();
+        if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        CompoundTag t = new CompoundTag();
+        writeEggs(t);
+        return t;
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    private void writeEggs(CompoundTag t) {
+        t.putIntArray("Eggs", eggs.stream().flatMapToInt(java.util.Arrays::stream).toArray());
+    }
+
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition).inflate(1, 1, 1);
     }
 
     /** Tira a ultima formiga que entrou e devolve o item dela. */
@@ -103,7 +164,9 @@ public class AntNestBlockEntity extends BlockEntity {
         if (level == null || level.isClientSide) return;
         nearby().forEach(AntEntity::leave);
         for (int code : roster) Block.popResource(level, worldPosition, AntItem.stack(AntSpec.of(code), 1));
+        for (int[] e : eggs) Block.popResource(level, worldPosition, AntItem.stack(AntSpec.of(e[0]), 1));        // o motor nao se perde
         roster.clear();
+        eggs.clear();
     }
 
     public int capacity() { return Math.min(MAX_ANTS, BASE_ANTS + extra); }
@@ -273,6 +336,7 @@ public class AntNestBlockEntity extends BlockEntity {
     }
 
     public void tick() {
+        incubate();
         if (order > 0 && level.getGameTime() % 20 == 0) manage();
         if (level instanceof ServerLevel sl) glow(sl);
     }
@@ -328,6 +392,7 @@ public class AntNestBlockEntity extends BlockEntity {
         t.putInt("Order", order);
         t.putInt("Extra", extra);
         t.putString("Product", product);
+        writeEggs(t);
         t.putLongArray("Trail", trail.keySet().stream().mapToLong(BlockPos::asLong).toArray());
         t.putIntArray("Wear", trail.keySet().stream().mapToInt(trail::get).toArray());
     }
@@ -335,6 +400,10 @@ public class AntNestBlockEntity extends BlockEntity {
     @Override
     public void load(CompoundTag t) {
         super.load(t);
+        if (!t.contains("Energy")) {                                                  // pacote do cliente: so os ovos
+            readEggs(t);
+            return;
+        }
         roster.clear();
         for (int c : t.getIntArray("Roster")) roster.add(c);
         int[] old = t.getIntArray("Ants");                                          // colonias de antes da Forja: ferro, medias
@@ -344,10 +413,17 @@ public class AntNestBlockEntity extends BlockEntity {
         order = Math.max(0, t.getInt("Order"));
         extra = Math.max(0, t.getInt("Extra"));
         product = t.contains("Product") ? t.getString("Product") : "drive_motor";
+        readEggs(t);
         trail.clear();
         long[] at = t.getLongArray("Trail");
         int[] wear = t.getIntArray("Wear");
         for (int i = 0; i < Math.min(at.length, wear.length); i++) trail.put(BlockPos.of(at[i]), wear[i]);
+    }
+
+    private void readEggs(CompoundTag t) {
+        eggs.clear();
+        int[] e = t.getIntArray("Eggs");
+        for (int i = 0; i + 1 < e.length; i += 2) eggs.add(new int[]{e[i], e[i + 1]});
     }
 
     @Override

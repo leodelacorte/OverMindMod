@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Formiga de seis pernas; a carga vai nas costas. */
 public class AntRenderer extends EntityRenderer<AntEntity> {
-    public static final List<String> PARTS = List.of("ant_carrier_body", "ant_assembler_body", "ant_leg_up", "ant_leg_low", "ant_eyes", "ant_antenna");
+    public static final List<String> PARTS = List.of("ant_carrier_body", "ant_assembler_body", "ant_leg_up", "ant_leg_low", "ant_eyes", "ant_antenna", "ant_queen", "ant_egg");
     private static final int[] EYES = {0x5CF2FF, 0xFFD040, 0xFF4040};
 
     public AntRenderer(EntityRendererProvider.Context ctx) {
@@ -38,7 +38,7 @@ public class AntRenderer extends EntityRenderer<AntEntity> {
     public void render(AntEntity e, float yaw, float pt, PoseStack ps, MultiBufferSource buf, int light) {
         BlockState st = Blocks.IRON_BLOCK.defaultBlockState();
         int ov = OverlayTexture.NO_OVERLAY, color = e.spec().material().color;
-        float walk = e.walkAnimation.position(pt) * 1.6f, limb = Math.min(1, e.walkAnimation.speed(pt)), time = e.tickCount + pt, size = e.spec().size().scale;
+        float walk = e.walkAnimation.position(pt) * 1.6f, limb = Math.min(1, e.walkAnimation.speed(pt)), time = e.tickCount + pt, size = e.size();
         ps.pushPose();
         ps.scale(size, size, size);
         ps.mulPose(Axis.YP.rotationDegrees(180 - Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot)));

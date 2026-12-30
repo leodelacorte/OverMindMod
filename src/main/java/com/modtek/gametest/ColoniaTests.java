@@ -79,10 +79,15 @@ public final class ColoniaTests {
         for (int i = 0; i < 2; i++) h.assertTrue(nest.addAnt(AntRole.CARRIER) && nest.addAnt(AntRole.ASSEMBLER), "formiga nao nasceu");
         h.assertTrue(AntQueen.hear(h.getLevel(), h.absolutePos(at), "bom dia") == null, "a rainha se meteu numa conversa qualquer");
         h.assertTrue(AntQueen.hear(h.getLevel(), h.absolutePos(at), "Faz 2 motores") != null && nest.order() == 2, "pedido: " + nest.order());
+        boolean[] asked = {false};
         h.succeedWhen(() -> {
-            h.assertTrue(nest.order() == 0 && chest.countItem(mod("drive_motor")) == 2, "faltam " + nest.order() + ", guardados " + chest.countItem(mod("drive_motor")) + estado(h, nest, chest));
-            AntQueen.hear(h.getLevel(), h.absolutePos(at), "cria 1 formiga carregadora");
-            h.assertTrue(nest.count(AntRole.CARRIER) == 3 && chest.countItem(mod("drive_motor")) == 1, "formiga nova: " + nest.count(AntRole.CARRIER));
+            h.assertTrue(asked[0] || nest.order() == 0 && chest.countItem(mod("drive_motor")) == 2, "faltam " + nest.order() + ", guardados " + chest.countItem(mod("drive_motor")) + estado(h, nest, chest));
+            if (!asked[0]) {
+                asked[0] = true;
+                AntQueen.hear(h.getLevel(), h.absolutePos(at), "cria 1 formiga carregadora");
+                h.assertTrue(nest.eggs() == 1 && nest.count(AntRole.CARRIER) == 2 && chest.countItem(mod("drive_motor")) == 1, "ovo: " + nest.eggs());
+            }
+            h.assertTrue(nest.eggs() == 0 && nest.count(AntRole.CARRIER) == 3, "ainda no ovo: " + nest.eggs() + " " + nest.count(AntRole.CARRIER));
         });
     }
 

@@ -27,7 +27,7 @@
   "ai.modtek.queen.cancel": "Colony order cancelled.",
   "ai.modtek.queen.no_motor": "Each new ant costs 1 Drive Motor stored in the chests.",
   "ai.modtek.queen.full": "The colony is full. Click the nest with a motor to open one more slot.",
-  "ai.modtek.queen.born": "New ants: %s",
+  "ai.modtek.queen.born": "The queen laid %s egg(s). They hatch in 15 seconds.",
   "ai.modtek.queen.no_ants": "I need at least one Carrier and one Assembler in the nest.",
   "ai.modtek.queen.no_bench": "Place at least one Assembler Bench near the Ant Nest.",
   "ai.modtek.queen.lack": "Missing from the chests: %s× %s",

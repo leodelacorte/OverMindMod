@@ -69,6 +69,7 @@ public final class ModClientEvents {
         event.registerEntityRenderer(com.modtek.core.ModEntities.AI_DRONE.get(), com.modtek.robotics.client.AiDroneRenderer::new);
         event.registerEntityRenderer(com.modtek.core.ModEntities.AI_ANDROID.get(), com.modtek.robotics.client.AiAndroidRenderer::new);
         event.registerEntityRenderer(com.modtek.core.ModEntities.ANT.get(), com.modtek.colony.client.AntRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.ANT_NEST.get(), ctx -> new com.modtek.colony.client.AntNestRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.ANT_BENCH.get(), ctx -> new com.modtek.colony.client.AntBenchRenderer());
         event.registerEntityRenderer(com.modtek.core.ModEntities.WORKER_ROBOT.get(), com.modtek.robotics.client.WorkerRobotRenderer::new);
         event.registerEntityRenderer(com.modtek.core.ModEntities.HUMAN_BODY.get(), com.modtek.surgery.client.HumanBodyRenderer::new);

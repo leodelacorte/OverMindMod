@@ -27,7 +27,7 @@
   "ai.modtek.queen.cancel": "Pedido da colônia cancelado.",
   "ai.modtek.queen.no_motor": "Cada formiga nova custa 1 Motor de Acionamento guardado nos baús.",
   "ai.modtek.queen.full": "A colônia está cheia. Clique no Formigueiro com um motor para abrir mais uma vaga.",
-  "ai.modtek.queen.born": "Formigas novas: %s",
+  "ai.modtek.queen.born": "A rainha pôs %s ovo(s). Chocam em 15 segundos.",
   "ai.modtek.queen.no_ants": "Preciso de ao menos uma Carregadora e uma Montadora no Formigueiro.",
   "ai.modtek.queen.no_bench": "Coloque pelo menos uma Bancada das Montadoras perto do Formigueiro.",
   "ai.modtek.queen.lack": "Falta nos baús: %s× %s",

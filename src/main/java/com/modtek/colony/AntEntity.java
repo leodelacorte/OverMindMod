@@ -30,8 +30,11 @@ public class AntEntity extends PathfinderMob {
     public static final int BUSY = 0, IDLE = 1, NO_POWER = 2;
     /** Quantas formigas no maximo seguram o mesmo item. */
     public static final int TEAM_MAX = 4;
+    /** Ticks de filhote: nasce pequena e so trabalha depois de crescer. */
+    public static final int GROW = 300;
 
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> AGE = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TEAM = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SPEC = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<ItemStack> CARRY = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.ITEM_STACK);
@@ -64,6 +67,7 @@ public class AntEntity extends PathfinderMob {
         entityData.define(SPEC, AntSpec.basic(AntRole.CARRIER).code());
         entityData.define(STATE, IDLE);
         entityData.define(TEAM, 1);
+        entityData.define(AGE, 0);
         entityData.define(CARRY, ItemStack.EMPTY);
     }
 
@@ -72,8 +76,16 @@ public class AntEntity extends PathfinderMob {
     public int state() { return entityData.get(STATE); }
     /** Formigas carregando junto com esta (ela inclusa). */
     public int team() { return entityData.get(TEAM); }
+    /** Ticks que ainda faltam para crescer. */
+    public int young() { return entityData.get(AGE); }
+    public void young(int ticks) {
+        entityData.set(AGE, Math.max(0, ticks));
+        refreshDimensions();
+    }
+    /** Tamanho de agora: o filhote comeca com menos da metade. */
+    public float size() { return spec().size().scale * (1f - .55f * young() / GROW); }
 
-    private boolean free() { return isAlive() && role() == AntRole.CARRIER && leader == null && helpers.isEmpty() && from == null && carried().isEmpty(); }
+    private boolean free() { return isAlive() && young() == 0 && role() == AntRole.CARRIER && leader == null && helpers.isEmpty() && from == null && carried().isEmpty(); }
 
     /** O que o grupo aguenta junto, em kg. */
     private double lift() {
@@ -153,12 +165,12 @@ public class AntEntity extends PathfinderMob {
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
-        if (SPEC.equals(key)) refreshDimensions();
+        if (SPEC.equals(key) || AGE.equals(key) && young() % 20 == 0) refreshDimensions();
     }
 
     @Override
     public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
-        return super.getDimensions(pose).scale(spec().size().scale);
+        return super.getDimensions(pose).scale(size());
     }
 
     /** Sai da colonia; o que carregava fica no chao. */
@@ -185,6 +197,12 @@ public class AntEntity extends PathfinderMob {
         double speed = spec().speed();
         for (AntEntity a : helpers) speed = Math.min(speed, a.spec().speed());           // o grupo anda no passo da mais lenta
         getNavigation().setSpeedModifier(home.pace(here) * (leader != null ? spec().speed() * 1.25 : speed));
+        if (young() > 0) {                                                              // filhote: passeia perto do ninho
+            entityData.set(AGE, young() - 1);
+            entityData.set(STATE, IDLE);
+            if (tickCount % 40 == 1) getNavigation().moveTo(nest.getX() + .5 + random.nextInt(5) - 2, nest.getY(), nest.getZ() + .5 + random.nextInt(5) - 2, .7);
+            return;
+        }
         if (rest > 0) {
             rest--;
             return;
@@ -369,6 +387,7 @@ public class AntEntity extends PathfinderMob {
     public void addAdditionalSaveData(CompoundTag t) {
         super.addAdditionalSaveData(t);
         t.putInt("Spec", spec().code());
+        t.putInt("Grow", young());
         if (nest != null) t.put("Nest", NbtUtils.writeBlockPos(nest));
         t.put("Carry", carried().save(new CompoundTag()));
     }
@@ -379,5 +398,6 @@ public class AntEntity extends PathfinderMob {
         entityData.set(SPEC, t.contains("Spec") ? t.getInt("Spec") : AntSpec.basic(AntRole.values()[Math.floorMod(t.getInt("Role"), AntRole.values().length)]).code());
         nest = t.contains("Nest") ? NbtUtils.readBlockPos(t.getCompound("Nest")) : null;
         carry(ItemStack.of(t.getCompound("Carry")));
+        entityData.set(AGE, t.getInt("Grow"));
     }
 }

@@ -70,16 +70,16 @@ public final class AntQueen {
         Matcher m = NUMBER.matcher(t);
         int want = m.find() ? Integer.parseInt(m.group(1)) : 1, made = 0;
         var motor = com.modtek.core.ModItems.DRIVE_MOTOR.get();
-        while (made < want && nest.total() < nest.capacity() && nest.stock(motor) > 0) {
+        while (made < want && nest.room() && nest.stock(motor) > 0) {
             if (!nest.take(motor)) break;
-            if (!nest.addAnt(role)) {
+            if (!nest.lay(AntSpec.basic(role))) {
                 nest.stash(new net.minecraft.world.item.ItemStack(motor));
                 break;
             }
             made++;
         }
         out.add(Component.translatable("ai.modtek.queen.born", made));
-        if (made < want) out.add(Component.translatable(nest.total() >= nest.capacity() ? "ai.modtek.queen.full" : "ai.modtek.queen.no_motor"));
+        if (made < want) out.add(Component.translatable(!nest.room() ? "ai.modtek.queen.full" : "ai.modtek.queen.no_motor"));
     }
 
     /** O que falta nos baus para fechar o pedido, e se ha formiga para trabalhar. */
