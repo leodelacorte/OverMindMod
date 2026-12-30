@@ -245,7 +245,7 @@ public class ConveyorBlockEntity extends BlockEntity {
     }
 
     // ------------------------------------------------------------------ entrar e sair
-    protected boolean roomAt(float pos) {
+    public boolean roomAt(float pos) {
         if (loads.size() >= 4) return false;
         for (Load a : loads) if (Math.abs(a.pos - pos) < GAP) return false;
         return true;

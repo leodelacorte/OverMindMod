@@ -193,6 +193,9 @@ public class RobotArmBlockEntity extends BlockEntity {
     @Nullable
     private IItemHandler out() { return inventory(worldPosition.relative(facing()), Direction.DOWN); }
 
+    /** So no cliente: quanto a garra esta fechada (0..1), para fechar aos poucos. */
+    public float grip, gripPrev;
+
     public void clientTick() {
         gripPrev = grip;
         grip += ((held().isEmpty() ? 0 : 1) - grip) * .4f;
