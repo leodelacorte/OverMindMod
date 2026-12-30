@@ -1,3 +1,2 @@
-,
-bancada_tudo
-# pedido 7
+bancada_novas
+# pedido 8

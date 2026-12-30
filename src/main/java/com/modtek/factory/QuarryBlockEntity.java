@@ -93,6 +93,8 @@ public class QuarryBlockEntity extends BlockEntity {
     public boolean onlyOres() { return ores; }
     public boolean working() { return state == 1; }
     public boolean finished() { return finished; }
+    /** Parada por um problema: sem lugar para os itens ou sem energia. */
+    public boolean stuck() { return state == 2 || state == 3; }
     public int depth() { return cursor / (size() * size()); }
 
     public void toggleOres() {

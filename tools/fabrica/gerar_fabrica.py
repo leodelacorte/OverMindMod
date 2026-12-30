@@ -68,34 +68,7 @@ def lampada(b, x, y, z):
 
 
 # ---------------------------------------------------------------- pedreira
-def pedreira():
-    b = Model(1)
-    pes(b)
-    b.body("corpo", (.5, 15.5), (2, 11), (3, 15.5))
-    b.part("aro", "F", (0, 16), (11, 12.5), (2.5, 16), styles={"up": "rivet"})
-    for x in ((1, 3), (13, 15)):
-        b.part("mancal", "F", x, (2, 9), (.5, 3.5))
-        b.part("mancal_topo", "B", x, (9, 9.5), (.5, 3.5), style="rivet")
-        b.part("torre_sapata", "S", (x[0] + 1.5, x[0] + 4) if x[0] < 8 else (x[0] - 2, x[0] + .5), (12.5, 13.5), (6.5, 9.5), style="rivet")
-    for x in ((3, 4.5), (11.5, 13)):
-        b.part("torre", "F", x, (13.5, 21), (7, 9))
-    b.part("travessa", "S", (2.5, 13.5), (21, 23), (6.5, 9.5), style="pipe")
-    b.part("motor", "F", (4, 12), (12.5, 16), (11, 15.5), style="fins", styles={"up": "fins", "south": "rivet"})
-    lampada(b, 1, 12.5, 12.5)
-    b.group = "tambor"          # pivo (8, 6, 2), eixo X
-    octagon(b, "tambor", "B", (3, 13), 6, 2, 2, style="coil")
-    for x in ((3, 4), (12, 13)):
-        octagon(b, "flange", "S", x, 6, 2, 3, style="pipe", styles={"east": "ring", "west": "ring"})
-    octagon(b, "porca", "F", (15, 16), 6, 2, 1, style="rivet")
-    b.group = "polia"           # pivo (8, 22, 8), eixo X
-    octagon(b, "polia", "S", (7, 9), 22, 8, 2.5, style="pipe", styles={"east": "ring", "west": "ring"})
-    b.group = "broca"           # pivo (8, -, 5.5), eixo Y
-    b.part("cabo", "F", (7.5, 8.5), (16.5, 21), (5, 6))
-    b.part("cabeca", "B", (6, 10), (14.5, 16.5), (3.5, 7.5), style="rivet")
-    b.part("broca", "S", (6.5, 9.5), (13, 14.5), (4, 7), style="knurl")
-    b.part("ponta", "S", (7.5, 8.5), (12.5, 13), (5, 6))
-    b.group = None
-    return b, vistas()
+# a pedreira tem gerador proprio (pedreira_tek.py); aqui sobra o portico dela
 
 
 # ---------------------------------------------------------------- armazem central
@@ -290,7 +263,7 @@ def salvar_portico():
         write_json(os.path.join(ASSETS, "models", "block", "quarry_" + g + ".json"), m)
 
 
-MAQUINAS = {"quarry": pedreira, "warehouse": armazem, "animal_pen": curral, "mob_grinder": moedor}
+MAQUINAS = {"warehouse": armazem, "animal_pen": curral, "mob_grinder": moedor}
 
 
 def main():
