@@ -105,6 +105,11 @@ public class InductionFurnaceBlockEntity extends BlockEntity implements MenuProv
         return status == HEATING || status == MELTING ? null : Component.translatable("ai.modtek.furnace." + status);
     }
 
+    private final com.modtek.core.machine.ProductionMeter meter = new com.modtek.core.machine.ProductionMeter();
+
+    @Override
+    public int perMinute() { return level == null ? -1 : meter.perMinute(level.getGameTime()); }
+
     @Override
     public boolean starved() { return status == NO_POWER; }
 
@@ -297,6 +302,7 @@ public class InductionFurnaceBlockEntity extends BlockEntity implements MenuProv
     private void finish(InductionRecipe recipe, int[] use, boolean flux) {
         if (level != null) level.playSound(null, worldPosition, com.modtek.core.ModSounds.get("induction_furnace.done"), net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1f);
         com.modtek.core.diary.Diary.near(level, worldPosition, "melt");
+        if (level != null) meter.add(level.getGameTime(), recipe.result().getCount());
         items.extractItem(SLOT_A, use[0], false);
         items.extractItem(SLOT_B, use[1], false);
         if (flux) {

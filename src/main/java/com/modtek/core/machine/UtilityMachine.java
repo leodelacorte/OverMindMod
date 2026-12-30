@@ -74,6 +74,8 @@ public abstract class UtilityMachine extends BlockEntity implements MenuProvider
         }
     };
     private final List<ItemStack> overflow = new ArrayList<>();
+    private final ProductionMeter meter = new ProductionMeter();
+    private boolean produces;
     private final int[] sides = new int[6];
     private Status status = Status.IDLE;
     private int redstone, mode;
@@ -214,6 +216,21 @@ public abstract class UtilityMachine extends BlockEntity implements MenuProvider
 
     /** Guarda a colheita; o que nao couber fica preso na maquina e ela para (nunca cai no chao). */
     protected void collect(List<ItemStack> drops) {
+        for (ItemStack d : drops) produced(d.getCount());
+        store(drops);
+    }
+
+    /** Conta itens feitos, para o "por minuto". */
+    protected void produced(int count) {
+        if (level == null || count <= 0) return;
+        meter.add(level.getGameTime(), count);
+        produces = true;
+    }
+
+    @Override
+    public int perMinute() { return produces && level != null ? meter.perMinute(level.getGameTime()) : -1; }
+
+    private void store(List<ItemStack> drops) {
         for (ItemStack d : drops) {
             ItemStack rest = ItemHandlerHelper.insertItemStacked(items, d.copy(), false);
             if (!rest.isEmpty()) overflow.add(rest);
@@ -382,7 +399,7 @@ public abstract class UtilityMachine extends BlockEntity implements MenuProvider
         if (!overflow.isEmpty()) {
             List<ItemStack> old = new ArrayList<>(overflow);
             overflow.clear();
-            collect(old);
+            store(old);                                                 // ja foi contado
             if (!overflow.isEmpty()) return Status.FULL;
         }
         return work(level);

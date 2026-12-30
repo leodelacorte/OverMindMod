@@ -60,3 +60,9 @@ Montadora Automática feita **sem compilar nem rodar**.
 - Alimentar com **tubos ou braço**. Com uma esteira só e vários ingredientes, o que não couber para na frente e prende o resto.
 - A saída vai para trás (ou é puxada por esteira embaixo).
 - Falta: animação e braços à vista (A4) e entrada no guia e no Diário.
+
+## A4 e A5: situação
+Feitas **sem compilar nem rodar**.
+- A4: a Montadora mostra os ingredientes em cima, a peça girando e a luz (verde, âmbar, vermelha sem energia). Nas outras máquinas utilitárias, a luz fica vermelha quando falta energia. A esteira e o tubo já mostravam o item.
+- A5: itens dos últimos 60 s na Montadora, nas máquinas que colhem ou cavam, no Torno, Corte, Martelo e Forno de Indução. Aparece no Terminal (IA v2 ou mais, ao pedir status ou diagnóstico) e no Jade. Zera ao recarregar o mundo.
+- Ficou de fora: animação de braços na Montadora, braço mecânico e máquinas químicas sem contagem própria, guia e Diário.

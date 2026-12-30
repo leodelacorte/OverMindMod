@@ -102,6 +102,7 @@ public final class MachineRenderers {
     }
 
     public static void register(EntityRenderersEvent.RegisterRenderers e) {
+        e.registerBlockEntityRenderer(ModBlockEntities.AUTO_ASSEMBLER.get(), ctx -> new com.modtek.automation.client.AutoAssemblerRenderer());
         register(e, ModBlockEntities.MECHANICAL_ARM.get(), MachineRenderers::arm);
         register(e, ModBlockEntities.MECHANICAL_DRILL.get(), MachineRenderers::drill);
         register(e, ModBlockEntities.MECHANICAL_SAW.get(), MachineRenderers::saw);
@@ -135,8 +136,9 @@ public final class MachineRenderers {
             }
             case PROBLEM -> {
                 boolean on = c.time % 20 < 11;
-                c.lit(be.id + "_luz", 0xFFA830, on ? 1f : 0.3f);
-                if (at != null && on && Fx.near(be.getBlockPos(), 24)) Fx.glow(c.pose, c.buf, at[0] / 16f, at[1] / 16f, at[2] / 16f - 0.03f, 0.18f, 0xFFA830, 0.55f);
+                int rgb = be.status() == UtilityMachine.Status.NO_POWER ? 0xFF4A3A : 0xFFA830;      // vermelha: sem energia
+                c.lit(be.id + "_luz", rgb, on ? 1f : 0.3f);
+                if (at != null && on && Fx.near(be.getBlockPos(), 24)) Fx.glow(c.pose, c.buf, at[0] / 16f, at[1] / 16f, at[2] / 16f - 0.03f, 0.18f, rgb, 0.55f);
             }
             default -> Fx.part(c.pose, c.buf, c.state, be.id + "_luz", c.light, c.overlay, 0x5A6470, 1f, RenderType.cutout());
         }

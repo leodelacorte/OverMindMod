@@ -9,6 +9,7 @@ import com.modtek.core.machine.UtilityMachine;
 import com.modtek.machines.workbench.AssemblyRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -100,6 +101,45 @@ public class AutoAssemblerBlockEntity extends UtilityMachine {
         return missing;
     }
 
+    // ------------------------------------------------------------------ o que aparece em cima dela
+    private int shownProduct;
+    private int[] shownCells = new int[9];
+
+    private int productId() {
+        ItemStack s = items.getStackInSlot(OUT).isEmpty() ? items.getStackInSlot(MODEL) : items.getStackInSlot(OUT);
+        return Item.getId(s.getItem());
+    }
+
+    private int[] cellIds() {
+        int[] ids = new int[9];
+        for (int i = 0; i < 9; i++) ids[i] = Item.getId(items.getStackInSlot(GRID + i).getItem());
+        return ids;
+    }
+
+    @Override
+    protected int visualHash() {
+        return 31 * (31 * super.visualHash() + productId()) + java.util.Arrays.hashCode(cellIds());
+    }
+
+    @Override
+    protected void writeVisual(CompoundTag t) {
+        super.writeVisual(t);
+        t.putInt("Product", productId());
+        t.putIntArray("Cells", cellIds());
+    }
+
+    @Override
+    protected void readVisual(CompoundTag t) {
+        super.readVisual(t);
+        shownProduct = t.getInt("Product");
+        int[] c = t.getIntArray("Cells");
+        if (c.length == 9) shownCells = c;
+    }
+
+    public ItemStack shownProduct() { return new ItemStack(Item.byId(shownProduct)); }
+
+    public ItemStack shownCell(int i) { return new ItemStack(Item.byId(shownCells[i])); }
+
     @Override
     protected Status work(ServerLevel level) {
         missing = Items.AIR;
@@ -130,6 +170,7 @@ public class AutoAssemblerBlockEntity extends UtilityMachine {
             made.grow(out.getCount());
             items.setStackInSlot(OUT, made);
         }
+        produced(r.getResultItem(level.registryAccess()).getCount());
         level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.25f, 1.6f);
         return Status.WORKING;
     }

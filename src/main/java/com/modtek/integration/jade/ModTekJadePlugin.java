@@ -67,6 +67,7 @@ public final class ModTekJadePlugin implements IWailaPlugin {
         } else if (be instanceof Explains e) {
             Component why = e.whyStopped();
             out.add(why == null ? line("working", ChatFormatting.GREEN) : why.copy().withStyle(e.resting() ? ChatFormatting.GRAY : ChatFormatting.RED));
+            if (e.perMinute() >= 0) out.add(line("per_minute", ChatFormatting.AQUA, e.perMinute()));
         } else if (be instanceof DatacenterRackBlockEntity rack) {
             out.add(line("rack", rack.isThrottling() ? ChatFormatting.RED : ChatFormatting.AQUA, Math.round(rack.temperature())));
         } else if (be instanceof AiTerminalBlockEntity t && !t.networkName().isBlank()) out.add(line("network", ChatFormatting.AQUA, t.networkName()));

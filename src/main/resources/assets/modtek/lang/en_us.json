@@ -3201,6 +3201,8 @@
   "gui.modtek.skin.part.2": "Core",
   "gui.modtek.skin.part.3": "Visor",
   "jade.modtek.output": "Generating %s FE/t",
+  "jade.modtek.per_minute": "%s per minute",
+  "ai.modtek.production": "%s [%s]: %s per minute",
   "jade.modtek.working": "Working",
   "jade.modtek.rack": "Rack at %s °C",
   "jade.modtek.network": "Network %s",

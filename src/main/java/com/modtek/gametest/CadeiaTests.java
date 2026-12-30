@@ -7,6 +7,7 @@ import com.modtek.automation.MechanicalDrillBlock;
 import com.modtek.automation.MechanicalHarvesterBlock;
 import com.modtek.core.ModBlocks;
 import com.modtek.core.ModItems;
+import com.modtek.core.machine.ProductionMeter;
 import com.modtek.core.logistics.ConveyorBlock;
 import com.modtek.core.logistics.ConveyorBlockEntity;
 import com.modtek.core.logistics.ItemPipeBlock;
@@ -163,6 +164,17 @@ public final class CadeiaTests {
         power(h, at);
         h.succeedWhen(() -> h.assertTrue(out.countItem(ModItems.MECHANICAL_HARVESTER.get()) == 1, "nao montou: "
                 + ((UtilityMachine) h.getBlockEntity(at)).status()));
+    }
+
+    /** O "por minuto" soma os ultimos 60 s e esquece o que passou. */
+    @GameTest(template = BOX, timeoutTicks = 20)
+    public static void medidorContaOUltimoMinuto(GameTestHelper h) {
+        ProductionMeter m = new ProductionMeter();
+        m.add(20_000, 3);
+        m.add(20_400, 2);
+        h.assertTrue(m.perMinute(20_400) == 5 && m.perMinute(21_200) == 2 && m.perMinute(22_000) == 0,
+                "medidor: " + m.perMinute(20_400) + " " + m.perMinute(21_200) + " " + m.perMinute(22_000));
+        h.succeed();
     }
 
     @GameTest(template = BOX, timeoutTicks = 800)

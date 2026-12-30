@@ -220,6 +220,7 @@ public final class AiMind {
         Reply r = AiAssistant.classic(raw, topic.order, version, s, true);
         List<Component> more = new ArrayList<>();
         if (topic == Topic.CHECK && version >= CAUSES && senses != null && senses.seesBase()) more.addAll(problems(s, senses));
+        if ((topic == Topic.CHECK || topic == Topic.STATUS) && version >= 2 && senses != null && senses.seesBase()) more.addAll(production(senses));
         if (topic == Topic.HELP) more.add(Component.translatable("ai.modtek.help_more"));
         return more.isEmpty() ? r : with(r, more);
     }
@@ -460,6 +461,17 @@ public final class AiMind {
         }
         List<AiSenses.Machine> stuck = senses.stuck();
         for (AiSenses.Machine m : stuck) if (out.size() < 8) out.add(Component.literal(" • ").append(m.name()).append(" [" + m.pos().toShortString() + "]: ").append(m.why()));
+        return out;
+    }
+
+    /** Uma linha por maquina que produz: itens no ultimo minuto e, se parou, o motivo. */
+    private static List<Component> production(AiSenses senses) {
+        List<Component> out = new ArrayList<>();
+        for (AiSenses.Machine m : senses.machines()) {
+            if (m.perMinute() < 0 || out.size() >= 8) continue;
+            var line = Component.translatable("ai.modtek.production", m.name(), m.pos().toShortString(), m.perMinute());
+            out.add(m.why() == null ? line : line.append(" - ").append(m.why()));
+        }
         return out;
     }
 

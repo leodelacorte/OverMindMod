@@ -21,7 +21,11 @@ import java.util.Map;
 /** O que a IA sente da base na hora da pergunta: o motivo de cada usina e maquina, e o que o jogador carrega. So olha quando precisa. */
 public final class AiSenses {
     /** {@code why} null = trabalhando. {@code resting} = parada sem defeito. */
-    public record Machine(Component name, BlockPos pos, @Nullable Component why, boolean starved, boolean resting) {}
+    public record Machine(Component name, BlockPos pos, @Nullable Component why, boolean starved, boolean resting, int perMinute) {
+        public Machine(Component name, BlockPos pos, @Nullable Component why, boolean starved, boolean resting) {
+            this(name, pos, why, starved, resting, -1);
+        }
+    }
 
     @Nullable
     private final AiTerminalBlockEntity terminal;
@@ -60,7 +64,7 @@ public final class AiSenses {
             if (chunk == null) continue;
             for (BlockEntity be : chunk.getBlockEntities().values())
                 if (be instanceof Explains e && be.getBlockPos().distSqr(c) <= (double) r * r)
-                    machines.add(new Machine(be.getBlockState().getBlock().getName(), be.getBlockPos(), e.whyStopped(), e.starved(), e.resting()));
+                    machines.add(new Machine(be.getBlockState().getBlock().getName(), be.getBlockPos(), e.whyStopped(), e.starved(), e.resting(), e.perMinute()));
         }
         machines.sort(Comparator.comparingDouble(m -> m.pos.distSqr(c)));
     }

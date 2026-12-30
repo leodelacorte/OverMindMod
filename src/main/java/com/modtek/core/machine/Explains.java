@@ -15,4 +15,7 @@ public interface Explains {
 
     /** Parada por falta de servico, sem defeito nenhum. */
     boolean resting();
+
+    /** Itens feitos nos ultimos 60 s, ou -1 se a maquina nao produz item. */
+    default int perMinute() { return -1; }
 }

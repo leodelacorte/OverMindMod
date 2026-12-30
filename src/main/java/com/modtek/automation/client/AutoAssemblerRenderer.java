@@ -1,0 +1,52 @@
+package com.modtek.automation.client;
+
+import com.modtek.automation.AutoAssemblerBlock;
+import com.modtek.automation.AutoAssemblerBlockEntity;
+import com.modtek.core.client.Fx;
+import com.modtek.core.machine.UtilityMachine;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+/** Ingredientes nas casas em cima, a peca girando no meio e a luz de status na frente (verde, ambar, vermelha). */
+@OnlyIn(Dist.CLIENT)
+public final class AutoAssemblerRenderer implements BlockEntityRenderer<AutoAssemblerBlockEntity> {
+    @Override
+    public void render(AutoAssemblerBlockEntity be, float pt, PoseStack pose, MultiBufferSource buf, int light, int overlay) {
+        if (be.getLevel() == null) return;
+        float time = be.getLevel().getGameTime() + pt;
+        for (int i = 0; i < 9; i++) {                                 // casas da textura do topo, deitadas
+            pose.pushPose();
+            pose.translate((10.5f + (i % 3) * 6) / 32f, 1.01f, (10.5f + (i / 3) * 6) / 32f);
+            pose.mulPose(Axis.XP.rotationDegrees(90));
+            item(be.shownCell(i), 0.15f, pose, buf, light, overlay, be);
+            pose.popPose();
+        }
+        pose.pushPose();
+        pose.translate(0.5f, 1.35f + 0.03f * (float) Math.sin(time * 0.1f), 0.5f);
+        pose.mulPose(Axis.YP.rotationDegrees(be.angle(pt) % 360f));
+        item(be.shownProduct(), 0.4f, pose, buf, light, overlay, be);
+        pose.popPose();
+
+        UtilityMachine.Status st = be.status();
+        if (be.mood() == UtilityMachine.Mood.IDLE) return;
+        int color = st == UtilityMachine.Status.WORKING ? 0x6CF08C
+                : st == UtilityMachine.Status.NO_POWER ? 0xFF4A3A : 0xFFA830;
+        pose.pushPose();
+        Fx.face(pose, be.getBlockState().getValue(AutoAssemblerBlock.FACING));
+        Fx.glow(pose, buf, 0.5f, 3f / 16f, -0.03f, 0.18f, color, 0.6f);
+        pose.popPose();
+    }
+
+    private static void item(ItemStack s, float size, PoseStack pose, MultiBufferSource buf, int light, int overlay, AutoAssemblerBlockEntity be) {
+        if (s.isEmpty()) return;
+        pose.scale(size, size, size);
+        Minecraft.getInstance().getItemRenderer().renderStatic(s, ItemDisplayContext.FIXED, light, overlay, pose, buf, be.getLevel(), 0);
+    }
+}

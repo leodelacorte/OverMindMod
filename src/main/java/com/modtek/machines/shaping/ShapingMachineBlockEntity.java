@@ -82,6 +82,11 @@ public abstract class ShapingMachineBlockEntity extends MachineBlockEntity imple
         return status == WORKING ? null : Component.translatable("ai.modtek.shaping." + status);
     }
 
+    private final com.modtek.core.machine.ProductionMeter meter = new com.modtek.core.machine.ProductionMeter();
+
+    @Override
+    public int perMinute() { return level == null ? -1 : meter.perMinute(level.getGameTime()); }
+
     @Override
     public boolean starved() { return status == NO_POWER; }
 
@@ -327,6 +332,7 @@ public abstract class ShapingMachineBlockEntity extends MachineBlockEntity imple
         ItemStack made = r.result().copy();
         if (bonusPossible(r) && level.random.nextFloat() < PRECISE_BONUS) made.grow(1);
         put(OUT, made);
+        meter.add(level.getGameTime(), made.getCount());
         float scrap = mode == PRECISE ? 0f : mode == FAST ? Math.min(1f, r.chance() * 2f) : r.chance();
         if (!r.byproduct().isEmpty() && level.random.nextFloat() < scrap) put(SIDE, r.byproduct());
         storeScrap(level);                                         // na hora, antes que a esteira puxe junto com a peca

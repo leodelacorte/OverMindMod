@@ -36,7 +36,7 @@ public final class MachineSounds {
 
     static {
         for (String m : new String[]{"mechanical_drill", "mechanical_saw", "mechanical_harvester", "mechanical_arm", "cnc_lathe",
-                "resonant_hammer", "leaching_vat", "supercritical"}) LAYER_OF.put(m, "machine.gears");
+                "resonant_hammer", "leaching_vat", "supercritical", "auto_assembler"}) LAYER_OF.put(m, "machine.gears");
         for (String m : new String[]{"laser_quarry", "matter_synthesizer", "acid_recycler", "cryo_plant", "induction_furnace",
                 "arc_cutter", "crystallizer", "arc_reactor", "electrochem", "accelerator", "surgery", "photon_prism", "peltier"})
             LAYER_OF.put(m, "machine.hum");
