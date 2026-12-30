@@ -463,10 +463,7 @@ public class RobotArmBlockEntity extends BlockEntity {
                     parts.shrink(r.count());
                     produced(1);
                 } else time--;                                                          // sem lugar na frente: espera
-                if (time == 48) {
-                sound(SoundEvents.EXPERIENCE_ORB_PICKUP, .25f, .6f);
-                produced(made.getCount());
-            }
+                if (time == 48) sound(SoundEvents.EXPERIENCE_ORB_PICKUP, .25f, .6f);
             }
         }
         if (time >= job.ticks) reset();
