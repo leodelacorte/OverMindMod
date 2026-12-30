@@ -122,6 +122,8 @@ public final class ModNetwork {
                 .encoder((p, b) -> b.writeVarInt(p.step)).decoder(b -> new DiaryClaimPacket(b.readVarInt())).consumerMainThread(DiaryClaimPacket::handle).add();
         CHANNEL.messageBuilder(BenchPacket.class, 36, NetworkDirection.PLAY_TO_SERVER)
                 .encoder((p, b) -> b.writeBlockPos(p.pos).writeByte(p.op).writeByte(p.arg)).decoder(b -> new BenchPacket(b.readBlockPos(), b.readByte(), b.readByte())).consumerMainThread(BenchPacket::handle).add();
+        CHANNEL.messageBuilder(HwPacket.class, 37, NetworkDirection.PLAY_TO_SERVER)
+                .encoder((p, b) -> b.writeBlockPos(p.pos).writeByte(p.op).writeByte(p.arg)).decoder(b -> new HwPacket(b.readBlockPos(), b.readByte(), b.readByte())).consumerMainThread(HwPacket::handle).add();
         CHANNEL.messageBuilder(FillAssemblyPacket.class, 17, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(FillAssemblyPacket::encode).decoder(FillAssemblyPacket::decode).consumerMainThread(FillAssemblyPacket::handle).add();
     }
@@ -214,6 +216,14 @@ public final class ModNetwork {
         static void handle(BenchPacket p, Supplier<NetworkEvent.Context> ctx) {
             ServerPlayer sp = ctx.get().getSender();
             if (sp != null && sp.level().isLoaded(p.pos) && sp.level().getBlockEntity(p.pos) instanceof com.modtek.ai.bench.NeuralBenchBlockEntity be) be.handle(sp, p.op, p.arg);
+        }
+    }
+
+    /** Cliente -> servidor: Bancada de Hardware ({@link com.modtek.hardware.HwBenchBlockEntity}). */
+    public record HwPacket(BlockPos pos, int op, int arg) {
+        static void handle(HwPacket p, Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer sp = ctx.get().getSender();
+            if (sp != null && sp.level().isLoaded(p.pos) && sp.level().getBlockEntity(p.pos) instanceof com.modtek.hardware.HwBenchBlockEntity be) be.handle(sp, p.op, p.arg);
         }
     }
 

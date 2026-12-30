@@ -178,6 +178,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(com.modtek.core.logistics.LogisticsBlockEntity::new, ModBlocks.BELT_SPLITTER.get(), ModBlocks.BELT_FILTER.get(), ModBlocks.BELT_LIFT.get(), ModBlocks.BELT_BRIDGE.get(), ModBlocks.BELT_PRESS.get(), ModBlocks.BELT_SAW.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.modtek.factory.RobotArmBlockEntity>> ROBOT_ARM = TYPES.register("robot_arm",
             () -> BlockEntityType.Builder.of(com.modtek.factory.RobotArmBlockEntity::new, ModBlocks.ROBOT_ARM.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.modtek.hardware.HwBenchBlockEntity>> HW_BENCH = TYPES.register("hw_bench",
+            () -> BlockEntityType.Builder.of(com.modtek.hardware.HwBenchBlockEntity::new, ModBlocks.HW_BENCH.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.modtek.core.logistics.ItemPipeBlockEntity>> ITEM_PIPE = TYPES.register("item_pipe",
             () -> BlockEntityType.Builder.of(com.modtek.core.logistics.ItemPipeBlockEntity::new, ModBlocks.ITEM_PIPE.get()).build(null));
 

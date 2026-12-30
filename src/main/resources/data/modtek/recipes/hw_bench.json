@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "RGR",
+  "ICI",
+  "I I"
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "C": {
+   "item": "minecraft:crafting_table"
+  }
+ },
+ "result": {
+  "item": "modtek:hw_bench",
+  "count": 1
+ }
+}
