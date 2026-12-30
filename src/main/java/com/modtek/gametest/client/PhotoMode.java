@@ -114,7 +114,7 @@ public final class PhotoMode {
             phase = 2;
             timer = 0;
             mc.setScreen(null);
-            if (ONLY.equals("video")) {
+            if (ONLY.startsWith("video")) {
                 phase = 5;                                                     // daqui em diante e com o VideoMode
                 VideoMode.begin();
                 return;

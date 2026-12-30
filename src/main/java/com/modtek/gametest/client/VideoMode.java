@@ -55,7 +55,9 @@ import java.util.function.Consumer;
  */
 @Mod.EventBusSubscriber(modid = ModTek.MOD_ID, value = Dist.CLIENT)
 final class VideoMode {
-    private static final int W = 1080, H = 1920, FPS = 60, Y = -60;
+    /** Tamanho e quadros por segundo: MODTEK_VIDEO="720x960x20" para maquinas sem placa de video. */
+    private static final String[] SIZE = java.util.Objects.requireNonNullElse(System.getenv("MODTEK_VIDEO"), "1080x1920x60").split("x");
+    private static final int W = Integer.parseInt(SIZE[0]), H = Integer.parseInt(SIZE[1]), FPS = Integer.parseInt(SIZE[2]), Y = -60;
 
     private interface Path { Vec3[] at(double k); }
 
@@ -120,7 +122,8 @@ final class VideoMode {
             FREE.add(b);
         }
         eye = new Eye(mc.level);
-        script();
+        if (System.getProperty("modtek.fotos.so", "").equals("video_fabrica")) factory();
+        else script();
         on = true;
         next();
     }
@@ -329,6 +332,136 @@ final class VideoMode {
             p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
             p.connection.teleport(stage.x, stage.y, stage.z, 180, 0);
         }, new Cue(1.8, p -> ModTek.LOGGER.info("[VIDEO] mecha: {}", BodyForms.use(p, BodyForms.Form.MECHA).getString()))));
+    }
+
+    // ------------------------------------------------------------------ a fabrica trabalhando
+    private static void ground(ServerLevel l, BlockPos c) {
+        l.setDayTime(3500);
+        for (BlockPos q : BlockPos.betweenClosed(c.offset(-9, -1, -9), c.offset(11, -1, 12)))
+            l.setBlock(q, b((q.getX() + q.getZ()) % 2 == 0 ? "ceramic_tiles" : "workshop_tiles").defaultBlockState(), 2);
+    }
+
+    private static void near(ServerPlayer p, BlockPos c) {
+        p.getAbilities().flying = true;
+        p.onUpdateAbilities();
+        p.connection.teleport(c.getX() + .5, Y + 6, c.getZ() - 24, 0, 0);          // perto o bastante para tudo funcionar, fora da foto
+    }
+
+    private static net.minecraft.world.level.block.state.BlockState facing(Block block, net.minecraft.core.Direction d) {
+        return block.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, d);
+    }
+
+    private static void give(ServerLevel l, BlockPos at, net.minecraft.world.item.ItemStack s) {
+        var be = l.getBlockEntity(at);
+        if (be == null) ModTek.LOGGER.error("[VIDEO] sem bloco em {}", at);
+        else be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER)
+                .ifPresent(h -> net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(h, s, false));
+    }
+
+    private static net.minecraft.world.item.ItemStack stack(String id, int n) {
+        return new net.minecraft.world.item.ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(id.contains(":") ? id : "modtek:" + id)), n);
+    }
+
+    private static void charge(ServerLevel l, BlockPos c) {
+        for (BlockPos q : BlockPos.betweenClosed(c.offset(-3, 0, -3), c.offset(8, 0, 4))) {
+            var be = l.getBlockEntity(q);
+            if (be instanceof com.modtek.factory.RobotArmBlockEntity a) a.charge(4000);
+            else if (be instanceof com.modtek.factory.QuarryBlockEntity m) m.charge(4000);
+            else if (be instanceof com.modtek.factory.PenBlockEntity m) m.charge(1000);
+            else if (be instanceof com.modtek.core.logistics.ConveyorBlockEntity m) m.charge(200);
+        }
+    }
+
+    /** Energia a cada meio segundo da tomada, mais o que acontecer no meio dela. */
+    private static Cue[] powered(BlockPos c, double secs, Cue... extra) {
+        List<Cue> out = new ArrayList<>(List.of(extra));
+        for (double t = 0; t < secs; t += .5) out.add(new Cue(t, p -> charge(p.serverLevel(), c)));
+        out.sort((x, z) -> Double.compare(x.at, z.at));
+        return out.toArray(Cue[]::new);
+    }
+
+    private static void mobs(ServerLevel l, EntityType<? extends net.minecraft.world.entity.Mob> type, BlockPos at, int n) {
+        for (int i = 0; i < n; i++) {
+            var m = type.spawn(l, at.offset(i % 3 - 1, 0, i / 3), net.minecraft.world.entity.MobSpawnType.COMMAND);
+            if (m == null) continue;
+            m.setNoAi(true);
+            m.setPersistenceRequired();
+        }
+    }
+
+    private static void factory() {
+        var south = net.minecraft.core.Direction.SOUTH;
+        var east = net.minecraft.core.Direction.EAST;
+
+        BlockPos line = new BlockPos(0, Y, 0);                                       // tres bracos numa esteira
+        Consumer<ServerPlayer> lineUp = p -> {
+            ServerLevel l = p.serverLevel();
+            ground(l, line);
+            near(p, line);
+            String[] parts = {"coil_magnet", "precision_shaft", "bearing_ring"};
+            l.setBlock(line, Blocks.CHEST.defaultBlockState(), 3);
+            give(l, line, stack("steel_plate", 16));
+            for (int i = 0; i < 3; i++) {
+                l.setBlock(line.offset(1 + i, 0, 0), facing(b("conveyor"), east), 3);
+                l.setBlock(line.offset(1 + i, 0, -2), Blocks.CHEST.defaultBlockState(), 3);
+                give(l, line.offset(1 + i, 0, -2), stack(parts[i], 48));
+                l.setBlock(line.offset(1 + i, 0, -1), facing(b("robot_arm"), south), 3);
+                if (l.getBlockEntity(line.offset(1 + i, 0, -1)) instanceof com.modtek.factory.RobotArmBlockEntity a)
+                    a.setStep(com.modtek.factory.LineRecipes.ALL.get(i));
+            }
+            l.setBlock(line.offset(4, 0, 0), Blocks.CHEST.defaultBlockState(), 3);
+            charge(l, line);
+        };
+        CLIPS.add(new Clip("1_bracos", 60, 12, 55, orbit(Vec3.atBottomCenterOf(line.offset(2, 0, 0)).add(0, .8, -.4), 4.6, 3.8, 150, 210, 2.4, 1.8),
+                lineUp, powered(line, 12)));
+
+        BlockPos pit = new BlockPos(40, Y, 0);                                       // a pedreira cavando
+        CLIPS.add(new Clip("2_pedreira", 80, 9, 60, orbit(Vec3.atBottomCenterOf(pit.offset(0, 0, 4)).add(0, .6, 0), 9, 8, 120, 60, 5.5, 5), p -> {
+            ServerLevel l = p.serverLevel();
+            ground(l, pit);
+            near(p, pit);
+            l.setBlock(pit.west(), Blocks.CHEST.defaultBlockState(), 3);
+            l.setBlock(pit, facing(b("quarry"), south), 3);
+            charge(l, pit);
+        }, powered(pit, 9)));
+
+        BlockPos mill = new BlockPos(80, Y, 0);                                      // o moedor
+        CLIPS.add(new Clip("3_moedor", 60, 9, 55, orbit(Vec3.atBottomCenterOf(mill.offset(0, 0, 1)).add(0, .7, 0), 4.6, 3.6, 40, -25, 2.6, 2), p -> {
+            ServerLevel l = p.serverLevel();
+            ground(l, mill);
+            near(p, mill);
+            l.setBlock(mill.west(), Blocks.CHEST.defaultBlockState(), 3);
+            l.setBlock(mill, facing(b("mob_grinder"), south), 3);
+            charge(l, mill);
+        }, powered(mill, 9, new Cue(.5, p -> mobs(p.serverLevel(), EntityType.HUSK, mill.south(2), 4)),
+                new Cue(4.5, p -> mobs(p.serverLevel(), EntityType.HUSK, mill.south(2), 4)))));
+
+        BlockPos farm = new BlockPos(120, Y, 0);                                     // o curral
+        CLIPS.add(new Clip("4_curral", 60, 9, 60, orbit(Vec3.atBottomCenterOf(farm.offset(0, 0, 2)).add(0, .7, 0), 6.5, 5.5, -40, 25, 3.2, 2.6), p -> {
+            ServerLevel l = p.serverLevel();
+            ground(l, farm);
+            near(p, farm);
+            l.setBlock(farm.west(), Blocks.CHEST.defaultBlockState(), 3);
+            give(l, farm.west(), stack("minecraft:wheat", 32));
+            l.setBlock(farm, facing(b("animal_pen"), south), 3);
+            charge(l, farm);
+        }, powered(farm, 9, new Cue(.5, p -> mobs(p.serverLevel(), EntityType.SHEEP, farm.south(3), 6)))));
+
+        BlockPos store = new BlockPos(160, Y, 0);                                    // armazem e estantes enchendo
+        String[] goods = {"minecraft:iron_ingot", "minecraft:apple", "minecraft:diamond", "minecraft:oak_log", "minecraft:gold_ingot",
+                "minecraft:redstone", "minecraft:bread", "minecraft:copper_ingot"};
+        List<Cue> fill = new ArrayList<>();
+        for (int i = 0; i < 24; i++) {
+            int n = i;
+            fill.add(new Cue(.4 + i * .3, p -> give(p.serverLevel(), store.offset(1 + n % 4, 0, 0), stack(goods[(n + n / 4) % goods.length], 20))));
+        }
+        CLIPS.add(new Clip("5_armazem", 60, 9, 55, orbit(Vec3.atBottomCenterOf(store.offset(2, 0, 0)).add(0, .7, 0), 5.2, 3.6, 30, -20, 1.8, 1.2), p -> {
+            ServerLevel l = p.serverLevel();
+            ground(l, store);
+            near(p, store);
+            l.setBlock(store, b("warehouse").defaultBlockState(), 3);
+            for (int i = 1; i <= 4; i++) PhotoMode.place(p, store.offset(i, 0, 0), ForgeRegistries.ITEMS.getValue(new ResourceLocation(ModTek.MOD_ID, "warehouse_shelf")));
+        }, fill.toArray(Cue[]::new)));
     }
 
     /** O Androide fica parado num lugar, virado para um lado. */

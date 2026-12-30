@@ -24,15 +24,15 @@ jobs:
       - name: Tela virtual
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 imagemagick
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 imagemagick ffmpeg
       - name: Fotografar
         run: |
           set -o pipefail
           mkdir -p run-fotos/config
           printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\ntutorialStep:none\npauseOnLostFocus:false\nrenderDistance:6\nsimulationDistance:6\nsoundCategory_master:0.0\nnarrator:0\n' > run-fotos/options.txt
           printf 'earlyWindowControl = false\n' > run-fotos/config/fml.toml
-          export LIBGL_ALWAYS_SOFTWARE=1
-          xvfb-run -a -s "-screen 0 1280x720x24" timeout 1500 sh gradlew runFotos -Pso="$(head -n 1 tools/fotos/pedido.txt | tr -d '\r')" 2>&1 | tee saida.log
+          export LIBGL_ALWAYS_SOFTWARE=1 MODTEK_FFMPEG=/usr/bin/ffmpeg MODTEK_VIDEO=720x900x20
+          xvfb-run -a -s "-screen 0 1280x720x24" timeout 1800 sh gradlew --no-daemon runFotos -Pso="$(head -n 1 tools/fotos/pedido.txt | tr -d '\r')" 2>&1 | tee saida.log
       - name: Guardar fotos
         if: always()
         run: |
@@ -45,10 +45,23 @@ jobs:
           git add docs/fotos
           git commit -m "Fotos do jogo" || exit 0
           git pull --rebase && git push
+      - name: Guardar video
+        if: always()
+        run: |
+          grep -h "\[VIDEO\]" saida.log | sed 's/.*\[VIDEO\]/::notice::/' || true
+          ls run-fotos/video/*.mp4 >/dev/null 2>&1 || exit 0
+          for f in run-fotos/video/*.mp4; do echo "file '$PWD/$f'"; done > lista.txt
+          mkdir -p docs/video
+          ffmpeg -y -loglevel error -f concat -safe 0 -i lista.txt -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart docs/video/fabrica.mp4
+          git config user.name "fotos"
+          git config user.email "fotos@users.noreply.github.com"
+          git add docs/video
+          git commit -m "Video do jogo" || exit 0
+          git pull --rebase && git push
       - name: Resumo do erro
         if: failure()
         run: |
-          grep -nE -A3 "FOTO|What went wrong|Exception|Caused by|GLFW|OpenGL" saida.log | tail -80 > resumo.txt || true
+          grep -nE -A3 "FOTO|VIDEO|What went wrong|Exception|Caused by|GLFW|OpenGL" saida.log | tail -80 > resumo.txt || true
           [ -s resumo.txt ] || tail -60 saida.log > resumo.txt
           split -b 3500 resumo.txt parte_
           for f in $(ls parte_* | head -9); do echo "::error title=$f::$(sed 's/%/%25/g' $f | sed ':a;N;$!ba;s/\n/%0A/g')"; done
