@@ -77,9 +77,20 @@ public final class ColoniaTests {
         h.assertTrue(AntQueen.hear(h.getLevel(), h.absolutePos(at), "bom dia") == null, "a rainha se meteu numa conversa qualquer");
         h.assertTrue(AntQueen.hear(h.getLevel(), h.absolutePos(at), "Faz 2 motores") != null && nest.order() == 2, "pedido: " + nest.order());
         h.succeedWhen(() -> {
-            h.assertTrue(nest.order() == 0 && chest.countItem(mod("drive_motor")) == 2, "faltam " + nest.order() + ", guardados " + chest.countItem(mod("drive_motor")));
+            h.assertTrue(nest.order() == 0 && chest.countItem(mod("drive_motor")) == 2, "faltam " + nest.order() + ", guardados " + chest.countItem(mod("drive_motor")) + estado(h, nest, chest));
             AntQueen.hear(h.getLevel(), h.absolutePos(at), "cria 1 formiga carregadora");
             h.assertTrue(nest.count(AntRole.CARRIER) == 3 && chest.countItem(mod("drive_motor")) == 1, "formiga nova: " + nest.count(AntRole.CARRIER));
         });
+    }
+
+    private static String estado(GameTestHelper h, AntNestBlockEntity nest, ChestBlockEntity chest) {
+        StringBuilder s = new StringBuilder(" | demanda " + java.util.Arrays.toString(nest.demand()) + " | bancadas");
+        for (var b : nest.benches()) s.append(" [").append(b.getBlockPos().subtract(h.absolutePos(BlockPos.ZERO)).toShortString()).append(" passo ")
+                .append(b.step() == null ? "-" : b.step().result()).append(" base ").append(b.base()).append(" peca ").append(b.shownPart()).append(" saida ").append(b.output()).append(']');
+        s.append(" | baus ").append(nest.stores().size()).append(" meu:");
+        for (int i = 0; i < chest.getContainerSize(); i++) if (!chest.getItem(i).isEmpty()) s.append(' ').append(chest.getItem(i));
+        for (var a : h.getLevel().getEntitiesOfClass(com.modtek.colony.AntEntity.class, new net.minecraft.world.phys.AABB(nest.getBlockPos()).inflate(30), x -> nest.getBlockPos().equals(x.nest())))
+            s.append(" {").append(a.role()).append(' ').append(a.blockPosition().subtract(h.absolutePos(BlockPos.ZERO)).toShortString()).append(' ').append(a.carried()).append('}');
+        return s.toString();
     }
 }
