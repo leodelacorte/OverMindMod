@@ -205,7 +205,15 @@ public final class CadeiaTests {
             int wheat = 0;
             for (int s = FarmStationBlockEntity.OUT; s < FarmStationBlockEntity.SLOTS; s++)
                 if (m.items().getStackInSlot(s).is(Items.WHEAT)) wheat += m.items().getStackInSlot(s).getCount();
-            h.assertTrue(wheat == 6, "trigo colhido: " + wheat + ", " + m.status());
+            StringBuilder cells = new StringBuilder();
+            for (int i = 1; i <= 2; i++) {
+                for (int c = 1; c <= 3; c++) {
+                    BlockPos p = abs.relative(f, i).relative(r, c);
+                    cells.append(" [").append(i).append(',').append(c).append(' ').append(h.getLevel().getBlockState(p))
+                            .append(" sobre ").append(h.getLevel().getBlockState(p.below()).getBlock()).append(']');
+                }
+            }
+            h.assertTrue(wheat == 6, "trigo colhido: " + wheat + ", " + m.status() + ", trilhos " + m.info(0) + cells);
         });
     }
 

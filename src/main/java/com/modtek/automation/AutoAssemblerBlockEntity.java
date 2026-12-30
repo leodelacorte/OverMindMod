@@ -78,6 +78,18 @@ public class AutoAssemblerBlockEntity extends UtilityMachine {
         return slot >= GRID && slot < OUT;
     }
 
+    /** Ingrediente repetido na receita e repartido: nenhuma casa passa na frente das irmas em mais de uma peca. */
+    @Override
+    protected int insertLimit(int slot, ItemStack s) {
+        AssemblyRecipe r = recipe();
+        if (r == null || slot < GRID || slot >= OUT) return s.getCount();
+        int lowest = Integer.MAX_VALUE;
+        for (int i = 0; i < 9; i++) {
+            if (GRID + i != slot && cell(r, i).test(s) && !cell(r, i).isEmpty()) lowest = Math.min(lowest, items.getStackInSlot(GRID + i).getCount());
+        }
+        return lowest == Integer.MAX_VALUE ? s.getCount() : lowest + 1 - items.getStackInSlot(slot).getCount();
+    }
+
     /** Sai a peca pronta e o que sobrou de um molde antigo nas casas. */
     @Override
     protected boolean canExtract(int slot) {

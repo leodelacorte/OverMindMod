@@ -159,6 +159,9 @@ public abstract class UtilityMachine extends BlockEntity implements MenuProvider
 
     protected boolean canInsert(int slot) { return true; }
 
+    /** Quantos deste item a automacao pode por no slot agora. */
+    protected int insertLimit(int slot, ItemStack s) { return s.getCount(); }
+
     public boolean accepts(UpgradeItem.Type t) { return true; }
 
     /** Faces para onde a maquina empurra os itens prontos sozinha. */
@@ -534,7 +537,11 @@ public abstract class UtilityMachine extends BlockEntity implements MenuProvider
         @Override
         public ItemStack insertItem(int slot, @Nonnull ItemStack s, boolean simulate) {
             if (side < 6 && sides[side] >= 2 || !canInsert(slot)) return s;
-            return items.insertItem(slot, s, simulate);
+            int max = insertLimit(slot, s);
+            if (max >= s.getCount()) return items.insertItem(slot, s, simulate);
+            if (max <= 0) return s;
+            ItemStack rest = items.insertItem(slot, s.copyWithCount(max), simulate);
+            return s.copyWithCount(s.getCount() - max + rest.getCount());
         }
 
         @Nonnull
