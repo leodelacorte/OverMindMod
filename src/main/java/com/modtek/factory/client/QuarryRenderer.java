@@ -30,7 +30,7 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
         Moving.part(pose, buf, state, "quarry_broca", light, overlay, Axis.YP, spun * 20, 8, 16, 8);
         if (be.working() || be.stuck())                                                  // apagada = parada
             Fx.part(pose, buf, state, be.working() ? "quarry_luz_on" : "quarry_luz_erro", Fx.FULL, overlay);
-        Moving.item(pose, buf, be.getLevel(), be.shown(), 13, 13.5, 3, .35f, ((be.getLevel().getGameTime() % 360) + partial) * 2, light, overlay);
+        Moving.item(pose, buf, be.getLevel(), be.shown(), 13.75, 13, 2.75, .35f, ((be.getLevel().getGameTime() % 360) + partial) * 2, light, overlay);
         pose.popPose();
         HwPaint g = new HwPaint(pose, buf, light);
         double top = 24;                                                                  // a viga vai de top a top + 6
