@@ -1,4 +1,4 @@
-package com.modtek.powers.client;
+package com.modtek.surgery.client;
 
 import com.modtek.ModTek;
 import com.modtek.core.ModNetwork;

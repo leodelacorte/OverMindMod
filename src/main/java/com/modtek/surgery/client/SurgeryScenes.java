@@ -305,7 +305,7 @@ public final class SurgeryScenes {
         }
         if (stage == SurgicalChamberBlockEntity.CLOSE) return new Shot(0, 1, w(.3, 1.5, 1.6 + k * 1.6), w(.3, 1.5, 1.6 + k * 1.6), w(0, 1.4, 0), w(0, 1.4, 0), 50, 50, "close");
         ImplantType type = implant();
-        boolean chest = type == ImplantType.EXO_SERVO || type == ImplantType.THERMAL_CORE || type == ImplantType.KINETIC_SHIELD || type == ImplantType.ECHO;
+        boolean chest = type == ImplantType.EXO_SERVO || type == ImplantType.THERMAL_CORE || type == ImplantType.KINETIC_SHIELD;
         float len = 46, x = t % (len * 4), in = (x % len) / len;
         return switch ((int) (x / len)) {
             case 0 -> chest ? new Shot(0, 1, w(.45, 1.45, 2.1 - in * .3), w(.45, 1.45, 2.1 - in * .3), w(0, 1.15, 0), w(0, 1.15, 0), 50, 50, "op") : new Shot(0, 1, w(.3, 1.78, 1.25 - in * .2), w(.3, 1.78, 1.25 - in * .2), head, head, 46, 46, "op");
@@ -499,7 +499,7 @@ public final class SurgeryScenes {
         }
     }
 
-    private static final int[] TYPE_COLOR = {0x5BE7FF, 0x6BFFB0, 0xFFB347, 0xFF6A3A, 0x6FA8FF, 0xFFF3A0, 0xC58BFF, 0xFF8BD8};
+    private static final int[] TYPE_COLOR = {0x5BE7FF, 0x6BFFB0, 0xFFB347, 0xFF6A3A, 0x6FA8FF};
 
     /** Cada chip acende o corpo de um jeito. */
     private static void implantLight(PoseStack ps, MultiBufferSource buf, float t) {
@@ -544,23 +544,6 @@ public final class SurgeryScenes {
                     float y = -.9f + i * .225f, r = Mth.sqrt(1 - y * y) * .5f;
                     ring(ps, buf, w(0, .95 + y, 0), r, .02f, c, Mth.clamp(k * 10 - i, 0, 1) * .8f * p);
                 }
-            }
-            case PHOTONIC -> {                                                                                // a luz se abre em cores
-                int[] rainbow = {0xFF5A5A, 0xFFB347, 0xFFF36B, 0x6BFF8A, 0x5BC8FF, 0xB47BFF};
-                for (int i = 0; i < 6; i++) for (int j = 1; j < 7; j++) {
-                    double a = (i - 2.5) * .28 + Math.sin(t * .03) * .1, d = j * .09 * (.4 + k);
-                    glow(ps, buf, head.add(right.scale(Math.sin(a) * d)).add(0, Math.cos(a) * d + .2, 0), .07f, rainbow[i], .8f - j * .1f);
-                }
-            }
-            case CYMATIC -> {                                                                                 // ondas de som saindo da cabeca
-                for (int i = 0; i < 4; i++) {
-                    float q = (t * .03f + i * .25f) % 1f;
-                    ring(ps, buf, head.add(0, (i - 1.5) * .05, 0), .15f + q * .75f, .03f, c, (1 - q) * (.4f + .6f * k));
-                }
-            }
-            case ECHO -> {                                                                                    // copias do corpo ao lado do corpo
-                for (int s = -1; s <= 1; s += 2) for (int j = 0; j < 6; j++)
-                    glow(ps, buf, w(s * (.1 + .3 * k) * p, .2 + j * .29, 0), .17f, c, .35f * k + .1f);
             }
         }
     }

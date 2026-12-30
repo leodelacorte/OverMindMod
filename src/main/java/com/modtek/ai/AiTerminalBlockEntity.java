@@ -201,7 +201,7 @@ public class AiTerminalBlockEntity extends BlockEntity implements MenuProvider {
                 case 16 -> hint();
                 case 17 -> overclockSeconds();
                 case 18 -> claimed("routine");
-                case 19 -> claimed("echo");
+                case 19 -> 0;
                 case 20 -> com.modtek.simulation.SimulationManager.projectCount();
                 case 21 -> focus;
                 case 22 -> chipInstalled ? personality().ordinal() + 1 : 0;

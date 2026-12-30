@@ -52,7 +52,6 @@ final class DiaryArt {
             case UNIT -> new Scene("precision_shaft neural_drive", "body_prototype", "android_chassis", false, false);
             case UNIT_SKILL -> new Scene("chip_engineer chip_sentinel chip_companion", "android_chassis", "minecraft:experience_bottle", false, false);
             case MODULE -> new Scene("module_sensor module_shield module_legs", "android_skin_station", "android_chassis", false, false);
-            case PILLAR -> new Scene("photonic_chip cymatic_chip echo_chip", "surgical_chamber", "minecraft:player_head", true, true);
             case SYNTHETIC -> new Scene("minecraft:player_head", "advanced_surgery_station", "cryo_chamber", false, true);
             case FLIGHT -> new Scene("", "sovereign_chestplate", "minecraft:elytra", false, false);
             case MARK -> new Scene("android_chassis", "arc_reactor_controller", "titanium_plate", false, false);

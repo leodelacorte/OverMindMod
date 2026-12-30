@@ -53,16 +53,8 @@ public final class ModItems {
     /** Fase 2: Disco de Rotina (treino por demonstracao do Braco Mecanico). */
     public static final RegistryObject<com.modtek.automation.RoutineDiscItem> ROUTINE_DISC = ITEMS.register("routine_disc",
             com.modtek.automation.RoutineDiscItem::new);
-    // Fase 5: Fotonica
-    public static final RegistryObject<BlockItem> PHOTON_PRISM = ITEMS.register("photon_prism", () -> new BlockItem(ModBlocks.PHOTON_PRISM.get(), new Item.Properties()));
-    public static final RegistryObject<BlockItem> LIGHT_LOOM = ITEMS.register("light_loom", () -> new BlockItem(ModBlocks.LIGHT_LOOM.get(), new Item.Properties()));
-    public static final RegistryObject<com.modtek.powers.photonic.PrismGauntletItem> PRISM_GAUNTLET = ITEMS.register("prism_gauntlet",
-            com.modtek.powers.photonic.PrismGauntletItem::new);
     // Fase 5: Acustica & Cimatica
     public static final RegistryObject<BlockItem> RESONANT_HAMMER = ITEMS.register("resonant_hammer", () -> new BlockItem(ModBlocks.RESONANT_HAMMER.get(), new Item.Properties()));
-    public static final RegistryObject<BlockItem> RESONANT_BELL = ITEMS.register("resonant_bell", () -> new BlockItem(ModBlocks.RESONANT_BELL.get(), new Item.Properties()));
-    public static final RegistryObject<com.modtek.powers.cymatic.TuningForkItem> TUNING_FORK = ITEMS.register("tuning_fork",
-            com.modtek.powers.cymatic.TuningForkItem::new);
     public static final RegistryObject<com.modtek.machines.shaping.ShapingToolItem> RESONATOR_CRYSTAL = ITEMS.register("resonator_crystal",
             () -> new com.modtek.machines.shaping.ShapingToolItem(com.modtek.machines.shaping.ShapingKind.HAMMER, 1, 256, 1f));
     public static final String[] DUST_IDS = {"iron_dust", "gold_dust", "copper_dust", "zinc_dust", "tin_dust", "titanium_dust", "rock_grit",
@@ -73,10 +65,6 @@ public final class ModItems {
         for (String id : DUST_IDS) DUSTS.put(id, simple(id));
     }
 
-    // Fase 5: Bobinas de Eco
-    public static final RegistryObject<BlockItem> ECHO_COIL = ITEMS.register("echo_coil", () -> new BlockItem(ModBlocks.ECHO_COIL.get(), new Item.Properties()));
-    public static final RegistryObject<com.modtek.powers.echo.EchoDiscItem> ECHO_DISC = ITEMS.register("echo_disc", com.modtek.powers.echo.EchoDiscItem::new);
-    public static final RegistryObject<com.modtek.powers.echo.EchoReelItem> ECHO_REEL = ITEMS.register("echo_reel", com.modtek.powers.echo.EchoReelItem::new);
     public static final RegistryObject<BlockItem> HOLO_PROJECTOR = ITEMS.register("holo_projector",
             () -> new BlockItem(ModBlocks.HOLO_PROJECTOR.get(), new Item.Properties()));
     public static final RegistryObject<BlockItem> CREATIVE_SOURCE = ITEMS.register("creative_source",
@@ -336,13 +324,6 @@ public final class ModItems {
 
     private static RegistryObject<Item> rig(String id, net.minecraft.world.item.Rarity r) { return ITEMS.register(id, () -> new com.modtek.surgery.RigItem(id, r)); }
 
-    // Fase 4: chips de pilar (abrem os sistemas da Fase 5)
-    public static final RegistryObject<com.modtek.surgery.ImplantItem> PHOTONIC_CHIP = ITEMS.register("photonic_chip",
-            () -> new com.modtek.surgery.ImplantItem(com.modtek.surgery.ImplantType.PHOTONIC));
-    public static final RegistryObject<com.modtek.surgery.ImplantItem> CYMATIC_CHIP = ITEMS.register("cymatic_chip",
-            () -> new com.modtek.surgery.ImplantItem(com.modtek.surgery.ImplantType.CYMATIC));
-    public static final RegistryObject<com.modtek.surgery.ImplantItem> ECHO_CHIP = ITEMS.register("echo_chip",
-            () -> new com.modtek.surgery.ImplantItem(com.modtek.surgery.ImplantType.ECHO));
     public static final RegistryObject<com.modtek.surgery.ImplantItem> KINETIC_SHIELD_IMPLANT = ITEMS.register("kinetic_shield_implant",
             () -> new com.modtek.surgery.ImplantItem(com.modtek.surgery.ImplantType.KINETIC_SHIELD));
 

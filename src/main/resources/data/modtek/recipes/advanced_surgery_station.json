@@ -8,13 +8,13 @@
   ],
   "key": {
     "F": {
-      "item": "modtek:photonic_chip"
+      "item": "modtek:drive_500gb"
     },
     "O": {
       "item": "modtek:operating_lamp"
     },
     "C": {
-      "item": "modtek:cymatic_chip"
+      "item": "modtek:circuit_die"
     },
     "D": {
       "item": "modtek:neural_drive"
@@ -23,7 +23,7 @@
       "item": "modtek:neural_link_implant"
     },
     "E": {
-      "item": "modtek:echo_chip"
+      "item": "modtek:energy_cube_t2"
     },
     "T": {
       "item": "modtek:titanium_plate"

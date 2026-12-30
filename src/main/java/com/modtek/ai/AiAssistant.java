@@ -422,10 +422,6 @@ public final class AiAssistant {
                 out.add(line("ai.modtek.old.82"));
                 return new Reply(out, Effect.NONE, -1);
             }
-            if (hasAny(t, "cimatica", "eco", "fotonica", "diapasao", "prisma", "poder")) {
-                out.add(line("ai.modtek.old.83"));
-                return new Reply(out, Effect.NONE, -1);
-            }
             if (hasAny(t, "rack", "servidor")) {
                 out.add(line("ai.modtek.old.84"));
                 out.add(line("ai.modtek.old.85"));

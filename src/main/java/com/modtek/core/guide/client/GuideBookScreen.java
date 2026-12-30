@@ -102,10 +102,10 @@ public class GuideBookScreen extends Screen {
             new Chapter(17, 71, "modtek:pc_monitor",
                     new String[]{"modtek:pc_monitor", "modtek:network_router", "modtek:uplink_antenna"}),
             new Chapter(18, 75, "modtek:surgical_chamber",
-                    new String[]{"modtek:surgical_chamber", "modtek:photonic_chip", "modtek:cymatic_chip", "modtek:echo_chip", "modtek:prism_gauntlet", "modtek:tuning_fork"}),
-            new Chapter(19, 79, "modtek:android_chassis",
+                    new String[]{"modtek:surgical_chamber", "modtek:neural_link_implant", "modtek:optic_hud_implant", "modtek:exo_servo_implant", "modtek:thermal_core_implant", "modtek:kinetic_shield_implant"}),
+            new Chapter(19, 76, "modtek:android_chassis",
                     new String[]{"modtek:worker_robot", "modtek:android_chassis", "modtek:neural_drive", "modtek:drone_dock", "modtek:blueprint_scanner", "modtek:holo_projector"}),
-            new Chapter(20, 83, "modtek:advanced_surgery_station",
+            new Chapter(20, 80, "modtek:advanced_surgery_station",
                     new String[]{"modtek:advanced_surgery_station", "modtek:cryo_chamber", "modtek:sovereign_chestplate"})
     );
 

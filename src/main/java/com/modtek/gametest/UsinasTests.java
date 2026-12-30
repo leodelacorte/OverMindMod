@@ -296,32 +296,6 @@ public final class UsinasTests {
         h.succeed();
     }
 
-    /** Pulso do Carretel: acerta zumbi; poupa vaca, aldeao e lobo domado. */
-    @GameTest(template = BOX)
-    public static void pulsoPoupaAmigos(GameTestHelper h) {
-        var lvl = h.getLevel();
-        var p = net.minecraftforge.common.util.FakePlayerFactory.get(lvl, new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "eco"));
-        BlockPos a = h.absolutePos(new BlockPos(8, 2, 8));
-        p.moveTo(a.getX() + .5, a.getY(), a.getZ() + .5, 0, 0);
-        com.modtek.surgery.PlayerImplants.data(p).install(com.modtek.surgery.ImplantType.ECHO, 100);
-        p.getPersistentData().putFloat("ModTekImpact", 10);
-        ItemStack reel = new ItemStack(ModItems.ECHO_REEL.get());
-        reel.getOrCreateTag().putInt("Mode", 2);
-        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, reel);
-        var zombie = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(10, 2, 8));
-        var cow = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.COW, new BlockPos(6, 2, 8));
-        var villager = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.VILLAGER, new BlockPos(8, 2, 10));
-        var wolf = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.WOLF, new BlockPos(8, 2, 6));
-        wolf.setTame(true);
-        wolf.setOwnerUUID(p.getUUID());
-        reel.use(lvl, p, net.minecraft.world.InteractionHand.MAIN_HAND);
-        h.assertTrue(zombie.getHealth() < zombie.getMaxHealth(), "o zumbi nao levou dano");
-        h.assertTrue(cow.getHealth() == cow.getMaxHealth() && villager.getHealth() == villager.getMaxHealth()
-                && wolf.getHealth() == wolf.getMaxHealth(), "o pulso machucou um amigo");
-        h.killAllEntities();
-        h.succeed();
-    }
-
     /** Base grande: 300 cabos, 40 maquinas e um datacenter de 30 blocos ligados. O tick da base toda tem que caber em 5 ms. */
     @GameTest(template = BOX)
     @SuppressWarnings("unchecked")

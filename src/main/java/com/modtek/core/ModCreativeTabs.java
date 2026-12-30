@@ -62,9 +62,6 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.SURGICAL_FRAME.get());
                 output.accept(ModItems.PRECISION_ARM.get());
                 output.accept(ModItems.OPERATING_LAMP.get());
-                output.accept(ModItems.PHOTONIC_CHIP.get());
-                output.accept(ModItems.CYMATIC_CHIP.get());
-                output.accept(ModItems.ECHO_CHIP.get());
                 output.accept(ModItems.NEURAL_BENCH.get());
                 output.accept(ModItems.AI_CORE.get());
                 output.accept(ModItems.CHIP_ANALYST.get());
@@ -200,14 +197,6 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.CREATIVE_SOURCE.get());
                 output.accept(ModItems.HOLO_PROJECTOR.get());
                 output.accept(ModItems.ROUTINE_DISC.get());
-                output.accept(ModItems.PHOTON_PRISM.get());
-                output.accept(ModItems.LIGHT_LOOM.get());
-                output.accept(ModItems.PRISM_GAUNTLET.get());
-                output.accept(ModItems.TUNING_FORK.get());
-                output.accept(ModItems.ECHO_COIL.get());
-                output.accept(ModItems.ECHO_DISC.get());
-                output.accept(ModItems.ECHO_REEL.get());
-                output.accept(ModItems.RESONANT_BELL.get());
                 output.accept(ModItems.RESONANT_HAMMER.get());
                 output.accept(ModItems.RESONATOR_CRYSTAL.get());
                 ModItems.DUSTS.values().forEach(i -> output.accept(i.get()));

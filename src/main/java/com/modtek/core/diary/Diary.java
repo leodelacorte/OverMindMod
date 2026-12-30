@@ -67,11 +67,10 @@ public final class Diary {
         RACK("rack", MIND, "datacenter_rack", "datacenter_rack motherboard_item cpu_tier1 ram_16gb drive_500gb rack_cooler", "network_cable*8 ram_16gb*1"),
         CORE("ai_core", MIND, "neural_bench", "neural_bench silicon_wafer minecraft:gold_ingot industrial_acid_bucket ai_core", "contact_pin*4 minecraft:gold_ingot*2"),
         AI("ai", MIND, "ai_terminal", "ai_core ai_terminal network_cable network_router", "neural_drive*1 speed_upgrade*1"),
-        IMPLANT("implant", HER_BODY, "surgical_chamber", "surgical_chamber neural_link_implant", "resonator_crystal*2"),
+        IMPLANT("implant", HER_BODY, "surgical_chamber", "surgical_chamber neural_link_implant", "efficiency_upgrade*1"),
         UNIT("android", HER_BODY, "android_chassis", "body_prototype android_chassis neural_drive energy_cube_t1", "energy_cable_t3*8"),
         UNIT_SKILL("android_level", HER_BODY, "chip_engineer", "chip_engineer chip_sentinel chip_companion", "speed_upgrade*2"),
         MODULE("rig_module", HER_BODY, "module_sensor", "android_skin_station module_sensor module_shield module_legs", "circuit_die*2"),
-        PILLAR("pillar", HER_BODY, "photonic_chip", "photonic_chip cymatic_chip echo_chip", "efficiency_upgrade*2"),
         SYNTHETIC("body", YOU, "advanced_surgery_station", "advanced_surgery_station cryo_chamber", "titanium_ingot*8"),
         FLIGHT("fly", YOU, "sovereign_chestplate", "sovereign_chestplate injection_warrior", "energy_cable_t4*8"),
         MARK("mark", YOU, "arc_reactor_controller", "arc_reactor_controller crystallizer_controller accelerator_controller", "titanium_plate*4"),
@@ -102,7 +101,7 @@ public final class Diary {
             Map.entry("cut", "corte"), Map.entry("hammer", "martelo"), Map.entry("leach", "lixiviacao"), Map.entry("automate", "automacao_mecanica"),
             Map.entry("module", "modulos"), Map.entry("pipe", "automation_pipes"), Map.entry("form", "multiblock_era2"), Map.entry("collider", "accelerator"),
             Map.entry("rack", "datacenter_rack"), Map.entry("ai", "ai_online"), Map.entry("pc", "pc_built"), Map.entry("surgery", "surgical_chamber"),
-            Map.entry("implant", "first_implant"), Map.entry("pillar", "pillar_chip"), Map.entry("prism", "prisma"), Map.entry("echo", "eco"),
+            Map.entry("implant", "first_implant"),
             Map.entry("prototype", "prototype"), Map.entry("mark", "plant_mark"), Map.entry("drone", "drone_construtor"), Map.entry("project", "meus_projetos"));
 
     private Diary() {}
@@ -295,7 +294,6 @@ public final class Diary {
         else if (s == Step.SYNTHETIC && PlayerBodyState.isSynthetic(p)) event(p, "body");
         else if (s == Step.FLIGHT && PlayerBodyState.isSynthetic(p) && p.getAbilities().flying && !p.isCreative()) event(p, "fly");
         else if (s == Step.IMPLANT && PlayerImplants.count(p) > 0) event(p, "implant");              // o que ja foi feito antes da hora tambem vale
-        else if (s == Step.PILLAR && PlayerImplants.data(p).anyPillar()) event(p, "pillar");
         else if (s == Step.MARK && Rig.of(p).marks() != 0) event(p, "mark");
         else if (s == Step.UNIT || s == Step.UNIT_SKILL || s == Step.MODULE) body(p, s);
     }

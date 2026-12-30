@@ -300,7 +300,7 @@ public class AiTerminalScreen extends AbstractContainerScreen<AiTerminalMenu> {
         int holo = v >= 256 ? 64 : v >= 64 ? 32 : v >= 16 ? 16 : 9;
         Component tip = switch (line) {
             case 2 -> Component.translatable("gui.modtek.ai.effect.ram", menu.routines(), menu.ram() / com.modtek.core.ModConfig.ARM_ROUTINE_RAM.get(),
-                    menu.echoes(), menu.ram() / com.modtek.core.ModConfig.ECHO_RAM.get(), menu.ram() / com.modtek.core.ModConfig.BUILD_RAM.get());
+                    menu.ram() / com.modtek.core.ModConfig.BUILD_RAM.get());
             case 3 -> Component.translatable("gui.modtek.ai.effect.vram", holo);
             case 4 -> Component.translatable("gui.modtek.ai.effect.disk", menu.projects(), menu.storage() / com.modtek.core.ModConfig.GB_PER_PROJECT.get());
             case 5 -> Component.translatable("gui.modtek.ai.effect.cpu", Math.round(Math.min(com.modtek.core.ModConfig.CPU_SPEED_CAP.get() * 100, menu.cpu())));

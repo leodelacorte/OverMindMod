@@ -1,4 +1,4 @@
-package com.modtek.powers.cymatic.client;
+package com.modtek.core.client;
 
 import com.modtek.ModTek;
 import com.mojang.blaze3d.vertex.PoseStack;

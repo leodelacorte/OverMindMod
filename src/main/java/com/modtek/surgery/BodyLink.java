@@ -74,9 +74,6 @@ public final class BodyLink {
             case EXO_SERVO -> Module.LEGS;
             case THERMAL_CORE -> Module.SUIT;
             case KINETIC_SHIELD -> Module.SHIELD;
-            case PHOTONIC -> Module.LIGHT;
-            case CYMATIC -> Module.WAVE;
-            case ECHO -> Module.ECHO;
         };
     }
 

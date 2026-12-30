@@ -431,28 +431,11 @@ public final class ModBlocks {
             () -> new com.modtek.core.logistics.FluidPipeBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion()));
 
-    // ---------------- Fase 5: Fotonica (Luz Solida) ----------------
-    public static final RegistryObject<com.modtek.powers.photonic.SolidLightBlock> SOLID_LIGHT = BLOCKS.register("solid_light",
-            () -> new com.modtek.powers.photonic.SolidLightBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
-                    .strength(0.3F, 0F).sound(SoundType.AMETHYST).noOcclusion().noLootTable().lightLevel(s -> 12)
-                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
-                    .isValidSpawn((s, l, p, e) -> false).isRedstoneConductor((s, l, p) -> false)
-                    .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false)));
-    public static final RegistryObject<com.modtek.powers.photonic.PhotonPrismBlock> PHOTON_PRISM = BLOCKS.register("photon_prism",
-            () -> new com.modtek.powers.photonic.PhotonPrismBlock(titanium().noOcclusion().lightLevel(s -> 6)));
-    public static final RegistryObject<com.modtek.powers.photonic.LightLoomBlock> LIGHT_LOOM = BLOCKS.register("light_loom",
-            () -> new com.modtek.powers.photonic.LightLoomBlock(titanium().noOcclusion()
-                    .lightLevel(s -> s.getValue(com.modtek.powers.photonic.LightLoomBlock.ACTIVE) ? 10 : 3)));
 
     // ---------------- Fase 5: Acustica & Cimatica ----------------
-    public static final RegistryObject<com.modtek.powers.cymatic.ResonantHammerBlock> RESONANT_HAMMER = BLOCKS.register("resonant_hammer",
-            () -> new com.modtek.powers.cymatic.ResonantHammerBlock(titanium().noOcclusion()));
-    public static final RegistryObject<com.modtek.powers.cymatic.ResonantBellBlock> RESONANT_BELL = BLOCKS.register("resonant_bell",
-            () -> new com.modtek.powers.cymatic.ResonantBellBlock(titanium().noOcclusion().sound(SoundType.AMETHYST)));
+    public static final RegistryObject<com.modtek.machines.shaping.ResonantHammerBlock> RESONANT_HAMMER = BLOCKS.register("resonant_hammer",
+            () -> new com.modtek.machines.shaping.ResonantHammerBlock(titanium().noOcclusion()));
 
-    // ---------------- Fase 5: Bobinas de Eco ----------------
-    public static final RegistryObject<com.modtek.powers.echo.EchoCoilBlock> ECHO_COIL = BLOCKS.register("echo_coil",
-            () -> new com.modtek.powers.echo.EchoCoilBlock(titanium().noOcclusion().lightLevel(s -> 7).sound(SoundType.AMETHYST)));
 
     // ---------------- Fase 4: Camara Cirurgica (multibloco 3x4x3, Era 3) ----------------
     public static final RegistryObject<com.modtek.surgery.SurgicalChamberBlock> SURGICAL_CHAMBER = BLOCKS.register("surgical_chamber",

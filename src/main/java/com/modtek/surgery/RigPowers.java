@@ -115,18 +115,6 @@ public final class RigPowers {
                 wait = mark ? 10 : HOME_WAIT[lv];
             }
             case BLAST -> no = blast(p, lv);
-            case LIGHT -> {
-                no = BodyWaves.light(p, lv);
-                wait = 10;
-            }
-            case WAVE -> {
-                no = BodyWaves.wave(p, lv);
-                wait = 50;
-            }
-            case ECHO -> {
-                no = BodyWaves.echo(p, lv);
-                wait = 100;
-            }
             default -> no = "bad";
         }
         if (no != null) return no;
@@ -146,9 +134,6 @@ public final class RigPowers {
             case CLAW -> 8;
             case WELDER -> 5;
             case BLINK -> 15;
-            case LIGHT -> 6;
-            case WAVE -> 8;
-            case ECHO -> 12;
             case HOME -> 60;
             case BLAST -> 200;
             case DRILL -> .4f;
@@ -515,7 +500,6 @@ public final class RigPowers {
     /** Uma vez por tick, no servidor. */
     public static void tick(ServerPlayer p) {
         int t = p.tickCount;
-        BodyWaves.tick(p);
         if (p.isOnFire() && RigEffects.active(p, Module.SUIT) > 0 && RigEffects.spend(p, 5)) p.clearFire();
         int mag = t % 2 == 0 && !p.isShiftKeyDown() ? RigEffects.active(p, Module.MAGNET) : 0;
         if (mag > 0) magnet(p, mag);

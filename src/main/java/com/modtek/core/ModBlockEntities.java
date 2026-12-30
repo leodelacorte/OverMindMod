@@ -56,20 +56,10 @@ public final class ModBlockEntities {
     public static final RegistryObject<BlockEntityType<com.modtek.simulation.HoloProjectorBlockEntity>> HOLO_PROJECTOR = TYPES.register("holo_projector",
             () -> BlockEntityType.Builder.of(com.modtek.simulation.HoloProjectorBlockEntity::new, ModBlocks.HOLO_PROJECTOR.get()).build(null));
 
-    public static final RegistryObject<BlockEntityType<com.modtek.powers.photonic.SolidLightBlockEntity>> SOLID_LIGHT = TYPES.register("solid_light",
-            () -> BlockEntityType.Builder.of(com.modtek.powers.photonic.SolidLightBlockEntity::new, ModBlocks.SOLID_LIGHT.get()).build(null));
-    public static final RegistryObject<BlockEntityType<com.modtek.powers.photonic.PhotonPrismBlockEntity>> PHOTON_PRISM = TYPES.register("photon_prism",
-            () -> BlockEntityType.Builder.of(com.modtek.powers.photonic.PhotonPrismBlockEntity::new, ModBlocks.PHOTON_PRISM.get()).build(null));
-    public static final RegistryObject<BlockEntityType<com.modtek.powers.photonic.LightLoomBlockEntity>> LIGHT_LOOM = TYPES.register("light_loom",
-            () -> BlockEntityType.Builder.of(com.modtek.powers.photonic.LightLoomBlockEntity::new, ModBlocks.LIGHT_LOOM.get()).build(null));
 
-    public static final RegistryObject<BlockEntityType<com.modtek.powers.cymatic.ResonantHammerBlockEntity>> RESONANT_HAMMER = TYPES.register("resonant_hammer",
-            () -> BlockEntityType.Builder.of(com.modtek.powers.cymatic.ResonantHammerBlockEntity::new, ModBlocks.RESONANT_HAMMER.get()).build(null));
-    public static final RegistryObject<BlockEntityType<com.modtek.powers.cymatic.ResonantBellBlockEntity>> RESONANT_BELL = TYPES.register("resonant_bell",
-            () -> BlockEntityType.Builder.of(com.modtek.powers.cymatic.ResonantBellBlockEntity::new, ModBlocks.RESONANT_BELL.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.modtek.machines.shaping.ResonantHammerBlockEntity>> RESONANT_HAMMER = TYPES.register("resonant_hammer",
+            () -> BlockEntityType.Builder.of(com.modtek.machines.shaping.ResonantHammerBlockEntity::new, ModBlocks.RESONANT_HAMMER.get()).build(null));
 
-    public static final RegistryObject<BlockEntityType<com.modtek.powers.echo.EchoCoilBlockEntity>> ECHO_COIL = TYPES.register("echo_coil",
-            () -> BlockEntityType.Builder.of(com.modtek.powers.echo.EchoCoilBlockEntity::new, ModBlocks.ECHO_COIL.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<CreativeSourceBlockEntity>> CREATIVE_SOURCE = TYPES.register("creative_source",
             () -> BlockEntityType.Builder.of(CreativeSourceBlockEntity::new, ModBlocks.CREATIVE_SOURCE.get()).build(null));

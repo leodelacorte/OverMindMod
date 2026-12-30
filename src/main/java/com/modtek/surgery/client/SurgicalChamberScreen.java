@@ -88,7 +88,7 @@ public class SurgicalChamberScreen extends AbstractContainerScreen<SurgicalChamb
             g.fill(x + LIST_X + 1, ry + 1, x + LIST_X + 3, ry + ROW - 3, has ? VERDE : item ? CIANO : CIANO_ESCURO);
             g.renderItem(new ItemStack(SurgicalChamberMenu.implantItem(all[i])), x + LIST_X + 5, ry + 1);
             for (int k = 0; k < all[i].load; k++) g.fill(x + LIST_X + LIST_W - 8 - k * 5, ry + 12, x + LIST_X + LIST_W - 5 - k * 5, ry + 15,
-                    all[i].pillar() ? AMBAR : CIANO_CLARO);
+                    CIANO_CLARO);
         }
         // painel do chip escolhido
         screen(g, x + RX, y + LIST_Y, RW, 150);
@@ -122,7 +122,7 @@ public class SurgicalChamberScreen extends AbstractContainerScreen<SurgicalChamb
         ImplantType t = all[selected];
         boolean remove = p != null && PlayerImplants.has(p, t);
         int y = LIST_Y + 4;
-        text(g, font, t.displayName(), RX + 4, y, t.pillar() ? AMBAR : CIANO_CLARO, .58f);
+        text(g, font, t.displayName(), RX + 4, y, CIANO_CLARO, .58f);
         y += 9;
         for (FormattedCharSequence line : font.split(t.shortDesc(), (int) ((RW - 8) / .44f))) {
             g.pose().pushPose();

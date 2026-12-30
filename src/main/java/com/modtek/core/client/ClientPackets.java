@@ -1,7 +1,7 @@
 package com.modtek.core.client;
 
-import com.modtek.powers.client.OpticHudOverlay;
-import com.modtek.powers.cymatic.client.ScanHighlight;
+import com.modtek.surgery.client.OpticHudOverlay;
+import com.modtek.core.client.ScanHighlight;
 import com.modtek.simulation.Simulation;
 import com.modtek.simulation.client.SimulationClient;
 import com.modtek.surgery.PlayerImplants;

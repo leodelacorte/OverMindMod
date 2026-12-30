@@ -21,7 +21,7 @@ import java.util.Map;
 
 /**
  * Capability dos chips implantados no jogador (Fase 4): quais estao instalados, quais estao pausados e a
- * calibracao de cada um (0-100, vem da precisao da cirurgia; pilares da Fase 5 escalam por ela).
+ * calibracao de cada um (0-100, vem da precisao da cirurgia).
  * Salva com o jogador, copia na morte ({@code ImplantEvents.onPlayerClone}) e sincroniza com o cliente.
  */
 public final class ImplantData implements INBTSerializable<CompoundTag> {
@@ -31,26 +31,6 @@ public final class ImplantData implements INBTSerializable<CompoundTag> {
     private final EnumSet<ImplantType> installed = EnumSet.noneOf(ImplantType.class);
     private final EnumSet<ImplantType> paused = EnumSet.noneOf(ImplantType.class);
     private final Map<ImplantType, Integer> calibration = new EnumMap<>(ImplantType.class);
-    /** Fase 5: reserva de Sinal dos pilares (recarrega perto da rede publicada do Data-Center). */
-    public static final int MAX_SIGNAL = 10_000;
-    private int signal;
-
-    public int signal() { return signal; }
-    public void setSignal(int v) { signal = Math.max(0, Math.min(MAX_SIGNAL, v)); }
-
-    /** Gasta {@code cost} de Sinal se houver (criativo nao gasta: quem chama decide). */
-    public boolean useSignal(int cost) {
-        if (signal < cost) return false;
-        signal -= cost;
-        return true;
-    }
-
-    /** Tem algum chip de pilar ligado. */
-    public boolean anyPillar() {
-        for (ImplantType t : installed) if (t.pillar() && !paused.contains(t)) return true;
-        return false;
-    }
-
     public boolean has(ImplantType t) { return installed.contains(t); }
     public boolean enabled(ImplantType t) { return has(t) && !paused.contains(t); }
     public int calibration(ImplantType t) { return has(t) ? calibration.getOrDefault(t, 100) : 0; }
@@ -94,7 +74,6 @@ public final class ImplantData implements INBTSerializable<CompoundTag> {
             c.putInt("Calib", calibration.getOrDefault(t, 100));
             tag.put(t.id, c);
         }
-        tag.putInt("_Signal", signal);
         return tag;
     }
 
@@ -110,7 +89,6 @@ public final class ImplantData implements INBTSerializable<CompoundTag> {
             if (c.getBoolean("Off")) paused.add(t);
             calibration.put(t, c.contains("Calib") ? c.getInt("Calib") : 100);
         }
-        signal = tag.getInt("_Signal");
     }
 
     /** Liga a capability em todo jogador (servidor e cliente). */

@@ -259,7 +259,7 @@ public final class BodyMind {
             say(p, INFO, d < 1 ? Component.translatable("ai.modtek.copilot.status", pct, hp) : Component.translatable("ai.modtek.copilot.status_time", pct, hp, Math.max(1, Math.round(fe / d / 60))));
             return;
         }
-        if (!AiWords.hasAny(t, "ajuda", "help") && com.modtek.powers.ImplantEvents.askBase(p, raw, x -> say(p, INFO, x))) return;   // o resto e com a IA da base
+        if (!AiWords.hasAny(t, "ajuda", "help") && com.modtek.surgery.ImplantEvents.askBase(p, raw, x -> say(p, INFO, x))) return;   // o resto e com a IA da base
         say(p, INFO, Component.translatable("ai.modtek.copilot.help"));
     }
 

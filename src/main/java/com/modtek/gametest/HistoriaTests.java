@@ -8,7 +8,6 @@ import com.modtek.core.ModBlocks;
 import com.modtek.core.ModEntities;
 import com.modtek.core.ModItems;
 import com.modtek.core.diary.Diary;
-import com.modtek.powers.photonic.SolidLightBlock;
 import com.modtek.robotics.AiAndroidEntity;
 import com.modtek.robotics.NeuralDriveItem;
 import com.modtek.sovereign.energy.MetalReserve;
@@ -17,7 +16,6 @@ import com.modtek.surgery.BodyLink;
 import com.modtek.surgery.BodyMind;
 import com.modtek.surgery.BodyPrototypeBlockEntity;
 import com.modtek.surgery.BodyUnit;
-import com.modtek.surgery.BodyWaves;
 import com.modtek.surgery.Docking;
 import com.modtek.surgery.Docking.Mark;
 import com.modtek.surgery.ImplantType;
@@ -269,36 +267,6 @@ public final class HistoriaTests {
         h.assertTrue(MetalReserve.get(chest(p)) > before, "o metal nao se refez");
         h.assertTrue(BodyMind.foeName("minecraft:husk") != null && Rig.of(p).marks() == 0b1010, "marcas: " + Rig.of(p).marks());
         h.succeed();
-    }
-
-    // ------------------------------------------------------------------ luz, onda e eco
-    @GameTest(template = BOX)
-    public static void luzOndaEEco(GameTestHelper h) {
-        ServerPlayer p = robot(h, new BlockPos(3, 2, 1), Rig.NONE.withAi(4).withCore(3).with(Module.LIGHT, 1, true).with(Module.WAVE, 1, true).with(Module.ECHO, 1, true));
-        for (int z = 2; z < 6; z++) h.setBlock(new BlockPos(3, 1, z), Blocks.AIR);
-        h.assertTrue(RigPowers.use(p, Module.LIGHT) == null, "luz nao saiu");
-        AABB box = new AABB(h.absolutePos(new BlockPos(0, 0, 0)), h.absolutePos(new BlockPos(8, 5, 8)));
-        h.assertTrue(BlockPos.betweenClosedStream(box).anyMatch(q -> h.getLevel().getBlockState(q).getBlock() instanceof SolidLightBlock), "nenhuma luz no lugar");
-        h.assertTrue(MetalReserve.get(chest(p)) < 1000, "luz de graca");
-
-        h.setBlock(new BlockPos(6, 2, 6), Blocks.DIAMOND_BLOCK);
-        h.assertTrue(BodyWaves.same(p, Blocks.DIAMOND_BLOCK.defaultBlockState(), 12).contains(h.absolutePos(new BlockPos(6, 2, 6))), "a onda nao achou o igual");
-        Husk z = h.spawn(EntityType.HUSK, new BlockPos(5, 2, 2));
-        p.setShiftKeyDown(true);
-        p.getPersistentData().remove("ModTekModWait");
-        h.assertTrue(RigPowers.use(p, Module.WAVE) == null && z.getHealth() < z.getMaxHealth() && !z.getActiveEffects().isEmpty(), "a onda nao atordoou");
-        p.setShiftKeyDown(false);
-
-        p.getPersistentData().remove("ModTekModWait");
-        h.assertTrue(RigPowers.use(p, Module.ECHO) == null, "a onda e um golpe: deveria ter o que repetir");
-        float left = z.getHealth();
-        h.runAfterDelay(10, () -> {
-            RigPowers.tick(p);
-            h.assertTrue(z.getHealth() < left, "o eco nao bateu");
-            p.getPersistentData().remove("ModTekModWait");
-            h.assertTrue("echo_none".equals(RigPowers.use(p, Module.ECHO)), "o eco gravou a si mesmo");
-            h.succeed();
-        });
     }
 
     // ------------------------------------------------------------------ prototipo

@@ -25,23 +25,21 @@ public final class GuidePages {
         put(51, "mechanical_arm");
         put(52, "mechanical_");
         put(53, "speed_upgrade", "efficiency_upgrade", "range_upgrade");
-        put(55, "cnc_lathe", "lathe_bit");
-        put(56, "arc_cutter", "cutting");
-        put(57, "resonant_hammer", "resonator_crystal");
-        put(59, "leaching_vat");
-        put(60, "acid_recycler");
-        put(61, "cryo_plant");
-        put(63, "ai_terminal", "datacenter_ups", "network_cable", "fiber_");
-        put(66, "chip_");
-        put(67, "network_", "uplink", "pc_", "os");
-        put(71, "surgical", "neural_link", "exo_servo", "optic_hud", "kinetic_shield", "thermal_core");
-        put(73, "photonic", "cymatic", "prism", "photon", "light_loom", "tuning_fork", "resonant_bell");
-        put(74, "echo");
-        put(75, "android", "Android", "neural_drive");
-        put(77, "drone_dock");
-        put(78, "holo_projector", "blueprint_scanner", "simulation");
-        put(79, "advanced_surgery", "cryo_chamber");
-        put(82, "sovereign", "injection");
+        put(59, "cnc_lathe", "lathe_bit");
+        put(60, "arc_cutter", "cutting");
+        put(61, "resonant_hammer", "resonator_crystal");
+        put(63, "leaching_vat");
+        put(64, "acid_recycler");
+        put(65, "cryo_plant");
+        put(67, "ai_terminal", "datacenter_ups", "network_cable", "fiber_");
+        put(70, "chip_");
+        put(71, "network_", "uplink", "pc_", "os");
+        put(75, "surgical", "neural_link", "exo_servo", "optic_hud", "kinetic_shield", "thermal_core");
+        put(76, "android", "Android", "neural_drive");
+        put(78, "drone_dock");
+        put(79, "holo_projector", "blueprint_scanner", "simulation");
+        put(80, "advanced_surgery", "cryo_chamber");
+        put(83, "sovereign", "injection");
     }
 
     private GuidePages() {}

@@ -46,9 +46,7 @@ public final class ModClientEvents {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.CNC_LATHE.get(), CncLatheRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.RESONANT_HAMMER.get(), com.modtek.powers.cymatic.client.ResonantHammerRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.ECHO_COIL.get(), com.modtek.powers.echo.client.EchoCoilRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.PHOTON_PRISM.get(), com.modtek.powers.photonic.client.PhotonPrismRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.RESONANT_HAMMER.get(), com.modtek.machines.shaping.client.ResonantHammerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SURGICAL_CHAMBER.get(), com.modtek.surgery.client.SurgicalChamberRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.HOLO_PROJECTOR.get(), com.modtek.simulation.client.HoloProjectorRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ARC_CUTTER.get(), ArcCutterRenderer::new);
@@ -133,8 +131,7 @@ public final class ModClientEvents {
         event.register(PiezoGeneratorRenderer.PLATE);
         PcCaseRenderer.allModels().forEach(event::register);
         event.register(SupercriticalRenderer.ROTOR);
-        event.register(com.modtek.powers.photonic.client.PhotonPrismRenderer.CRYSTAL);
-        event.register(com.modtek.powers.cymatic.client.ResonantHammerRenderer.HEAD);
+        event.register(com.modtek.machines.shaping.client.ResonantHammerRenderer.HEAD);
         event.register(CrystallizerRenderer.SHELL);
         event.register(CrystallizerRenderer.SHELL_GLASS);
         for (var r : new net.minecraft.resources.ResourceLocation[]{SupercriticalRenderer.SHELL, SupercriticalRenderer.SHELL_GLASS,

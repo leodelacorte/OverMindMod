@@ -1,9 +1,9 @@
-package com.modtek.powers.cymatic.client;
+package com.modtek.machines.shaping.client;
 
 import com.modtek.ModTek;
 import com.modtek.core.client.PartialModels;
 import com.modtek.machines.MachineBlock;
-import com.modtek.powers.cymatic.ResonantHammerBlockEntity;
+import com.modtek.machines.shaping.ResonantHammerBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

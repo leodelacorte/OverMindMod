@@ -138,7 +138,7 @@ public final class PhotoMode {
             else if (ONLY.equals("bancada_robos")) workers();
             else if (ONLY.equals("bancada_etapa5a")) closeups("laser_quarry", "matter_synthesizer", "acid_recycler", "cryo_plant", "leaching_vat", "drone_dock", "transport_pad", "item_drum_large", "creative_source", "energy_cube_t1", "energy_cube_t2", "energy_cube_t3", "energy_cube_t4", "fluid_tank", "echo_coil", "light_loom", "photon_prism", "resonant_bell");
             else if (ONLY.equals("bancada_etapa5c")) {
-                closeups("resonant_bell", "light_loom", "drone_dock", "photon_prism");
+                closeups("drone_dock");
                 plants();
                 SHOTS.removeIf(s -> !s.name.startsWith("perto_") && !s.name.equals("limpa") && !s.name.startsWith("multi_accelerator"));
             }
@@ -660,17 +660,13 @@ public final class PhotoMode {
             p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
             p.connection.teleport(o.getX() + .5, Y, o.getZ() - 2.5, 0, 5);
             com.modtek.surgery.BodyUnit.enter(p, apexBody(p, "Aurora", ""));
-            var r = com.modtek.surgery.Rig.of(p).with(com.modtek.surgery.Rig.Module.LIGHT, 2, true).with(com.modtek.surgery.Rig.Module.WAVE, 2, true).with(com.modtek.surgery.Rig.Module.ECHO, 1, true);
+            var r = com.modtek.surgery.Rig.of(p);
             for (var m : com.modtek.surgery.Docking.Mark.values()) if (m != com.modtek.surgery.Docking.Mark.FLOW) r = r.mark(m);
             com.modtek.surgery.Rig.set(p, r);
-            com.modtek.surgery.PlayerImplants.set(p, com.modtek.surgery.ImplantType.PHOTONIC, true);
             com.modtek.surgery.PlayerImplants.set(p, com.modtek.surgery.ImplantType.NEURAL_LINK, true);
         })));
         SHOTS.add(new Shot("ligado", 14, () -> { mc().options.setCameraType(CameraType.THIRD_PERSON_BACK); mc().options.hideGui = false; server(p -> com.modtek.surgery.Docking.toggle(p, o)); }));
         SHOTS.add(new Shot("marcas", 40, () -> { mc().options.setCameraType(CameraType.THIRD_PERSON_FRONT); server(p -> com.modtek.surgery.SkinLayer.toggle(p)); }));
-        SHOTS.add(new Shot("luz", 24, () -> { mc().options.setCameraType(CameraType.THIRD_PERSON_BACK); server(p -> { p.connection.teleport(p.getX(), Y, p.getZ(), 180, -40); com.modtek.surgery.RigPowers.use(p, com.modtek.surgery.Rig.Module.LIGHT); }); }));
-        SHOTS.add(new Shot("onda", 40, () -> server(p -> com.modtek.surgery.RigPowers.use(p, com.modtek.surgery.Rig.Module.WAVE))));
-        SHOTS.add(new Shot("visor", 60, () -> { mc().options.setCameraType(CameraType.FIRST_PERSON); server(p -> com.modtek.surgery.RigPowers.use(p, com.modtek.surgery.Rig.Module.LIGHT)); }));
         SHOTS.add(new Shot("painel", 40, () -> server(p -> com.modtek.surgery.client.BodyAiScreen.send("open", ""))));
         SHOTS.add(new Shot("limpa", 40, () -> {
             mc().setScreen(null);
@@ -832,7 +828,6 @@ public final class PhotoMode {
         })));
         SHOTS.add(new Shot("visor_liga1", 16, () -> { mc().options.setCameraType(CameraType.FIRST_PERSON); mc().options.hideGui = false; com.modtek.surgery.client.RigHud.restart(); }));
         SHOTS.add(new Shot("visor_liga2", 36, () -> {}));
-        SHOTS.add(new Shot("visor", 320, () -> {}));
         SHOTS.add(new Shot("visor_golpe", 5, () -> server(p -> p.hurt(p.damageSources().magic(), 9))));
         SHOTS.add(new Shot("escudo_fora", 20, () -> { mc().options.setCameraType(CameraType.THIRD_PERSON_FRONT); server(p -> p.connection.teleport(o.getX() + .5, Y, o.getZ() - 5.5, 180, 5)); }));
         SHOTS.add(new Shot("escudo_golpe", 4, () -> server(p -> p.hurt(p.damageSources().magic(), 9))));

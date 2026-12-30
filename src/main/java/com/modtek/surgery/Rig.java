@@ -52,8 +52,7 @@ public record Rig(int ai, int core, String mods, int extra, int nerve, int marks
         SUIT(Part.TORSO, 1), MAGNET(Part.TORSO, 1), CHARGER(Part.TORSO, 1), BLAST(Part.TORSO, 2, true),
         DRILL(Part.ARMS, 1, true), PLASMA(Part.ARMS, 2, true), CLAW(Part.ARMS, 1, true), WELDER(Part.ARMS, 1, true),
         DASH(Part.LEGS, 1), GRIP(Part.LEGS, 1),
-        TURBO(Part.BACK, 1), BLINK(Part.BACK, 1, true), HOME(Part.BACK, 2, true),
-        LIGHT(Part.LEGS, 1, true), WAVE(Part.LEGS, 1, true), ECHO(Part.HEAD, 1, true);
+        TURBO(Part.BACK, 1), BLINK(Part.BACK, 1, true), HOME(Part.BACK, 2, true);
 
         public final Part part;
         /** Processamento que cada Mk ocupa. */

@@ -274,7 +274,6 @@ public class SurgicalChamberBlockEntity extends BlockEntity implements MenuProvi
                 p.displayClientMessage(Component.translatable("surgery.modtek.success", t.displayName(), calib).withStyle(ChatFormatting.GREEN), false);
                 level.playSound(null, worldPosition, ModSounds.get("surgery.done"), SoundSource.BLOCKS, 1f, 1.1f);
                 com.modtek.core.diary.Diary.event(p, "implant");
-                if (t.pillar()) com.modtek.core.diary.Diary.event(p, "pillar");
             }
         }
         ModNetwork.sendTo(p, ModNetwork.SyncImplantsPacket.of(p));

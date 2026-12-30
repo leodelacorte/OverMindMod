@@ -5,7 +5,6 @@ import com.modtek.core.energy.EnergyCubeBlockEntity;
 import com.modtek.core.logistics.FluidTankBlockEntity;
 import com.modtek.datacenter.DatacenterUpsBlockEntity;
 import com.modtek.datacenter.DcMachineBlock;
-import com.modtek.powers.photonic.LightLoomBlock;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -34,7 +33,7 @@ import java.util.Map;
  */
 @OnlyIn(Dist.CLIENT)
 public final class MovingRenderers {
-    public static final List<String> PARTS = List.of("security_camera_cabeca", "uplink_antenna_prato", "resonant_bell_sino",
+    public static final List<String> PARTS = List.of("security_camera_cabeca", "uplink_antenna_prato", 
             "farm_carro_poste", "farm_carro_viga", "farm_carro_motor", "mega_mesa", "mega_press_ponte", "mega_press_cabeca",
             "mega_rolo", "mega_cadinho", "mega_metal", "montadora_braco",
             "belt_press_head", "belt_saw_blade");
@@ -72,14 +71,12 @@ public final class MovingRenderers {
     public static void register(EntityRenderersEvent.RegisterRenderers e) {
         register(e, ModBlockEntities.SECURITY_CAMERA.get(), false, MovingRenderers::camera);
         register(e, ModBlockEntities.UPLINK_ANTENNA.get(), true, MovingRenderers::antenna);
-        register(e, ModBlockEntities.RESONANT_BELL.get(), false, MovingRenderers::bell);
         register(e, ModBlockEntities.ENERGY_CUBE.get(), true, MovingRenderers::cube);
         register(e, ModBlockEntities.FLUID_TANK.get(), false, MovingRenderers::tank);
         register(e, ModBlockEntities.DATACENTER_UPS.get(), false, MovingRenderers::ups);
         register(e, ModBlockEntities.NETWORK_ROUTER.get(), true, MovingRenderers::router);
         register(e, ModBlockEntities.RACK_COOLER.get(), true, MovingRenderers::cooler);
         register(e, ModBlockEntities.INFINITE_NETWORK_CORE.get(), true, MovingRenderers::core);
-        register(e, ModBlockEntities.LIGHT_LOOM.get(), true, MovingRenderers::loom);
         register(e, ModBlockEntities.DRONE_DOCK.get(), false, MovingRenderers::dock);
         register(e, ModBlockEntities.ITEM_DRUM.get(), true, MovingRenderers::drum);
     }
@@ -136,15 +133,6 @@ public final class MovingRenderers {
         Fx.spin(pose, Axis.YP, Fx.ramp(be, on, 1.2f, time), 8, 0, 8);
         Fx.part(pose, buf, be.getBlockState(), "uplink_antenna_prato", light, overlay);
         if (on && time % 30 < 4) Fx.glow(pose, buf, 0.5f, 17f / 16f, 0.5f, 0.18f, 0xFF4040, 0.9f);   // farol de aviao
-    }
-
-    // ------------------------------------------------------------------ sino: balanca
-    private static void bell(BlockEntity be, PoseStack pose, MultiBufferSource buf, int light, int overlay, float time) {
-        float a = Mth.sin(time * 0.16f) * 7f + Mth.sin(time * 0.37f) * 2f;
-        Fx.spin(pose, Axis.XP, a, 8, 13, 8);
-        Fx.spin(pose, Axis.ZP, a * 0.35f, 8, 13, 8);
-        Fx.part(pose, buf, be.getBlockState(), "resonant_bell_sino", light, overlay);
-        Fx.glow(pose, buf, 0.5f, 7f / 16f, 0.5f, 0.4f, 0xB880FF, 0.35f + 0.15f * Mth.sin(time * 0.1f));
     }
 
     // ------------------------------------------------------------------ cubo: barra de carga na frente
@@ -271,15 +259,6 @@ public final class MovingRenderers {
         for (int k = 0; k < 4; k++) {
             if ((time + k * 5) % 20 < 6) Fx.glow(pose, buf, tips[k][0] / 16f, 17.8f / 16f, tips[k][1] / 16f, 0.1f, 0xC080FF, 0.9f);
         }
-    }
-
-    // ------------------------------------------------------------------ tear de luz: lente acesa e feixe pulsando
-    private static void loom(BlockEntity be, PoseStack pose, MultiBufferSource buf, int light, int overlay, float time) {
-        hum(be, "light_loom.loop", active(be) ? 1f : 0f, 0.3f);
-        if (!active(be)) return;
-        float p = 0.7f + 0.3f * Mth.sin(time * 0.3f);
-        Fx.glow(pose, buf, 0.5f, 12f / 16f, 0.5f, 0.35f, 0xFFF0A0, 0.6f * p);
-        Fx.beam(pose, buf, 0.5f, 12.5f / 16f, 1.6f, 0.5f, 0.06f * p, 0xFFF0A0, 0.6f * p);
     }
 
     /** Limpa a memoria das cameras ao trocar de mundo. */

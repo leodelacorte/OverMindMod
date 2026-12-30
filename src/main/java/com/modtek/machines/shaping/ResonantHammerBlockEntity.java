@@ -1,4 +1,4 @@
-package com.modtek.powers.cymatic;
+package com.modtek.machines.shaping;
 
 import com.modtek.core.ModBlockEntities;
 import com.modtek.machines.shaping.ShapingKind;

@@ -65,7 +65,7 @@ public final class ModTekTests {
         for (Block b : ForgeRegistries.BLOCKS) {
             var key = ForgeRegistries.BLOCKS.getKey(b);
             if (key == null || !key.getNamespace().equals(ModTek.MOD_ID) || b.asItem() == Items.AIR) continue;
-            if (b == ModBlocks.SOLID_LIGHT.get() || key.getPath().contains("piezo")) continue;      // casulo natural: drop proprio
+            if (key.getPath().contains("piezo")) continue;      // casulo natural: drop proprio
             BlockState s = b.defaultBlockState();
             boolean tool = !s.requiresCorrectToolForDrops() || pick.isCorrectToolForDrops(s);
             if (!tool || Block.getDrops(s, h.getLevel(), h.absolutePos(BlockPos.ZERO), null, null, pick).isEmpty()) bad.add(key.getPath());

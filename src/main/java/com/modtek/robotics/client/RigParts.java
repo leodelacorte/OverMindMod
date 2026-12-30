@@ -72,10 +72,6 @@ public final class RigParts {
                         lamp(ps, v, s * 2.1f - 1.1f, -8, -6.1f, s * 2.1f + 1.1f, -6.4f, -5.7f, 0x58E08A, lit(r, Module.VISION), light);
                     }
                 }
-                if (r.level(Module.ECHO) > 0) {                                                // disco do eco na nuca
-                    box(ps, v, -3, -7.6f, 4.2f, 3, -1.8f, 5.3f, DARK, light);
-                    lamp(ps, v, -1.8f, -6.5f, 5.3f, 1.8f, -2.9f, 5.8f, 0xC48CFF, lit(r, Module.ECHO), light);
-                }
                 if (r.level(Module.TARGET) > 0) {                                              // luneta na tempora esquerda
                     box(ps, v, 4.3f, -5.2f, -4.6f, 5.9f, -3.2f, 1.4f, STEEL, light);
                     lamp(ps, v, 4.6f, -4.9f, -5, 5.6f, -3.5f, -4.5f, 0xFF5A4A, lit(r, Module.TARGET), light);
@@ -151,14 +147,6 @@ public final class RigParts {
                 for (int i = 0; i < 4; i++) lamp(ps, v, Math.min(out, out + side * .4f), 4.8f + i * .8f, -1.6f, Math.max(out, out + side * .4f), 5.3f + i * .8f, 1.6f, glow, i < lv && lit(r, Module.SERVO), light);
             }
             case "leg" -> {
-                if (r.level(Module.LIGHT) > 0) {                                               // prisma na canela
-                    box(ps, v, -1.7f, 7.9f, -3.2f, 1.7f, 10.7f, -2, DARK, light);
-                    lamp(ps, v, -1, 8.5f, -3.6f, 1, 10.1f, -3.2f, 0xFFD070, lit(r, Module.LIGHT), light);
-                }
-                if (r.level(Module.WAVE) > 0) {                                                // tambor no calcanhar
-                    box(ps, v, -2.3f, 9, 2, 2.3f, 12, 3.4f, STEEL, light);
-                    lamp(ps, v, -1.4f, 9.7f, 3.4f, 1.4f, 11.3f, 3.8f, 0x5FD8FF, lit(r, Module.WAVE), light);
-                }
                 if (r.level(Module.GRIP) > 0) {                                                // sola larga, acesa na borda
                     box(ps, v, -2.4f, 11, -3, 2.4f, 12.3f, 2.6f, DARK, light);
                     lamp(ps, v, -1.5f, 11.3f, -3.3f, 1.5f, 11.9f, -3, glow, lit(r, Module.GRIP), light);

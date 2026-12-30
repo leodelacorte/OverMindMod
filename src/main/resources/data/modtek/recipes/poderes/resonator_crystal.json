@@ -1,21 +1,21 @@
 {
- "type": "modtek:assembly",
- "category": "misc",
- "pattern": [
-  " A ",
-  "AQA",
-  " A "
- ],
- "key": {
-  "A": {
-   "item": "minecraft:amethyst_shard"
+  "type": "modtek:assembly",
+  "category": "misc",
+  "pattern": [
+    "III",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
-  "Q": {
-   "item": "minecraft:quartz"
+  "result": {
+    "item": "modtek:resonator_crystal",
+    "count": 1
   }
- },
- "result": {
-  "item": "modtek:resonator_crystal",
-  "count": 2
- }
 }

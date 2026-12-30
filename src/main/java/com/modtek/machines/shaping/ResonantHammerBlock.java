@@ -1,4 +1,4 @@
-package com.modtek.powers.cymatic;
+package com.modtek.machines.shaping;
 
 import com.modtek.machines.MachineBlock;
 import net.minecraft.core.BlockPos;

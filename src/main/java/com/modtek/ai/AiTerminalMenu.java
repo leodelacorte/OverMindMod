@@ -53,7 +53,6 @@ public class AiTerminalMenu extends AbstractContainerMenu {
     @javax.annotation.Nullable
     public AiPersonality chip() { return data.get(22) == 0 ? null : AiPersonality.byOrdinal(data.get(22) - 1); }
     public int routines() { return data.get(18); }
-    public int echoes() { return data.get(19); }
     public int projects() { return data.get(20); }
 
     private boolean flag(int f) { return (data.get(0) & f) != 0; }

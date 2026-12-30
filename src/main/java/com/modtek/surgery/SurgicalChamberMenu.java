@@ -57,9 +57,6 @@ public class SurgicalChamberMenu extends AbstractContainerMenu {
             case THERMAL_CORE -> ModItems.THERMAL_CORE_IMPLANT.get();
             case OPTIC_HUD -> ModItems.OPTIC_HUD_IMPLANT.get();
             case KINETIC_SHIELD -> ModItems.KINETIC_SHIELD_IMPLANT.get();
-            case PHOTONIC -> ModItems.PHOTONIC_CHIP.get();
-            case CYMATIC -> ModItems.CYMATIC_CHIP.get();
-            case ECHO -> ModItems.ECHO_CHIP.get();
         };
     }
 

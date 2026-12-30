@@ -6,7 +6,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
 public final class ModConfig {
     public static final ForgeConfigSpec SPEC;
     public static final ForgeConfigSpec.DoubleValue ENERGY_COST, ENERGY_GENERATION, SPEED_PER_UPGRADE, EFFICIENCY_PER_UPGRADE, CPU_SPEED_CAP, OVERCLOCK_SPEED;
-    public static final ForgeConfigSpec.IntValue DRILL_TUNNEL, BUILD_FE, BUILD_RAM, ECHO_RAM, OVERCLOCK_SECONDS, GB_PER_PROJECT, ARM_ROUTINE_RAM, BODY_MINUTES;
+    public static final ForgeConfigSpec.IntValue DRILL_TUNNEL, BUILD_FE, BUILD_RAM, OVERCLOCK_SECONDS, GB_PER_PROJECT, ARM_ROUTINE_RAM, BODY_MINUTES;
     public static final ForgeConfigSpec.BooleanValue QUARRY_ENABLED, SYNTHESIZER_ENABLED, RESPECT_CLAIMS, BODY_LOSS, FOOD_HEALS;
 
     static {
@@ -21,7 +21,6 @@ public final class ModConfig {
         CPU_SPEED_CAP = b.comment("Velocidade extra maxima pela CPU da rede (+1% por ponto; 0.4 = +40%)").defineInRange("tetoBonusCpu", 0.4, 0.0, 10.0);
         OVERCLOCK_SPEED = b.comment("Velocidade extra durante o Overclock").defineInRange("bonusOverclock", 0.5, 0.0, 10.0);
         OVERCLOCK_SECONDS = b.comment("Duracao do Overclock, em segundos").defineInRange("duracaoOverclock", 60, 1, 3600);
-        ECHO_RAM = b.comment("GB de RAM por Eco").defineInRange("ramPorEco", 16, 1, 4096);
         ARM_ROUTINE_RAM = b.comment("GB de RAM por Braco com Disco de Rotina ligado a rede").defineInRange("ramPorRotina", 16, 1, 4096);
         GB_PER_PROJECT = b.comment("GB de disco por construcao salva em Meus Projetos").defineInRange("gbPorProjeto", 250, 1, 1_000_000);
         b.pop().comment("Construcao automatica").push("construcao");
