@@ -44,10 +44,10 @@ def girar(p, eixo, ang, o):
     return (x + o[0], y + o[1], z + o[2])
 
 
-def cena(pecas, largura, altura, escala, meio):
+def cena(pecas, largura, altura, escala, meio, fundo=(30, 33, 41, 255)):
     """pecas: (modelo, (dx, dy, dz) em blocos, giro em y em graus)."""
     img = np.zeros((altura, largura, 4), np.uint8)
-    img[:] = (30, 33, 41, 255)
+    img[:] = fundo
     zb = np.full((altura, largura), -1e9)
     cos30, sin30 = math.cos(math.radians(30)), .5
 
