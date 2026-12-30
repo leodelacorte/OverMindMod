@@ -47,16 +47,13 @@ def pinta(mat, w, h, face):
         for x in range(w):
             d.line([x, 0, x, h - 1], fill=R["cromo"][(2, 4, 6, 3)[x * 4 // max(4, w)]])
         return im
-    if mat == "broca":                                                          # metal usinado: rosca e um brilho em pe
-        brilho = max(0, w // 3)
+    if mat == "broca":                                  # metal usinado: faixas lisas e um sulco so, sem xadrez
         for y in range(h):
-            for x in range(w):
-                t = (5, 4, 1)[(y + x // 3) % 3]
-                if x == brilho:
-                    t = min(6, t + 2)
-                elif x == w - 1 or x == 0:
-                    t = max(1, t - 2)
-                d.point((x, y), fill=R["cromo"][t])
+            d.line([0, y, w - 1, y], fill=R["cromo"][5 if y == 0 else 2 if y == h - 1 else 4])
+        for x in range(1, w - 1, 6):                    # o sulco desce na diagonal
+            for y in range(h):
+                if x + y < w - 1:
+                    d.point((x + y, y), fill=R["cromo"][2])
         return im
     nome, _, extra = mat.partition("_")
     rampa = R[nome]
@@ -237,13 +234,14 @@ def portico():
             caixa(1.5, 2.5, 6.95, 5, 3.5, 9.05, "latao"), caixa(11, 2.5, 6.95, 14.5, 3.5, 9.05, "latao")]
     poste = [caixa(6, 0, 6, 10, 16, 10, "claro"), caixa(5.5, 0, 5.5, 10.5, 2, 10.5, "escuro"),
              caixa(5.6, 7, 5.6, 10.4, 9, 10.4, "latao")]
-    eixo = [caixa(7, 0, 7, 9, 16, 9, "cromo"), caixa(6.4, 3, 6.4, 9.6, 5, 9.6, "escuro"),
-            caixa(6.4, 11, 6.4, 9.6, 13, 9.6, "escuro")]
-    carro = [caixa(4, 0, 4, 12, 4, 12, "escuro"), caixa(3.5, 4, 3.5, 12.5, 5.5, 12.5, "claro_rebite")]
-    for x0 in (3, 12):
-        carro.append(caixa(x0, 0, 6, x0 + 1, 2.5, 10, "latao"))
-    cabeca = redondo(4.6, 7, 3.6, "escuro") + redondo(3.4, 4.6, 3.9, "latao")
-    for y0, y1, r, ang in ((2.2, 3.4, 3.0, 22.5), (1.1, 2.2, 2.0, 45), (0, 1.1, 1.0, 0)):
+    eixo = [caixa(6, 0, 6, 10, 16, 10, "cromo"), caixa(5.4, 3, 5.4, 10.6, 5, 10.6, "latao"),
+            caixa(5.4, 11, 5.4, 10.6, 13, 10.6, "latao")]
+    carro = [caixa(3, 0, 3, 13, 5, 13, "claro_rebite"), caixa(4.5, 5, 4.5, 11.5, 7, 11.5, "escuro")]
+    for x0 in (1.8, 13):
+        carro.append(caixa(x0, 0, 5, x0 + 1.2, 3, 11, "latao"))
+    # a cabeca que cava: grande e clara, para ler de longe
+    cabeca = redondo(9, 12, 4.5, "claro") + redondo(7, 9, 6.0, "latao")
+    for y0, y1, r, ang in ((5, 7, 5.4, 0), (3.2, 5, 4.2, 22.5), (1.6, 3.2, 2.9, 45), (0, 1.6, 1.5, -22.5)):
         cabeca.append(girada(caixa(8 - r, y0, 8 - r, 8 + r, y1, 8 + r, "broca"), ang))
     return {"viga": viga, "poste": poste, "eixo": eixo, "carro": carro, "cabeca": cabeca}
 

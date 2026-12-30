@@ -68,10 +68,10 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
         be.headX = Mth.lerp(k, be.headX, tx);
         be.headY = Mth.lerp(k, be.headY, ty);
         be.headZ = Mth.lerp(k, be.headZ, tz);
-        double x = be.headX, z = be.headZ, y = Math.min(be.headY, top - 12);
+        double x = be.headX, z = be.headZ, y = Math.min(be.headY, top - 16);
         beamX(pose, buf, state, light, overlay, x0, x1, top + 1, z);                        // a ponte
         piece(pose, buf, state, "quarry_carro", light, overlay, x - 8, top + 7, z - 8, 1, 1, 1);
-        for (double h = y + 7; h < top + 1; h += 16)
+        for (double h = y + 12; h < top + 1; h += 16)
             piece(pose, buf, state, "quarry_eixo", light, overlay, x - 8, h, z - 8, 1, Math.min(16, top + 1 - h) / 16, 1);
         float spin = be.working() ? ((be.getLevel().getGameTime() % 24000) + partial) * 40 : 0;
         pose.pushPose();

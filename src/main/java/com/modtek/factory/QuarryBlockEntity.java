@@ -167,7 +167,6 @@ public class QuarryBlockEntity extends BlockEntity {
             var drops = Block.getDrops(s, sl, p, null);
             if (!drops.isEmpty()) shown = drops.get(0).copyWithCount(1);
             pending.addAll(drops);
-            sl.sendParticles(ParticleTypes.SMOKE, worldPosition.getX() + .5, worldPosition.getY() + 1.75, worldPosition.getZ() + .5, 2, .08, .05, .08, .01);
             sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.getX() + .5, p.getY() + 1, p.getZ() + .5, 6, .25, .05, .25, .1);
             sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, s), p.getX() + .5, p.getY() + .5, p.getZ() + .5, 8, .3, .3, .3, .05);
             sl.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
