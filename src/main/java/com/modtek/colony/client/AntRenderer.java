@@ -82,8 +82,10 @@ public class AntRenderer extends EntityRenderer<AntEntity> {
         }
         ps.popPose();
         if (!e.carried().isEmpty()) {
-            ps.translate(.5, 12.5 / 16f, 12 / 16f);
-            ps.scale(.5f, .5f, .5f);
+            int team = e.team();
+            ps.translate(.5, (team > 1 ? 15 : 12.5) / 16f, (team > 1 ? 8 : 12) / 16f);
+            float big = team > 1 ? .9f / size : .5f;                                    // em grupo o item aparece grande, por cima delas
+            ps.scale(big, big, big);
             Minecraft.getInstance().getItemRenderer().renderStatic(e.carried(), ItemDisplayContext.FIXED, light, ov, ps, buf, e.level(), e.getId());
         }
         ps.popPose();

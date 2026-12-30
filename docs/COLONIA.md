@@ -21,7 +21,7 @@ A IA é a rainha; as formigas fazem a fábrica.
 ## Forja, peso e tamanhos
 Peso da formiga = tamanho (1, 3, 8) × material; carga = peso × força (cobre 4, ferro 5, latão 4, aço 7, titânio 10). Latão monta
 50% mais rápido; pesada anda menos e gasta mais FE. Olhos: ciano trabalhando, amarelo esperando, vermelho sem energia.
-Pesos dos itens em `colony/Weights.java`. Falta: várias formigas carregando um item pesado juntas.
+Pesos dos itens em `colony/Weights.java`. Item pesado demais para uma: carregadoras paradas se juntam (até 4) e levam juntas.
 
 ## Falta
 Data center limitando a colônia, chip mudando o

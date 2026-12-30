@@ -129,6 +129,30 @@ public final class ColoniaTests {
         h.succeed();
     }
 
+    /** Quatro formigas fracas juntas levam o que nenhuma levaria sozinha. */
+    @GameTest(template = BOX, timeoutTicks = 1200, batch = "grupo")
+    public static void formigasCarregamJuntas(GameTestHelper h) {
+        for (int x = 0; x < 12; x++) for (int z = 0; z < 10; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        BlockPos store = new BlockPos(2, 2, 2);
+        h.setBlock(store, Blocks.CHEST);
+        ((ChestBlockEntity) h.getBlockEntity(store)).setItem(0, new ItemStack(mod("motor_rotor")));
+        BlockPos table = new BlockPos(6, 2, 6);
+        h.setBlock(table, ModBlocks.ANT_BENCH.get());
+        AntBenchBlockEntity bench = (AntBenchBlockEntity) h.getBlockEntity(table);
+        bench.setStep(LineRecipes.ALL.get(2));
+        BlockPos at = new BlockPos(9, 2, 3);
+        h.setBlock(at, ModBlocks.ANT_NEST.get());
+        AntNestBlockEntity nest = (AntNestBlockEntity) h.getBlockEntity(at);
+        h.onEachTick(() -> nest.charge(500));
+        AntSpec weak = new AntSpec(AntRole.CARRIER, AntSpec.Material.COPPER, AntSpec.Size.SMALL);
+        for (int i = 0; i < 4; i++) h.assertTrue(nest.addAnt(weak), "formiga nao nasceu");
+        h.assertTrue(Weights.fits(weak, new ItemStack(mod("motor_rotor"))) == 0, "uma so nao devia levar");
+        int[] biggest = {1};
+        h.onEachTick(() -> h.getLevel().getEntitiesOfClass(com.modtek.colony.AntEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(14),
+                a -> h.absolutePos(at).equals(a.nest())).forEach(a -> biggest[0] = Math.max(biggest[0], a.team())));
+        h.succeedWhen(() -> h.assertTrue(bench.base().is(mod("motor_rotor")) && biggest[0] >= 3, "grupo " + biggest[0] + ", na bancada " + bench.base()));
+    }
+
     private static String estado(GameTestHelper h, AntNestBlockEntity nest, ChestBlockEntity chest) {
         StringBuilder s = new StringBuilder(" | demanda " + java.util.Arrays.toString(nest.demand()) + " | bancadas");
         for (var b : nest.benches()) s.append(" [").append(b.getBlockPos().subtract(h.absolutePos(BlockPos.ZERO)).toShortString()).append(" passo ")

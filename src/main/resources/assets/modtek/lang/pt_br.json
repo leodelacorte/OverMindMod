@@ -22,7 +22,7 @@
   "gui.modtek.ant.cost.titanium": "%s× lingote de titânio",
   "gui.modtek.ant.cost.gold": "%s× lingote de ouro",
   "gui.modtek.ant.cost.redstone": "%s× redstone",
-  "ai.modtek.queen.heavy": "%s pesa %s kg e minha carregadora mais forte leva %s kg. Forje uma maior.",
+  "ai.modtek.queen.heavy": "%s pesa %s kg e nem 4 carregadoras juntas levantam (%s kg). Forje maiores.",
   "item.modtek.control_board": "Placa de Controle",
   "ai.modtek.queen.cancel": "Pedido da colônia cancelado.",
   "ai.modtek.queen.no_motor": "Cada formiga nova custa 1 Motor de Acionamento guardado nos baús.",

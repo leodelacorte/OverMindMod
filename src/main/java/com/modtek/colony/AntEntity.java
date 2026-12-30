@@ -28,8 +28,11 @@ import org.jetbrains.annotations.Nullable;
 public class AntEntity extends PathfinderMob {
     /** Cor dos olhos: o que ela esta fazendo. */
     public static final int BUSY = 0, IDLE = 1, NO_POWER = 2;
+    /** Quantas formigas no maximo seguram o mesmo item. */
+    public static final int TEAM_MAX = 4;
 
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> TEAM = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SPEC = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<ItemStack> CARRY = SynchedEntityData.defineId(AntEntity.class, EntityDataSerializers.ITEM_STACK);
 
@@ -39,6 +42,10 @@ public class AntEntity extends PathfinderMob {
     @Nullable private Item want;
     private int travel, rest;
     @Nullable private BlockPos stepped;
+    /** Carga em grupo: quem chefia guarda as ajudantes; a ajudante guarda quem chefia. Nao vai para o disco. */
+    private final java.util.List<AntEntity> helpers = new java.util.ArrayList<>();
+    @Nullable private AntEntity leader;
+    private int place;
 
     public AntEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -56,12 +63,82 @@ public class AntEntity extends PathfinderMob {
         super.defineSynchedData();
         entityData.define(SPEC, AntSpec.basic(AntRole.CARRIER).code());
         entityData.define(STATE, IDLE);
+        entityData.define(TEAM, 1);
         entityData.define(CARRY, ItemStack.EMPTY);
     }
 
     public AntSpec spec() { return AntSpec.of(entityData.get(SPEC)); }
     public AntRole role() { return spec().role(); }
     public int state() { return entityData.get(STATE); }
+    /** Formigas carregando junto com esta (ela inclusa). */
+    public int team() { return entityData.get(TEAM); }
+
+    private boolean free() { return isAlive() && role() == AntRole.CARRIER && leader == null && helpers.isEmpty() && from == null && carried().isEmpty(); }
+
+    /** O que o grupo aguenta junto, em kg. */
+    private double lift() {
+        double kg = spec().capacity();
+        for (AntEntity a : helpers) kg += a.spec().capacity();
+        return kg;
+    }
+
+    /** Quantas unidades o grupo leva. */
+    private int can(ItemStack s) { return s.isEmpty() ? 0 : (int) Math.min(64, Math.floor(lift() / Weights.of(s) + 1e-6)); }
+
+    /** Sozinha da conta, ou chama irmas paradas ate o grupo aguentar uma unidade. */
+    private boolean gather(AntNestBlockEntity home, ItemStack s) {
+        if (can(s) > 0) return true;
+        double kg = lift();
+        java.util.List<AntEntity> idle = home.nearby();
+        idle.removeIf(a -> a == this || !a.free());
+        idle.sort(java.util.Comparator.comparingDouble((AntEntity a) -> -a.spec().capacity()));
+        java.util.List<AntEntity> join = new java.util.ArrayList<>();
+        for (AntEntity a : idle) {
+            if (kg >= Weights.of(s) || join.size() + 1 >= TEAM_MAX) break;
+            join.add(a);
+            kg += a.spec().capacity();
+        }
+        if (kg + 1e-6 < Weights.of(s)) return false;
+        for (AntEntity a : join) {
+            a.leader = this;
+            a.place = helpers.size() + 1;
+            a.goal = null;
+            a.rest = 0;
+            helpers.add(a);
+        }
+        entityData.set(TEAM, helpers.size() + 1);
+        return true;
+    }
+
+    private void disband() {
+        for (AntEntity a : helpers) a.leader = null;
+        helpers.clear();
+        entityData.set(TEAM, 1);
+    }
+
+    /** Todas ja encostaram na chefe? */
+    private boolean together() { return helpers.stream().allMatch(a -> !a.isAlive() || a.distanceToSqr(this) <= 6); }
+
+    /** Ajudante: fica no seu canto em volta da chefe. */
+    private void follow(AntNestBlockEntity home) {
+        if (!leader.isAlive() || !leader.helpers.contains(this)) {
+            leader = null;
+            return;
+        }
+        if (!feed(home)) return;
+        double x = leader.getX() + (place == 1 ? .55 : place == 2 ? -.55 : 0), z = leader.getZ() + (place == 3 ? .55 : 0);
+        if (distanceToSqr(x, leader.getY(), z) > .12) {
+            if (tickCount % 4 == 0) getNavigation().moveTo(x, leader.getY(), z, 1.0);
+            if (distanceToSqr(leader) > 36 && ++travel > 60) {
+                teleportTo(x, leader.getY(), z);
+                travel = 0;
+            }
+        } else {
+            getNavigation().stop();
+            getLookControl().setLookAt(leader.getX(), leader.getY() + .3, leader.getZ());
+            travel = 0;
+        }
+    }
     public ItemStack carried() { return entityData.get(CARRY); }
     @Nullable public BlockPos nest() { return nest; }
     @Nullable public BlockPos goal() { return goal; }
@@ -88,6 +165,7 @@ public class AntEntity extends PathfinderMob {
     public void leave() {
         if (!carried().isEmpty()) spawnAtLocation(carried());
         carry(ItemStack.EMPTY);
+        disband();
         discard();
     }
 
@@ -104,12 +182,15 @@ public class AntEntity extends PathfinderMob {
             stepped = here;
             home.tread(here);
         }
-        getNavigation().setSpeedModifier(home.pace(here) * spec().speed());
+        double speed = spec().speed();
+        for (AntEntity a : helpers) speed = Math.min(speed, a.spec().speed());           // o grupo anda no passo da mais lenta
+        getNavigation().setSpeedModifier(home.pace(here) * (leader != null ? spec().speed() * 1.25 : speed));
         if (rest > 0) {
             rest--;
             return;
         }
-        if (role() == AntRole.ASSEMBLER) assemble(sl, home);
+        if (leader != null) follow(home);
+        else if (role() == AntRole.ASSEMBLER) assemble(sl, home);
         else haul(sl, home);
     }
 
@@ -170,6 +251,8 @@ public class AntEntity extends PathfinderMob {
 
     // ------------------------------------------------------------------ carregadora
     private void haul(ServerLevel sl, AntNestBlockEntity home) {
+        helpers.removeIf(a -> !a.isAlive());
+        if (from == null && carried().isEmpty() && !helpers.isEmpty()) disband();
         if (from == null && carried().isEmpty() && !plan(sl, home)) {
             entityData.set(STATE, IDLE);
             if (!near(home.getBlockPos())) walk(home.getBlockPos());
@@ -178,7 +261,7 @@ public class AntEntity extends PathfinderMob {
         }
         if (!feed(home)) return;
         if (carried().isEmpty()) {
-            if (walk(from)) grab(sl, home);
+            if (walk(from) && together()) grab(sl, home);
         } else {
             if (to == null) to = storeFor(home, carried());
             if (to == null) rest = 40;
@@ -194,14 +277,14 @@ public class AntEntity extends PathfinderMob {
             LineRecipes.Step r = b.step();
             if (r == null) continue;
             for (Item item : new Item[]{r.baseItem(), r.partItem()}) {
-                if (b.wants(new ItemStack(item)) == 0 || Weights.fits(spec(), new ItemStack(item)) == 0) continue;       // pesado demais para ela
+                if (b.wants(new ItemStack(item)) == 0) continue;
                 BlockPos src = null;
                 for (AntBenchBlockEntity o : benches) if (o != b && o.output().is(item)) src = o.getBlockPos();
                 if (src == null) for (BlockPos p : home.stores()) if (holds(home.store(p), item)) {
                     src = p;
                     break;
                 }
-                if (src == null) continue;
+                if (src == null || !gather(home, new ItemStack(item))) continue;           // pesado demais ate em grupo
                 from = src;
                 to = b.getBlockPos();
                 want = item;
@@ -209,9 +292,9 @@ public class AntEntity extends PathfinderMob {
             }
         }
         for (AntBenchBlockEntity b : benches) {
-            if (b.output().isEmpty() || Weights.fits(spec(), b.output()) == 0) continue;
+            if (b.output().isEmpty()) continue;
             BlockPos dst = storeFor(home, b.output());
-            if (dst == null) continue;
+            if (dst == null || !gather(home, b.output())) continue;
             from = b.getBlockPos();
             to = dst;
             want = b.output().getItem();
@@ -241,14 +324,17 @@ public class AntEntity extends PathfinderMob {
     private void grab(ServerLevel sl, AntNestBlockEntity home) {
         ItemStack got = ItemStack.EMPTY;
         if (sl.getBlockEntity(from) instanceof AntBenchBlockEntity b) {
-            if (want != null && b.output().is(want)) got = b.takeOutput(Weights.fits(spec(), b.output()));
+            if (want != null && b.output().is(want)) got = b.takeOutput(can(b.output()));
         } else {
             IItemHandler h = home.store(from);
-            int can = want == null ? 0 : Weights.fits(spec(), new ItemStack(want));
+            int can = want == null ? 0 : can(new ItemStack(want));
             int max = to != null && sl.getBlockEntity(to) instanceof AntBenchBlockEntity b && want != null ? Math.min(can, b.wants(new ItemStack(want))) : can;
             if (h != null) for (int i = 0; i < h.getSlots() && got.isEmpty(); i++) if (h.getStackInSlot(i).is(want)) got = h.extractItem(i, max, false);
         }
-        if (got.isEmpty()) idle(10);
+        if (got.isEmpty()) {
+            idle(10);
+            disband();
+        }
         else carry(got);
     }
 

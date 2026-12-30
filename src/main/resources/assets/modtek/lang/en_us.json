@@ -22,7 +22,7 @@
   "gui.modtek.ant.cost.titanium": "%s× titanium ingot",
   "gui.modtek.ant.cost.gold": "%s× gold ingot",
   "gui.modtek.ant.cost.redstone": "%s× redstone",
-  "ai.modtek.queen.heavy": "%s weighs %s kg and my strongest carrier lifts %s kg. Forge a bigger one.",
+  "ai.modtek.queen.heavy": "%s weighs %s kg and not even 4 carriers together lift it (%s kg). Forge bigger ones.",
   "item.modtek.control_board": "Control Board",
   "ai.modtek.queen.cancel": "Colony order cancelled.",
   "ai.modtek.queen.no_motor": "Each new ant costs 1 Drive Motor stored in the chests.",

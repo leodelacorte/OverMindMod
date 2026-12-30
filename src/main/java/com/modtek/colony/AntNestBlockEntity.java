@@ -53,8 +53,11 @@ public class AntNestBlockEntity extends BlockEntity {
 
     public int total() { return roster.size(); }
 
-    /** A carga da carregadora mais forte, em kg. */
-    public double strongest() { return roster.stream().map(AntSpec::of).filter(a -> a.role() == AntRole.CARRIER).mapToDouble(AntSpec::capacity).max().orElse(0); }
+    /** O maximo que um grupo de carregadoras levanta junto, em kg. */
+    public double strongest() {
+        return roster.stream().map(AntSpec::of).filter(a -> a.role() == AntRole.CARRIER).map(AntSpec::capacity)
+                .sorted(java.util.Comparator.reverseOrder()).limit(AntEntity.TEAM_MAX).mapToDouble(Double::doubleValue).sum();
+    }
 
     public void charge(int fe) { energy.receiveEnergy(fe, false); }
 
@@ -92,7 +95,7 @@ public class AntNestBlockEntity extends BlockEntity {
         return AntItem.stack(AntSpec.of(code), 1);
     }
 
-    private List<AntEntity> nearby() {
+    List<AntEntity> nearby() {
         return level.getEntitiesOfClass(AntEntity.class, new net.minecraft.world.phys.AABB(worldPosition).inflate(RANGE + 8), a -> worldPosition.equals(a.nest()));
     }
 
