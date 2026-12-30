@@ -43,6 +43,10 @@ def pinta(mat, w, h, face):
         if w > 2 and h > 2:
             d.rectangle([1, 1, w - 2, h - 2], outline=R["escuro"][2])
         return im
+    if mat == "cromo":
+        for x in range(w):
+            d.line([x, 0, x, h - 1], fill=R["cromo"][(2, 4, 6, 3)[x * 4 // max(4, w)]])
+        return im
     if mat == "broca":                                                          # metal usinado: rosca e um brilho em pe
         brilho = max(0, w // 3)
         for y in range(h):
@@ -65,6 +69,9 @@ def pinta(mat, w, h, face):
             t = rng.choice((2, 3, 3, 4))
             d.line([max(0, x), y, min(w - 1, x + n - 1), y], fill=rampa[t])
             x += n
+    for _ in range((w * h) // 40):                                              # manchas de tom: metal, nao plastico
+        x, y = rng.randint(0, max(0, w - 3)), rng.randint(0, max(0, h - 2))
+        d.rectangle([x, y, x + rng.randint(1, 2), y + rng.randint(0, 1)], fill=rampa[rng.choice((2, 4))])
     if w == 1 or h == 1:
         d.line([0, 0, w - 1, h - 1], fill=rampa[4])
         return im
@@ -82,9 +89,17 @@ def pinta(mat, w, h, face):
         cantos = {(1, 1), (w - 2, h - 2)} if w >= 5 and h >= 5 else {(w // 2, h // 2)}
         for x, y in cantos:
             d.point((x, y), fill=rampa[5]); d.point((min(w - 1, x + 1), min(h - 1, y + 1)), fill=rampa[1])
-    if extra == "fenda" and w >= 6 and h >= 5:                                  # duas fendas de ventilacao
-        for y in (1, 3):
-            d.line([1, y, w - 2, y], fill=rampa[0]); d.line([1, y + 1, w - 2, y + 1], fill=rampa[4])
+    latao = R["latao"]
+    if extra == "placa" and w >= 10 and h >= 5:                                 # aletas e a trilha de circuito
+        for x in (2, 4, 6):
+            d.line([x, 1, x, h - 2], fill=rampa[0]); d.line([x + 1, 1, x + 1, h - 2], fill=rampa[5])
+        d.line([8, h - 2, 9, h - 2], fill=latao[2]); d.line([10, h - 3, 10, 2], fill=latao[2]); d.line([11, 1, w - 2, 1], fill=latao[2])
+        d.point((8, h - 2), fill=latao[5]); d.point((w - 2, 1), fill=latao[5])
+    if extra == "trilha" and w >= 12 and h >= 12:
+        for seg in ((2, 3, 2, h - 6), (2, h - 6, 3, h - 5), (w - 3, 4, w - 3, h - 4), (w - 4, 3, w - 3, 4)):
+            d.line(seg, fill=latao[2])
+        for x, y in ((2, 3), (3, h - 5), (w - 4, 3), (w - 3, h - 4)):
+            d.point((x, y), fill=latao[5])
     if extra == "rasgo" and w >= 3 and h >= 6:                                  # o rasgo onde a luz assenta
         d.rectangle([w // 2 - 1, 1, w // 2 + 1 - (w % 2 == 0), h - 2], fill=rampa[0])
     return im
@@ -141,57 +156,96 @@ def redondo(y0, y1, r, mat, cx=8, cz=8):
 
 
 # ---------------------------------------------------------------- o bloco
+def girada(e, ang, origem=(8, 8, 8)):
+    if ang:
+        e["rotation"] = {"angle": ang, "axis": "y", "origin": list(origem)}
+    return e
+
+
 def corpo():
     e = [caixa(0, 0, 0, 16, 2, 16, "claro"),                                           # base
-         caixa(1, 2, 1, 15, 8, 15, "escuro", {"east": "escuro_fenda", "west": "escuro_fenda"}),
-         caixa(0, 8, 0, 16, 10, 16, "claro", {"up": "escuro"})]                        # tampa
+         caixa(1, 2, 1, 15, 8, 15, "escuro", {"east": "escuro_placa", "west": "escuro_placa"}),
+         caixa(0, 8, 0, 16, 10, 16, "claro", {"up": "escuro_trilha"})]                 # tampa
     for x in (0, 13):
         for z in (0, 13):
             e.append(caixa(x, 2, z, x + 3, 8, z + 3, "claro_rebite"))                 # cantoneiras
-    # rasgo de luz na frente e atras: dois labios saltados com a luz no fundo
-    for z0, z1 in ((0, 1), (15, 16)):
+    for z0, z1 in ((0, 1), (15, 16)):                                                  # rasgo de luz na frente e atras
         e += [caixa(3, 6, z0, 13, 7, z1, "claro"), caixa(3, 3, z0, 13, 4, z1, "claro")]
-    # moldura clara do tampo e a gola de latao do poco
     e += [caixa(0, 10, 0, 16, 10.5, 1.5, "claro"), caixa(0, 10, 14.5, 16, 10.5, 16, "claro"),
           caixa(0, 10, 1.5, 1.5, 10.5, 14.5, "claro"), caixa(14.5, 10, 1.5, 16, 10.5, 14.5, "claro"),
           caixa(4, 10, 4, 12, 10.7, 5, "latao"), caixa(4, 10, 11, 12, 10.7, 12, "latao"),
           caixa(4, 10, 5, 5, 10.7, 11, "latao"), caixa(11, 10, 5, 12, 10.7, 11, "latao"),
           caixa(5, 10, 5, 11, 10.15, 11, "furo")]
-    # dois bracos grossos, um de cada lado: a broca fica livre na frente
-    for x0, x1 in ((0, 3), (13, 16)):
-        e += [caixa(x0, 10.5, 5.5, x1, 12.5, 10.5, "claro_rebite"),                   # sapata
-              caixa(x0 + .2, 12.5, 6, x1 - .2, 21, 10, "claro", {"north": "claro_rasgo", "south": "claro_rasgo"}),
-              caixa(x0, 21, 5.5, x1, 25, 10.5, "claro_rebite")]                       # ombro
-    e += [caixa(3, 22.5, 6.5, 4.5, 24, 9.5, "escuro"), caixa(11.5, 22.5, 6.5, 13, 24, 9.5, "escuro")]
-    # motor: duas carcacas escuras com o anel de luz encaixado no meio
-    e += redondo(20.2, 22, 4.0, "escuro")
-    e += redondo(23.2, 25, 4.0, "escuro")
-    e += redondo(25, 26.4, 2.6, "claro")
-    e += redondo(22, 23.2, 3.3, "escuro")
+    # os dois trilhos: o carro do motor desliza por eles
+    for x0, x1 in ((0, 2.8), (13.2, 16)):
+        e += [caixa(x0, 10.5, 5.5, x1, 12.5, 10.5, "claro_rebite"),
+              caixa(x0 + .2, 12.5, 6, x1 - .2, 26, 10, "claro", {"north": "claro_rasgo", "south": "claro_rasgo"}),
+              caixa(x0, 26, 5.5, x1, 28, 10.5, "claro_rebite")]
+    return e
+
+
+ANEL = (22.2, 23.4, 3.4)                                                             # anel do motor: y0, y1, raio
+
+
+def motor():
+    """O carro que sobe e desce: a travessa presa nos trilhos e o motor inteiro."""
+    e = [caixa(2.7, 22.2, 6.5, 13.3, 24.2, 9.5, "claro")]                              # travessa
+    for x0 in (2.3, 12.5):
+        e.append(caixa(x0, 21.8, 6.2, x0 + 1.2, 24.6, 9.8, "latao"))                   # sapatas que correm no trilho
+    e += redondo(20.2, 22.2, 4.0, "escuro")
+    e += redondo(22.2, 23.4, 3.1, "escuro")
+    e += redondo(23.4, 26.4, 3.9, "claro")                                             # capa clara: o motor vira uma peca so
+    e += redondo(26.4, 27.4, 2.4, "escuro")
+    e.append(caixa(7, 27.4, 7, 9, 28.2, 9, "latao"))
+    return e
+
+
+def anel(cor, folga=0.0):
+    y0, y1, r = ANEL
+    e = redondo(y0, y1, r + folga, "luz_" + cor)
+    for caixa_ in e:
+        for f in caixa_["faces"].values():
+            f["tintindex"] = 0                                                        # o renderer faz o anel pulsar
     return e
 
 
 def broca():
-    """A parte que gira (pivo x 8, z 8): gola de latao e o cone grande apontado para baixo."""
+    """A parte que gira: gola de latao e o cone em degraus torcidos, como laminas em espiral."""
     e = redondo(18.6, 20.2, 4.4, "latao")
-    for y0, y1, r in ((16.8, 18.6, 4.8), (15.2, 16.8, 3.8), (13.6, 15.2, 2.9), (12.1, 13.6, 2.0), (10.9, 12.1, 1.2)):
-        e += redondo(y0, y1, r, "broca")
-    e.append(caixa(7.5, 10.2, 7.5, 8.5, 10.9, 8.5, "broca"))
+    degraus = ((17.1, 18.6, 4.3, 0), (15.6, 17.1, 3.6, 22.5), (14.1, 15.6, 2.9, 45), (12.7, 14.1, 2.2, -22.5), (11.4, 12.7, 1.5, 0))
+    for y0, y1, r, ang in degraus:
+        e.append(girada(caixa(8 - r, y0, 8 - r, 8 + r, y1, 8 + r, "broca"), ang))
+    e.append(girada(caixa(7.3, 10.4, 7.3, 8.7, 11.4, 8.7, "broca"), 22.5))
     return e
 
 
-# as luzes: (x0, y0, z0, x1, y1, z1); apagadas no bloco, acesas pelo QuarryRenderer. Todas assentadas em rasgos.
-LUZES = [(4, 4.5, .6, 12, 5.5, 1.05), (4, 4.5, 14.95, 12, 5.5, 15.4),          # frente e costas
-         (1, 13.5, 5.93, 2, 20, 6.05), (14, 13.5, 5.93, 15, 20, 6.05),           # bracos, na frente
-         (1, 13.5, 9.95, 2, 20, 10.07), (14, 13.5, 9.95, 15, 20, 10.07)]         # bracos, atras
-ANEL = (22.1, 23.1, 3.45)                                                        # anel do motor: y0, y1, raio
+# as luzes paradas: (x0, y0, z0, x1, y1, z1); apagadas no bloco, acesas pelo QuarryRenderer. Todas assentadas em rasgos.
+LUZES = [(4, 4.5, .6, 12, 5.5, 1.05), (4, 4.5, 14.95, 12, 5.5, 15.4),           # frente e costas
+         (1, 13.5, 5.93, 2, 21, 6.05), (14, 13.5, 5.93, 15, 21, 6.05),            # trilhos, na frente
+         (1, 13.5, 9.95, 2, 21, 10.07), (14, 13.5, 9.95, 15, 21, 10.07)]          # trilhos, atras
 
 
 def luzes(cor, folga=0.0):
-    e = [caixa(x0 - folga, y0 - folga, z0 - folga, x1 + folga, y1 + folga, z1 + folga, "luz_" + cor)
-         for x0, y0, z0, x1, y1, z1 in LUZES]
-    y0, y1, r = ANEL
-    return e + redondo(y0, y1, r + folga, "luz_" + cor)
+    return [caixa(x0 - folga, y0 - folga, z0 - folga, x1 + folga, y1 + folga, z1 + folga, "luz_" + cor)
+            for x0, y0, z0, x1, y1, z1 in LUZES]
+
+
+# ---------------------------------------------------------------- o portico (pecas que o QuarryRenderer repete)
+def portico():
+    viga = [caixa(0, 0, 6.5, 16, 1.5, 9.5, "claro"), caixa(0, 1.5, 7, 16, 4.5, 9, "escuro"),
+            caixa(0, 4.5, 6.5, 16, 6, 9.5, "claro"), caixa(6.5, .02, 6.2, 9.5, 5.98, 9.8, "claro_rebite"),
+            caixa(1.5, 2.5, 6.95, 5, 3.5, 9.05, "latao"), caixa(11, 2.5, 6.95, 14.5, 3.5, 9.05, "latao")]
+    poste = [caixa(6, 0, 6, 10, 16, 10, "claro"), caixa(5.5, 0, 5.5, 10.5, 2, 10.5, "escuro"),
+             caixa(5.6, 7, 5.6, 10.4, 9, 10.4, "latao")]
+    eixo = [caixa(7, 0, 7, 9, 16, 9, "cromo"), caixa(6.4, 3, 6.4, 9.6, 5, 9.6, "escuro"),
+            caixa(6.4, 11, 6.4, 9.6, 13, 9.6, "escuro")]
+    carro = [caixa(4, 0, 4, 12, 4, 12, "escuro"), caixa(3.5, 4, 3.5, 12.5, 5.5, 12.5, "claro_rebite")]
+    for x0 in (3, 12):
+        carro.append(caixa(x0, 0, 6, x0 + 1, 2.5, 10, "latao"))
+    cabeca = redondo(4.6, 7, 3.6, "escuro") + redondo(3.4, 4.6, 3.9, "latao")
+    for y0, y1, r, ang in ((2.2, 3.4, 3.0, 22.5), (1.1, 2.2, 2.0, 45), (0, 1.1, 1.0, 0)):
+        cabeca.append(girada(caixa(8 - r, y0, 8 - r, 8 + r, y1, 8 + r, "broca"), ang))
+    return {"viga": viga, "poste": poste, "eixo": eixo, "carro": carro, "cabeca": cabeca}
 
 
 def modelo(elementos, extra=None):
@@ -210,10 +264,15 @@ def main():
     with open(os.path.join(ASSETS, "models", "item", "quarry.json")) as f:
         display = json.load(f)["display"]
     grava("models/block/quarry.json", modelo(corpo() + luzes("apagada")))
+    grava("models/block/quarry_motor.json", modelo(motor() + anel("apagada")))
     grava("models/block/quarry_broca.json", modelo(broca()))
-    grava("models/block/quarry_luz_on.json", modelo(luzes("ambar", .03)))
-    grava("models/block/quarry_luz_erro.json", modelo(luzes("erro", .03)))
-    grava("models/item/quarry.json", modelo(corpo() + broca() + luzes("ambar", .03), {"display": display, "gui_light": "side"}))
+    for nome, cor in (("on", "ambar"), ("erro", "erro")):
+        grava(f"models/block/quarry_luz_{nome}.json", modelo(luzes(cor, .03)))
+        grava(f"models/block/quarry_anel_{nome}.json", modelo(anel(cor, .04)))
+    for nome, pecas in portico().items():
+        grava(f"models/block/quarry_{nome}.json", modelo(pecas))
+    grava("models/item/quarry.json", modelo(corpo() + motor() + broca() + luzes("ambar", .03) + anel("ambar", .04),
+                                            {"display": display, "gui_light": "side"}))
     ATLAS.im.save(os.path.join(ASSETS, "textures", "block", "quarry_tek.png"))
 
 

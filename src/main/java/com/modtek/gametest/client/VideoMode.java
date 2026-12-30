@@ -123,6 +123,7 @@ final class VideoMode {
         }
         eye = new Eye(mc.level);
         if (System.getProperty("modtek.fotos.so", "").equals("video_fabrica")) factory();
+        else if (System.getProperty("modtek.fotos.so", "").equals("video_pedreira")) quarry();
         else script();
         on = true;
         next();
@@ -387,6 +388,22 @@ final class VideoMode {
             m.setNoAi(true);
             m.setPersistenceRequired();
         }
+    }
+
+    /** So a pedreira: de perto (o carro batendo) e de longe (o portico e o buraco), em chao de pedra de verdade. */
+    private static void quarry() {
+        BlockPos pit = new BlockPos(0, Y, 0);
+        Consumer<ServerPlayer> set = p -> {
+            ServerLevel l = p.serverLevel();
+            ground(l, pit);
+            near(p, pit);
+            for (BlockPos q : BlockPos.betweenClosed(pit.offset(-6, -5, 1), pit.offset(6, -1, 11))) l.setBlock(q, Blocks.STONE.defaultBlockState(), 2);
+            l.setBlock(pit.below(), Blocks.CHEST.defaultBlockState(), 3);
+            l.setBlock(pit, facing(b("quarry"), net.minecraft.core.Direction.SOUTH), 3);
+            charge(l, pit);
+        };
+        CLIPS.add(new Clip("1_perto", 60, 9, 50, orbit(Vec3.atBottomCenterOf(pit).add(0, .9, 0), 3.2, 2.9, 150, 215, 1.4, 1.2), set, powered(pit, 9)));
+        CLIPS.add(new Clip("2_longe", 40, 9, 60, orbit(Vec3.atBottomCenterOf(pit.offset(0, 0, 4)).add(0, .6, 0), 9.5, 8.5, 120, 60, 5.5, 4.5), p -> {}, powered(pit, 9)));
     }
 
     private static void factory() {

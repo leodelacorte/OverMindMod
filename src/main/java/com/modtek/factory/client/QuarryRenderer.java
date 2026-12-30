@@ -24,12 +24,26 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
         double x0 = (Math.min(a.getX(), b.getX()) - o.getX()) * 16, x1 = (Math.max(a.getX(), b.getX()) - o.getX() + 1) * 16;
         double z0 = (Math.min(a.getZ(), b.getZ()) - o.getZ()) * 16, z1 = (Math.max(a.getZ(), b.getZ()) - o.getZ() + 1) * 16;
         var state = be.getBlockState();
-        float spun = be.working() ? (be.getLevel().getGameTime() % 24000) + partial : 0;
+        float time = (be.getLevel().getGameTime() % 24000) + partial;
+        boolean on = be.working();
+        // o carro do motor: desce acelerando, bate no fundo, volta depressa e respira (ciclo de 40 ticks)
+        be.engage = Mth.clamp(be.engage + (on ? 1 : -1) * Minecraft.getInstance().getDeltaFrameTime() * .05f, 0, 1);
+        float phase = time % 40;
+        float stroke = phase < 24 ? (float) Math.pow(phase / 24, 3) : phase < 28 ? 1 : phase < 36 ? 1 - Mth.sin((phase - 28) / 8 * Mth.HALF_PI) : 0;
+        float down = stroke * 4 * be.engage;
+        float turn = Fx.ramp(be, on, 24, be.getLevel().getGameTime() + partial);           // acelera ao ligar e freia ao parar
+        if (on && phase >= 24 && phase < 28) strike(be, down);
         pose.pushPose();
         Fx.face(pose, f);
-        Moving.part(pose, buf, state, "quarry_broca", light, overlay, Axis.YP, spun * 20, 8, 16, 8);
-        if (be.working() || be.stuck())                                                  // apagada = parada
-            Fx.part(pose, buf, state, be.working() ? "quarry_luz_on" : "quarry_luz_erro", Fx.FULL, overlay);
+        if (on || be.stuck())                                                             // apagada = parada
+            Fx.part(pose, buf, state, on ? "quarry_luz_on" : "quarry_luz_erro", Fx.FULL, overlay);
+        pose.pushPose();
+        pose.translate(0, -down / 16, 0);
+        Fx.part(pose, buf, state, "quarry_motor", light, overlay);
+        if (on || be.stuck()) Fx.part(pose, buf, state, on ? "quarry_anel_on" : "quarry_anel_erro", Fx.FULL, overlay, 0xFFFFFF,
+                .78f + .22f * Mth.sin(time * .25f), net.minecraft.client.renderer.RenderType.cutout());
+        Moving.part(pose, buf, state, "quarry_broca", light, overlay, Axis.YP, turn, 8, 16, 8);
+        pose.popPose();
         Moving.item(pose, buf, be.getLevel(), be.shown(), 13.75, 12, 2.75, .35f, ((be.getLevel().getGameTime() % 360) + partial) * 2, light, overlay);
         pose.popPose();
         HwPaint g = new HwPaint(pose, buf, light);
@@ -66,6 +80,19 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
         pose.translate(-.5, 0, -.5);
         Fx.part(pose, buf, state, "quarry_cabeca", light, overlay);
         pose.popPose();
+    }
+
+    /** Uma faisca por batida, na boca do poco. */
+    private static void strike(QuarryBlockEntity be, float down) {
+        long cycle = be.getLevel().getGameTime() / 40;
+        if (be.strike == cycle) return;
+        be.strike = cycle;
+        var r = be.getLevel().random;
+        BlockPos p = be.getBlockPos();
+        for (int i = 0; i < 8; i++)
+            be.getLevel().addParticle(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
+                    p.getX() + .5 + (r.nextFloat() - .5) * .4, p.getY() + .68, p.getZ() + .5 + (r.nextFloat() - .5) * .4,
+                    (r.nextFloat() - .5) * .5, .15 + r.nextFloat() * .2, (r.nextFloat() - .5) * .5);
     }
 
     /** Uma peca do portico, com o canto do modelo em (x, h, z) pixels a partir do bloco. */
