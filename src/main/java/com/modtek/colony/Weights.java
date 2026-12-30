@@ -24,7 +24,8 @@ public final class Weights {
         }
         if (id.contains("screw") || id.endsWith("_pin") || id.endsWith("_nugget")) return .2;
         if (id.endsWith("_ingot") || id.endsWith("_plate")) return 2;
-        return s.getItem() instanceof BlockItem ? 18 : 1;
+        if (s.getItem() instanceof net.minecraft.world.item.ItemNameBlockItem) return .2;           // semente, cenoura, barbante
+        return s.getItem() instanceof BlockItem b && b.getBlock().defaultBlockState().canOcclude() ? 18 : 1;        // planta e tocha sao leves
     }
 
     /** Quantas unidades cabem nesta carga. */
