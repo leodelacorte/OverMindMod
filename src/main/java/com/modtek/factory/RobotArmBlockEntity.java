@@ -48,7 +48,7 @@ public class RobotArmBlockEntity extends BlockEntity {
         Job(int ticks) { this.ticks = ticks; }
     }
 
-    private final MachineEnergyStorage energy = new MachineEnergyStorage(BUFFER, 400);
+    private final MachineEnergyStorage energy = new MachineEnergyStorage(BUFFER, 400, this::setChanged);
     private final LazyOptional<MachineEnergyStorage> energyCap = LazyOptional.of(() -> energy);
     private int step = -1;
     private ItemStack filter = ItemStack.EMPTY, parts = ItemStack.EMPTY, held = ItemStack.EMPTY;
