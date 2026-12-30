@@ -156,6 +156,7 @@ public class AntEntity extends PathfinderMob {
     /** A proxima viagem: primeiro abastece as bancadas, depois guarda o que ficou pronto. */
     private boolean plan(ServerLevel sl, AntNestBlockEntity home) {
         List<AntBenchBlockEntity> benches = home.benches();
+        benches.sort(java.util.Comparator.comparingInt((AntBenchBlockEntity b) -> b.base().isEmpty() && b.shownPart().isEmpty() ? 1 : 0));
         for (AntBenchBlockEntity b : benches) {
             LineRecipes.Step r = b.step();
             if (r == null) continue;

@@ -152,6 +152,22 @@ public class AntNestBlockEntity extends BlockEntity {
         return n;
     }
 
+    /** O que as carregadoras ainda conseguem levar: o que esta nos baus e nas saidas das bancadas. */
+    private int loose(net.minecraft.world.item.Item item) {
+        int n = stock(item);
+        for (AntBenchBlockEntity b : benches()) for (ItemStack s : new ItemStack[]{b.base(), b.shownPart()}) if (s.is(item)) n -= s.getCount();
+        return n;
+    }
+
+    /** Duas bancadas paradas na mesma etapa, cada uma com metade: a segunda devolve a dela para juntar na primeira. */
+    private void unsplit() {
+        java.util.Set<LineRecipes.Step> waiting = new java.util.HashSet<>();
+        for (AntBenchBlockEntity b : benches()) {
+            if (b.step() == null || b.ready() || !b.output().isEmpty() || b.base().isEmpty() && b.shownPart().isEmpty()) continue;
+            if (!waiting.add(b.step())) b.retool(b.step(), this::stash);
+        }
+    }
+
     /** Tira um item dos baus. */
     public boolean take(net.minecraft.world.item.Item item) {
         for (BlockPos p : stores()) {
@@ -175,6 +191,7 @@ public class AntNestBlockEntity extends BlockEntity {
     /** A rainha distribui as etapas pelas bancadas: quem nao tem o que fazer muda de servico. */
     private void manage() {
         if (level == null || level.isClientSide || order == 0) return;
+        unsplit();
         int[] d = demand();
         int[] on = new int[d.length];
         List<AntBenchBlockEntity> all = benches();
@@ -203,11 +220,8 @@ public class AntNestBlockEntity extends BlockEntity {
     /** Ha material para esta etapa (nesta bancada, ou em qualquer lugar)? */
     private boolean runs(@Nullable AntBenchBlockEntity b, int i) {
         LineRecipes.Step r = LineRecipes.ALL.get(i);
-        if (b != null) {
-            boolean base = !b.base().isEmpty() || stock(r.baseItem()) > 0;
-            return base && (b.shownPart().getCount() >= r.count() || stock(r.partItem()) + b.shownPart().getCount() >= r.count());
-        }
-        return stock(r.baseItem()) > 0 && stock(r.partItem()) >= r.count();
+        boolean base = b != null && !b.base().isEmpty() || loose(r.baseItem()) > 0;
+        return base && (b == null ? 0 : b.shownPart().getCount()) + loose(r.partItem()) >= r.count();
     }
 
     public void tick() {
