@@ -46,6 +46,7 @@ public class AntNestBlockEntity extends BlockEntity {
     /** Ovos da rainha: {codigo da formiga, ticks para chocar}. */
     private final List<int[]> eggs = new ArrayList<>();
     public static final int HATCH = 300;
+    public final Scents scents = new Scents();
     /** Trilhas: quanto cada bloco ja foi pisado. Quanto mais usada, mais rapido andam. */
     private final Map<BlockPos, Integer> trail = new HashMap<>();
     private static final int WEAR_MAX = 100, TRAIL_MAX = 256;
@@ -338,7 +339,10 @@ public class AntNestBlockEntity extends BlockEntity {
     public void tick() {
         incubate();
         if (order > 0 && level.getGameTime() % 20 == 0) manage();
-        if (level instanceof ServerLevel sl) glow(sl);
+        if (level instanceof ServerLevel sl) {
+            glow(sl);
+            scents.tick(sl);
+        }
     }
 
     public Component report() {

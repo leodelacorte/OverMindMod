@@ -27,6 +27,10 @@ Pesos dos itens em `colony/Weights.java`. Item pesado demais para uma: carregado
 A rainha fica em cima do Formigueiro e olha quem chega. "cria formiga" faz ela pôr um ovo (1 motor): choca em 15 s (só com
 energia), nasce filhote e cresce por 15 s antes de trabalhar.
 
+## Feromônio
+Carregadora sem serviço recolhe itens caídos (há mais de 5 s) a até 8 blocos e guarda. O caminho de quem entrega vira
+rastro verde: as outras vão por ele, em fila; fica o mais curto e ele evapora em 1 minuto sem uso.
+
 ## Falta
 Data center limitando a colônia, chip mudando o
 temperamento, mineradora e zeladora, câmara para produtos especiais, guia do jogo.

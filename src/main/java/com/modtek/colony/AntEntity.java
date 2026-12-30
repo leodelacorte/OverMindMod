@@ -49,6 +49,10 @@ public class AntEntity extends PathfinderMob {
     private final java.util.List<AntEntity> helpers = new java.util.ArrayList<>();
     @Nullable private AntEntity leader;
     private int place;
+    /** Item caido que ela achou, o caminho que esta fazendo com a carga, e o ponto do ultimo teste de empacamento. */
+    @Nullable private net.minecraft.world.entity.item.ItemEntity find;
+    private final java.util.List<BlockPos> track = new java.util.ArrayList<>();
+    private net.minecraft.world.phys.Vec3 last = net.minecraft.world.phys.Vec3.ZERO;
 
     public AntEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -85,7 +89,7 @@ public class AntEntity extends PathfinderMob {
     /** Tamanho de agora: o filhote comeca com menos da metade. */
     public float size() { return spec().size().scale * (1f - .55f * young() / GROW); }
 
-    private boolean free() { return isAlive() && young() == 0 && role() == AntRole.CARRIER && leader == null && helpers.isEmpty() && from == null && carried().isEmpty(); }
+    private boolean free() { return isAlive() && young() == 0 && role() == AntRole.CARRIER && leader == null && helpers.isEmpty() && from == null && find == null && carried().isEmpty(); }
 
     /** O que o grupo aguenta junto, em kg. */
     private double lift() {
@@ -193,6 +197,7 @@ public class AntEntity extends PathfinderMob {
         if (!here.equals(stepped)) {                                                    // abre a trilha por onde passa
             stepped = here;
             home.tread(here);
+            if (!carried().isEmpty() && track.size() < Scents.LENGTH) track.add(here);
         }
         double speed = spec().speed();
         for (AntEntity a : helpers) speed = Math.min(speed, a.spec().speed());           // o grupo anda no passo da mais lenta
@@ -222,7 +227,16 @@ public class AntEntity extends PathfinderMob {
             travel = 0;
             return true;
         }
-        if (travel % 20 == 0) getNavigation().moveTo(p.getX() + .5, p.getY(), p.getZ() + .5, 1.0);
+        if (travel % 10 == 0) {
+            BlockPos next = home() == null ? null : home().scents.step(blockPosition(), p);         // ha rastro? vai por ele
+            BlockPos to = next == null ? p : next;
+            getNavigation().moveTo(to.getX() + .5, to.getY(), to.getZ() + .5, 1.0);
+        }
+        if (tickCount % 20 == 0) {                                                      // andando, nao esta presa
+            if (position().distanceToSqr(last) > 1) travel = 1;
+            last = position();
+        }
+        if (queued(p)) getNavigation().setSpeedModifier(.45);                           // em fila: nao passa por cima da da frente
         if (++travel > 120) {
             teleportTo(p.getX() + .5, p.getY() + 1, p.getZ() + .5);
             travel = 0;
@@ -234,6 +248,45 @@ public class AntEntity extends PathfinderMob {
         boolean ok = home.feed(spec().fe());
         entityData.set(STATE, ok ? BUSY : NO_POWER);
         return ok;
+    }
+
+    @Nullable
+    private AntNestBlockEntity home() { return nest != null && level().getBlockEntity(nest) instanceof AntNestBlockEntity n ? n : null; }
+
+    /** Ha uma irma logo a frente, indo para o mesmo lugar? */
+    private boolean queued(BlockPos p) {
+        double mine = distanceToSqr(p.getX() + .5, p.getY(), p.getZ() + .5);
+        return !level().getEntitiesOfClass(AntEntity.class, getBoundingBox().inflate(.45),
+                a -> a != this && a.leader == null && a.helpers.isEmpty() && p.equals(a.goal) && a.distanceToSqr(p.getX() + .5, p.getY(), p.getZ() + .5) < mine - .1).isEmpty();
+    }
+
+    /** Sem servico: procura o que caiu no chao por perto, comecando por onde ja ha rastro. */
+    private boolean forage(ServerLevel sl, AntNestBlockEntity home) {
+        if (home.stores().isEmpty() || tickCount % 10 != 0 && find == null) return false;
+        var busy = home.nearby().stream().filter(a -> a != this).map(a -> a.find).filter(java.util.Objects::nonNull).toList();
+        var all = sl.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                new net.minecraft.world.phys.AABB(nest).inflate(AntNestBlockEntity.RANGE, 2, AntNestBlockEntity.RANGE),
+                e -> e.isAlive() && e.getAge() > 100 && !e.hasPickUpDelay() && !busy.contains(e) && can(e.getItem()) > 0 && storeFor(home, e.getItem()) != null);
+        find = all.stream().min(java.util.Comparator.comparingDouble((net.minecraft.world.entity.item.ItemEntity e) ->
+                distanceToSqr(e) - (home.scents.marks(e.blockPosition()) ? 1000 : 0))).orElse(null);
+        return find != null;
+    }
+
+    private void pickUp(AntNestBlockEntity home) {
+        if (!find.isAlive()) {
+            find = null;
+            return;
+        }
+        if (!walk(find.blockPosition())) return;
+        ItemStack on = find.getItem().copy();
+        ItemStack got = on.split(can(on));
+        if (on.isEmpty()) find.discard();
+        else find.setItem(on);
+        track.clear();
+        track.add(find.blockPosition());
+        find = null;
+        carry(got);
+        to = storeFor(home, got);
     }
 
     private void idle(int ticks) {
@@ -271,12 +324,17 @@ public class AntEntity extends PathfinderMob {
     private void haul(ServerLevel sl, AntNestBlockEntity home) {
         helpers.removeIf(a -> !a.isAlive());
         if (from == null && carried().isEmpty() && !helpers.isEmpty()) disband();
-        if (from == null && carried().isEmpty() && !plan(sl, home)) {
+        if (find != null && carried().isEmpty()) {
+            if (feed(home)) pickUp(home);
+            return;
+        }
+        if (from == null && carried().isEmpty() && !plan(sl, home) && !forage(sl, home)) {
             entityData.set(STATE, IDLE);
             if (!near(home.getBlockPos())) walk(home.getBlockPos());
             else rest = 10;
             return;
         }
+        if (find != null) return;                                                       // achou algo no chao: vai no proximo tick
         if (!feed(home)) return;
         if (carried().isEmpty()) {
             if (walk(from) && together()) grab(sl, home);
@@ -349,6 +407,8 @@ public class AntEntity extends PathfinderMob {
             int max = to != null && sl.getBlockEntity(to) instanceof AntBenchBlockEntity b && want != null ? Math.min(can, b.wants(new ItemStack(want))) : can;
             if (h != null) for (int i = 0; i < h.getSlots() && got.isEmpty(); i++) if (h.getStackInSlot(i).is(want)) got = h.extractItem(i, max, false);
         }
+        track.clear();
+        if (!got.isEmpty()) track.add(from);
         if (got.isEmpty()) {
             idle(10);
             disband();
@@ -363,6 +423,10 @@ public class AntEntity extends PathfinderMob {
         else {
             IItemHandler h = home.store(to);
             if (h != null) left = ItemHandlerHelper.insertItemStacked(h, s, false);
+        }
+        if (left.getCount() < s.getCount()) {                                           // chegou: o caminho vira rastro
+            track.add(to);
+            home.scents.lay(track);
         }
         carry(left.isEmpty() ? ItemStack.EMPTY : left.copy());
         idle(left.getCount() == s.getCount() ? 20 : 2);

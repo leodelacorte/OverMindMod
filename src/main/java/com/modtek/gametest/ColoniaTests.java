@@ -158,6 +158,25 @@ public final class ColoniaTests {
         h.succeedWhen(() -> h.assertTrue(bench.base().is(mod("motor_rotor")) && biggest[0] >= 3, "grupo " + biggest[0] + ", na bancada " + bench.base()));
     }
 
+    /** O que cai no chao e achado, levado ao bau, e o caminho fica marcado. */
+    @GameTest(template = BOX, timeoutTicks = 1200, batch = "rastro")
+    public static void formigasAchamEMarcamOCaminho(GameTestHelper h) {
+        for (int x = 0; x < 12; x++) for (int z = 0; z < 10; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        BlockPos store = new BlockPos(2, 2, 2);
+        h.setBlock(store, Blocks.CHEST);
+        ChestBlockEntity chest = (ChestBlockEntity) h.getBlockEntity(store);
+        BlockPos at = new BlockPos(3, 2, 6);
+        h.setBlock(at, ModBlocks.ANT_NEST.get());
+        AntNestBlockEntity nest = (AntNestBlockEntity) h.getBlockEntity(at);
+        h.onEachTick(() -> nest.charge(500));
+        for (int i = 0; i < 2; i++) h.assertTrue(nest.addAnt(AntRole.CARRIER), "formiga nao nasceu");
+        for (int i = 0; i < 3; i++) h.spawnItem(net.minecraft.world.item.Items.WHEAT_SEEDS, 9, 2, 3 + i);
+        h.succeedWhen(() -> {
+            int got = chest.countItem(net.minecraft.world.item.Items.WHEAT_SEEDS);
+            h.assertTrue(got >= 3 && nest.scents.size() > 0, "no bau " + got + ", rastros " + nest.scents.size());
+        });
+    }
+
     private static String estado(GameTestHelper h, AntNestBlockEntity nest, ChestBlockEntity chest) {
         StringBuilder s = new StringBuilder(" | demanda " + java.util.Arrays.toString(nest.demand()) + " | bancadas");
         for (var b : nest.benches()) s.append(" [").append(b.getBlockPos().subtract(h.absolutePos(BlockPos.ZERO)).toShortString()).append(" passo ")
