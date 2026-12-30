@@ -104,6 +104,7 @@ public final class MachineRenderers {
     public static void register(EntityRenderersEvent.RegisterRenderers e) {
         e.registerBlockEntityRenderer(ModBlockEntities.AUTO_ASSEMBLER.get(), ctx -> new com.modtek.automation.client.AutoAssemblerRenderer());
         e.registerBlockEntityRenderer(ModBlockEntities.FARM_STATION.get(), ctx -> new com.modtek.automation.client.FarmStationRenderer());
+        e.registerBlockEntityRenderer(ModBlockEntities.MEGA_MACHINE.get(), ctx -> new com.modtek.automation.client.MegaMachineRenderer());
         register(e, ModBlockEntities.MECHANICAL_ARM.get(), MachineRenderers::arm);
         register(e, ModBlockEntities.MECHANICAL_DRILL.get(), MachineRenderers::drill);
         register(e, ModBlockEntities.MECHANICAL_SAW.get(), MachineRenderers::saw);

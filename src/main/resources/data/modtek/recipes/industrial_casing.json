@@ -1,0 +1,21 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "SRS",
+  "R R",
+  "SRS"
+ ],
+ "key": {
+  "S": {
+   "item": "modtek:steel_plate"
+  },
+  "R": {
+   "item": "modtek:thin_structural_beam"
+  }
+ },
+ "result": {
+  "item": "modtek:industrial_casing",
+  "count": 4
+ }
+}

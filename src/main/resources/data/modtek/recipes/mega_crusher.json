@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "SBS",
+  "BCB",
+  " D "
+ ],
+ "key": {
+  "C": {
+   "item": "modtek:industrial_casing"
+  },
+  "D": {
+   "item": "modtek:circuit_die"
+  },
+  "S": {
+   "item": "modtek:hardened_shaft"
+  },
+  "B": {
+   "item": "modtek:armored_bearing"
+  }
+ },
+ "result": {
+  "item": "modtek:mega_crusher",
+  "count": 1
+ }
+}

@@ -6,6 +6,8 @@ import com.modtek.automation.FarmStationBlock;
 import com.modtek.automation.FarmStationBlockEntity;
 import com.modtek.automation.AutoAssemblerBlockEntity;
 import com.modtek.automation.MechanicalDrillBlock;
+import com.modtek.automation.MegaMachineBlock;
+import com.modtek.automation.MegaMachineBlockEntity;
 import com.modtek.automation.MechanicalHarvesterBlock;
 import com.modtek.core.ModBlocks;
 import com.modtek.core.ModItems;
@@ -204,6 +206,23 @@ public final class CadeiaTests {
                 if (m.items().getStackInSlot(s).is(Items.WHEAT)) wheat += m.items().getStackInSlot(s).getCount();
             h.assertTrue(wheat == 6, "trigo colhido: " + wheat + ", " + m.status());
         });
+    }
+
+    /** Sem as carcacas a Prensa nao anda; montada, faz um lote de chapas. */
+    @GameTest(template = BOX, timeoutTicks = 400)
+    public static void prensaGrandeFazChapas(GameTestHelper h) {
+        BlockPos at = new BlockPos(4, 2, 5);
+        Direction in = dir(h, 0, -1);
+        set(h, at, ModBlocks.MEGA_PRESS.get().defaultBlockState().setValue(MegaMachineBlock.FACING, in.getOpposite()));
+        UtilityMachine m = (UtilityMachine) h.getBlockEntity(at);
+        m.items().setStackInSlot(MegaMachineBlockEntity.IN, new ItemStack(Items.IRON_INGOT, 16));
+        power(h, at);
+        h.runAtTickTime(30, () -> {
+            h.assertTrue(m.status() == UtilityMachine.Status.NO_STRUCTURE, "sem carcaca: " + m.status());
+            for (BlockPos p : MegaMachineBlockEntity.casings(h.absolutePos(at), in))
+                h.getLevel().setBlock(p, ModBlocks.INDUSTRIAL_CASING.get().defaultBlockState(), 3);
+        });
+        h.succeedWhen(() -> h.assertTrue(m.items().getStackInSlot(MegaMachineBlockEntity.OUT).getCount() == 16, "chapas: " + m.status()));
     }
 
     @GameTest(template = BOX, timeoutTicks = 800)

@@ -292,6 +292,10 @@ public final class ModItems {
     public static final RegistryObject<BlockItem> AUTO_ASSEMBLER = block(ModBlocks.AUTO_ASSEMBLER);
     public static final RegistryObject<BlockItem> FARM_STATION = block(ModBlocks.FARM_STATION);
     public static final RegistryObject<BlockItem> FARM_RAIL = block(ModBlocks.FARM_RAIL);
+    public static final RegistryObject<BlockItem> INDUSTRIAL_CASING = block(ModBlocks.INDUSTRIAL_CASING);
+    public static final RegistryObject<BlockItem> MEGA_PRESS = block(ModBlocks.MEGA_PRESS);
+    public static final RegistryObject<BlockItem> MEGA_CRUSHER = block(ModBlocks.MEGA_CRUSHER);
+    public static final RegistryObject<BlockItem> MEGA_FURNACE = block(ModBlocks.MEGA_FURNACE);
     public static final RegistryObject<Item> FARM_HEAD_BLADE = ITEMS.register("farm_head_blade", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> FARM_HEAD_PLANTER = ITEMS.register("farm_head_planter", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> FARM_HEAD_SPRINKLER = ITEMS.register("farm_head_sprinkler", () -> new Item(new Item.Properties()));

@@ -1,0 +1,27 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "BCB",
+  " D "
+ ],
+ "key": {
+  "C": {
+   "item": "modtek:industrial_casing"
+  },
+  "D": {
+   "item": "modtek:circuit_die"
+  },
+  "S": {
+   "item": "modtek:hardened_shaft"
+  },
+  "B": {
+   "item": "minecraft:iron_block"
+  }
+ },
+ "result": {
+  "item": "modtek:mega_press",
+  "count": 1
+ }
+}

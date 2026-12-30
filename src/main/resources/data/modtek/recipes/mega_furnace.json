@@ -1,0 +1,24 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "BCB",
+  " D "
+ ],
+ "key": {
+  "C": {
+   "item": "modtek:industrial_casing"
+  },
+  "D": {
+   "item": "modtek:circuit_die"
+  },
+  "B": {
+   "item": "minecraft:blast_furnace"
+  }
+ },
+ "result": {
+  "item": "modtek:mega_furnace",
+  "count": 1
+ }
+}

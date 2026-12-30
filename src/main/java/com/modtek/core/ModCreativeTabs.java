@@ -36,6 +36,10 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.MECHANICAL_DRILL.get());
                 output.accept(ModItems.MECHANICAL_HARVESTER.get());
                 output.accept(ModItems.AUTO_ASSEMBLER.get());
+                output.accept(ModItems.INDUSTRIAL_CASING.get());
+                output.accept(ModItems.MEGA_PRESS.get());
+                output.accept(ModItems.MEGA_CRUSHER.get());
+                output.accept(ModItems.MEGA_FURNACE.get());
                 output.accept(ModItems.FARM_STATION.get());
                 output.accept(ModItems.FARM_RAIL.get());
                 output.accept(ModItems.FARM_HEAD_BLADE.get());

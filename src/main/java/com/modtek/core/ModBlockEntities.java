@@ -224,6 +224,9 @@ public final class ModBlockEntities {
     public static final RegistryObject<BlockEntityType<com.modtek.automation.FarmStationBlockEntity>> FARM_STATION = TYPES.register("farm_station",
             () -> BlockEntityType.Builder.of(com.modtek.automation.FarmStationBlockEntity::new, ModBlocks.FARM_STATION.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<com.modtek.automation.MegaMachineBlockEntity>> MEGA_MACHINE = TYPES.register("mega_machine",
+            () -> BlockEntityType.Builder.of(com.modtek.automation.MegaMachineBlockEntity::new, ModBlocks.MEGA_PRESS.get(), ModBlocks.MEGA_CRUSHER.get(), ModBlocks.MEGA_FURNACE.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<BlockEntityType<com.modtek.robotics.DroneDockBlockEntity>> DRONE_DOCK = TYPES.register("drone_dock",
             () -> BlockEntityType.Builder.of(com.modtek.robotics.DroneDockBlockEntity::new, ModBlocks.DRONE_DOCK.get()).build(null));
 

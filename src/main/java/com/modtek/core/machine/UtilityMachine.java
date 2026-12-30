@@ -46,7 +46,7 @@ import java.util.UUID;
  * {@link #work}. Nada e jogado no chao: o que nao cabe fica preso na maquina e ela para ate haver espaco.
  */
 public abstract class UtilityMachine extends BlockEntity implements MenuProvider, Configurable, Explains {
-    public enum Status { IDLE, WORKING, NO_POWER, FULL, REDSTONE, NO_TARGET, NO_INPUT, NO_TEMPLATE, MISSING, BLOCKED, PROTECTED, DISABLED, NO_RAM }
+    public enum Status { IDLE, WORKING, NO_POWER, FULL, REDSTONE, NO_TARGET, NO_INPUT, NO_TEMPLATE, MISSING, BLOCKED, PROTECTED, DISABLED, NO_RAM, NO_STRUCTURE }
 
     /** Lado: 0 = entra e sai, 1 = so entra, 2 = so sai, 3 = fechado. */
     public static final int SIDE_MODES = 4;

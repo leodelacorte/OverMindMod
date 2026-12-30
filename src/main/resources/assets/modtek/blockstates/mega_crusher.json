@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/mega_crusher"
+  },
+  "facing=east": {
+   "model": "modtek:block/mega_crusher",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modtek:block/mega_crusher",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modtek:block/mega_crusher",
+   "y": 270
+  }
+ }
+}
