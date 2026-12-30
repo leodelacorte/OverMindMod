@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/quarry"
+  },
+  "facing=east": {
+   "model": "modtek:block/quarry",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modtek:block/quarry",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modtek:block/quarry",
+   "y": 270
+  }
+ }
+}

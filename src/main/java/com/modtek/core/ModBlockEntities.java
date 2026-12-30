@@ -182,6 +182,12 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(com.modtek.hardware.HwBenchBlockEntity::new, ModBlocks.HW_BENCH.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.modtek.factory.PenBlockEntity>> PEN = TYPES.register("pen",
             () -> BlockEntityType.Builder.of(com.modtek.factory.PenBlockEntity::new, ModBlocks.ANIMAL_PEN.get(), ModBlocks.MOB_GRINDER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.modtek.factory.QuarryBlockEntity>> QUARRY = TYPES.register("quarry",
+            () -> BlockEntityType.Builder.of(com.modtek.factory.QuarryBlockEntity::new, ModBlocks.QUARRY.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.modtek.factory.WarehouseBlockEntity>> WAREHOUSE = TYPES.register("warehouse",
+            () -> BlockEntityType.Builder.of(com.modtek.factory.WarehouseBlockEntity::new, ModBlocks.WAREHOUSE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.modtek.factory.ShelfBlockEntity>> SHELF = TYPES.register("warehouse_shelf",
+            () -> BlockEntityType.Builder.of(com.modtek.factory.ShelfBlockEntity::new, ModBlocks.WAREHOUSE_SHELF.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.modtek.core.logistics.ItemPipeBlockEntity>> ITEM_PIPE = TYPES.register("item_pipe",
             () -> BlockEntityType.Builder.of(com.modtek.core.logistics.ItemPipeBlockEntity::new, ModBlocks.ITEM_PIPE.get()).build(null));
 

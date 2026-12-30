@@ -9,7 +9,12 @@ import com.modtek.factory.LineRecipes;
 import com.modtek.factory.PenBlock;
 import com.modtek.factory.PenBlockEntity;
 import com.modtek.factory.RobotArmBlock;
+import com.modtek.factory.QuarryBlock;
+import com.modtek.factory.QuarryBlockEntity;
 import com.modtek.factory.RobotArmBlockEntity;
+import com.modtek.factory.ShelfBlockEntity;
+import com.modtek.factory.WarehouseBlockEntity;
+import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -165,5 +170,43 @@ public final class BracoTests {
         h.onEachTick(() -> pen.charge(500));
         var husk = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.HUSK, new BlockPos(5, 2, 4));
         h.succeedWhen(() -> h.assertTrue(!husk.isAlive(), "vida " + husk.getHealth()));
+    }
+
+    /** A pedreira cava na frente e guarda o que saiu no bau. */
+    @GameTest(template = BOX, timeoutTicks = 800, batch = "pedreira")
+    public static void pedreiraCavaEGuarda(GameTestHelper h) {
+        BlockPos at = new BlockPos(1, 3, 5);
+        for (int x = 2; x <= 10; x++) for (int z = 1; z <= 9; z++) h.setBlock(new BlockPos(x, 2, z), x < 4 ? Blocks.IRON_ORE : Blocks.GLASS);
+        h.getLevel().setBlock(h.absolutePos(at), ModBlocks.QUARRY.get().defaultBlockState().setValue(QuarryBlock.FACING, dir(h, 1, 0)), 3);
+        QuarryBlockEntity quarry = (QuarryBlockEntity) h.getBlockEntity(at);
+        ChestBlockEntity box = chest(h, new BlockPos(0, 3, 5));
+        quarry.toggleOres();
+        h.onEachTick(() -> {
+            if (h.getBlockState(at).is(ModBlocks.QUARRY.get())) quarry.charge(1000);
+        });
+        h.succeedWhen(() -> {
+            h.assertTrue(box.countItem(Items.RAW_IRON) >= 6, "ferro " + box.countItem(Items.RAW_IRON) + " " + quarry.report().getString());
+            h.setBlock(at, Blocks.AIR);
+        });
+    }
+
+    /** O armazem soma estantes e baus, entrega ao jogador e serve ao braco. */
+    @GameTest(template = BOX, timeoutTicks = 800, batch = "armazem")
+    public static void armazemSomaEEntrega(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 2);
+        h.setBlock(at, ModBlocks.WAREHOUSE.get());
+        h.setBlock(new BlockPos(2, 2, 2), ModBlocks.WAREHOUSE_SHELF.get());
+        h.setBlock(new BlockPos(1, 2, 2), ModBlocks.WAREHOUSE_SHELF.get());
+        chest(h, new BlockPos(4, 2, 2), new ItemStack(Items.IRON_INGOT, 10));
+        WarehouseBlockEntity house = (WarehouseBlockEntity) h.getBlockEntity(at);
+        ItemHandlerHelper.insertItemStacked(((ShelfBlockEntity) h.getBlockEntity(new BlockPos(1, 2, 2))).items, new ItemStack(Items.IRON_INGOT, 20), false);
+        h.assertTrue(house.inventories() == 3 && house.stock().size() == 1 && house.stock().get(0).count() == 30, "estoque " + house.inventories());
+        var p = h.makeMockPlayer();
+        h.assertTrue(house.withdraw(p, new ItemStack(Items.IRON_INGOT), 12) == 12 && house.stock().get(0).count() == 18, "retirada");
+        RobotArmBlockEntity maker = arm(h, new BlockPos(3, 2, 3), dir(h, 0, 1));
+        ChestBlockEntity out = chest(h, new BlockPos(3, 2, 4));
+        maker.cycle(new ItemStack(Items.BUCKET));
+        h.onEachTick(() -> maker.charge(100));
+        h.succeedWhen(() -> h.assertTrue(out.countItem(Items.BUCKET) >= 2, "baldes " + out.countItem(Items.BUCKET) + " " + maker.report().getString()));
     }
 }

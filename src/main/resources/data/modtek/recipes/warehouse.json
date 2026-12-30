@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IHI",
+  "CRC",
+  "III"
+ ],
+ "key": {
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "H": {
+   "item": "minecraft:hopper"
+  },
+  "C": {
+   "item": "minecraft:chest"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "modtek:warehouse",
+  "count": 1
+ }
+}

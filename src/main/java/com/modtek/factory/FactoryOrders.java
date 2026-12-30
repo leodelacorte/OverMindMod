@@ -25,7 +25,27 @@ public final class FactoryOrders {
     private static final Pattern STATUS = Pattern.compile("^(?:(?:como (?:esta|vai|anda)|status d[ae]?) )?(?:a )?(?:fabrica|bracos|factory|arms)(?: status)?\\W*$");
     private static final Pattern CANCEL = Pattern.compile("\\b(?:cancela|cancelar|cancel|para|pare|stop)\\b.*\\b(?:fabrica|bracos|factory|arms)\\b");
 
+    private static final Pattern STOCK = Pattern.compile("^(?:(?:como (?:esta|vai|anda)|status d[oe]?|ver|mostra) )?(?:o )?(?:meu )?(?:estoque|armazem|stock|warehouse)\\W*$");
+
     private FactoryOrders() {}
+
+    /** O que ha nos armazens por perto, ou null se nao ha nenhum. */
+    @Nullable
+    private static List<Component> stock(ServerLevel level, BlockPos near) {
+        List<Component> out = new ArrayList<>();
+        for (int x = (near.getX() - RANGE) >> 4; x <= (near.getX() + RANGE) >> 4; x++)
+            for (int z = (near.getZ() - RANGE) >> 4; z <= (near.getZ() + RANGE) >> 4; z++) {
+                var chunk = level.getChunkSource().getChunkNow(x, z);
+                if (chunk == null) continue;
+                for (BlockEntity be : chunk.getBlockEntities().values()) {
+                    if (!(be instanceof WarehouseBlockEntity w) || near.distSqr(be.getBlockPos()) > RANGE * RANGE || out.size() > 20) continue;
+                    var list = w.stock();
+                    out.add(Component.translatable("ai.modtek.factory.stock", list.size(), w.inventories()));
+                    list.stream().limit(8).forEach(e -> out.add(Component.literal(e.count() + "x ").append(e.item().getHoverName())));
+                }
+            }
+        return out.isEmpty() ? null : out;
+    }
 
     /** A resposta, ou null se a frase nao e sobre os bracos (ou nao ha braco por perto que atenda). */
     @Nullable
@@ -33,6 +53,7 @@ public final class FactoryOrders {
         String t = Normalizer.normalize(raw.toLowerCase(Locale.ROOT), Normalizer.Form.NFD).replaceAll("\\p{M}", "").trim();
         boolean rate = t.contains("por minuto") || t.contains("por min") || t.contains("per minute");
         boolean cancel = CANCEL.matcher(t).find(), status = !cancel && STATUS.matcher(t).find();
+        if (STOCK.matcher(t).find()) return stock(level, near);
         Matcher m = ORDER.matcher(t);
         boolean asked = !cancel && !status && !rate && m.find();
         if (!asked && !cancel && !status) return null;

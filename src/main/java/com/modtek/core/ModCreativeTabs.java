@@ -179,6 +179,9 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.BELT_SAW.get());
                 output.accept(ModItems.ROBOT_ARM.get());
                 output.accept(ModItems.HW_BENCH.get());
+                output.accept(ModItems.WAREHOUSE_SHELF.get());
+                output.accept(ModItems.WAREHOUSE.get());
+                output.accept(ModItems.QUARRY.get());
                 output.accept(ModItems.MOB_GRINDER.get());
                 output.accept(ModItems.ANIMAL_PEN.get());
                 output.accept(ModItems.MOTOR_STATOR.get());

@@ -432,6 +432,12 @@ public final class ModBlocks {
             () -> new com.modtek.factory.PenBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion(), false));
     public static final RegistryObject<com.modtek.factory.PenBlock> MOB_GRINDER = BLOCKS.register("mob_grinder",
             () -> new com.modtek.factory.PenBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion(), true));
+    public static final RegistryObject<com.modtek.factory.QuarryBlock> QUARRY = BLOCKS.register("quarry",
+            () -> new com.modtek.factory.QuarryBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+    public static final RegistryObject<com.modtek.factory.StorageBlock> WAREHOUSE = BLOCKS.register("warehouse",
+            () -> new com.modtek.factory.StorageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion(), false));
+    public static final RegistryObject<com.modtek.factory.StorageBlock> WAREHOUSE_SHELF = BLOCKS.register("warehouse_shelf",
+            () -> new com.modtek.factory.StorageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion(), true));
     public static final RegistryObject<com.modtek.core.logistics.ItemPipeBlock> ITEM_PIPE = BLOCKS.register("item_pipe",
             () -> new com.modtek.core.logistics.ItemPipeBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion()));

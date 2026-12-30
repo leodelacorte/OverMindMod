@@ -15,7 +15,7 @@ import org.joml.Matrix4f;
  * Pinta caixas coloridas em coordenadas da mesa, em pixels: u para a direita de quem senta, h para cima, v para longe.
  * O topo da mesa fica em h = {@link #TOP}.
  */
-final class HwPaint {
+public final class HwPaint {
     static final float TOP = 14;
     static final int BRIGHT = 0xF000F0;
     private static final ResourceLocation WHITE = ModTek.id("textures/block/hw_white.png");
@@ -24,24 +24,24 @@ final class HwPaint {
     private final VertexConsumer out;
     private final int light;
 
-    HwPaint(PoseStack pose, MultiBufferSource buf, int light) {
+    public HwPaint(PoseStack pose, MultiBufferSource buf, int light) {
         this.pose = pose;
         this.out = buf.getBuffer(RenderType.entityCutoutNoCull(WHITE));
         this.light = light;
     }
 
-    void box(double u0, double h0, double v0, double u1, double h1, double v1, int rgb) { cube(u0, h0, v0, u1, h1, v1, rgb, light); }
+    public void box(double u0, double h0, double v0, double u1, double h1, double v1, int rgb) { cube(u0, h0, v0, u1, h1, v1, rgb, light); }
 
     /** Peca acesa: nao escurece. */
-    void glow(double u0, double h0, double v0, double u1, double h1, double v1, int rgb) { cube(u0, h0, v0, u1, h1, v1, rgb, BRIGHT); }
+    public void glow(double u0, double h0, double v0, double u1, double h1, double v1, int rgb) { cube(u0, h0, v0, u1, h1, v1, rgb, BRIGHT); }
 
     /** Caixa pelo centro, com a base em h. */
-    void at(double u, double h, double v, double du, double dh, double dv, int rgb) { box(u - du / 2, h, v - dv / 2, u + du / 2, h + dh, v + dv / 2, rgb); }
+    public void at(double u, double h, double v, double du, double dh, double dv, int rgb) { box(u - du / 2, h, v - dv / 2, u + du / 2, h + dh, v + dv / 2, rgb); }
 
-    void light(double u, double h, double v, double du, double dh, double dv, int rgb) { glow(u - du / 2, h, v - dv / 2, u + du / 2, h + dh, v + dv / 2, rgb); }
+    public void light(double u, double h, double v, double du, double dh, double dv, int rgb) { glow(u - du / 2, h, v - dv / 2, u + du / 2, h + dh, v + dv / 2, rgb); }
 
     /** Desenha girado em volta do eixo vertical que passa por (u, v). */
-    void turn(double u, double h, double v, double deg, Runnable draw) { rotate(Axis.YP, u, h, v, deg, draw); }
+    public void turn(double u, double h, double v, double deg, Runnable draw) { rotate(Axis.YP, u, h, v, deg, draw); }
 
     /** Inclinado para os lados (em volta do eixo que aponta para o jogador). */
     void tilt(double u, double h, double v, double deg, Runnable draw) { rotate(Axis.ZP, u, h, v, deg, draw); }

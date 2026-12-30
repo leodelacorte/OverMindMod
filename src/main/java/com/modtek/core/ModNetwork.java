@@ -122,6 +122,11 @@ public final class ModNetwork {
                 .encoder((p, b) -> b.writeVarInt(p.step)).decoder(b -> new DiaryClaimPacket(b.readVarInt())).consumerMainThread(DiaryClaimPacket::handle).add();
         CHANNEL.messageBuilder(BenchPacket.class, 36, NetworkDirection.PLAY_TO_SERVER)
                 .encoder((p, b) -> b.writeBlockPos(p.pos).writeByte(p.op).writeByte(p.arg)).decoder(b -> new BenchPacket(b.readBlockPos(), b.readByte(), b.readByte())).consumerMainThread(BenchPacket::handle).add();
+        CHANNEL.messageBuilder(WarehousePacket.class, 38, NetworkDirection.PLAY_TO_SERVER)
+                .encoder((p, b) -> b.writeBlockPos(p.pos).writeByte(p.op).writeItem(p.item).writeVarInt(p.amount))
+                .decoder(b -> new WarehousePacket(b.readBlockPos(), b.readByte(), b.readItem(), b.readVarInt())).consumerMainThread(WarehousePacket::handle).add();
+        CHANNEL.messageBuilder(StockPacket.class, 39, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(StockPacket::write).decoder(StockPacket::read).consumerMainThread(StockPacket::handle).add();
         CHANNEL.messageBuilder(HwPacket.class, 37, NetworkDirection.PLAY_TO_SERVER)
                 .encoder((p, b) -> b.writeBlockPos(p.pos).writeByte(p.op).writeByte(p.arg)).decoder(b -> new HwPacket(b.readBlockPos(), b.readByte(), b.readByte())).consumerMainThread(HwPacket::handle).add();
         CHANNEL.messageBuilder(FillAssemblyPacket.class, 17, NetworkDirection.PLAY_TO_SERVER)
@@ -216,6 +221,43 @@ public final class ModNetwork {
         static void handle(BenchPacket p, Supplier<NetworkEvent.Context> ctx) {
             ServerPlayer sp = ctx.get().getSender();
             if (sp != null && sp.level().isLoaded(p.pos) && sp.level().getBlockEntity(p.pos) instanceof com.modtek.ai.bench.NeuralBenchBlockEntity be) be.handle(sp, p.op, p.arg);
+        }
+    }
+
+    /** Cliente -> servidor: Armazem Central (0 = contar, 1 = pegar, 2 = guardar a mochila). */
+    public record WarehousePacket(BlockPos pos, int op, net.minecraft.world.item.ItemStack item, int amount) {
+        static void handle(WarehousePacket p, Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer sp = ctx.get().getSender();
+            if (sp == null || !sp.level().isLoaded(p.pos) || sp.distanceToSqr(p.pos.getX() + .5, p.pos.getY() + .5, p.pos.getZ() + .5) > 64
+                    || !(sp.level().getBlockEntity(p.pos) instanceof com.modtek.factory.WarehouseBlockEntity be)) return;
+            if (p.op == 1 && p.amount > 0 && !p.item.isEmpty()) be.withdraw(sp, p.item, p.amount);
+            else if (p.op == 2) be.deposit(sp);
+            var items = be.items();
+            int used = 0, slots = items.getSlots();
+            for (int i = 0; i < slots; i++) if (!items.getStackInSlot(i).isEmpty()) used++;
+            var stock = be.stock();
+            CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> sp), new StockPacket(p.pos, stock.subList(0, Math.min(600, stock.size())), used, slots));
+        }
+    }
+
+    /** Servidor -> cliente: a contagem do armazem. */
+    public record StockPacket(BlockPos pos, java.util.List<com.modtek.factory.WarehouseBlockEntity.Entry> stock, int used, int slots) {
+        void write(net.minecraft.network.FriendlyByteBuf b) {
+            b.writeBlockPos(pos).writeVarInt(used).writeVarInt(slots).writeVarInt(stock.size());
+            stock.forEach(e -> b.writeItem(e.item()).writeVarInt(e.count()));
+        }
+
+        static StockPacket read(net.minecraft.network.FriendlyByteBuf b) {
+            BlockPos pos = b.readBlockPos();
+            int used = b.readVarInt(), slots = b.readVarInt(), n = b.readVarInt();
+            java.util.List<com.modtek.factory.WarehouseBlockEntity.Entry> list = new java.util.ArrayList<>();
+            for (int i = 0; i < n; i++) list.add(new com.modtek.factory.WarehouseBlockEntity.Entry(b.readItem(), b.readVarInt()));
+            return new StockPacket(pos, list, used, slots);
+        }
+
+        static void handle(StockPacket p, Supplier<NetworkEvent.Context> ctx) {
+            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> com.modtek.factory.client.WarehouseScreen.receive(p.pos, p.stock, p.used, p.slots));
         }
     }
 
