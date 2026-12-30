@@ -173,7 +173,13 @@ public final class ColoniaTests {
         for (int i = 0; i < 3; i++) h.spawnItem(net.minecraft.world.item.Items.WHEAT_SEEDS, 9, 2, 3 + i);
         h.succeedWhen(() -> {
             int got = chest.countItem(net.minecraft.world.item.Items.WHEAT_SEEDS);
-            h.assertTrue(got >= 3 && nest.scents.size() > 0, "no bau " + got + ", rastros " + nest.scents.size());
+            StringBuilder d = new StringBuilder("no bau " + got + ", rastros " + nest.scents.size() + ", baus " + nest.stores().size());
+            var box = new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(16);
+            for (var e : h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box))
+                d.append(" | item ").append(h.relativePos(e.blockPosition()).toShortString()).append(" idade ").append(e.getAge()).append(" espera ").append(e.hasPickUpDelay());
+            for (var a : h.getLevel().getEntitiesOfClass(com.modtek.colony.AntEntity.class, box, x -> h.absolutePos(at).equals(x.nest())))
+                d.append(" | formiga ").append(h.relativePos(a.blockPosition()).toShortString()).append(" olho ").append(a.state()).append(" leva ").append(a.carried());
+            h.assertTrue(got >= 3 && nest.scents.size() > 0, d.toString());
         });
     }
 
