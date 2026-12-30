@@ -218,6 +218,9 @@ public final class ModBlockEntities {
     public static final RegistryObject<BlockEntityType<com.modtek.automation.MechanicalHarvesterBlockEntity>> MECHANICAL_HARVESTER = TYPES.register("mechanical_harvester",
             () -> BlockEntityType.Builder.of(com.modtek.automation.MechanicalHarvesterBlockEntity::new, ModBlocks.MECHANICAL_HARVESTER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<com.modtek.automation.AutoAssemblerBlockEntity>> AUTO_ASSEMBLER = TYPES.register("auto_assembler",
+            () -> BlockEntityType.Builder.of(com.modtek.automation.AutoAssemblerBlockEntity::new, ModBlocks.AUTO_ASSEMBLER.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<BlockEntityType<com.modtek.robotics.DroneDockBlockEntity>> DRONE_DOCK = TYPES.register("drone_dock",
             () -> BlockEntityType.Builder.of(com.modtek.robotics.DroneDockBlockEntity::new, ModBlocks.DRONE_DOCK.get()).build(null));
 

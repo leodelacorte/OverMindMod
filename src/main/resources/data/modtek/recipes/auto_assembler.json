@@ -1,0 +1,33 @@
+{
+ "type": "modtek:assembly",
+ "category": "misc",
+ "pattern": [
+  "PCP",
+  "SWS",
+  "BMB"
+ ],
+ "key": {
+  "P": {
+   "item": "modtek:iron_plate"
+  },
+  "C": {
+   "item": "modtek:circuit_die"
+  },
+  "S": {
+   "item": "modtek:precision_shaft"
+  },
+  "W": {
+   "item": "modtek:engineering_workbench"
+  },
+  "B": {
+   "item": "modtek:bearing_ring"
+  },
+  "M": {
+   "item": "modtek:micrometric_screw"
+  }
+ },
+ "result": {
+  "item": "modtek:auto_assembler",
+  "count": 1
+ }
+}

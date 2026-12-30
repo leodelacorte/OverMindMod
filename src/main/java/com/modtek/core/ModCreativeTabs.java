@@ -35,6 +35,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.MECHANICAL_SAW.get());
                 output.accept(ModItems.MECHANICAL_DRILL.get());
                 output.accept(ModItems.MECHANICAL_HARVESTER.get());
+                output.accept(ModItems.AUTO_ASSEMBLER.get());
                 output.accept(ModItems.DRONE_DOCK.get());
                 output.accept(ModItems.MATTER_SYNTHESIZER.get());
                 output.accept(ModItems.LASER_QUARRY.get());

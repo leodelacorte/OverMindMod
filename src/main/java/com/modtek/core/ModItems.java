@@ -289,6 +289,7 @@ public final class ModItems {
     public static final RegistryObject<BlockItem> MECHANICAL_SAW = block(ModBlocks.MECHANICAL_SAW);
     public static final RegistryObject<BlockItem> MECHANICAL_DRILL = block(ModBlocks.MECHANICAL_DRILL);
     public static final RegistryObject<BlockItem> MECHANICAL_HARVESTER = block(ModBlocks.MECHANICAL_HARVESTER);
+    public static final RegistryObject<BlockItem> AUTO_ASSEMBLER = block(ModBlocks.AUTO_ASSEMBLER);
     public static final RegistryObject<BlockItem> DRONE_DOCK = block(ModBlocks.DRONE_DOCK);
 
     // ---------------- Endgame AAA: Power Sinks, Quimica, UPS, Redstone, Camera, Ferramentas ----------------

@@ -52,3 +52,11 @@ Feito **sem compilar nem rodar**:
 - Torno, Corte e Martelo: com baú ou barril encostado, o subproduto vai para ele e não segue na esteira. Sem baú, nada muda.
 
 Ainda em aberto: o que os testes da A1 mostrarem, e o Forno de Indução recebendo item errado pela esteira.
+
+## A3: situação
+Montadora Automática feita **sem compilar nem rodar**.
+- 1º slot: molde (uma peça pronta, não é gasta). Slots 2 a 10: casas da receita. Último: saída.
+- Receita: chapa de ferro, circuito, eixo, Bancada, anel de rolamento e parafuso micrométrico. 400 FE por peça.
+- Alimentar com **tubos ou braço**. Com uma esteira só e vários ingredientes, o que não couber para na frente e prende o resto.
+- A saída vai para trás (ou é puxada por esteira embaixo).
+- Falta: animação e braços à vista (A4) e entrada no guia e no Diário.

@@ -1,6 +1,8 @@
 package com.modtek.gametest;
 
 import com.modtek.ModTek;
+import com.modtek.automation.AutoAssemblerBlock;
+import com.modtek.automation.AutoAssemblerBlockEntity;
 import com.modtek.automation.MechanicalDrillBlock;
 import com.modtek.automation.MechanicalHarvesterBlock;
 import com.modtek.core.ModBlocks;
@@ -139,6 +141,28 @@ public final class CadeiaTests {
         ((ShapingMachineBlockEntity) h.getBlockEntity(lathe)).items()
                 .setStackInSlot(ShapingMachineBlockEntity.SIDE, new ItemStack(item("metal_shavings"), 3));
         h.succeedWhen(() -> h.assertTrue(side.countItem(item("metal_shavings")) == 3, "limalha no bau: " + side.countItem(item("metal_shavings"))));
+    }
+
+    /** Bau -> tubo -> Montadora -> bau: a Ceifadeira sai montada sem ninguem mexer. */
+    @GameTest(template = BOX, timeoutTicks = 800)
+    public static void montadoraMontaSozinha(GameTestHelper h) {
+        BlockPos from = new BlockPos(3, 2, 4), pipe = new BlockPos(4, 2, 4), at = new BlockPos(5, 2, 4);
+        set(h, at, ModBlocks.AUTO_ASSEMBLER.get().defaultBlockState().setValue(AutoAssemblerBlock.FACING, dir(h, 0, -1)));
+        ((UtilityMachine) h.getBlockEntity(at)).items().setStackInSlot(AutoAssemblerBlockEntity.MODEL, new ItemStack(ModItems.MECHANICAL_HARVESTER.get()));
+        ChestBlockEntity out = chest(h, at.south());
+        ChestBlockEntity in = chest(h, from);
+        in.setItem(0, new ItemStack(item("iron_plate"), 2));
+        in.setItem(1, new ItemStack(item("precision_shaft"), 1));
+        in.setItem(2, new ItemStack(item("bearing_ring"), 2));
+        in.setItem(3, new ItemStack(Items.WHEAT, 1));
+        in.setItem(4, new ItemStack(item("thin_structural_beam"), 2));
+        in.setItem(5, new ItemStack(Items.REDSTONE, 1));
+        set(h, pipe, ModBlocks.ITEM_PIPE.get().defaultBlockState()
+                .setValue(ItemPipeBlock.ARMS.get(dir(h, -1, 0)), PipeMode.EXTRACT)
+                .setValue(ItemPipeBlock.ARMS.get(dir(h, 1, 0)), PipeMode.NORMAL));
+        power(h, at);
+        h.succeedWhen(() -> h.assertTrue(out.countItem(ModItems.MECHANICAL_HARVESTER.get()) == 1, "nao montou: "
+                + ((UtilityMachine) h.getBlockEntity(at)).status()));
     }
 
     @GameTest(template = BOX, timeoutTicks = 800)

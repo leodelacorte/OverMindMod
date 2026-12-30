@@ -1,0 +1,9 @@
+-d
+/tmp/claude-0/s/874789415036/scratchpad/jc
+-Xmaxerrs
+900
+-sourcepath
+src/main/java
+src/main/java/com/modtek/automation/AutoAssemblerBlock.java
+src/main/java/com/modtek/automation/AutoAssemblerBlockEntity.java
+src/main/java/com/modtek/gametest/CadeiaTests.java

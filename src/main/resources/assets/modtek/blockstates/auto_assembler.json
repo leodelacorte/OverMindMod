@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "modtek:block/auto_assembler"
+  },
+  "facing=east": {
+   "model": "modtek:block/auto_assembler",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "modtek:block/auto_assembler",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "modtek:block/auto_assembler",
+   "y": 270
+  }
+ }
+}
