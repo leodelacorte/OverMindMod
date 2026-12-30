@@ -5,6 +5,7 @@
 import json
 import math
 import os
+import random
 
 from PIL import Image, ImageDraw
 
@@ -13,93 +14,79 @@ ASSETS = os.path.join(AQUI, "..", "..", "src", "main", "resources", "assets", "m
 H = lambda s: tuple(int(s[i:i + 2], 16) for i in (0, 2, 4))
 # rampas com mudanca de tom: sombra arroxeada, luz esverdeada no aco; sombra alaranjada, luz clara no latao
 R = {
-    "aco":   [H(c) for c in ("15131f", "24232f", "34354a", "474b60", "5f6579", "8b95a8", "c3d0d6")],
-    "chapa": [H(c) for c in ("110f1a", "1c1b27", "292a3b", "373a4e", "484d62", "656c80", "8f99aa")],
-    "latao": [H(c) for c in ("4a2408", "7a4a10", "a9741a", "d9a526", "ffcc38", "ffe56e", "fff6b8")],
-    "cromo": [H(c) for c in ("2b2c3d", "474b60", "6b7286", "929cae", "b9c5d0", "dfe9ea", "ffffff")],
+    "claro":  [H(c) for c in ("34364c", "50556c", "6f778d", "8f99ac", "b0bbc8", "d3dee2", "f4fbfa")],   # molduras
+    "escuro": [H(c) for c in ("0e0d17", "181724", "222233", "2d2e41", "3a3c51", "4b4f65", "626880")],   # paineis
+    "latao":  [H(c) for c in ("4a2408", "7a4a10", "a9741a", "d9a526", "ffcc38", "ffe56e", "fff6b8")],
+    "cromo":  [H(c) for c in ("2b2c3d", "474b60", "6b7286", "929cae", "b9c5d0", "dfe9ea", "ffffff")],
 }
-VIDRO = [H(c) for c in ("05080f", "0a1220", "12253a", "24486a", "6fa8c8")]
-LUZ = {"apagada": [H(c) for c in ("120f16", "231c22", "3a2c28")], "ambar": [H(c) for c in ("c85a10", "ff9f1c", "ffe9a8")],
-       "erro": [H(c) for c in ("8a1020", "ff3b3b", "ffb0a0")]}
+LUZ = {"apagada": [H(c) for c in ("120f16", "2a2126", "453430")], "ambar": [H(c) for c in ("e0700f", "ffab28", "fff0bc")],
+       "erro": [H(c) for c in ("a81428", "ff4444", "ffc0b0")]}
 
 
 # ---------------------------------------------------------------- pintura de uma face
 def pinta(mat, w, h, face):
     im = Image.new("RGB", (w, h))
     d = ImageDraw.Draw(im)
+    rng = random.Random(f"{mat}{w}x{h}{face == 'up'}")
     if mat.startswith("luz_"):
         c = LUZ[mat[4:]]
         d.rectangle([0, 0, w - 1, h - 1], fill=c[1])
-        if min(w, h) >= 1 and max(w, h) >= 3:
-            if w >= h:
-                d.line([w // 4, h // 2, w - 1 - w // 4, h // 2], fill=c[2])
-                d.point((0, h // 2), fill=c[0]); d.point((w - 1, h // 2), fill=c[0])
-            else:
-                d.line([w // 2, h // 4, w // 2, h - 1 - h // 4], fill=c[2])
-        return im
-    if mat == "vidro":
-        d.rectangle([0, 0, w - 1, h - 1], fill=VIDRO[1])
-        d.line([0, 0, w - 1, 0], fill=VIDRO[0]); d.line([0, 0, 0, h - 1], fill=VIDRO[0])
-        d.line([0, h - 1, w - 1, h - 1], fill=VIDRO[2])
-        for k, c in ((w - 4, VIDRO[3]), (w - 2, VIDRO[2])):                       # reflexo na diagonal
-            for y in range(h):
-                x = k - y
-                if 0 < x < w:
-                    d.point((x, y), fill=c)
-        if w > 3 and h > 2:
-            d.point((w - 3, 1), fill=VIDRO[4])
+        if w >= h and w >= 3:
+            d.line([1, h // 2, w - 2, h // 2], fill=c[2])
+            d.point((0, h // 2), fill=c[0]); d.point((w - 1, h // 2), fill=c[0])
+        elif h >= 3:
+            d.line([w // 2, 1, w // 2, h - 2], fill=c[2])
+            d.point((w // 2, 0), fill=c[0]); d.point((w // 2, h - 1), fill=c[0])
         return im
     if mat == "furo":
-        d.rectangle([0, 0, w - 1, h - 1], fill=VIDRO[0])
+        d.rectangle([0, 0, w - 1, h - 1], fill=R["escuro"][0])
         if w > 2 and h > 2:
-            d.rectangle([1, 1, w - 2, h - 2], outline=VIDRO[1])
+            d.rectangle([1, 1, w - 2, h - 2], outline=R["escuro"][2])
         return im
-    if mat in ("broca", "cabo"):
+    if mat == "broca":                                                          # metal usinado: rosca e um brilho em pe
+        brilho = max(0, w // 3)
         for y in range(h):
             for x in range(w):
-                if mat == "cabo":
-                    c = R["chapa"][(4, 3, 1)[y % 3]]
-                    if x == 0:
-                        c = R["chapa"][(5, 4, 2)[y % 3]]
-                else:                                                             # estrias em espiral
-                    c = R["cromo"][(5, 4, 2)[(y + x // 3) % 3]]                 # rosca: filetes largos, sem xadrez
-                    if x == 0:
-                        c = R["cromo"][6]
-                    if x == w - 1:
-                        c = R["cromo"][1]
-                d.point((x, y), fill=c)
+                t = (5, 4, 1)[(y + x // 3) % 3]
+                if x == brilho:
+                    t = min(6, t + 2)
+                elif x == w - 1 or x == 0:
+                    t = max(1, t - 2)
+                d.point((x, y), fill=R["cromo"][t])
         return im
-    rampa = R[mat.split("_")[0]]
-    topo = face == "up"
+    nome, _, extra = mat.partition("_")
+    rampa = R[nome]
     d.rectangle([0, 0, w - 1, h - 1], fill=rampa[3])
-    # degrade: a parte de cima pega mais luz (nas laterais)
-    if not topo and h >= 4:
-        d.rectangle([0, 0, w - 1, h // 3], fill=rampa[4] if mat != "chapa" else rampa[3])
-        d.rectangle([0, h - max(1, h // 4), w - 1, h - 1], fill=rampa[2])
+    # escovado: riscos curtos na horizontal, em dois tons vizinhos
+    for y in range(h if w >= 5 else 0):                                         # peca estreita fica lisa
+        x = rng.randint(-3, 1)
+        while x < w:
+            n = rng.randint(2, 5)
+            t = rng.choice((2, 3, 3, 4))
+            d.line([max(0, x), y, min(w - 1, x + n - 1), y], fill=rampa[t])
+            x += n
     if w == 1 or h == 1:
-        d.rectangle([0, 0, w - 1, h - 1], fill=rampa[4])
-        d.point((w - 1, h - 1), fill=rampa[2]); d.point((0, 0), fill=rampa[5])
+        d.line([0, 0, w - 1, h - 1], fill=rampa[4])
         return im
-    if min(w, h) < 4:                                                           # peca fina: so um filete de luz
-        d.rectangle([0, 0, w - 1, h - 1], fill=rampa[3])
-        d.line([0, 0, w - 1, 0], fill=rampa[5 if w >= 8 else 4])
-        d.line([0, h - 1, w - 1, h - 1], fill=rampa[2])
-        return im
-    # chanfro: luz em cima e a esquerda, sombra embaixo e a direita
-    d.line([0, 0, w - 1, 0], fill=rampa[5]); d.line([0, 0, 0, h - 1], fill=rampa[4])
-    d.line([0, h - 1, w - 1, h - 1], fill=rampa[1]); d.line([w - 1, 0, w - 1, h - 1], fill=rampa[2])
-    d.point((0, 0), fill=rampa[6]); d.point((w - 1, h - 1), fill=rampa[0])
-    d.point((w - 1, 0), fill=rampa[3]); d.point((0, h - 1), fill=rampa[2])
-    if w >= 7:
-        d.line([2, 0, 3, 0], fill=rampa[6])
-    if mat.endswith("_rebite") and w >= 3 and h >= 3:
-        cantos = {(1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2)} if w >= 5 and h >= 5 else {(w // 2, h // 2)}
+    # chanfro e desgaste
+    d.line([0, 0, w - 1, 0], fill=rampa[5 if min(w, h) >= 3 else 4])
+    d.line([0, h - 1, w - 1, h - 1], fill=rampa[1])
+    if min(w, h) >= 3:
+        d.line([0, 1, 0, h - 2], fill=rampa[4])
+        d.line([w - 1, 1, w - 1, h - 2], fill=rampa[2])
+        d.point((0, 0), fill=rampa[6]); d.point((w - 1, h - 1), fill=rampa[0])
+        for _ in range(max(1, w // 5)):                                         # quina gasta: o metal cru aparece
+            d.point((rng.randint(1, w - 2), 0), fill=rampa[6])
+            d.point((rng.randint(1, w - 2), rng.choice((1, h - 2))), fill=rampa[2])
+    if extra == "rebite" and w >= 3 and h >= 3:
+        cantos = {(1, 1), (w - 2, h - 2)} if w >= 5 and h >= 5 else {(w // 2, h // 2)}
         for x, y in cantos:
-            d.point((x, y), fill=rampa[5])
-            if x + 1 < w - 1 and y + 1 < h - 1:
-                d.point((x + 1, y + 1), fill=rampa[1])
-    if mat.endswith("_junta") and w >= 8 and h >= 4:                               # junta de chapa e um furinho
-        d.line([2, h - 3, w - 3, h - 3], fill=rampa[1]); d.line([2, h - 2, w - 3, h - 2], fill=rampa[4])
+            d.point((x, y), fill=rampa[5]); d.point((min(w - 1, x + 1), min(h - 1, y + 1)), fill=rampa[1])
+    if extra == "fenda" and w >= 6 and h >= 5:                                  # duas fendas de ventilacao
+        for y in (1, 3):
+            d.line([1, y, w - 2, y], fill=rampa[0]); d.line([1, y + 1, w - 2, y + 1], fill=rampa[4])
+    if extra == "rasgo" and w >= 3 and h >= 6:                                  # o rasgo onde a luz assenta
+        d.rectangle([w // 2 - 1, 1, w // 2 + 1 - (w % 2 == 0), h - 2], fill=rampa[0])
     return im
 
 
@@ -155,73 +142,56 @@ def redondo(y0, y1, r, mat, cx=8, cz=8):
 
 # ---------------------------------------------------------------- o bloco
 def corpo():
-    e = [caixa(0, 0, 0, 16, 2, 16, "chapa"),                                          # rodape
-         caixa(1, 2, 1, 15, 9, 15, "chapa"),                                          # miolo, recuado 1 px
-         caixa(0, 9, 0, 16, 11, 16, "aco_junta")]                                     # tampa saliente: faz sombra
+    e = [caixa(0, 0, 0, 16, 2, 16, "claro"),                                           # base
+         caixa(1, 2, 1, 15, 8, 15, "escuro", {"east": "escuro_fenda", "west": "escuro_fenda"}),
+         caixa(0, 8, 0, 16, 10, 16, "claro", {"up": "escuro"})]                        # tampa
     for x in (0, 13):
         for z in (0, 13):
-            e.append(caixa(x, 2, z, x + 3, 9, z + 3, "aco_rebite"))                   # cantoneiras
-    # visores (frente e costas): moldura de latao em relevo com o vidro no fundo
-    for z0, z1, g0, g1 in ((.2, 1, .7, 1), (15, 15.8, 15, 15.3)):
-        e += [caixa(3.5, 8, z0, 12.5, 9, z1, "latao"), caixa(3.5, 3, z0, 12.5, 4, z1, "latao"),
-              caixa(3.5, 4, z0, 4.5, 8, z1, "latao"), caixa(11.5, 4, z0, 12.5, 8, z1, "latao"),
-              caixa(4.5, 4, g0, 11.5, 8, g1, "vidro")]
-    # laterais: aletas de ventilacao em relevo sobre fundo escuro
-    for x0, x1, f0, f1 in ((.3, 1, .8, 1), (15, 15.7, 15, 15.2)):
-        e.append(caixa(f0, 4.5, 3.5, f1, 8.5, 12.5, "furo"))
-        for y in (5, 6.5, 8):
-            e.append(caixa(x0, y - .5, 4, x1, y + .5, 12, "aco"))
-    # tampo: aro de latao em volta do poco e o fundo escuro
-    e += [caixa(4, 11, 4, 12, 11.6, 5, "latao"), caixa(4, 11, 11, 12, 11.6, 12, "latao"),
-          caixa(4, 11, 5, 5, 11.6, 11, "latao"), caixa(11, 11, 5, 12, 11.6, 11, "latao"),
-          caixa(5, 11, 5, 11, 11.2, 11, "furo")]
-    # bandeja do ultimo item cavado, na quina da frente
-    e += [caixa(12, 11, 1, 15.5, 11.4, 4.5, "chapa_rebite")]
-    # torre: sapata, coluna, colar e mao francesa
-    for x in (1, 13):
-        e += [caixa(x - .5, 11, 12, x + 2.5, 13, 15.5, "aco_rebite"), caixa(x, 13, 12.5, x + 2, 25, 14.5, "aco"),
-              caixa(x - .3, 18, 12.2, x + 2.3, 19, 14.8, "latao")]
-    for x0, x1 in ((3, 4.2), (11.8, 13)):
-        e += [caixa(x0, 23.6, 12.8, x1, 24.8, 14.2, "aco"), caixa(x0 + (.9 if x0 < 8 else -.9), 22.4, 12.8,
-                                                                  x1 + (.9 if x0 < 8 else -.9) - 0, 23.6, 14.2, "aco")]
-    # ponte: viga com testeiras mais altas e o braco que segura o motor
-    e += [caixa(2.5, 25, 12, 13.5, 27.5, 15, "aco_junta"),
-          caixa(0, 24.6, 11.5, 2.5, 28, 15.5, "aco_rebite"), caixa(13.5, 24.6, 11.5, 16, 28, 15.5, "aco_rebite"),
-          caixa(6.5, 25.2, 8, 9.5, 27, 12, "chapa"), caixa(5.5, 25, 6, 10.5, 26.2, 10, "aco_rebite")]
-    # motor: tampa, camisa e um flange (poucas pecas grandes, para nao virar chuvisco)
-    e += redondo(24.2, 25, 2.4, "chapa")
-    e += redondo(21.8, 24.2, 3.4, "aco")
-    e += redondo(21, 21.8, 2.4, "chapa")
-    # cabos com conector nas duas pontas
-    for x0 in (2.2, 12.6):
-        dentro = x0 + 1.2 if x0 < 8 else x0 - 1.1
-        e += [caixa(x0, 11, 7.4, x0 + 1.2, 23.6, 8.6, "cabo"),
-              caixa(x0 - .3, 11, 7.1, x0 + 1.5, 12.4, 8.9, "latao"),
-              caixa(x0 - .2, 22.4, 7.2, x0 + 1.4, 23.8, 8.8, "aco"),
-              caixa(min(dentro, x0 + 1.4) if x0 < 8 else dentro, 22.6, 7.5,
-                    4.4 if x0 < 8 else x0 - .2, 23.6, 8.5, "aco")]
+            e.append(caixa(x, 2, z, x + 3, 8, z + 3, "claro_rebite"))                 # cantoneiras
+    # rasgo de luz na frente e atras: dois labios saltados com a luz no fundo
+    for z0, z1 in ((0, 1), (15, 16)):
+        e += [caixa(3, 6, z0, 13, 7, z1, "claro"), caixa(3, 3, z0, 13, 4, z1, "claro")]
+    # moldura clara do tampo e a gola de latao do poco
+    e += [caixa(0, 10, 0, 16, 10.5, 1.5, "claro"), caixa(0, 10, 14.5, 16, 10.5, 16, "claro"),
+          caixa(0, 10, 1.5, 1.5, 10.5, 14.5, "claro"), caixa(14.5, 10, 1.5, 16, 10.5, 14.5, "claro"),
+          caixa(4, 10, 4, 12, 10.7, 5, "latao"), caixa(4, 10, 11, 12, 10.7, 12, "latao"),
+          caixa(4, 10, 5, 5, 10.7, 11, "latao"), caixa(11, 10, 5, 12, 10.7, 11, "latao"),
+          caixa(5, 10, 5, 11, 10.15, 11, "furo")]
+    # dois bracos grossos, um de cada lado: a broca fica livre na frente
+    for x0, x1 in ((0, 3), (13, 16)):
+        e += [caixa(x0, 10.5, 5.5, x1, 12.5, 10.5, "claro_rebite"),                   # sapata
+              caixa(x0 + .2, 12.5, 6, x1 - .2, 21, 10, "claro", {"north": "claro_rasgo", "south": "claro_rasgo"}),
+              caixa(x0, 21, 5.5, x1, 25, 10.5, "claro_rebite")]                       # ombro
+    e += [caixa(3, 22.5, 6.5, 4.5, 24, 9.5, "escuro"), caixa(11.5, 22.5, 6.5, 13, 24, 9.5, "escuro")]
+    # motor: duas carcacas escuras com o anel de luz encaixado no meio
+    e += redondo(20.2, 22, 4.0, "escuro")
+    e += redondo(23.2, 25, 4.0, "escuro")
+    e += redondo(25, 26.4, 2.6, "claro")
+    e += redondo(22, 23.2, 3.3, "escuro")
     return e
 
 
 def broca():
-    """A parte que gira (pivo x 8, z 8): bobina, haste e o cone apontado para baixo."""
-    e = redondo(19.6, 21, 2.8, "latao") + [caixa(7, 19, 7, 9, 19.6, 9, "cromo")]
-    for y0, y1, r in ((17.6, 19, 3.9), (16.1, 17.6, 3.2), (14.6, 16.1, 2.5), (13.2, 14.6, 1.8), (12.1, 13.2, 1.1)):
+    """A parte que gira (pivo x 8, z 8): gola de latao e o cone grande apontado para baixo."""
+    e = redondo(18.6, 20.2, 4.4, "latao")
+    for y0, y1, r in ((16.8, 18.6, 4.8), (15.2, 16.8, 3.8), (13.6, 15.2, 2.9), (12.1, 13.6, 2.0), (10.9, 12.1, 1.2)):
         e += redondo(y0, y1, r, "broca")
-    e.append(caixa(7.5, 11.3, 7.5, 8.5, 12.1, 8.5, "cromo"))
+    e.append(caixa(7.5, 10.2, 7.5, 8.5, 10.9, 8.5, "broca"))
     return e
 
 
-# as luzes: (x0, y0, z0, x1, y1, z1); apagadas no bloco, acesas pelo QuarryRenderer
-LUZES = [(5, 5.5, .55, 11, 6.5, .75), (5, 5.5, 15.25, 11, 6.5, 15.45),        # visores
-         (.7, 2.8, 4, 1.05, 3.8, 12), (14.95, 2.8, 4, 15.3, 3.8, 12),          # faixas dos lados
-         (4.5, 22.6, 7.2, 4.75, 23.4, 8.8), (11.25, 22.6, 7.2, 11.5, 23.4, 8.8),  # testemunhos do motor
-         (4, 25.7, 11.6, 12, 26.6, 12.05)]                                     # ponte
+# as luzes: (x0, y0, z0, x1, y1, z1); apagadas no bloco, acesas pelo QuarryRenderer. Todas assentadas em rasgos.
+LUZES = [(4, 4.5, .6, 12, 5.5, 1.05), (4, 4.5, 14.95, 12, 5.5, 15.4),          # frente e costas
+         (1, 13.5, 5.93, 2, 20, 6.05), (14, 13.5, 5.93, 15, 20, 6.05),           # bracos, na frente
+         (1, 13.5, 9.95, 2, 20, 10.07), (14, 13.5, 9.95, 15, 20, 10.07)]         # bracos, atras
+ANEL = (22.1, 23.1, 3.45)                                                        # anel do motor: y0, y1, raio
 
 
 def luzes(cor, folga=0.0):
-    return [caixa(x0 - folga, y0 - folga, z0 - folga, x1 + folga, y1 + folga, z1 + folga, "luz_" + cor)
-            for x0, y0, z0, x1, y1, z1 in LUZES]
+    e = [caixa(x0 - folga, y0 - folga, z0 - folga, x1 + folga, y1 + folga, z1 + folga, "luz_" + cor)
+         for x0, y0, z0, x1, y1, z1 in LUZES]
+    y0, y1, r = ANEL
+    return e + redondo(y0, y1, r + folga, "luz_" + cor)
 
 
 def modelo(elementos, extra=None):
