@@ -29,3 +29,12 @@ nada e copiado). Medidas em 2026-12-30.
 Os multiblocos estao bonitos e ficam como estao: modelos, texturas, portas, carcacas e as telas deles
 (acelerador, reator de arco, cristalizador, eletroquimica e camara supercritica).
 O estilo de 16 px e a unificacao de telas valem so para o resto. So o usuario muda esta regra.
+
+## Telas, itens, decoracao e animacao (amostra ampla)
+- **Telas:** uma gramatica so. Barra de titulo na cor do material (latao, pedra), miolo com cor por funcao e trama
+  fina, rodape cinza claro com seta e botao de confirmar. Slots cinza iguais em todas. Desenho do que a tela faz no meio.
+- **Itens:** 16 px, contorno escuro no tom do proprio material, luz em cima a esquerda, silhueta grossa que se le pequena.
+- **Decoracao:** cada pedra tem os mesmos recortes (tijolo, pilar, camadas, moldura). Textura manchada de baixo
+  contraste; o desenho vem das juntas, nao de listras finas.
+- **Animacao:** a prensa desce acelerando (curva cubica, cerca de 2/3 do ciclo), bate e sobe mais rapido; a
+  velocidade do ciclo acompanha a potencia. Antecipar e bater: o movimento nao e constante.
