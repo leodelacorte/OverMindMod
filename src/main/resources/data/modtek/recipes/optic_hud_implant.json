@@ -4,7 +4,7 @@
   "key": {
     "T": { "item": "modtek:titanium_silicon_ingot" },
     "C": { "item": "modtek:borosilicate_glass" },
-    "A": { "item": "minecraft:emerald" },
+    "A": { "item": "modtek:sensor_module" },
     "E": { "item": "modtek:exotic_isotope" },
     "S": { "item": "modtek:silicon" }
   },

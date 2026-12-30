@@ -134,7 +134,7 @@ public final class BracoTests {
         h.onEachTick(() -> {
             for (RobotArmBlockEntity a : arms) a.charge(100);
         });
-        var said = FactoryOrders.hear(h.getLevel(), h.absolutePos(new BlockPos(3, 2, 3)), "faz 4 baldes");
+        var said = FactoryOrders.hear(h.getLevel(), h.absolutePos(new BlockPos(3, 2, 3)), "faz 4 baldes", 4);
         h.assertTrue(said != null && arms[0].quota() == 2 && arms[1].quota() == 2, "pedido: " + (said == null ? "nada" : said.get(0).getString()) + " " + arms[0].quota());
         h.runAfterDelay(600, () -> {
             int n = out[0].countItem(Items.BUCKET) + out[1].countItem(Items.BUCKET);
@@ -208,5 +208,21 @@ public final class BracoTests {
         maker.cycle(new ItemStack(Items.BUCKET));
         h.onEachTick(() -> maker.charge(100));
         h.succeedWhen(() -> h.assertTrue(out.countItem(Items.BUCKET) >= 2, "baldes " + out.countItem(Items.BUCKET) + " " + maker.report().getString()));
+    }
+
+    /** Peca avancada na linha, braco com melhoria e a IA contando a peca que tambem vem da linha. */
+    @GameTest(template = BOX, timeoutTicks = 800, batch = "avancada")
+    public static void linhaFazMembroRobotico(GameTestHelper h) {
+        Direction south = dir(h, 0, 1);
+        chest(h, new BlockPos(2, 2, 2), new ItemStack(mod("servo_motor"), 2));
+        RobotArmBlockEntity arm = arm(h, new BlockPos(2, 2, 3), south);
+        h.setBlock(new BlockPos(2, 2, 4), ModBlocks.CONVEYOR.get());
+        arm.cycle(new ItemStack(mod("servo_motor")));
+        h.assertTrue(arm.step() != null && arm.step().result().equals("robotic_limb"), "etapa " + arm.report().getString());
+        h.assertTrue(arm.install(com.modtek.core.machine.UpgradeItem.Type.SPEED) && arm.speed() == 1, "melhoria");
+        ConveyorBlockEntity belt = (ConveyorBlockEntity) h.getBlockEntity(new BlockPos(2, 2, 4));
+        belt.offer(new ItemStack(mod("titanium_plate")), .3f, 0, false);
+        h.onEachTick(() -> arm.charge(100));
+        h.succeedWhen(() -> h.assertTrue(belt.loads().stream().anyMatch(a2 -> a2.stack.is(mod("robotic_limb"))), "nao montou " + arm.report().getString()));
     }
 }

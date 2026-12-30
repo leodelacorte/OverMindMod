@@ -75,6 +75,33 @@ public class RobotArmBlockEntity extends BlockEntity {
     public ItemStack held() { return held.isEmpty() ? shown : held; }
     public ItemStack craft() { return craft; }
     public boolean pc() { return pc; }
+
+    /** Melhorias postas no braco: velocidade e eficiencia, ate 4 de cada. {@code boost}: a IA acelerando um pedido. */
+    private int speed, thrift, boost;
+    private float pace, clientPace;
+
+    public int speed() { return speed; }
+    public int thrift() { return thrift; }
+    public int cost() { return FE - 4 * thrift; }
+    public void boost(int b) { boost = b; sync(); }
+
+    /** Quantos passos de trabalho este tique rende. */
+    private float rate() { return 1 + .5f * (speed + (quota > 0 ? boost : 0)); }
+
+    public boolean install(com.modtek.core.machine.UpgradeItem.Type t) {
+        if (t == com.modtek.core.machine.UpgradeItem.Type.SPEED && speed < 4) speed++;
+        else if (t == com.modtek.core.machine.UpgradeItem.Type.EFFICIENCY && thrift < 4) thrift++;
+        else return false;
+        sync();
+        return true;
+    }
+
+    public void dropUpgrades() {
+        if (level == null) return;
+        if (speed > 0) Block.popResource(level, worldPosition, new ItemStack(com.modtek.core.ModItems.SPEED_UPGRADE.get(), speed));
+        if (thrift > 0) Block.popResource(level, worldPosition, new ItemStack(com.modtek.core.ModItems.EFFICIENCY_UPGRADE.get(), thrift));
+        speed = thrift = 0;
+    }
     public int quota() { return quota; }
 
     /** O braco passa a esperar pedidos do PC. */
@@ -119,7 +146,7 @@ public class RobotArmBlockEntity extends BlockEntity {
         if (r == null) return craft.isEmpty() ? Tool.GRIPPER : Tool.WELDER;
         return switch (r.result()) {
             case "motor_rotor" -> Tool.PRESS;
-            case "drive_motor", "speed_upgrade", "efficiency_upgrade", "range_upgrade" -> Tool.WRENCH;
+            case "drive_motor", "speed_upgrade", "efficiency_upgrade", "range_upgrade", "servo_motor", "robotic_limb" -> Tool.WRENCH;
             default -> Tool.WELDER;
         };
     }
@@ -201,7 +228,9 @@ public class RobotArmBlockEntity extends BlockEntity {
                 : !filter.isEmpty() ? Component.translatable("message.modtek.arm.feed", filter.getHoverName())
                 : Component.translatable("message.modtek.arm.unload");
         Component how = quota == 0 ? Component.translatable("message.modtek.arm.done") : Component.translatable("message.modtek.arm.state" + state);
-        return Component.translatable("message.modtek.arm", what, quota > 0 ? Component.translatable("message.modtek.arm.left", how, quota) : how, energy.getEnergyStored());
+        if (quota > 0) how = Component.translatable("message.modtek.arm.left", how, quota);
+        if (speed > 0 || thrift > 0) how = Component.translatable("message.modtek.arm.level", how, speed, thrift);
+        return Component.translatable("message.modtek.arm", what, how, energy.getEnergyStored());
     }
 
     public void charge(int fe) { energy.receiveEnergy(fe, false); }
@@ -249,7 +278,12 @@ public class RobotArmBlockEntity extends BlockEntity {
     public void clientTick() {
         gripPrev = grip;
         grip += ((held().isEmpty() ? 0 : 1) - grip) * .4f;
-        if (job != Job.NONE && state == 1 && time < job.ticks) time++;
+        if (job != Job.NONE && state == 1) {
+            clientPace += rate();
+            int n = (int) clientPace;
+            clientPace -= n;
+            time = Math.min(job.ticks, time + n);
+        }
     }
 
     public void tick() {
@@ -275,17 +309,21 @@ public class RobotArmBlockEntity extends BlockEntity {
             start(belt, r);
             return;
         }
-        if (energy.getEnergyStored() < FE) {
-            state(3);
-            return;
+        pace += rate();
+        for (; pace >= 1 && job != Job.NONE; pace--) {
+            if (energy.getEnergyStored() < cost()) {
+                state(3);
+                break;
+            }
+            energy.setStored(energy.getEnergyStored() - cost());
+            state(1);
+            time++;
+            if (job == Job.WORK) work(sl, belt, r);
+            else if (job == Job.CRAFT) craft(sl, belt);
+            else if (job == Job.FEED) feed(belt);
+            else unload(belt);
         }
-        energy.setStored(energy.getEnergyStored() - FE);
-        state(1);
-        time++;
-        if (job == Job.WORK) work(sl, belt, r);
-        else if (job == Job.CRAFT) craft(sl, belt);
-        else if (job == Job.FEED) feed(belt);
-        else unload(belt);
+        if (job == Job.NONE) pace = 0;
         setChanged();
     }
 
@@ -585,6 +623,9 @@ public class RobotArmBlockEntity extends BlockEntity {
         t.put("Parts", parts.save(new CompoundTag()));
         t.put("Held", held.save(new CompoundTag()));
         t.putBoolean("Pc", pc);
+        t.putInt("Speed", speed);
+        t.putInt("Thrift", thrift);
+        t.putInt("Boost", boost);
         t.putInt("Quota", quota);
         t.putInt("Job", job.ordinal());
         t.putInt("Time", time);
@@ -604,6 +645,9 @@ public class RobotArmBlockEntity extends BlockEntity {
         job = Job.values()[Math.floorMod(t.getInt("Job"), Job.values().length)];
         time = t.getInt("Time");
         pc = t.getBoolean("Pc");
+        speed = t.getInt("Speed");
+        thrift = t.getInt("Thrift");
+        boost = t.getInt("Boost");
         quota = t.contains("Quota") ? t.getInt("Quota") : -1;
         state = t.getInt("State");
     }

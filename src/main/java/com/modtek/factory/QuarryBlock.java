@@ -64,7 +64,10 @@ public class QuarryBlock extends BaseEntityBlock {
     @SuppressWarnings("deprecation")
     public InteractionResult use(BlockState s, Level l, BlockPos pos, Player p, InteractionHand hand, BlockHitResult hit) {
         if (!l.isClientSide && l.getBlockEntity(pos) instanceof QuarryBlockEntity be) {
-            if (p.isShiftKeyDown()) be.toggleOres();
+            ItemStack in = p.getItemInHand(hand);
+            if (in.getItem() instanceof com.modtek.core.machine.UpgradeItem up) {
+                if (be.install(up.type) && !p.getAbilities().instabuild) in.shrink(1);
+            } else if (p.isShiftKeyDown()) be.toggleOres();
             p.displayClientMessage(be.report(), true);
         }
         return InteractionResult.sidedSuccess(l.isClientSide);
@@ -73,7 +76,10 @@ public class QuarryBlock extends BaseEntityBlock {
     @Override
     @SuppressWarnings("deprecation")
     public void onRemove(BlockState s, Level l, BlockPos pos, BlockState now, boolean moving) {
-        if (!s.is(now.getBlock()) && !l.isClientSide && l.getBlockEntity(pos) instanceof QuarryBlockEntity be) be.pending().forEach(x -> Block.popResource(l, pos, x));
+        if (!s.is(now.getBlock()) && !l.isClientSide && l.getBlockEntity(pos) instanceof QuarryBlockEntity be) {
+            be.pending().forEach(x -> Block.popResource(l, pos, x));
+            be.dropUpgrades();
+        }
         super.onRemove(s, l, pos, now, moving);
     }
 

@@ -43,7 +43,48 @@ def motor(d):
     d.rectangle([4, 2, 8, 3], COBRE)
 
 
+def servo(d):
+    motor(d)
+    d.rectangle([2, 1, 9, 4], (44, 118, 82, 255), ESCURO)
+    d.point((4, 2), CIANO)
+    d.ellipse([12, 5, 15, 11], OURO, ESCURO)
+
+
+def sensor(d):
+    placa(d)
+    d.ellipse([4, 1, 11, 8], ACO, ESCURO)
+    d.ellipse([6, 3, 9, 6], CIANO)
+    d.point((6, 3), CLARO)
+
+
+def neural(d):
+    d.rectangle([3, 3, 12, 12], ESCURO, OURO)
+    for i in (4, 7, 10):
+        d.line([i, 0, i, 2], OURO)
+        d.line([i, 13, i, 15], OURO)
+        d.line([0, i, 2, i], OURO)
+        d.line([13, i, 15, i], OURO)
+    d.line([5, 5, 7, 8], CIANO)
+    d.line([10, 5, 7, 8], CIANO)
+    d.line([7, 8, 9, 10], CIANO)
+    for p in ((5, 5), (10, 5), (7, 8), (9, 10)):
+        d.point(p, CLARO)
+
+
+def membro(d):
+    d.line([3, 2, 8, 8], ACO, 3)
+    d.line([8, 8, 6, 13], CLARO, 3)
+    d.ellipse([6, 6, 10, 10], COBRE, ESCURO)
+    d.ellipse([1, 0, 5, 4], COBRE, ESCURO)
+    d.rectangle([4, 13, 9, 15], ACO, ESCURO)
+    d.line([10, 5, 13, 2], CIANO)
+
+
 def main():
+    icone("servo_motor", servo)
+    icone("sensor_module", sensor)
+    icone("neural_processor", neural)
+    icone("robotic_limb", membro)
     icone("control_board", placa)
     icone("motor_stator", estator)
     icone("motor_rotor", rotor)

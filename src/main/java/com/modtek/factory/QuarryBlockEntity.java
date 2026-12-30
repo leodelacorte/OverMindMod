@@ -59,16 +59,45 @@ public class QuarryBlockEntity extends BlockEntity {
 
     public QuarryBlockEntity(BlockPos pos, BlockState s) { super(ModBlockEntities.QUARRY.get(), pos, s); }
 
+    /** Melhorias: velocidade, eficiencia e alcance, ate 4 de cada. */
+    private int speed, thrift, range;
+
+    /** Lado da area: 9, mais 2 por modulo de alcance. */
+    public int size() { return SIZE + 2 * range; }
+    public int cost() { return FE - 15 * thrift; }
+    private int interval() { return speed >= 4 ? 1 : TICKS - Math.min(speed, TICKS - 2); }
+
+    public boolean install(com.modtek.core.machine.UpgradeItem.Type t) {
+        if (t == com.modtek.core.machine.UpgradeItem.Type.SPEED && speed < 4) speed++;
+        else if (t == com.modtek.core.machine.UpgradeItem.Type.EFFICIENCY && thrift < 4) thrift++;
+        else if (t == com.modtek.core.machine.UpgradeItem.Type.RANGE && range < 4) {
+            range++;
+            cursor = size() * size();                                                   // area maior: volta ao topo
+            finished = false;
+            headX = Double.NaN;
+        } else return false;
+        sync();
+        return true;
+    }
+
+    public void dropUpgrades() {
+        if (level == null) return;
+        if (speed > 0) Block.popResource(level, worldPosition, new ItemStack(com.modtek.core.ModItems.SPEED_UPGRADE.get(), speed));
+        if (thrift > 0) Block.popResource(level, worldPosition, new ItemStack(com.modtek.core.ModItems.EFFICIENCY_UPGRADE.get(), thrift));
+        if (range > 0) Block.popResource(level, worldPosition, new ItemStack(com.modtek.core.ModItems.RANGE_UPGRADE.get(), range));
+        speed = thrift = range = 0;
+    }
+
     public void setOwner(UUID id) { owner = id; setChanged(); }
     public void charge(int fe) { energy.receiveEnergy(fe, false); }
     public boolean onlyOres() { return ores; }
     public boolean working() { return state == 1; }
     public boolean finished() { return finished; }
-    public int depth() { return cursor / (SIZE * SIZE); }
+    public int depth() { return cursor / (size() * size()); }
 
     public void toggleOres() {
         ores = !ores;
-        cursor = SIZE * SIZE;                                                           // volta ao topo para rever
+        cursor = size() * size();                                                       // volta ao topo para rever
         finished = false;
         sync();
     }
@@ -76,15 +105,16 @@ public class QuarryBlockEntity extends BlockEntity {
     public Component report() {
         Component mode = Component.translatable(ores ? "message.modtek.quarry.ores" : "message.modtek.quarry.all");
         Component how = Component.translatable("message.modtek.quarry.state" + (finished ? 4 : state));
+        if (speed > 0 || thrift > 0 || range > 0) how = Component.translatable("message.modtek.quarry.level", how, speed, thrift, size());
         return Component.translatable("message.modtek.quarry", mode, how, depth(), energy.getEnergyStored());
     }
 
     /** A posicao de uma casa da area. */
     public BlockPos cell(int i) {
         Direction f = getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING), side = f.getClockWise();
-        int n = i % (SIZE * SIZE), row = n / SIZE, col = n % SIZE;
-        if (row % 2 == 1) col = SIZE - 1 - col;                                          // vai e volta
-        return worldPosition.relative(f, 1 + row).relative(side, col - SIZE / 2).below(i / (SIZE * SIZE));
+        int w = size(), n = i % (w * w), row = n / w, col = n % w;
+        if (row % 2 == 1) col = w - 1 - col;                                          // vai e volta
+        return worldPosition.relative(f, 1 + row).relative(side, col - w / 2).below(i / (w * w));
     }
 
     public BlockPos target() { return cell(cursor); }
@@ -97,7 +127,7 @@ public class QuarryBlockEntity extends BlockEntity {
     }
 
     public void tick() {
-        if (!(level instanceof ServerLevel sl) || sl.getGameTime() % TICKS != 0) return;
+        if (!(level instanceof ServerLevel sl) || sl.getGameTime() % interval() != 0) return;
         if (!pending.isEmpty()) {
             flush();
             if (!pending.isEmpty()) {
@@ -109,7 +139,7 @@ public class QuarryBlockEntity extends BlockEntity {
             state(0);
             return;
         }
-        if (energy.getEnergyStored() < FE) {
+        if (energy.getEnergyStored() < cost()) {
             state(3);
             return;
         }
@@ -128,7 +158,7 @@ public class QuarryBlockEntity extends BlockEntity {
             cursor++;
             if (!wanted(sl, p, s) || !Protection.canBreak(sl, p, s, owner)) continue;
             cursor--;
-            energy.consume(FE);
+            energy.consume(cost());
             pending.addAll(Block.getDrops(s, sl, p, null));
             sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, s), p.getX() + .5, p.getY() + .5, p.getZ() + .5, 8, .3, .3, .3, .05);
             sl.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
@@ -172,6 +202,9 @@ public class QuarryBlockEntity extends BlockEntity {
         super.saveAdditional(t);
         t.putInt("Energy", energy.getEnergyStored());
         t.putInt("Cursor", cursor);
+        t.putInt("Speed", speed);
+        t.putInt("Thrift", thrift);
+        t.putInt("Range", range);
         t.putBoolean("Ores", ores);
         t.putBoolean("Finished", finished);
         t.putInt("State", state);
@@ -185,7 +218,10 @@ public class QuarryBlockEntity extends BlockEntity {
     public void load(CompoundTag t) {
         super.load(t);
         energy.setStored(t.getInt("Energy"));
-        cursor = Math.max(SIZE * SIZE, t.getInt("Cursor"));
+        speed = t.getInt("Speed");
+        thrift = t.getInt("Thrift");
+        range = t.getInt("Range");
+        cursor = Math.max(size() * size(), t.getInt("Cursor"));
         ores = t.getBoolean("Ores");
         finished = t.getBoolean("Finished");
         state = t.getInt("State");
@@ -201,7 +237,7 @@ public class QuarryBlockEntity extends BlockEntity {
     public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 
     @Override
-    public AABB getRenderBoundingBox() { return new AABB(worldPosition).inflate(SIZE + 1, 64, SIZE + 1); }
+    public AABB getRenderBoundingBox() { return new AABB(worldPosition).inflate(size() + 1, 64, size() + 1); }
 
     @Override
     public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> c, @Nullable Direction side) {

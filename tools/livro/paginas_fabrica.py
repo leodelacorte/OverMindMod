@@ -109,6 +109,12 @@ def paginas():
           "MINI GAMES", B + "Etch:" + G + " click with the mask on the mark.\n" + B + "Solder:" + G + " hold, release in green.\n" + B + "Traces:" + G + " rotate to connect.\n" + B + "Screws:" + G + " circle clockwise.\n" + B + "Boot:" + G + " repeat the order."),
         p("PAROU?", B + "Braço:" + G + " mão vazia diz o motivo: sem energia, sem peça, sem esteira ou sem baú.\n\n" + B + "Pedreira:" + G + " clique mostra se falta energia ou lugar.\n\n" + B + "PC não responde:" + G + " braço com Placa de Controle a até 32 blocos.",
           "STUCK?", B + "Arm:" + G + " an empty hand tells why: no power, part, belt or chest.\n\n" + B + "Quarry:" + G + " click to see if it lacks power or room.\n\n" + B + "PC silent:" + G + " arm with a Control Board within 32 blocks."),
+        p("PEÇAS AVANÇADAS", B + "Servomotor:" + G + " motor + placa.\n" + B + "Sensor:" + G + " placa + 2 quartzos.\n" + B + "Processador:" + G + " sensor + CPU.\n" + B + "Membro:" + G + " titânio + 2 servos.\n\nSó saem na linha de braços.",
+          "ADVANCED PARTS", B + "Servo:" + G + " motor + board.\n" + B + "Sensor:" + G + " board + 2 quartz.\n" + B + "Processor:" + G + " sensor + CPU.\n" + B + "Limb:" + G + " titanium + 2 servos.\n\nOnly made on arm lines."),
+        p("PARA QUE SERVEM", B + "Implantes" + G + " da cirurgia pedem sensor, servo ou processador.\n\n" + B + "Chassi andróide" + G + " pede membros.\n\n" + B + "Robô operário" + G + " pede servos.\n\nO braço também fabrica o que é de bancada.",
+          "WHAT FOR", B + "Surgery implants" + G + " need sensor, servo or processor.\n\n" + B + "Android chassis" + G + " needs limbs.\n\n" + B + "Worker robot" + G + " needs servos.\n\nArms also craft bench items."),
+        p("MELHORIAS E IA", "Clique no braço ou na pedreira com um " + B + "módulo" + G + " (até 4 de cada).\n\nPedido pelo PC: a IA acelera os braços.\n\nPergunte:\n" + B + "por que a fábrica parou?" + G + "\nEla mostra onde e o motivo.",
+          "UPGRADES AND AI", "Click an arm or quarry with a " + B + "module" + G + " (up to 4 each).\n\nPC orders: the AI speeds the arms up.\n\nAsk:\n" + B + "why did the factory stop?" + G + "\nIt shows where and why."),
     ]
 
 

@@ -27,7 +27,23 @@ public final class FactoryOrders {
 
     private static final Pattern STOCK = Pattern.compile("^(?:(?:como (?:esta|vai|anda)|status d[oe]?|ver|mostra) )?(?:o )?(?:meu )?(?:estoque|armazem|stock|warehouse)\\W*$");
 
+    private static final Pattern WHY = Pattern.compile("\\b(?:por que|porque|por q|why)\\b.*\\b(?:fabrica|braco|bracos|linha|factory|arm|arms|line)\\b");
+
     private FactoryOrders() {}
+
+    /** A IA aponta cada braco parado, onde esta e o motivo. */
+    @Nullable
+    private static List<Component> why(List<RobotArmBlockEntity> arms) {
+        if (arms.isEmpty()) return null;
+        List<Component> out = new ArrayList<>();
+        for (RobotArmBlockEntity a : arms) {
+            if (a.state() < 2 || out.size() >= 8) continue;
+            BlockPos p = a.getBlockPos();
+            out.add(Component.translatable("ai.modtek.factory.at", p.getX(), p.getY(), p.getZ(), a.report()));
+        }
+        if (out.isEmpty()) out.add(Component.translatable("ai.modtek.factory.fine", arms.size()));
+        return out;
+    }
 
     /** O que ha nos armazens por perto, ou null se nao ha nenhum. */
     @Nullable
@@ -49,11 +65,12 @@ public final class FactoryOrders {
 
     /** A resposta, ou null se a frase nao e sobre os bracos (ou nao ha braco por perto que atenda). */
     @Nullable
-    public static List<Component> hear(ServerLevel level, BlockPos near, String raw) {
+    public static List<Component> hear(ServerLevel level, BlockPos near, String raw, int version) {
         String t = Normalizer.normalize(raw.toLowerCase(Locale.ROOT), Normalizer.Form.NFD).replaceAll("\\p{M}", "").trim();
         boolean rate = t.contains("por minuto") || t.contains("por min") || t.contains("per minute");
         boolean cancel = CANCEL.matcher(t).find(), status = !cancel && STATUS.matcher(t).find();
         if (STOCK.matcher(t).find()) return stock(level, near);
+        if (WHY.matcher(t).find()) return why(arms(level, near));
         Matcher m = ORDER.matcher(t);
         boolean asked = !cancel && !status && !rate && m.find();
         if (!asked && !cancel && !status) return null;
@@ -70,7 +87,14 @@ public final class FactoryOrders {
         int want = Math.min(MAX, Character.isDigit(n.charAt(0)) ? Integer.parseInt(n) : 1);
         for (Item item : found) {
             List<Component> out = order(level, arms, item, want);
-            if (out != null) return out;
+            if (out == null) continue;
+            int boost = version >= 4 ? 2 : version >= 2 ? 1 : 0;                       // IA melhor, fabrica mais rapida
+            if (boost > 0) {
+                arms.stream().filter(a -> a.quota() > 0).forEach(a -> a.boost(boost));
+                out = new ArrayList<>(out);
+                out.add(Component.translatable("ai.modtek.factory.boost", boost * 50));
+            }
+            return out;
         }
         return null;
     }
@@ -104,7 +128,9 @@ public final class FactoryOrders {
         for (int i = LineRecipes.ALL.size() - 1; i >= 0; i--) {                         // quem consome vem depois de quem produz
             LineRecipes.Step r = LineRecipes.ALL.get(i);
             Integer n = need.get(r.resultItem());
-            if (n != null && arms.stream().anyMatch(a -> a.step() == r)) need.merge(r.baseItem(), n, Integer::sum);
+            if (n == null || arms.stream().noneMatch(a -> a.step() == r)) continue;
+            need.merge(r.baseItem(), n, Integer::sum);
+            need.merge(r.partItem(), n * r.count(), Integer::sum);                      // peca tambem feita na linha
         }
         int line = 0;
         for (RobotArmBlockEntity a : arms) {

@@ -254,6 +254,10 @@ public final class ModItems {
     public static final RegistryObject<Item> CONTROL_BOARD = ITEMS.register("control_board", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> MOTOR_STATOR = ITEMS.register("motor_stator", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> MOTOR_ROTOR = ITEMS.register("motor_rotor", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SERVO_MOTOR = ITEMS.register("servo_motor", com.modtek.factory.FactoryPartItem::new);
+    public static final RegistryObject<Item> SENSOR_MODULE = ITEMS.register("sensor_module", com.modtek.factory.FactoryPartItem::new);
+    public static final RegistryObject<Item> NEURAL_PROCESSOR = ITEMS.register("neural_processor", com.modtek.factory.FactoryPartItem::new);
+    public static final RegistryObject<Item> ROBOTIC_LIMB = ITEMS.register("robotic_limb", com.modtek.factory.FactoryPartItem::new);
     public static final RegistryObject<Item> DRIVE_MOTOR = ITEMS.register("drive_motor", () -> new Item(new Item.Properties()));
     public static final RegistryObject<BlockItem> ROBOT_ARM = block(ModBlocks.ROBOT_ARM);
     public static final RegistryObject<BlockItem> HW_BENCH = block(ModBlocks.HW_BENCH);

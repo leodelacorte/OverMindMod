@@ -73,7 +73,9 @@ public class RobotArmBlock extends BaseEntityBlock {
         if (!(l.getBlockEntity(pos) instanceof RobotArmBlockEntity arm)) return InteractionResult.PASS;
         if (l.isClientSide) return InteractionResult.SUCCESS;
         ItemStack in = p.getItemInHand(hand);
-        if (!in.isEmpty()) {
+        if (in.getItem() instanceof com.modtek.core.machine.UpgradeItem up) {
+            if (arm.install(up.type) && !p.getAbilities().instabuild) in.shrink(1);
+        } else if (!in.isEmpty()) {
             arm.cycle(in);
         } else if (p.isShiftKeyDown()) arm.setStep(null);
         p.displayClientMessage(arm.report(), true);
@@ -83,7 +85,10 @@ public class RobotArmBlock extends BaseEntityBlock {
     @Override
     @SuppressWarnings("deprecation")
     public void onRemove(BlockState s, Level l, BlockPos pos, BlockState now, boolean moving) {
-        if (!s.is(now.getBlock()) && l.getBlockEntity(pos) instanceof RobotArmBlockEntity arm) arm.drop();
+        if (!s.is(now.getBlock()) && l.getBlockEntity(pos) instanceof RobotArmBlockEntity arm) {
+            arm.drop();
+            arm.dropUpgrades();
+        }
         super.onRemove(s, l, pos, now, moving);
     }
 

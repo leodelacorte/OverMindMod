@@ -188,6 +188,10 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.CONTROL_BOARD.get());
                 output.accept(ModItems.MOTOR_ROTOR.get());
                 output.accept(ModItems.DRIVE_MOTOR.get());
+                output.accept(ModItems.SERVO_MOTOR.get());
+                output.accept(ModItems.SENSOR_MODULE.get());
+                output.accept(ModItems.NEURAL_PROCESSOR.get());
+                output.accept(ModItems.ROBOTIC_LIMB.get());
                 output.accept(ModItems.ITEM_PIPE.get());
                 output.accept(ModItems.ITEM_DRUM.get());
                 output.accept(ModItems.ITEM_DRUM_LARGE.get());

@@ -3,7 +3,7 @@
   "pattern": ["TCT", "AEA", "TST"],
   "key": {
     "T": { "item": "modtek:titanium_silicon_ingot" },
-    "C": { "item": "modtek:brass_ingot" },
+    "C": { "item": "modtek:sensor_module" },
     "A": { "item": "minecraft:blaze_powder" },
     "E": { "item": "modtek:exotic_isotope" },
     "S": { "item": "modtek:silicon" }

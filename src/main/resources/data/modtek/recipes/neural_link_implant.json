@@ -4,7 +4,7 @@
   "key": {
     "T": { "item": "modtek:titanium_silicon_ingot" },
     "C": { "item": "modtek:cpu_tier2" },
-    "A": { "item": "minecraft:ender_pearl" },
+    "A": { "item": "modtek:neural_processor" },
     "E": { "item": "modtek:exotic_isotope" },
     "S": { "item": "modtek:silicon" }
   },

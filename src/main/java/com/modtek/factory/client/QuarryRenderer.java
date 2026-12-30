@@ -18,7 +18,7 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
     public void render(QuarryBlockEntity be, float partial, PoseStack pose, MultiBufferSource buf, int light, int overlay) {
         BlockPos o = be.getBlockPos();
         var f = be.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
-        int n = QuarryBlockEntity.SIZE;
+        int n = be.size();
         BlockPos a = o.relative(f).relative(f.getClockWise(), -n / 2), b = o.relative(f, n).relative(f.getClockWise(), n / 2);
         double x0 = (Math.min(a.getX(), b.getX()) - o.getX()) * 16, x1 = (Math.max(a.getX(), b.getX()) - o.getX() + 1) * 16;
         double z0 = (Math.min(a.getZ(), b.getZ()) - o.getZ()) * 16, z1 = (Math.max(a.getZ(), b.getZ()) - o.getZ() + 1) * 16;

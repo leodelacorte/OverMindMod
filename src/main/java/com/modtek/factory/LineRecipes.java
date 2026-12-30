@@ -25,7 +25,12 @@ public final class LineRecipes {
             new Step("brass_plate", "circuit_die", 2, "control_board"),
             new Step("control_board", "minecraft:sugar", 2, "speed_upgrade"),
             new Step("control_board", "minecraft:amethyst_shard", 2, "efficiency_upgrade"),
-            new Step("control_board", "minecraft:ender_pearl", 1, "range_upgrade"));
+            new Step("control_board", "minecraft:ender_pearl", 1, "range_upgrade"),
+            // pecas avancadas: so saem na linha, e a cirurgia e os androides pedem
+            new Step("drive_motor", "control_board", 1, "servo_motor"),
+            new Step("control_board", "minecraft:quartz", 2, "sensor_module"),
+            new Step("sensor_module", "cpu_tier1", 1, "neural_processor"),
+            new Step("titanium_plate", "servo_motor", 2, "robotic_limb"));
 
     private LineRecipes() {}
 
