@@ -1,0 +1,31 @@
+# Fase A: arrumar o que já existe (plano, nada programado)
+
+Objetivo: uma linha de produção completa que funcione sozinha e dê gosto de olhar, antes da farm modular e dos mega maquinários.
+
+## O que o código mostra hoje
+- Esteira puxa pela face de baixo da máquina de trás (a saída) e entrega na da frente. Forno e máquinas de modelagem separam entrada e saída.
+- Tubos movem até 4 itens a cada 10 ticks, com filtro e divisão. Braço move até 16 por ciclo, com até 4 ligações.
+- Há teste de uma linha curta: baú, esteira, Martelo, esteira, baú (`EsteiraTests.linhaDeChapas`).
+- **Não achei como automatizar a Bancada de Engenharia** (não há inventário que esteira, tubo ou braço acessem). É nela que as peças viram máquinas.
+- Não há teste de linha longa. Nada foi visto rodando nesta análise.
+
+## Etapas
+| Etapa | O que faço | Pronto quando |
+|---|---|---|
+| A1. Testar a cadeia | testes automáticos: Broca → esteira → Martelo → Forno → Torno → baú; e uma fazenda Ceifadeira → tubo → baú | os testes rodam e listam onde trava |
+| A2. Consertar | o que A1 mostrar. Suspeitas a conferir: Forno com 2 ingredientes e molde por automação; troca do bit do Torno quando quebra; falta de energia no meio da linha | a cadeia roda 10 minutos de jogo sem travar nem perder item |
+| A3. Montadora automática | versão automática da Bancada: recebe os itens pela esteira e monta a receita escolhida | a linha entrega uma peça montada sozinha |
+| A4. Ver funcionando | item visível entrando e saindo de cada máquina, luz verde/âmbar/vermelha, som de cada passo | dá para entender a linha só olhando |
+| A5. Medir | cada máquina conta itens por minuto e motivo de parada, para a IA usar depois | o terminal lista a linha com os números |
+
+Ordem: A1, A2, A3, A4, A5. A3 é o maior pedaço novo.
+
+## Como verificar
+Este ambiente na nuvem não baixa o Forge, então eu escrevo e **você roda no seu PC**, sem abrir o jogo:
+1. `./gradlew compileJava --offline`
+2. `./gradlew runGameTestServer --offline` (servidor de testes, sem janela)
+
+Cada etapa só fecha depois desses dois passarem. A4 também precisa de uma olhada sua no jogo ou de fotos.
+
+## Fora desta fase
+Farm modular (`docs/FARM_MODULAR.md`), mega maquinários e a IA gerente completa.
