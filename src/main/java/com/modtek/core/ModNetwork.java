@@ -123,7 +123,10 @@ public final class ModNetwork {
         CHANNEL.messageBuilder(BenchPacket.class, 36, NetworkDirection.PLAY_TO_SERVER)
                 .encoder((p, b) -> b.writeBlockPos(p.pos).writeByte(p.op).writeByte(p.arg)).decoder(b -> new BenchPacket(b.readBlockPos(), b.readByte(), b.readByte())).consumerMainThread(BenchPacket::handle).add();
         CHANNEL.messageBuilder(WarehousePacket.class, 38, NetworkDirection.PLAY_TO_SERVER)
-                .encoder((p, b) -> b.writeBlockPos(p.pos).writeByte(p.op).writeItem(p.item).writeVarInt(p.amount))
+                .encoder((p, b) -> {
+                    b.writeBlockPos(p.pos).writeByte(p.op);
+                    b.writeItem(p.item).writeVarInt(p.amount);
+                })
                 .decoder(b -> new WarehousePacket(b.readBlockPos(), b.readByte(), b.readItem(), b.readVarInt())).consumerMainThread(WarehousePacket::handle).add();
         CHANNEL.messageBuilder(StockPacket.class, 39, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(StockPacket::write).decoder(StockPacket::read).consumerMainThread(StockPacket::handle).add();
@@ -243,7 +246,8 @@ public final class ModNetwork {
     /** Servidor -> cliente: a contagem do armazem. */
     public record StockPacket(BlockPos pos, java.util.List<com.modtek.factory.WarehouseBlockEntity.Entry> stock, int used, int slots) {
         void write(net.minecraft.network.FriendlyByteBuf b) {
-            b.writeBlockPos(pos).writeVarInt(used).writeVarInt(slots).writeVarInt(stock.size());
+            b.writeBlockPos(pos);
+            b.writeVarInt(used).writeVarInt(slots).writeVarInt(stock.size());
             stock.forEach(e -> b.writeItem(e.item()).writeVarInt(e.count()));
         }
 
