@@ -1,4 +1,4 @@
-package com.modtek.colony;
+package com.modtek.factory;
 
 import java.util.List;
 
@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
-/** As etapas de montagem da colonia: a peca base recebe {@code count} de {@code part} e vira {@code result}. */
+/** As etapas de montagem da linha de fabrica: a peca base recebe {@code count} de {@code part} e vira {@code result}. */
 public final class LineRecipes {
     public record Step(String base, String part, int count, String result) {
         public Item baseItem() { return item(base); }
@@ -17,7 +17,7 @@ public final class LineRecipes {
         public ItemStack output() { return new ItemStack(resultItem()); }
     }
 
-    /** Quem produz vem antes de quem consome: a rainha conta a demanda de tras para frente. So acrescentar no fim. */
+    /** Quem produz vem antes de quem consome: a IA conta a demanda de tras para frente. So acrescentar no fim. */
     public static final List<Step> ALL = List.of(
             new Step("steel_plate", "coil_magnet", 2, "motor_stator"),
             new Step("motor_stator", "precision_shaft", 1, "motor_rotor"),

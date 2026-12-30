@@ -83,10 +83,6 @@ public final class AiMind {
     public static List<Reply> think(String raw, int version, OsState s, AiMemory mem, @Nullable AiSenses senses) {
         String t = AiUnderstanding.clean(raw);
         if (version <= 0 || PRIVATE.matcher(AiWords.normalize(raw)).find()) return List.of(AiAssistant.classic(raw, AiWords.normalize(raw), version, s, true));
-        if (senses != null && senses.player != null && senses.player.level() instanceof net.minecraft.server.level.ServerLevel sl) {
-            var queen = com.modtek.colony.AntQueen.hear(sl, senses.player.blockPosition(), raw);       // a colonia vem primeiro
-            if (queen != null) return List.of(new Reply(queen, AiAssistant.Effect.NONE, -1));
-        }
         Reply production = AiProduction.hear(raw, version, mem, senses);          // antes das metas: "quero X por minuto"
         if (production != null) return List.of(production);
         Reply plan = ahead(raw, t, version);

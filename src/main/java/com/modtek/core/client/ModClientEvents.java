@@ -68,9 +68,6 @@ public final class ModClientEvents {
         com.modtek.core.client.MovingRenderers.register(event);
         event.registerEntityRenderer(com.modtek.core.ModEntities.AI_DRONE.get(), com.modtek.robotics.client.AiDroneRenderer::new);
         event.registerEntityRenderer(com.modtek.core.ModEntities.AI_ANDROID.get(), com.modtek.robotics.client.AiAndroidRenderer::new);
-        event.registerEntityRenderer(com.modtek.core.ModEntities.ANT.get(), com.modtek.colony.client.AntRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.ANT_NEST.get(), ctx -> new com.modtek.colony.client.AntNestRenderer());
-        event.registerBlockEntityRenderer(ModBlockEntities.ANT_BENCH.get(), ctx -> new com.modtek.colony.client.AntBenchRenderer());
         event.registerEntityRenderer(com.modtek.core.ModEntities.WORKER_ROBOT.get(), com.modtek.robotics.client.WorkerRobotRenderer::new);
         event.registerEntityRenderer(com.modtek.core.ModEntities.HUMAN_BODY.get(), com.modtek.surgery.client.HumanBodyRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BODY_PROTOTYPE.get(), com.modtek.surgery.client.BodyPrototypeRenderer::new);
@@ -108,7 +105,6 @@ public final class ModClientEvents {
     public static void registerPartialModels(ModelEvent.RegisterAdditional event) {
         com.modtek.core.machine.client.MachineRenderers.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
         com.modtek.ai.bench.client.BenchRenderer.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id("neural_bench_" + n)));
-        com.modtek.colony.client.AntRenderer.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
         com.modtek.robotics.client.WorkerRobotRenderer.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
         com.modtek.core.client.MovingRenderers.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
         for (String n : new String[]{"cnc_lathe_barra", "cnc_lathe_peca", "arc_cutter_chapa"}) event.register(com.modtek.core.client.Fx.id(n));

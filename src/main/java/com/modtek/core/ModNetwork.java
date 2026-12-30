@@ -122,8 +122,6 @@ public final class ModNetwork {
                 .encoder((p, b) -> b.writeVarInt(p.step)).decoder(b -> new DiaryClaimPacket(b.readVarInt())).consumerMainThread(DiaryClaimPacket::handle).add();
         CHANNEL.messageBuilder(BenchPacket.class, 36, NetworkDirection.PLAY_TO_SERVER)
                 .encoder((p, b) -> b.writeBlockPos(p.pos).writeByte(p.op).writeByte(p.arg)).decoder(b -> new BenchPacket(b.readBlockPos(), b.readByte(), b.readByte())).consumerMainThread(BenchPacket::handle).add();
-        CHANNEL.messageBuilder(ForgeAntPacket.class, 37, NetworkDirection.PLAY_TO_SERVER)
-                .encoder((p, b) -> b.writeBlockPos(p.pos).writeVarInt(p.code)).decoder(b -> new ForgeAntPacket(b.readBlockPos(), b.readVarInt())).consumerMainThread(ForgeAntPacket::handle).add();
         CHANNEL.messageBuilder(FillAssemblyPacket.class, 17, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(FillAssemblyPacket::encode).decoder(FillAssemblyPacket::decode).consumerMainThread(FillAssemblyPacket::handle).add();
     }
@@ -203,16 +201,6 @@ public final class ModNetwork {
     }
 
     /** Cliente -> servidor: apertou o carimbo de uma pagina do Diario. */
-    /** Cliente -> servidor: forjar uma formiga ({@link com.modtek.colony.AntForgeBlock}). */
-    public record ForgeAntPacket(BlockPos pos, int code) {
-        static void handle(ForgeAntPacket p, Supplier<NetworkEvent.Context> ctx) {
-            ServerPlayer sp = ctx.get().getSender();
-            if (sp != null && sp.isAlive() && sp.level().isLoaded(p.pos) && p.pos.distToCenterSqr(sp.position()) <= 64
-                    && sp.level().getBlockState(p.pos).getBlock() instanceof com.modtek.colony.AntForgeBlock)
-                com.modtek.colony.AntForgeBlock.forge(sp, com.modtek.colony.AntSpec.of(p.code));
-        }
-    }
-
     public record DiaryClaimPacket(int step) {
         static void handle(DiaryClaimPacket p, Supplier<NetworkEvent.Context> ctx) {
             ServerPlayer sp = ctx.get().getSender();

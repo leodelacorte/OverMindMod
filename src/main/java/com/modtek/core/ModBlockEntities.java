@@ -176,10 +176,6 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(com.modtek.core.logistics.ConveyorBlockEntity::new, ModBlocks.CONVEYOR.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.modtek.core.logistics.LogisticsBlockEntity>> LOGISTICS = TYPES.register("logistics",
             () -> BlockEntityType.Builder.of(com.modtek.core.logistics.LogisticsBlockEntity::new, ModBlocks.BELT_SPLITTER.get(), ModBlocks.BELT_FILTER.get(), ModBlocks.BELT_LIFT.get(), ModBlocks.BELT_BRIDGE.get(), ModBlocks.BELT_PRESS.get(), ModBlocks.BELT_SAW.get()).build(null));
-    public static final RegistryObject<BlockEntityType<com.modtek.colony.AntNestBlockEntity>> ANT_NEST = TYPES.register("ant_nest",
-            () -> BlockEntityType.Builder.of(com.modtek.colony.AntNestBlockEntity::new, ModBlocks.ANT_NEST.get()).build(null));
-    public static final RegistryObject<BlockEntityType<com.modtek.colony.AntBenchBlockEntity>> ANT_BENCH = TYPES.register("ant_bench",
-            () -> BlockEntityType.Builder.of(com.modtek.colony.AntBenchBlockEntity::new, ModBlocks.ANT_BENCH.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.modtek.core.logistics.ItemPipeBlockEntity>> ITEM_PIPE = TYPES.register("item_pipe",
             () -> BlockEntityType.Builder.of(com.modtek.core.logistics.ItemPipeBlockEntity::new, ModBlocks.ITEM_PIPE.get()).build(null));
 
