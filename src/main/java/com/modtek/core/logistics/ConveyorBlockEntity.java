@@ -72,20 +72,34 @@ public class ConveyorBlockEntity extends BlockEntity {
 
     public ConveyorBlockEntity(BlockPos pos, BlockState s) { super(ModBlockEntities.CONVEYOR.get(), pos, s); }
 
+    protected ConveyorBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type, BlockPos pos, BlockState s) { super(type, pos, s); }
+
+    // ------------------------------------------------------------------ o que as pecas de logistica mudam
+    /** Para onde a carga e a energia seguem. */
+    protected List<BlockPos> targets() { return List.of(worldPosition.relative(facing())); }
+
+    /** Ate onde esta pilha pode andar aqui. */
+    protected float stopFor(Load a) { return 1f; }
+
+    /** Trabalho proprio da peca, depois de a lona andar. */
+    protected void operate() {}
+
+    protected boolean canPull() { return true; }
+
     public List<Load> loads() { return loads; }
 
     public int stored() { return energy.getEnergyStored(); }
 
     public void charge(int fe) { energy.receiveEnergy(fe, false); }
 
-    private Direction facing() { return getBlockState().getValue(ConveyorBlock.FACING); }
+    protected Direction facing() { return getBlockState().getValue(ConveyorBlock.FACING); }
 
     // ------------------------------------------------------------------ andar
     void tick() {
         if (level == null) return;
         boolean on = level.isClientSide ? getBlockState().getValue(ConveyorBlock.RUNNING) : energy.getEnergyStored() > 0;
         if (!level.isClientSide) {
-            shareEnergy();
+            for (BlockPos p : targets()) shareEnergy(p);
             if (getBlockState().getValue(ConveyorBlock.RUNNING) != on) level.setBlock(worldPosition, getBlockState().setValue(ConveyorBlock.RUNNING, on), Block.UPDATE_CLIENTS);
         }
         float limit = 1f;
@@ -93,27 +107,28 @@ public class ConveyorBlockEntity extends BlockEntity {
             a.prev = a.pos;
             a.prevSide = a.side;
             if (on) {
-                a.pos = Math.max(a.pos, Math.min(limit, a.pos + SPEED));
+                a.pos = Math.max(a.pos, Math.min(Math.min(limit, stopFor(a)), a.pos + SPEED));
                 a.side = Math.abs(a.side) < .07f ? 0 : a.side - Math.signum(a.side) * .06f;
             }
             limit = a.pos - GAP;
         }
         if (level.isClientSide || !on) return;
+        operate();
         if (!loads.isEmpty()) {
             spend(COST);
             if (loads.get(0).pos >= 1f) handOver();
         }
-        if ((level.getGameTime() + worldPosition.asLong()) % 8 == 0) pull();
+        if (canPull() && (level.getGameTime() + worldPosition.asLong()) % 8 == 0) pull();
     }
 
-    private void spend(int fe) {
+    protected void spend(int fe) {
         energy.deserializeNBT(net.minecraft.nbt.IntTag.valueOf(Math.max(0, energy.getEnergyStored() - fe)));
         setChanged();
     }
 
     /** Iguala a carga com a esteira da frente: um cabo em qualquer ponto move a linha toda. */
-    private void shareEnergy() {
-        if (!(level.getBlockEntity(worldPosition.relative(facing())) instanceof ConveyorBlockEntity n)) return;
+    private void shareEnergy(BlockPos to) {
+        if (!level.isLoaded(to) || !(level.getBlockEntity(to) instanceof ConveyorBlockEntity n)) return;
         int d = (energy.getEnergyStored() - n.energy.getEnergyStored()) / 2;
         if (d > 0) {
             spend(n.energy.receiveEnergy(d, false));
@@ -125,41 +140,49 @@ public class ConveyorBlockEntity extends BlockEntity {
     }
 
     /** A pilha da ponta passa para a proxima esteira, para a maquina ou o bau, ou cai no chao se a frente esta livre. */
-    private void handOver() {
+    protected void handOver() {
+        give(worldPosition.relative(facing()), facing(), true);
+    }
+
+    /** Manda a pilha da ponta para {@code to}, andando na direcao {@code dir}. true se algo saiu daqui. */
+    protected boolean give(BlockPos to, Direction dir, boolean mayDrop) {
+        if (loads.isEmpty() || !level.isLoaded(to)) return false;
         Load a = loads.get(0);
-        BlockPos to = worldPosition.relative(facing());
-        if (!level.isLoaded(to)) return;
         ItemStack left;
         if (level.getBlockEntity(to) instanceof ConveyorBlockEntity n) {
-            if (n.facing() == facing().getOpposite()) return;
-            boolean straight = n.facing() == facing();
-            float side = straight ? 0 : n.facing().getClockWise() == facing() ? -.5f : .5f;      // entra pelo lado e desliza para o meio
-            left = n.offer(a.stack, straight ? 0 : .5f, side, false);
+            if (dir.getAxis().isVertical()) left = n.offer(a.stack, n instanceof LogisticsBlockEntity l && l.climb() != 0 ? 0 : .5f, 0, false);
+            else {
+                if (n.facing() == dir.getOpposite()) return false;
+                boolean straight = n.facing() == dir;
+                float side = straight ? 0 : n.facing().getClockWise() == dir ? -.5f : .5f;       // entra pelo lado e desliza para o meio
+                left = n.offer(a.stack, straight ? 0 : .5f, side, false);
+            }
         } else {
-            IItemHandler h = handler(to, entry(to, a.stack));
+            IItemHandler h = handler(to, entry(to, a.stack, dir));
             if (h != null) left = ItemHandlerHelper.insertItemStacked(h, a.stack.copy(), false);
-            else if (level.getBlockState(to).getCollisionShape(level, to).isEmpty()) {
-                ItemEntity e = new ItemEntity(level, worldPosition.getX() + .5 + facing().getStepX() * .7, worldPosition.getY() + .55, worldPosition.getZ() + .5 + facing().getStepZ() * .7, a.stack.copy());
-                e.setDeltaMovement(facing().getStepX() * .08, .05, facing().getStepZ() * .08);
+            else if (mayDrop && level.getBlockState(to).getCollisionShape(level, to).isEmpty()) {
+                ItemEntity e = new ItemEntity(level, worldPosition.getX() + .5 + dir.getStepX() * .7, worldPosition.getY() + .55, worldPosition.getZ() + .5 + dir.getStepZ() * .7, a.stack.copy());
+                e.setDeltaMovement(dir.getStepX() * .08, .05, dir.getStepZ() * .08);
                 e.setDefaultPickUpDelay();
                 level.addFreshEntity(e);
                 left = ItemStack.EMPTY;
-            } else return;
+            } else return false;
         }
-        if (left.getCount() == a.stack.getCount()) return;
+        if (left.getCount() == a.stack.getCount()) return false;
         if (left.isEmpty()) loads.remove(0);
         else a.stack = left;
         changed();
+        return true;
     }
 
     /** Face por onde o item entra. Na fornalha do jogo a lateral so aceita combustivel: o que assa entra por cima. */
-    private Direction entry(BlockPos to, ItemStack s) {
+    private Direction entry(BlockPos to, ItemStack s, Direction dir) {
         if (level.getBlockEntity(to) instanceof AbstractFurnaceBlockEntity f) {
             var type = f instanceof BlastFurnaceBlockEntity ? RecipeType.BLASTING
                     : f instanceof SmokerBlockEntity ? RecipeType.SMOKING : RecipeType.SMELTING;
             if (level.getRecipeManager().getRecipeFor(type, new SimpleContainer(s), level).isPresent()) return Direction.UP;
         }
-        return facing().getOpposite();
+        return dir.getOpposite();
     }
 
     /** Puxa do que esta atras pela face de baixo, que e a saida em toda maquina do mod e nas fornalhas. */
@@ -185,7 +208,7 @@ public class ConveyorBlockEntity extends BlockEntity {
     }
 
     // ------------------------------------------------------------------ entrar e sair
-    private boolean roomAt(float pos) {
+    protected boolean roomAt(float pos) {
         if (loads.size() >= 4) return false;
         for (Load a : loads) if (Math.abs(a.pos - pos) < GAP) return false;
         return true;
@@ -214,7 +237,7 @@ public class ConveyorBlockEntity extends BlockEntity {
         loads.clear();
     }
 
-    private void changed() {
+    protected void changed() {
         setChanged();
         if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
     }

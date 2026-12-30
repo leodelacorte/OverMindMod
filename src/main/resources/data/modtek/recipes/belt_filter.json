@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " X ",
+  "ICI"
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:hopper"
+  },
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "C": {
+   "item": "modtek:conveyor"
+  }
+ },
+ "result": {
+  "item": "modtek:belt_filter",
+  "count": 1
+ }
+}

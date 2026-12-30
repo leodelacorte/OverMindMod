@@ -18,7 +18,10 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlockEntity> {
     @Override
     public void render(ConveyorBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
+        com.modtek.core.logistics.LogisticsBlockEntity part = be instanceof com.modtek.core.logistics.LogisticsBlockEntity l ? l : null;
+        if (part != null) tool(part, pt, ps, buf, light, overlay);
         if (be.loads().isEmpty()) return;
+        int climb = part == null ? 0 : part.climb(), span = part == null ? 0 : part.span();
         var items = Minecraft.getInstance().getItemRenderer();
         ps.pushPose();
         Fx.face(ps, be.getBlockState().getValue(ConveyorBlock.FACING));                   // agora a lona anda para z menor
@@ -29,7 +32,10 @@ public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlock
             for (int k = 0; k < n; k++) {
                 ps.pushPose();
                 float x = .5f + Mth.lerp(pt, a.prevSide, a.side) + (k == 1 ? .07f : k == 2 ? -.06f : 0);
-                ps.translate(x, ConveyorBlock.TOP, 1 - Mth.lerp(pt, a.prev, a.pos));
+                float t = Mth.lerp(pt, a.prev, a.pos);
+                if (climb != 0) ps.translate(.5f, ConveyorBlock.TOP + climb * t, .5f);                    // no elevador anda para cima ou para baixo
+                else if (span > 0) ps.translate(x, ConveyorBlock.TOP + .75f * Mth.sin((float) Math.PI * t), 1 - t * span);     // por cima da ponte
+                else ps.translate(x, ConveyorBlock.TOP, 1 - t);
                 if (model.isGui3d()) {
                     ps.translate(0, .125f + k * .2f, 0);
                     ps.mulPose(Axis.YP.rotationDegrees(k * 25));
@@ -45,5 +51,37 @@ public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlock
             }
         }
         ps.popPose();
+    }
+
+    /** O martelo ou a serra, e o item parado embaixo. */
+    private void tool(com.modtek.core.logistics.LogisticsBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
+        var piece = be.piece();
+        boolean press = piece == com.modtek.core.logistics.LogisticsPiece.PRESS;
+        if (!press && piece != com.modtek.core.logistics.LogisticsPiece.SAW) return;
+        float time = be.getLevel().getGameTime() + pt;
+        float drop = !be.busy() ? 0 : press ? .25f * (float) Math.abs(Math.sin(time * .16f)) : .2f;
+        ps.pushPose();
+        Fx.face(ps, be.getBlockState().getValue(ConveyorBlock.FACING));
+        ps.translate(0, -drop, 0);
+        if (!press && be.busy()) {                                                                    // a lamina gira
+            ps.translate(.5f, 12.5f / 16f, .5f);
+            ps.mulPose(Axis.XP.rotationDegrees(time * 40 % 360));
+            ps.translate(-.5f, -12.5f / 16f, -.5f);
+        }
+        Fx.part(ps, buf, be.getBlockState(), press ? "belt_press_head" : "belt_saw_blade", light, overlay);
+        ps.popPose();
+        ItemStack s = be.shownHeld();
+        if (s.isEmpty()) return;
+        ps.pushPose();
+        ps.translate(.5f, ConveyorBlock.TOP + .03f, .5f);
+        ps.mulPose(Axis.XP.rotationDegrees(90));
+        ps.scale(.45f, .45f, .45f);
+        Minecraft.getInstance().getItemRenderer().renderStatic(s, ItemDisplayContext.FIXED, light, overlay, ps, buf, be.getLevel(), 0);
+        ps.popPose();
+    }
+
+    @Override
+    public boolean shouldRenderOffScreen(ConveyorBlockEntity be) {
+        return be instanceof com.modtek.core.logistics.LogisticsBlockEntity;
     }
 }

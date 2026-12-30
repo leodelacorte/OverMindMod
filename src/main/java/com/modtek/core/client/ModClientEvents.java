@@ -65,6 +65,7 @@ public final class ModClientEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.PC_CASE.get(), PcCaseRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.AI_TERMINAL.get(), AiTerminalRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CONVEYOR.get(), ctx -> new com.modtek.core.client.ConveyorRenderer());
+        event.registerBlockEntityRenderer(ModBlockEntities.LOGISTICS.get(), ctx -> new com.modtek.core.client.ConveyorRenderer());
         com.modtek.core.machine.client.MachineRenderers.register(event);
         com.modtek.core.client.MovingRenderers.register(event);
         event.registerEntityRenderer(com.modtek.core.ModEntities.AI_DRONE.get(), com.modtek.robotics.client.AiDroneRenderer::new);

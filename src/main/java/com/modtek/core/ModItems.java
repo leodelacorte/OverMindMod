@@ -257,6 +257,12 @@ public final class ModItems {
 
     // ---------------- Fase 5: Tubos Logisticos ----------------
     public static final RegistryObject<BlockItem> CONVEYOR = block(ModBlocks.CONVEYOR);
+    public static final RegistryObject<BlockItem> BELT_SPLITTER = block(ModBlocks.BELT_SPLITTER);
+    public static final RegistryObject<BlockItem> BELT_FILTER = block(ModBlocks.BELT_FILTER);
+    public static final RegistryObject<BlockItem> BELT_LIFT = block(ModBlocks.BELT_LIFT);
+    public static final RegistryObject<BlockItem> BELT_BRIDGE = block(ModBlocks.BELT_BRIDGE);
+    public static final RegistryObject<BlockItem> BELT_PRESS = block(ModBlocks.BELT_PRESS);
+    public static final RegistryObject<BlockItem> BELT_SAW = block(ModBlocks.BELT_SAW);
     public static final RegistryObject<BlockItem> ITEM_PIPE = block(ModBlocks.ITEM_PIPE);
     public static final RegistryObject<BlockItem> FLUID_PIPE = block(ModBlocks.FLUID_PIPE);
 

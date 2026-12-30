@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " X ",
+  "ICI"
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:piston"
+  },
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "C": {
+   "item": "modtek:conveyor"
+  }
+ },
+ "result": {
+  "item": "modtek:belt_press",
+  "count": 1
+ }
+}

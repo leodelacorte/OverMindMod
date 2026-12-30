@@ -412,6 +412,18 @@ public final class ModBlocks {
             () -> new com.modtek.machines.engine.AtomizedEngineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 8.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
     public static final RegistryObject<com.modtek.core.logistics.ConveyorBlock> CONVEYOR = BLOCKS.register("conveyor",
             () -> new com.modtek.core.logistics.ConveyorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+    public static final RegistryObject<com.modtek.core.logistics.LogisticsBlock> BELT_SPLITTER = logistics("belt_splitter", com.modtek.core.logistics.LogisticsPiece.SPLITTER);
+    public static final RegistryObject<com.modtek.core.logistics.LogisticsBlock> BELT_FILTER = logistics("belt_filter", com.modtek.core.logistics.LogisticsPiece.FILTER);
+    public static final RegistryObject<com.modtek.core.logistics.LogisticsBlock> BELT_LIFT = logistics("belt_lift", com.modtek.core.logistics.LogisticsPiece.LIFT);
+    public static final RegistryObject<com.modtek.core.logistics.LogisticsBlock> BELT_BRIDGE = logistics("belt_bridge", com.modtek.core.logistics.LogisticsPiece.BRIDGE);
+    public static final RegistryObject<com.modtek.core.logistics.LogisticsBlock> BELT_PRESS = logistics("belt_press", com.modtek.core.logistics.LogisticsPiece.PRESS);
+    public static final RegistryObject<com.modtek.core.logistics.LogisticsBlock> BELT_SAW = logistics("belt_saw", com.modtek.core.logistics.LogisticsPiece.SAW);
+
+    private static RegistryObject<com.modtek.core.logistics.LogisticsBlock> logistics(String id, com.modtek.core.logistics.LogisticsPiece piece) {
+        return BLOCKS.register(id, () -> new com.modtek.core.logistics.LogisticsBlock(
+                BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion(), piece));
+    }
+
     public static final RegistryObject<com.modtek.core.logistics.ItemPipeBlock> ITEM_PIPE = BLOCKS.register("item_pipe",
             () -> new com.modtek.core.logistics.ItemPipeBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion()));

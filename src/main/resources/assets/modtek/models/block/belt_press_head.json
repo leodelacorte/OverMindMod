@@ -1,0 +1,147 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "aco": "modtek:block/bz_aco",
+  "listra": "modtek:block/bz_listra",
+  "particle": "modtek:block/bz_aco"
+ },
+ "render_type": "minecraft:cutout",
+ "elements": [
+  {
+   "from": [
+    6.5,
+    17,
+    6.5
+   ],
+   "to": [
+    9.5,
+    24,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#aco",
+     "uv": [
+      6.5,
+      8,
+      9.5,
+      15
+     ]
+    },
+    "south": {
+     "texture": "#aco",
+     "uv": [
+      6.5,
+      8,
+      9.5,
+      15
+     ]
+    },
+    "west": {
+     "texture": "#aco",
+     "uv": [
+      6.5,
+      8,
+      9.5,
+      15
+     ]
+    },
+    "east": {
+     "texture": "#aco",
+     "uv": [
+      6.5,
+      8,
+      9.5,
+      15
+     ]
+    },
+    "up": {
+     "texture": "#aco",
+     "uv": [
+      6.5,
+      6.5,
+      9.5,
+      9.5
+     ]
+    },
+    "down": {
+     "texture": "#aco",
+     "uv": [
+      6.5,
+      6.5,
+      9.5,
+      9.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    13,
+    3
+   ],
+   "to": [
+    13,
+    17,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#listra",
+     "uv": [
+      3,
+      12,
+      13,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#listra",
+     "uv": [
+      3,
+      12,
+      13,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#listra",
+     "uv": [
+      3,
+      12,
+      13,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#listra",
+     "uv": [
+      3,
+      12,
+      13,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#listra",
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ]
+    },
+    "down": {
+     "texture": "#listra",
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ]
+    }
+   }
+  }
+ ]
+}

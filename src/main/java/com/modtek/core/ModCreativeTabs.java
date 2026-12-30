@@ -174,6 +174,12 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.PC_CASE_STANDARD.get());
                 output.accept(ModItems.PC_CASE_PANORAMIC.get());
                 output.accept(ModItems.CONVEYOR.get());
+                output.accept(ModItems.BELT_SPLITTER.get());
+                output.accept(ModItems.BELT_FILTER.get());
+                output.accept(ModItems.BELT_LIFT.get());
+                output.accept(ModItems.BELT_BRIDGE.get());
+                output.accept(ModItems.BELT_PRESS.get());
+                output.accept(ModItems.BELT_SAW.get());
                 output.accept(ModItems.ITEM_PIPE.get());
                 output.accept(ModItems.ITEM_DRUM.get());
                 output.accept(ModItems.ITEM_DRUM_LARGE.get());
