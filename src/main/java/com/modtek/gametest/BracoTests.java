@@ -86,4 +86,28 @@ public final class BracoTests {
         });
         h.succeedWhen(() -> h.assertTrue(out.countItem(Items.WHEAT) == 3, "trigo " + out.countItem(Items.WHEAT) + " " + in.report().getString() + " | " + take.report().getString()));
     }
+
+    /** Um braco fabrica uma receita comum; outros dois colocam e tiram de uma fornalha. */
+    @GameTest(template = BOX, timeoutTicks = 1200)
+    public static void bracoFabricaEUsaFornalha(GameTestHelper h) {
+        Direction south = dir(h, 0, 1);
+        chest(h, new BlockPos(2, 2, 2), new ItemStack(Items.IRON_INGOT, 6));
+        ChestBlockEntity buckets = chest(h, new BlockPos(2, 2, 4));
+        RobotArmBlockEntity maker = arm(h, new BlockPos(2, 2, 3), south);
+        maker.cycle(new ItemStack(Items.BUCKET));
+        chest(h, new BlockPos(5, 2, 2), new ItemStack(Items.RAW_IRON, 2));
+        chest(h, new BlockPos(7, 2, 4), new ItemStack(Items.COAL, 4));
+        h.setBlock(new BlockPos(5, 2, 4), Blocks.FURNACE);
+        RobotArmBlockEntity raw = arm(h, new BlockPos(5, 2, 3), south);
+        raw.setFilter(new ItemStack(Items.RAW_IRON));
+        RobotArmBlockEntity coal = arm(h, new BlockPos(6, 2, 4), dir(h, -1, 0));
+        coal.setFilter(new ItemStack(Items.COAL));
+        RobotArmBlockEntity take = arm(h, new BlockPos(5, 2, 5), dir(h, 0, -1));
+        ChestBlockEntity ingots = chest(h, new BlockPos(5, 2, 6));
+        h.onEachTick(() -> {
+            for (RobotArmBlockEntity a : new RobotArmBlockEntity[]{maker, raw, coal, take}) a.charge(100);
+        });
+        h.succeedWhen(() -> h.assertTrue(buckets.countItem(Items.BUCKET) == 2 && ingots.countItem(Items.IRON_INGOT) >= 2,
+                "baldes " + buckets.countItem(Items.BUCKET) + " lingotes " + ingots.countItem(Items.IRON_INGOT) + " " + maker.report().getString() + " | " + take.report().getString()));
+    }
 }

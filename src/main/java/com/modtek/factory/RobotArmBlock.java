@@ -66,7 +66,7 @@ public class RobotArmBlock extends BaseEntityBlock {
         return createTickerHelper(type, ModBlockEntities.ROBOT_ARM.get(), l.isClientSide ? (a, b, c, arm) -> arm.clientTick() : (a, b, c, arm) -> arm.tick());
     }
 
-    /** Peca de uma etapa: monta (de novo passa para a proxima). Outro item: alimenta. Vazio: diz o que faz. Agachado: esvazia. */
+    /** Clique com um item passa por montar / fabricar / levar. Vazio: diz o que faz. Agachado: esvazia. */
     @Override
     @SuppressWarnings("deprecation")
     public InteractionResult use(BlockState s, Level l, BlockPos pos, Player p, InteractionHand hand, BlockHitResult hit) {
@@ -74,9 +74,7 @@ public class RobotArmBlock extends BaseEntityBlock {
         if (l.isClientSide) return InteractionResult.SUCCESS;
         ItemStack in = p.getItemInHand(hand);
         if (!in.isEmpty()) {
-            LineRecipes.Step r = LineRecipes.byPart(in, arm.step());
-            if (r != null) arm.setStep(r);
-            else arm.setFilter(in);
+            arm.cycle(in);
         } else if (p.isShiftKeyDown()) arm.setStep(null);
         p.displayClientMessage(arm.report(), true);
         return InteractionResult.CONSUME;

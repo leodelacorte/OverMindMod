@@ -1,4 +1,5 @@
 {
+  "message.modtek.arm.craft": "Crafts: %s",
   "block.modtek.hw_bench": "Hardware Bench",
   "tooltip.modtek.hw_bench": "Build PC parts with mini games. Perfect work returns half the materials.",
   "gui.modtek.hw.pick": "Pick a component",
@@ -17,7 +18,7 @@
   "gui.modtek.hw.step.boot": "Boot test",
   "gui.modtek.hw.step.boot.tip": "Repeat the order in which the chips blinked",
   "block.modtek.robot_arm": "Robotic Arm",
-  "tooltip.modtek.robot_arm": "Belt in front, chest behind. Click with a part: assemble. Another item: feed the belt. Empty: unload the belt. Sneak clears.",
+  "tooltip.modtek.robot_arm": "Behind: chest, belt or machine. In front: belt, machine or chest. Click with an item (again to switch): assemble, craft or carry. With nothing set it takes from the front and stores behind.",
   "message.modtek.arm": "%s · %s · %s FE",
   "message.modtek.arm.work": "Assembles: %s (%s) onto %s → %s",
   "message.modtek.arm.feed": "Moves %s from the chest to the belt",

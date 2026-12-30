@@ -1,4 +1,5 @@
 {
+  "message.modtek.arm.craft": "Fabrica: %s",
   "block.modtek.hw_bench": "Bancada de Hardware",
   "tooltip.modtek.hw_bench": "Monte os componentes do PC com minijogos. Trabalho perfeito devolve metade do material.",
   "gui.modtek.hw.pick": "Escolha o componente",
@@ -17,7 +18,7 @@
   "gui.modtek.hw.step.boot": "Teste de partida",
   "gui.modtek.hw.step.boot.tip": "Repita a ordem em que os chips piscaram",
   "block.modtek.robot_arm": "Braço Robótico",
-  "tooltip.modtek.robot_arm": "Esteira na frente, baú atrás. Clique com a peça: monta. Com outro item: põe na esteira. Vazio: tira da esteira. Agachado limpa.",
+  "tooltip.modtek.robot_arm": "Atrás: baú, esteira ou máquina. Na frente: esteira, máquina ou baú. Clique com um item (de novo troca): montar, fabricar ou levar. Mão vazia sem item: tira da frente e guarda atrás.",
   "message.modtek.arm": "%s · %s · %s FE",
   "message.modtek.arm.work": "Monta: %s (%s) em %s → %s",
   "message.modtek.arm.feed": "Leva %s do baú para a esteira",

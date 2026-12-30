@@ -211,7 +211,9 @@ public class ConveyorBlockEntity extends BlockEntity {
     }
 
     /** Face por onde o item entra. Na fornalha do jogo a lateral so aceita combustivel: o que assa entra por cima. */
-    private Direction entry(BlockPos to, ItemStack s, Direction dir) {
+    private Direction entry(BlockPos to, ItemStack s, Direction dir) { return entry(level, to, s, dir); }
+
+    public static Direction entry(net.minecraft.world.level.Level level, BlockPos to, ItemStack s, Direction dir) {
         if (level.getBlockEntity(to) instanceof AbstractFurnaceBlockEntity f) {
             var type = f instanceof BlastFurnaceBlockEntity ? RecipeType.BLASTING
                     : f instanceof SmokerBlockEntity ? RecipeType.SMOKING : RecipeType.SMELTING;

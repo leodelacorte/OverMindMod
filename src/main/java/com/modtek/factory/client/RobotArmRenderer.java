@@ -3,6 +3,7 @@ package com.modtek.factory.client;
 import java.util.List;
 
 import com.modtek.core.client.Fx;
+import com.modtek.core.logistics.ConveyorBlockEntity;
 import com.modtek.factory.RobotArmBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -30,7 +31,7 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
     /** Onde o pulso quer estar: giro da base (graus), avanco e altura da PONTA da ferramenta (blocos, a partir do chao do bloco). */
     private record Pose(float yaw, float reach, float tip) {}
 
-    private static final Pose REST = new Pose(0, .55f, 1.15f), BELT = new Pose(0, 1, .6f), CHEST = new Pose(180, 1, .95f);
+    private static final Pose REST = new Pose(0, .55f, 1.15f);
 
     private static float smooth(float f) {
         f = Mth.clamp(f, 0, 1);
@@ -50,9 +51,14 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
                 Mth.lerp(smooth(f * f * (3 - 2 * f)), from.tip, to.tip) + arc * (.3f + .2f * turn) - settle);
     }
 
-    private static Pose pose(RobotArmBlockEntity.Job job, float t) {
-        return switch (job) {
-            case WORK -> t < 12 ? move(REST, CHEST, t, 0, 10) : t < 48 ? move(CHEST, BELT, t, 12, 23) : move(BELT, REST, t, 48, 60);
+    private static Pose pose(RobotArmBlockEntity be, float t) {
+        // esteira e baixa; bau e maquina sao um bloco inteiro
+        var at = be.getBlockPos();
+        var f = be.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
+        Pose BELT = new Pose(0, 1, be.getLevel().getBlockEntity(at.relative(f)) instanceof ConveyorBlockEntity ? .6f : 1.12f);
+        Pose CHEST = new Pose(180, 1, be.getLevel().getBlockEntity(at.relative(f.getOpposite())) instanceof ConveyorBlockEntity ? .6f : .95f);
+        return switch (be.job()) {
+            case WORK, CRAFT -> t < 12 ? move(REST, CHEST, t, 0, 10) : t < 48 ? move(CHEST, BELT, t, 12, 23) : move(BELT, REST, t, 48, 60);
             case FEED -> t < 12 ? move(REST, CHEST, t, 0, 10) : t < 29 ? move(CHEST, BELT, t, 12, 25) : move(BELT, REST, t, 29, 36);
             case UNLOAD -> t < 12 ? move(REST, BELT, t, 0, 10) : t < 29 ? move(BELT, CHEST, t, 12, 25) : move(CHEST, REST, t, 29, 36);
             default -> REST;
@@ -64,8 +70,8 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
         if (be.getLevel() == null) return;
         BlockState st = be.getBlockState();
         float time = be.getLevel().getGameTime() + pt, t = be.time() + (be.state() == 1 ? pt : 0);
-        Pose p = pose(be.job(), t);
-        boolean acting = be.job() == RobotArmBlockEntity.Job.WORK && t > 24 && t < 48 && be.state() == 1;
+        Pose p = pose(be, t);
+        boolean acting = (be.job() == RobotArmBlockEntity.Job.WORK || be.job() == RobotArmBlockEntity.Job.CRAFT) && t > 24 && t < 48 && be.state() == 1;
         float reach = p.reach, tip = p.tip, spin = 0;
         RobotArmBlockEntity.Tool tool = be.tool();
         if (acting) {
@@ -93,7 +99,7 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
             spin = Mth.sin(time * .017f + be.getBlockPos().getX()) * 9;
         }
         // o pulso atrasa um pouco em relacao ao giro da base, e a peca balanca junto
-        float sway = Mth.clamp((p.yaw - pose(be.job(), Math.max(0, t - 2)).yaw) * .22f, -16, 16);
+        float sway = Mth.clamp((p.yaw - pose(be, Math.max(0, t - 2)).yaw) * .22f, -16, 16);
 
         // ombro e cotovelo, no plano (altura, avanco)
         float wy = tip + TOOL, dy = wy - SHOULDER, d = Mth.clamp(Mth.sqrt(dy * dy + reach * reach), .35f, UPPER + FORE - .02f);
