@@ -20,6 +20,8 @@ public final class AiMemory {
     List<Long> plants = List.of();
     Item item;
     boolean aboutItem;
+    Item orderItem;
+    int orderRate;
     Question question;
     private String network = "";
     private long stamp;

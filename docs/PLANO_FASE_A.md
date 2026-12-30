@@ -66,3 +66,10 @@ Feitas **sem compilar nem rodar**.
 - A4: a Montadora mostra os ingredientes em cima, a peça girando e a luz (verde, âmbar, vermelha sem energia). Nas outras máquinas utilitárias, a luz fica vermelha quando falta energia. A esteira e o tubo já mostravam o item.
 - A5: itens dos últimos 60 s na Montadora, nas máquinas que colhem ou cavam, no Torno, Corte, Martelo e Forno de Indução. Aparece no Terminal (IA v2 ou mais, ao pedir status ou diagnóstico) e no Jade. Zera ao recarregar o mundo.
 - Ficou de fora: animação de braços na Montadora, braço mecânico e máquinas químicas sem contagem própria, guia e Diário.
+
+## Fase D: IA gerente
+Feita **sem compilar nem rodar** (`ai/brain/AiProduction.java`, IA v4).
+- Pedido: "quero 60 chapas de ferro por minuto" (ou "i want 60 iron plates per minute"). "Status do pedido" repete a conta.
+- Responde: máquinas de cada elo, quantas existem e quanto fazem agora, quantas faltam, gargalo e matéria-prima.
+- Cobre Martelo/Prensa/Triturador, Torno, Montadora e fornalha/Alto-forno. Ligas do Forno de Indução, Corte a Arco e farm entram como matéria-prima ou ficam de fora.
+- Ficou de fora: construir com drones, balancear sozinha, luzes e holograma sobre o gargalo, aba "Fábrica". O pedido é esquecido após 3 minutos sem conversa.

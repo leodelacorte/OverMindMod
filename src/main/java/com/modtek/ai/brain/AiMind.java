@@ -83,6 +83,8 @@ public final class AiMind {
     public static List<Reply> think(String raw, int version, OsState s, AiMemory mem, @Nullable AiSenses senses) {
         String t = AiUnderstanding.clean(raw);
         if (version <= 0 || PRIVATE.matcher(AiWords.normalize(raw)).find()) return List.of(AiAssistant.classic(raw, AiWords.normalize(raw), version, s, true));
+        Reply production = AiProduction.hear(raw, version, mem, senses);          // antes das metas: "quero X por minuto"
+        if (production != null) return List.of(production);
         Reply plan = ahead(raw, t, version);
         if (plan != null) return List.of(plan);
         if (mem.question != null) {

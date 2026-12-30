@@ -1,6 +1,7 @@
 package com.modtek.gametest;
 
 import com.modtek.ModTek;
+import com.modtek.ai.brain.AiProduction;
 import com.modtek.automation.AutoAssemblerBlock;
 import com.modtek.automation.FarmStationBlock;
 import com.modtek.automation.FarmStationBlockEntity;
@@ -223,6 +224,15 @@ public final class CadeiaTests {
                 h.getLevel().setBlock(p, ModBlocks.INDUSTRIAL_CASING.get().defaultBlockState(), 3);
         });
         h.succeedWhen(() -> h.assertTrue(m.items().getStackInSlot(MegaMachineBlockEntity.OUT).getCount() == 16, "chapas: " + m.status()));
+    }
+
+    /** 60 chapas por minuto: a Prensa grande, e o lingote entra de fora. */
+    @GameTest(template = BOX, timeoutTicks = 20)
+    public static void gerenteMontaACadeia(GameTestHelper h) {
+        AiProduction.Plan plan = AiProduction.plan(h.getLevel(), item("iron_plate"), 60);
+        h.assertTrue(plan.nodes().size() == 1 && plan.nodes().get(0).big() == ModBlocks.MEGA_PRESS.get()
+                && plan.supply().getOrDefault(Items.IRON_INGOT, 0) == 60, "cadeia: " + plan);
+        h.succeed();
     }
 
     @GameTest(template = BOX, timeoutTicks = 800)
