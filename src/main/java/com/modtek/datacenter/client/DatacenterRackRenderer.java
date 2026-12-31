@@ -4,7 +4,6 @@ import com.modtek.core.client.PartialModels;
 import com.modtek.datacenter.DatacenterRackBlock;
 import com.modtek.datacenter.DatacenterRackBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -15,18 +14,15 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
- * Por tras da porta de vidro do Rack: as pecas instaladas como modulos nas baias (placa-mae e CPUs em cima, 4 RAMs
- * em pe, 2 GPUs e 2 discos embaixo), cada uma com o visual do seu tier; baia vazia fica oca. Barra de luz em cima da porta
- * e ventoinhas do teto girando ligado; vermelho piscando em OVERHEATED.
+ * Por tras da porta de vidro do Rack: uma gaveta por grupo de pecas instaladas (placa-mae e CPUs em cima, depois RAMs, GPUs e
+ * discos), com as luzes acesas trabalhando; grupo vazio mostra so a prateleira. Barra de luz em cima da porta e ventoinhas
+ * do teto girando ligado; vermelho piscando em OVERHEATED.
  */
 @OnlyIn(Dist.CLIENT)
 public class DatacenterRackRenderer implements BlockEntityRenderer<DatacenterRackBlockEntity> {
-    /** (x, y, escala, rotacao no plano) de cada baia, em coordenadas do bloco com a frente para o norte. */
-    private static final float[][] BAYS = {
-            {.30f, .72f, .17f, 0}, {.54f, .72f, .14f, 0}, {.72f, .72f, .14f, 0},
-            {.27f, .57f, .16f, 90}, {.41f, .57f, .16f, 90}, {.55f, .57f, .16f, 90}, {.69f, .57f, .16f, 90},
-            {.34f, .42f, .19f, 0}, {.66f, .42f, .19f, 0},
-            {.34f, .27f, .16f, 0}, {.66f, .27f, .16f, 0}};
+    /** Primeira vaga de cada gaveta, de cima para baixo: placa-mae e CPUs, RAMs, GPUs, discos. */
+    private static final int[] DRAWERS = {DatacenterRackBlockEntity.SLOT_MB, DatacenterRackBlockEntity.SLOT_RAM, DatacenterRackBlockEntity.SLOT_GPU,
+            DatacenterRackBlockEntity.SLOT_DRIVE, DatacenterRackBlockEntity.SLOTS};
 
     public DatacenterRackRenderer(BlockEntityRendererProvider.Context ctx) {
     }
@@ -40,10 +36,12 @@ public class DatacenterRackRenderer implements BlockEntityRenderer<DatacenterRac
         PartialModels.faceLikeBlockstate(pose, state.getValue(DatacenterRackBlock.FACING));
         boolean on = be.clientRunning(), hot = be.clientOverheated();
         com.modtek.core.client.MovingRenderers.hum(be, "datacenter_rack.loop", on ? 1f : 0f, 0.28f);
-        int inner = on ? LightTexture.pack(Math.max(LightTexture.block(light), 9), LightTexture.sky(light)) : light;
-        for (int i = 0; i < DatacenterRackBlockEntity.SLOTS; i++) {
-            float[] b = BAYS[i];
-            HardwareRender.part(pose, buffers, be.getLevel(), be.items().getStackInSlot(i), 1f - b[0], b[1], 0.45f, b[2], 0, b[3], inner);
+        for (int i = 0; i < 4; i++) {
+            boolean full = false;
+            for (int k = DRAWERS[i]; k < DRAWERS[i + 1]; k++) full |= !be.items().getStackInSlot(k).isEmpty();
+            if (!full) continue;
+            com.modtek.core.client.Fx.part(pose, buffers, state, "datacenter_rack_gaveta" + (i + 1), light, overlay);
+            if (on) com.modtek.core.client.Fx.shine(pose, buffers, state, "datacenter_rack_gaveta" + (i + 1) + "_on", overlay, 1f);
         }
         long t = be.getLevel().getGameTime();
         float fan = com.modtek.core.client.Fx.ramp(be, on || hot, 22f, t + pt);

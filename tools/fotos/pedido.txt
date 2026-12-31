@@ -1,3 +1,4 @@
 bancada_rede
 bancada_estoque
-# pedido 33
+fabrica
+# pedido 34

@@ -77,10 +77,10 @@ def rack():
         for z, t in ((3.8, "BC"), (6.2, "OQW"), (8.6, "ST"), (11, "BC")):
             b.append(cx(x, 2.8, z, x + 1.6, 13, z + 1.8, t))
         b += [pb(x - .2, 4.4, 3.4, x + 1.8, 5.8, 13, grafite), pb(x - .2, 10, 3.4, x + 1.8, 11.4, 13, grafite)]
-    modulos = []                                                                   # so no icone: no jogo entram as pecas do jogador
+    modulos = []                                                                   # uma gaveta por grupo de pecas (placa-mae e CPU, RAM, GPU, disco): aparece quando o jogador instala
     for y, f in ((10.4, "kNNkkkkk$"), (7.8, "kMMMMMkk$"), (5.2, "kNNkkkkk$"), (2.8, "kMMMMkkk$")):
         frente = arte("6666666666\n5" + f + "\n3333333333")
-        modulos += [cx(3, y, 2, 13, y + 2.1, 12.8, "43", n=frente, u="5"), cx(3.2, y + .5, 1.5, 3.8, y + 1.6, 2, "Q"), cx(12.2, y + .5, 1.5, 12.8, y + 1.6, 2, "Q")]
+        modulos.append([cx(3, y, 2, 13, y + 2.1, 12.8, "43", n=frente, u="5"), cx(3.2, y + .5, 1.5, 3.8, y + 1.6, 2, "Q"), cx(12.2, y + .5, 1.5, 12.8, y + 1.6, 2, "Q")])
     b.append(cx(2.8, 3, 12.7, 13.2, 13, 13.1, "h", n=arte("\n".join(("hhhhhhhhhh", "gkkgkkgkkg") * 5))))
     for x in (2.3, 13.2):                                                          # paredes escuras por dentro: o vidro mostra fundo, nao o mundo
         b.append(cx(x, 2.8, 2.6, x + .5, 13, 13, "hg"))
@@ -90,8 +90,8 @@ def rack():
     f = vidro_lado(10.4, 9.4)
     porta = [dict(a=(2.8, 3.2, .5), b=(13.2, 12.6, .7), f=dict(n=f, s=f), rot=None, o=(8, 8, 8))]
     b.append(cx(3.2, 5.8, -.1, 3.9, 9.8, .5, "OQW"))
-    out = {"fixo": b, "helice": helice, "vidro": porta}
-    return {"fixo": b + modulos, "h1": mover(helice, (-3.7, 0, 0)), "h2": mover(helice, (3.7, 0, 0)), "vidro": porta} if ICONE else out
+    out = {"fixo": b, "helice": helice, "vidro": porta, **{f"gaveta{i + 1}": m for i, m in enumerate(modulos)}}
+    return {"fixo": b + sum(modulos, []), "h1": mover(helice, (-3.7, 0, 0)), "h2": mover(helice, (3.7, 0, 0)), "vidro": porta} if ICONE else out
 
 
 def nobreak():
@@ -281,7 +281,7 @@ def main():
                 pecas = on[p]                                                      # sempre acesos
             if p != "fixo":
                 T.grava(f"models/block/{nome}_{p}.json", modelo([dict(e, tinta=True) for e in pecas] if p in ("cristal", "anel", "sol", "fio") else pecas))
-            if p in ("prato", "cabeca"):
+            if p in ("prato", "cabeca") or p.startswith("gaveta"):
                 T.grava(f"models/block/{nome}_{p}_on.json", modelo(T.casca(on[p], pecas)))
         T.grava(f"models/item/{nome}.json", modelo(encolher(inteiro(nome), k), {"display": VISTA, "gui_light": "side", **({"render_type": "minecraft:translucent"} if "vidro" in off else {})}))
         # blockstate: liga = a propriedade que acende o modelo

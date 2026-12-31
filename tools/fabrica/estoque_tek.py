@@ -133,7 +133,7 @@ def fonte():
     raio = anel(8, y, 4.7, 5.05, 7.3, 8.7, "+", "+")
     for i, (x0, x1) in enumerate(((7.6, 10.6), (6.9, 9.9), (6.2, 9.2), (5.4, 11), (5.4, 10.4), (7.6, 9.7), (6.9, 8.9), (6.4, 7.8))):       # o raio em degraus, lido de frente
         t = y + 4.6 - i * 1.15
-        raio.append(cx(16 - x1, t - 1.17, 7.2, 16 - x0, t, 8.8, "*+", n=arte("***"), s=arte("***"), e=arte("+"), w=arte("+")))
+        raio.append(cx(16 - x1, t - 1.17, 7.2, 16 - x0, t, 8.8, "*+", n=arte("+*+"), s=arte("+*+"), e=arte("+"), w=arte("+")))
     return {"fixo": b, "aro": aro, "raio": raio}
 
 

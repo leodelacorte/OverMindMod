@@ -46,8 +46,22 @@ public final class Fx {
     /** Peca branca do modelo recebendo a cor {@code rgb}, com brilho {@code b} (0..1). */
     public static void part(PoseStack pose, MultiBufferSource buf, BlockState state, String name, int light, int overlay, int rgb, float b, RenderType type) {
         Minecraft mc = Minecraft.getInstance();
+        shaded = light != FULL && !name.startsWith("neural_bench");                   // a Bancada tem luz propria no cinema
         mesh(pose.last(), buf.getBuffer(type), state, mc.getModelManager().getModel(id(name)),
                 (rgb >> 16 & 255) / 255f * b, (rgb >> 8 & 255) / 255f * b, (rgb & 255) / 255f * b, light, overlay, type);
+        shaded = false;
+    }
+
+    /** Peca solta recebe a mesma sombra por lado que o jogo poe nos blocos parados. So no desenho de {@link #part}: os multiblocos nao usam. */
+    private static boolean shaded;
+    private static final org.joml.Vector3f NORMAL = new org.joml.Vector3f();
+
+    /** Sombra do mundo para uma face: cima 1, baixo 0,5, norte/sul 0,8, leste/oeste 0,6, misturadas quando a peca esta girada. */
+    private static float shade(PoseStack.Pose pose, Direction d) {
+        pose.normal().transform(NORMAL.set(d.getStepX(), d.getStepY(), d.getStepZ()));
+        com.mojang.blaze3d.systems.RenderSystem.getInverseViewRotationMatrix().transform(NORMAL).normalize();   // tira o giro da camera
+        float x = NORMAL.x * NORMAL.x, y = NORMAL.y * NORMAL.y, z = NORMAL.z * NORMAL.z;
+        return Math.min(1f, x * 0.6f + y * (NORMAL.y > 0 ? 1f : 0.5f) + z * 0.8f);
     }
 
     /** As luzes de uma peca tek ({@code nome_on} gelo = trabalhando, {@code nome_erro} vermelha = problema), com brilho cheio. */
@@ -73,7 +87,8 @@ public final class Fx {
             RANDOM.setSeed(42L);
             for (var q : model.getQuads(state, d, RANDOM, ModelData.EMPTY, type)) {
                 boolean t = q.isTinted();
-                out.putBulkData(pose, q, t ? r : 1f, t ? g : 1f, t ? b : 1f, 1f, light, overlay, true);
+                float s = shaded && q.isShade() ? shade(pose, q.getDirection()) : 1f;
+                out.putBulkData(pose, q, t ? r * s : s, t ? g * s : s, t ? b * s : s, 1f, light, overlay, true);
             }
         }
     }
@@ -218,16 +233,16 @@ public final class Fx {
         fv(vc, m, bx, by, bz, u1, v0, r, g, b, al, light, 1, 0, 0); fv(vc, m, bx, ay, bz, u1, v1, r, g, b, al, light, 1, 0, 0);
     }
 
-    /** O mesmo liquido num tanque de oito lados: centro (x, z) e raio ate o meio da face, em pixels. */
+    /** O liquido, sem transparencia (o vidro vai por cima), num tanque de oito lados: centro (x, z) e raio ate o meio da face, em pixels. */
     public static void fluidPrism(PoseStack pose, MultiBufferSource buf, FluidStack fs, float x, float z, float r, float y0, float y1, int light) {
         if (fs.isEmpty()) return;
         IClientFluidTypeExtensions ext = IClientFluidTypeExtensions.of(fs.getFluid());
         TextureAtlasSprite sp = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ext.getStillTexture(fs));
         int c = ext.getTintColor(fs), lum = fs.getFluid().getFluidType().getLightLevel(fs);
         if (lum > 0) light = LightTexture.pack(Math.max(LightTexture.block(light), lum), LightTexture.sky(light));
-        VertexConsumer vc = buf.getBuffer(RenderType.translucent());
+        VertexConsumer vc = buf.getBuffer(RenderType.solid());
         Matrix4f m = pose.last().pose();
-        int cr = c >> 16 & 255, cg = c >> 8 & 255, cb = c & 255, al = Math.max(160, c >>> 24);
+        int cr = c >> 16 & 255, cg = c >> 8 & 255, cb = c & 255, al = 255;
         float[] px = new float[8], pz = new float[8];
         float corner = r / Mth.cos(Mth.PI / 8);
         for (int i = 0; i < 8; i++) {
@@ -238,11 +253,13 @@ public final class Fx {
         float s = 1 / 16f, w = 2 * r * 0.4142f, u0 = sp.getU(8 - w / 2), u1 = sp.getU(8 + w / 2), v0 = sp.getV(16 - y1), v1 = sp.getV(16 - y0);
         for (int i = 0; i < 8; i++) {
             int k = (i + 1) % 8;
-            float a = (i + 1) * Mth.PI / 4, nx = Mth.cos(a), nz = Mth.sin(a);
-            fv(vc, m, px[i] * s, y0 * s, pz[i] * s, u0, v1, cr, cg, cb, al, light, nx, 0, nz);
-            fv(vc, m, px[i] * s, y1 * s, pz[i] * s, u0, v0, cr, cg, cb, al, light, nx, 0, nz);
-            fv(vc, m, px[k] * s, y1 * s, pz[k] * s, u1, v0, cr, cg, cb, al, light, nx, 0, nz);
-            fv(vc, m, px[k] * s, y0 * s, pz[k] * s, u1, v1, cr, cg, cb, al, light, nx, 0, nz);
+            float a = (i + 1) * Mth.PI / 4, nx = Mth.cos(a), nz = Mth.sin(a), s8 = nx * nx * 0.6f + nz * nz * 0.8f;
+            if (lum > 0) s8 = 1f;
+            int sr = (int) (cr * s8), sg = (int) (cg * s8), sb = (int) (cb * s8);
+            fv(vc, m, px[i] * s, y0 * s, pz[i] * s, u0, v1, sr, sg, sb, al, light, nx, 0, nz);
+            fv(vc, m, px[i] * s, y1 * s, pz[i] * s, u0, v0, sr, sg, sb, al, light, nx, 0, nz);
+            fv(vc, m, px[k] * s, y1 * s, pz[k] * s, u1, v0, sr, sg, sb, al, light, nx, 0, nz);
+            fv(vc, m, px[k] * s, y0 * s, pz[k] * s, u1, v1, sr, sg, sb, al, light, nx, 0, nz);
         }
         for (int i = 0; i < 3; i++) {                                                // a tampa: o octogono em tres faixas
             for (int k : new int[]{7 - i, 6 - i, 1 + i, i})

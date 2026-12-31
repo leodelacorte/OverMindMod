@@ -1,0 +1,1 @@
+{"credit":"ModTek - tools/fabrica/pedreira_tek.py","render_type":"minecraft:cutout","textures":{"t":"modtek:block/rede_tek","particle":"modtek:block/tek_particula"},"elements":[{"from":[2.97,2.77,1.97],"to":[13.03,4.93,12.83],"faces":{"north":{"uv":[12.375,1.1562,12.6875,1.2188],"texture":"#t","tintindex":0}}}]}
