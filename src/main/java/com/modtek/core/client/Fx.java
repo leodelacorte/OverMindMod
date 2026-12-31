@@ -52,7 +52,12 @@ public final class Fx {
 
     /** As luzes de uma peca tek ({@code nome_on} gelo = trabalhando, {@code nome_erro} vermelha = problema), com brilho cheio. */
     public static void shine(PoseStack pose, MultiBufferSource buf, BlockState state, String name, boolean ok, int overlay, float glow) {
-        part(pose, buf, state, name + (ok ? "_on" : "_erro"), FULL, overlay, 0xFFFFFF, glow, RenderType.cutout());
+        shine(pose, buf, state, name + (ok ? "_on" : "_erro"), overlay, glow);
+    }
+
+    /** A mesma luz com o nome completo da casca: {@code _ia} (roxa) e a IA no comando. */
+    public static void shine(PoseStack pose, MultiBufferSource buf, BlockState state, String shell, int overlay, float glow) {
+        part(pose, buf, state, shell, FULL, overlay, 0xFFFFFF, glow, RenderType.cutout());
     }
 
     private static final net.minecraft.util.RandomSource RANDOM = net.minecraft.util.RandomSource.create();

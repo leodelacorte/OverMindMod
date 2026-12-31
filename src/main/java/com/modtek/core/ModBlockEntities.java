@@ -184,6 +184,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(com.modtek.factory.PenBlockEntity::new, ModBlocks.ANIMAL_PEN.get(), ModBlocks.MOB_GRINDER.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.modtek.factory.QuarryBlockEntity>> QUARRY = TYPES.register("quarry",
             () -> BlockEntityType.Builder.of(com.modtek.factory.QuarryBlockEntity::new, ModBlocks.QUARRY.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.modtek.factory.FactoryBrainBlockEntity>> FACTORY_BRAIN = TYPES.register("factory_brain",
+            () -> BlockEntityType.Builder.of(com.modtek.factory.FactoryBrainBlockEntity::new, ModBlocks.FACTORY_BRAIN.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.modtek.factory.WarehouseBlockEntity>> WAREHOUSE = TYPES.register("warehouse",
             () -> BlockEntityType.Builder.of(com.modtek.factory.WarehouseBlockEntity::new, ModBlocks.WAREHOUSE.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.modtek.factory.ShelfBlockEntity>> SHELF = TYPES.register("warehouse_shelf",

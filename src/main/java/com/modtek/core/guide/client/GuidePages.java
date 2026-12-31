@@ -43,6 +43,7 @@ public final class GuidePages {
         put(95, "robot_arm", "conveyor");
         put(103, "warehouse");
         put(105, "quarry");
+        put(111, "factory_brain");
         put(107, "animal_pen", "mob_grinder");
         put(108, "hw_bench");
     }

@@ -4,6 +4,7 @@ import com.modtek.ModTek;
 import com.modtek.core.ModBlocks;
 import com.modtek.core.logistics.ConveyorBlock;
 import com.modtek.core.logistics.ConveyorBlockEntity;
+import com.modtek.factory.FactoryBrainBlockEntity;
 import com.modtek.factory.FactoryOrders;
 import com.modtek.factory.LineRecipes;
 import com.modtek.factory.PenBlock;
@@ -224,5 +225,42 @@ public final class BracoTests {
         belt.offer(new ItemStack(mod("titanium_plate")), .3f, 0, false);
         h.onEachTick(() -> arm.charge(100));
         h.succeedWhen(() -> h.assertTrue(belt.loads().stream().anyMatch(a2 -> a2.stack.is(mod("robotic_limb"))), "nao montou " + arm.report().getString()));
+    }
+
+    /** O Cerebro aprende o que o braco fabrica, sobe de nivel, acelera o braco, conta no PC e nao esquece ao ser quebrado. */
+    @GameTest(template = BOX, timeoutTicks = 1200, batch = "cerebro")
+    public static void cerebroAprendeEAcelera(GameTestHelper h) {
+        BlockPos at = new BlockPos(6, 2, 2);
+        h.setBlock(at, ModBlocks.FACTORY_BRAIN.get());
+        FactoryBrainBlockEntity brain = (FactoryBrainBlockEntity) h.getBlockEntity(at);
+        chest(h, new BlockPos(3, 2, 2), new ItemStack(Items.IRON_INGOT, 64));
+        RobotArmBlockEntity maker = arm(h, new BlockPos(3, 2, 3), dir(h, 0, 1));
+        ChestBlockEntity out = chest(h, new BlockPos(3, 2, 4));
+        maker.setCraft(new ItemStack(Items.BUCKET));
+        h.assertTrue(maker.cost() == RobotArmBlockEntity.FE && maker.mind() == -1, "sem cerebro o braco nao muda");
+        h.assertTrue(FactoryBrainBlockEntity.levelOf(1_999) == 0 && FactoryBrainBlockEntity.levelOf(2_000) == 1 && FactoryBrainBlockEntity.levelOf(200_000) == 4, "niveis");
+        h.onEachTick(() -> {
+            maker.charge(100);
+            if (h.getBlockState(at).is(ModBlocks.FACTORY_BRAIN.get())) brain.charge(200);
+        });
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(brain.points(Items.BUCKET) >= 2 * FactoryBrainBlockEntity.POINT && maker.mind() == 0, "nao aprendeu: " + brain.points(Items.BUCKET) + " " + maker.report().getString()))
+                .thenExecute(() -> {
+                    h.assertTrue(brain.linked() >= 1 && brain.thinking() >= 1, "braco nao ligou");
+                    for (int i = 0; i < 100; i++) brain.learn(Items.BUCKET, java.util.List.of());
+                })
+                .thenWaitUntil(() -> h.assertTrue(maker.mind() == 2 && maker.cost() == 18, "nivel " + maker.mind() + " custo " + maker.cost()))
+                .thenExecute(() -> {
+                    var said = FactoryOrders.hear(h.getLevel(), h.absolutePos(at), "o que a fabrica ja aprendeu?", 4);
+                    h.assertTrue(said != null && said.size() >= 2, "o PC nao contou");
+                    var p = h.absolutePos(at);
+                    var drops = net.minecraft.world.level.block.Block.getDrops(h.getBlockState(at), h.getLevel(), p, brain);
+                    var tag = drops.isEmpty() ? null : net.minecraft.world.item.BlockItem.getBlockEntityData(drops.get(0));
+                    h.assertTrue(tag != null && tag.getCompound("Learned").getInt("minecraft:bucket") >= 10_000, "esqueceu ao quebrar " + tag);
+                    h.setBlock(at, Blocks.AIR);
+                })
+                .thenWaitUntil(() -> h.assertTrue(maker.mind() == -1 && maker.cost() == RobotArmBlockEntity.FE, "continuou ligado"))
+                .thenExecute(() -> h.assertTrue(out.countItem(Items.BUCKET) >= 2, "baldes"))
+                .thenSucceed();
     }
 }

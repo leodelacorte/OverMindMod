@@ -270,7 +270,7 @@ def main():
         for k, p in off.items():
             if (nome, k) != ("robot_arm", "light"):
                 grava(f"models/block/{nome}{'' if k == 'fixo' else '_' + k}.json", modelo(p))
-        for estado in ("on", "erro"):
+        for estado in ("on", "erro", "ia") if nome == "robot_arm" else ("on", "erro"):
             for k, p in em(estado, fazer).items():
                 luz = T.casca(p, off[k])
                 if luz:

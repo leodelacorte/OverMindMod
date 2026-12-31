@@ -1457,7 +1457,7 @@ public final class PhotoMode {
     /** As maquinas novas da fabrica ao lado de duas antigas, com energia, de frente, de costas e de noite. */
     private static void newMachines() {
         String[] ids = {"mechanical_saw", "mechanical_drill", "mechanical_harvester", "quarry", "warehouse", "warehouse_shelf", "animal_pen", "mob_grinder", "robot_arm", "hw_bench",
-                "auto_assembler", "mechanical_arm", "conveyor", "belt_press", "belt_saw", "belt_splitter", "belt_filter", "belt_lift", "belt_bridge", "farm_station"};
+                "auto_assembler", "mechanical_arm", "conveyor", "belt_press", "belt_saw", "belt_splitter", "belt_filter", "belt_lift", "belt_bridge", "farm_station", "factory_brain"};
         int x0 = 60, gap = 5;
         SHOTS.add(new Shot("limpa", 80, () -> server(p -> {
             prepare(p);
@@ -1500,6 +1500,38 @@ public final class PhotoMode {
             });
             camera(new Vec3(fila.getX() + 2.5, Y + .6, 10.5), 4.2, 20, 1.3);
         }));
+        BlockPos linha = new BlockPos(x0 + 40, Y, 8);                                                 // o Cerebro comandando uma linha de bracos
+        Direction leste = Direction.EAST;
+        SHOTS.add(new Shot("cerebro_linha", 200, () -> {
+            server(p -> {
+                ServerLevel l = p.serverLevel();
+                for (int i = 0; i < 6; i++) l.setBlock(linha.offset(i, 0, 2), com.modtek.core.ModBlocks.CONVEYOR.get().defaultBlockState().setValue(com.modtek.core.logistics.ConveyorBlock.FACING, leste), 3);
+                l.setBlock(linha.offset(6, 0, 2), Blocks.BARREL.defaultBlockState(), 3);
+                place(p, linha.offset(2, 0, 0), ModItems.FACTORY_BRAIN.get());
+                Item[] faz = {Items.BUCKET, Items.IRON_BARS};
+                for (int i = 0; i < 2; i++) {
+                    l.setBlock(linha.offset(i * 4, 0, 0), Blocks.BARREL.defaultBlockState(), 3);
+                    if (l.getBlockEntity(linha.offset(i * 4, 0, 0)) instanceof net.minecraft.world.Container c) for (int k = 0; k < 9; k++) c.setItem(k, new ItemStack(Items.IRON_INGOT, 64));
+                    place(p, linha.offset(i * 4, 0, 1), ModItems.ROBOT_ARM.get());
+                    if (l.getBlockEntity(linha.offset(i * 4, 0, 1)) instanceof com.modtek.factory.RobotArmBlockEntity a) a.setCraft(new ItemStack(faz[i]));
+                }
+                if (l.getBlockEntity(linha.offset(2, 0, 0)) instanceof com.modtek.factory.FactoryBrainBlockEntity b) {
+                    Item[] sabe = {Items.BUCKET, ModItems.CONTROL_BOARD.get(), Items.IRON_BARS, ModItems.DRIVE_MOTOR.get(), ModItems.SERVO_MOTOR.get()};
+                    int[] vezes = {2_000, 640, 180, 45, 8};
+                    for (int i = 0; i < sabe.length; i++) for (int k = 0; k < vezes[i]; k++) b.learn(sabe[i], List.of());
+                }
+            });
+            camera(new Vec3(linha.getX() + 2.8, Y + .8, 9.4), 4.6, 200, 2.2);
+        }));
+        EACH_TICK.add(() -> server(p -> {
+            for (int x = 0; x < 6; x++) for (int z = 0; z < 3; z++) {
+                BlockEntity be = p.serverLevel().getBlockEntity(linha.offset(x, 0, z));
+                if (be != null) be.getCapability(ForgeCapabilities.ENERGY, Direction.UP).ifPresent(en -> en.receiveEnergy(1000, false));
+            }
+        }));
+        SHOTS.add(new Shot("cerebro_perto", 30, () -> camera(new Vec3(linha.getX() + 2.5, Y + 1, 8.5), 2.6, 205, 1)));
+        SHOTS.add(new Shot("cerebro_tela", 30, () -> com.modtek.factory.client.FactoryBrainScreen.open(linha.offset(2, 0, 0))));
+        SHOTS.add(new Shot("cerebro_fecha", 5, () -> mc().setScreen(null)));
         Vec3 meio = new Vec3(x0 + (ids.length - 1) * gap / 2.0 + .5, Y + 1, .5);
         SHOTS.add(new Shot("todas_dia", 60, () -> camera(meio, 17, 12, 8)));
         SHOTS.add(new Shot("todas_noite", 80, () -> {

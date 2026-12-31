@@ -1,5 +1,7 @@
 package com.modtek.factory;
 
+import com.modtek.ModTek;
+import net.minecraftforge.registries.ForgeRegistries;
 import com.modtek.core.ModBlockEntities;
 import com.modtek.core.energy.MachineEnergyStorage;
 import com.modtek.core.logistics.ConveyorBlockEntity;
@@ -82,11 +84,40 @@ public class RobotArmBlockEntity extends BlockEntity {
 
     public int speed() { return speed; }
     public int thrift() { return thrift; }
-    public int cost() { return FE - 4 * thrift; }
+    public int cost() { return Math.max(1, Math.round((FE - 4 * thrift) * FactoryBrainBlockEntity.energy(mind))); }
+    /** Ligado a um Cerebro da Fabrica: -1 nao, ou o nivel (0 a 4) dela no que este braco faz. */
+    private int mind = -1;
+    public int mind() { return mind; }
+
+    /** O que este braco fabrica (vazio quando so leva coisa de um lado para o outro). */
+    @Nullable
+    private Item making() {
+        LineRecipes.Step r = step();
+        return r != null ? r.resultItem() : craft.isEmpty() ? null : craft.getItem();
+    }
+
+    /** Uma vez por segundo procura o cerebro; so ocupa a memoria dela enquanto trabalha. */
+    private void link() {
+        FactoryBrainBlockEntity b = FactoryBrainBlockEntity.near(level, worldPosition);
+        int now = b == null ? -1 : b.think(worldPosition, job == Job.WORK || job == Job.CRAFT ? making() : null);
+        if (now == mind || now == 0 && mind > 0 && job == Job.NONE) return;             // entre um ciclo e outro mantem o nivel
+        mind = now;
+        sync();
+    }
+
+    /** Uma peca pronta: a IA aprende ela e, um pouco, as parentes (as que entram nela e as que a usam). */
+    private void teach(Item made, List<Item> kin) {
+        FactoryBrainBlockEntity b = FactoryBrainBlockEntity.near(level, worldPosition);
+        if (b == null) return;
+        List<Item> all = new ArrayList<>(kin);
+        for (LineRecipes.Step r : LineRecipes.ALL) if (r.baseItem() == made || r.partItem() == made) all.add(r.resultItem());
+        all.removeIf(i -> !ModTek.MOD_ID.equals(ForgeRegistries.ITEMS.getKey(i).getNamespace()));   // so o que a fabrica faz
+        b.learn(made, all);
+    }
     public void boost(int b) { boost = b; sync(); }
 
     /** Quantos passos de trabalho este tique rende. */
-    private float rate() { return 1 + .5f * (speed + (quota > 0 ? boost : 0)); }
+    private float rate() { return 1 + .5f * (speed + (quota > 0 ? boost : 0)) + FactoryBrainBlockEntity.speed(mind); }
 
     public boolean install(com.modtek.core.machine.UpgradeItem.Type t) {
         if (t == com.modtek.core.machine.UpgradeItem.Type.SPEED && speed < 4) speed++;
@@ -230,6 +261,7 @@ public class RobotArmBlockEntity extends BlockEntity {
         Component how = quota == 0 ? Component.translatable("message.modtek.arm.done") : Component.translatable("message.modtek.arm.state" + state);
         if (quota > 0) how = Component.translatable("message.modtek.arm.left", how, quota);
         if (speed > 0 || thrift > 0) how = Component.translatable("message.modtek.arm.level", how, speed, thrift);
+        if (mind >= 0) how = Component.translatable("message.modtek.arm.mind", how, FactoryBrainBlockEntity.levelName(mind));
         return Component.translatable("message.modtek.arm", what, how, energy.getEnergyStored());
     }
 
@@ -288,6 +320,7 @@ public class RobotArmBlockEntity extends BlockEntity {
 
     public void tick() {
         if (!(level instanceof ServerLevel sl)) return;
+        if ((level.getGameTime() + worldPosition.asLong()) % 20 == 0) link();
         ConveyorBlockEntity belt = belt();
         if (belt != null && energy.getEnergyStored() < BUFFER / 2) energy.setStored(energy.getEnergyStored() + belt.drain(100));
         LineRecipes.Step r = step();
@@ -457,6 +490,7 @@ public class RobotArmBlockEntity extends BlockEntity {
             if (time == 48) {
                 sound(SoundEvents.EXPERIENCE_ORB_PICKUP, .25f, .6f);
                 produced(made.getCount());
+                teach(made.getItem(), c.needs().stream().filter(i -> i.getItems().length == 1).map(i -> i.getItems()[0].getItem()).toList());
             }
         }
         if (time >= job.ticks) reset();
@@ -501,7 +535,10 @@ public class RobotArmBlockEntity extends BlockEntity {
                     parts.shrink(r.count());
                     produced(1);
                 } else time--;                                                          // sem lugar na frente: espera
-                if (time == 48) sound(SoundEvents.EXPERIENCE_ORB_PICKUP, .25f, .6f);
+                if (time == 48) {
+                    sound(SoundEvents.EXPERIENCE_ORB_PICKUP, .25f, .6f);
+                    teach(r.resultItem(), List.of(r.baseItem(), r.partItem()));
+                }
             }
         }
         if (time >= job.ticks) reset();
@@ -626,6 +663,7 @@ public class RobotArmBlockEntity extends BlockEntity {
         t.putInt("Speed", speed);
         t.putInt("Thrift", thrift);
         t.putInt("Boost", boost);
+        t.putInt("Mind", mind);
         t.putInt("Quota", quota);
         t.putInt("Job", job.ordinal());
         t.putInt("Time", time);
@@ -648,6 +686,7 @@ public class RobotArmBlockEntity extends BlockEntity {
         speed = t.getInt("Speed");
         thrift = t.getInt("Thrift");
         boost = t.getInt("Boost");
+        mind = t.contains("Mind") ? t.getInt("Mind") : -1;
         quota = t.contains("Quota") ? t.getInt("Quota") : -1;
         state = t.getInt("State");
     }

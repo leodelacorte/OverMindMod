@@ -1,5 +1,8 @@
-"""Fabrica que pensa: o Cerebro, o Olho da Linha e o Conector Neural.  SO DESENHO por enquanto (nada disto esta no jogo)."""
-from lote2_tek import LISA, cily, esteira
+"""Fabrica que pensa: o Cerebro, o Olho da Linha e o Conector Neural.  So o Cerebro esta no jogo; os outros dois sao desenho."""
+import os
+
+from lote1_tek import VISTA
+from lote2_tek import LISA, cily, encolher, esteira
 from lote3_tek import tira
 from tek import *
 
@@ -44,3 +47,25 @@ def conector():
 
 
 BLOCOS = {"factory_brain": cerebro, "line_eye": olho, "neural_link": conector}
+
+
+def main():
+    atlas, tex = T.Atlas(), "ia_tek"
+    T.acende("off")
+    off, nome = cerebro(), "factory_brain"
+    for k, p in off.items():
+        T.grava(f"models/block/{nome}{'' if k == 'fixo' else '_' + k}.json", T.modelo(p, {"parent": "minecraft:block/block"} if k == "fixo" else None, atlas, tex))
+    for estado, luz in (("on", "ia"), ("erro", "erro")):
+        T.acende(luz)
+        for k, p in cerebro().items():
+            casca = T.casca(p, off[k])
+            if casca:
+                T.grava(f"models/block/{nome}_{'luz' if k == 'fixo' else k}_{estado}.json", T.modelo(casca, None, atlas, tex))
+    T.acende("ia")
+    T.grava(f"models/item/{nome}.json", T.modelo(encolher(sum(cerebro().values(), []), .62), {"display": VISTA, "gui_light": "side"}, atlas, tex))
+    T.grava(f"blockstates/{nome}.json", {"variants": {"": {"model": f"modtek:block/{nome}"}}})
+    atlas.im.save(os.path.join(T.ASSETS, "textures", "block", tex + ".png"))
+
+
+if __name__ == "__main__":
+    main()

@@ -264,6 +264,7 @@ public final class ModItems {
     public static final RegistryObject<BlockItem> ANIMAL_PEN = block(ModBlocks.ANIMAL_PEN);
     public static final RegistryObject<BlockItem> MOB_GRINDER = block(ModBlocks.MOB_GRINDER);
     public static final RegistryObject<BlockItem> QUARRY = block(ModBlocks.QUARRY);
+    public static final RegistryObject<BlockItem> FACTORY_BRAIN = block(ModBlocks.FACTORY_BRAIN);
     public static final RegistryObject<BlockItem> WAREHOUSE = block(ModBlocks.WAREHOUSE);
     public static final RegistryObject<BlockItem> WAREHOUSE_SHELF = block(ModBlocks.WAREHOUSE_SHELF);
     public static final RegistryObject<BlockItem> ITEM_PIPE = block(ModBlocks.ITEM_PIPE);

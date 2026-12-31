@@ -23,8 +23,9 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
     public static final List<String> PARTS = List.of("robot_arm_turret", "robot_arm_light", "robot_arm_upper", "robot_arm_fore", "robot_arm_piston",
             "robot_arm_gripper", "robot_arm_finger", "robot_arm_welder", "robot_arm_press", "robot_arm_wrench", "robot_arm_bit",
             "robot_arm_light_on", "robot_arm_turret_on", "robot_arm_upper_on", "robot_arm_fore_on", "robot_arm_finger_on", "robot_arm_welder_on", "robot_arm_press_on", "robot_arm_wrench_on",
-            "robot_arm_light_erro", "robot_arm_turret_erro", "robot_arm_upper_erro", "robot_arm_fore_erro", "robot_arm_finger_erro", "robot_arm_welder_erro", "robot_arm_press_erro", "robot_arm_wrench_erro");
-    /** As pecas com luz (tools/fabrica/lote2_tek.py): gelo trabalhando, vermelha com problema, apagada parada. */
+            "robot_arm_light_erro", "robot_arm_turret_erro", "robot_arm_upper_erro", "robot_arm_fore_erro", "robot_arm_finger_erro", "robot_arm_welder_erro", "robot_arm_press_erro", "robot_arm_wrench_erro",
+            "robot_arm_light_ia", "robot_arm_turret_ia", "robot_arm_upper_ia", "robot_arm_fore_ia", "robot_arm_finger_ia", "robot_arm_welder_ia", "robot_arm_press_ia", "robot_arm_wrench_ia");
+    /** As pecas com luz (tools/fabrica/lote2_tek.py): gelo trabalhando, roxa com a IA no comando, vermelha com problema, apagada parada. */
     private static final java.util.Set<String> LIT = java.util.Set.of("robot_arm_light", "robot_arm_turret", "robot_arm_upper", "robot_arm_fore",
             "robot_arm_finger", "robot_arm_welder", "robot_arm_press", "robot_arm_wrench");
     /** Alturas e comprimentos em blocos. */
@@ -33,6 +34,7 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
     private static final float SLIM = .62f;
     /** Estado e brilho do braco que esta sendo desenhado (o desenho e todo numa thread so). */
     private static int state;
+    private static boolean mind;
     private static float glow;
 
     /** Onde o pulso quer estar: giro da base (graus), avanco e altura da PONTA da ferramenta (blocos, a partir do chao do bloco). */
@@ -78,6 +80,7 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
         BlockState st = be.getBlockState();
         float time = be.getLevel().getGameTime() + pt, t = be.time() + (be.state() == 1 ? pt : 0);
         state = be.state();
+        mind = be.mind() >= 0;
         glow = state == 1 ? .85f + .15f * Mth.sin(time * .12f) : time % 20 < 11 ? 1 : .4f;
         Pose p = pose(be, t);
         boolean acting = (be.job() == RobotArmBlockEntity.Job.WORK || be.job() == RobotArmBlockEntity.Job.CRAFT) && t > 24 && t < 48 && be.state() == 1;
@@ -180,7 +183,7 @@ public class RobotArmRenderer implements BlockEntityRenderer<RobotArmBlockEntity
         ps.scale(SLIM, 1, SLIM);
         ps.translate(-.5, -pivot, -.5);
         Fx.part(ps, buf, st, name, light, ov);
-        if (state != 0 && LIT.contains(name)) Fx.shine(ps, buf, st, name, state == 1, ov, glow);
+        if (state != 0 && LIT.contains(name)) Fx.shine(ps, buf, st, name + (state != 1 ? "_erro" : mind ? "_ia" : "_on"), ov, glow);
         ps.popPose();
     }
 

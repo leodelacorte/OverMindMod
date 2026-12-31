@@ -434,6 +434,8 @@ public final class ModBlocks {
             () -> new com.modtek.factory.PenBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(st -> 9), true));
     public static final RegistryObject<com.modtek.factory.QuarryBlock> QUARRY = BLOCKS.register("quarry",
             () -> new com.modtek.factory.QuarryBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(st -> 9)));
+    public static final RegistryObject<com.modtek.factory.FactoryBrainBlock> FACTORY_BRAIN = BLOCKS.register("factory_brain",
+            () -> new com.modtek.factory.FactoryBrainBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(st -> 9)));
     public static final RegistryObject<com.modtek.factory.StorageBlock> WAREHOUSE = BLOCKS.register("warehouse",
             () -> new com.modtek.factory.StorageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(2F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(st -> 9), false));
     public static final RegistryObject<com.modtek.factory.StorageBlock> WAREHOUSE_SHELF = BLOCKS.register("warehouse_shelf",

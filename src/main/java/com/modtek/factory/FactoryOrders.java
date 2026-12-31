@@ -29,6 +29,22 @@ public final class FactoryOrders {
 
     private static final Pattern WHY = Pattern.compile("\\b(?:por que|porque|por q|why)\\b.*\\b(?:fabrica|braco|bracos|linha|factory|arm|arms|line)\\b");
 
+    private static final Pattern KNOWS = Pattern.compile("\\b(?:fabrica|cerebro|factory|brain)\\b.*\\b(?:sabe|aprendeu|aprende|knows?|learned|learnt)\\b|\\b(?:sabe|aprendeu|knows?|learned|learnt)\\b.*\\b(?:fabrica|cerebro|factory|brain)\\b");
+
+    /** O que o Cerebro da Fabrica perto daqui ja aprendeu, ou null se nao ha nenhum ligado. */
+    @Nullable
+    private static List<Component> knows(ServerLevel level, BlockPos near) {
+        FactoryBrainBlockEntity b = FactoryBrainBlockEntity.near(level, near);
+        if (b == null) return null;
+        List<Component> out = new ArrayList<>();
+        out.add(Component.translatable("ai.modtek.factory.knows", b.known().size(), b.linked()));
+        b.known().stream().limit(8).forEach(e -> {
+            Item i = ForgeRegistries.ITEMS.getValue(e.getKey());
+            if (i != null) out.add(Component.translatable("ai.modtek.factory.knows.item", i.getDescription(), FactoryBrainBlockEntity.levelName(FactoryBrainBlockEntity.levelOf(e.getValue())), e.getValue() / FactoryBrainBlockEntity.POINT));
+        });
+        return out;
+    }
+
     private FactoryOrders() {}
 
     /** A IA aponta cada braco parado, onde esta e o motivo. */
@@ -70,6 +86,7 @@ public final class FactoryOrders {
         boolean rate = t.contains("por minuto") || t.contains("por min") || t.contains("per minute");
         boolean cancel = CANCEL.matcher(t).find(), status = !cancel && STATUS.matcher(t).find();
         if (STOCK.matcher(t).find()) return stock(level, near);
+        if (KNOWS.matcher(t).find()) return knows(level, near);
         if (WHY.matcher(t).find()) return why(arms(level, near));
         Matcher m = ORDER.matcher(t);
         boolean asked = !cancel && !status && !rate && m.find();

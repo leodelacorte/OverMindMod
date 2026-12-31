@@ -77,6 +77,7 @@ public final class ModClientEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.QUARRY.get(), ctx -> new com.modtek.factory.client.QuarryRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.SHELF.get(), ctx -> new com.modtek.factory.client.ShelfRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.PEN.get(), ctx -> new com.modtek.factory.client.PenRenderer());
+        event.registerBlockEntityRenderer(ModBlockEntities.FACTORY_BRAIN.get(), ctx -> new com.modtek.factory.client.FactoryBrainRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.WAREHOUSE.get(), ctx -> new com.modtek.factory.client.WarehouseRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.NEURAL_BENCH.get(), com.modtek.ai.bench.client.BenchRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CRYO_CHAMBER.get(), com.modtek.surgery.client.CryoChamberRenderer::new);
@@ -114,6 +115,7 @@ public final class ModClientEvents {
         com.modtek.robotics.client.WorkerRobotRenderer.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
         com.modtek.core.client.MovingRenderers.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
         com.modtek.factory.client.Moving.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
+        com.modtek.factory.client.FactoryBrainRenderer.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
         com.modtek.factory.client.RobotArmRenderer.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
         for (String n : new String[]{"cnc_lathe_barra", "cnc_lathe_peca", "arc_cutter_chapa"}) event.register(com.modtek.core.client.Fx.id(n));
         event.register(CncLatheRenderer.SPINDLE);

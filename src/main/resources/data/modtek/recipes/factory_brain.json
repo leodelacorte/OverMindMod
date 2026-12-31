@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ANA",
+  "CPC",
+  "III"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "N": {
+   "item": "minecraft:diamond"
+  },
+  "C": {
+   "item": "modtek:control_board"
+  },
+  "P": {
+   "item": "modtek:cpu_tier1"
+  },
+  "I": {
+   "tag": "forge:ingots/iron"
+  }
+ },
+ "result": {
+  "item": "modtek:factory_brain",
+  "count": 1
+ }
+}
