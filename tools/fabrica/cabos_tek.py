@@ -98,8 +98,9 @@ def itens():
             t[:] = (165, 222, 240, 54)
             f[k] = t
         return [dict(a=(5, 6.2, z0), b=(11, 11, z1), f=f, rot=None)]
+    costas = np.array([[P[k][:3] for k in "DBCCBD"]] * 16, np.uint8)                  # em pe esta face fica a vista: com frisos, nao uma chapa lisa
     def corpo(z0, z1):
-        return [cx(4.8, 4.8, z0, 11.2, 6.2, z1, "BD", u=liso(6, "B"), d=liso(6, "D")), cx(7.4, 6.1, z0, 8.6, 6.4, z1, "N"), cx(4.7, 10.5, z0, 5.5, 11.3, z1, "S"), cx(10.5, 10.5, z0, 11.3, 11.3, z1, "S")]
+        return [cx(4.8, 4.8, z0, 11.2, 6.2, z1, "BD", u=liso(6, "B"), d=costas), cx(7.4, 6.1, z0, 8.6, 6.4, z1, "N"), cx(4.7, 10.5, z0, 5.5, 11.3, z1, "S"), cx(10.5, 10.5, z0, 11.3, 11.3, z1, "S")]
     def arco(z, l=1.6):
         return [pb(4.2, 4.4, z, 5.4, 11.7, z + l, branca), pb(10.6, 4.4, z, 11.8, 11.7, z + l, branca), pb(5.4, 10.7, z, 10.6, 11.7, z + l, branca), cx(7.4, 11.6, z + .3, 8.6, 12, z + l - .3, "N")]
     no = caixinha(3.9, "NNNN N..N N..N NNNN")
