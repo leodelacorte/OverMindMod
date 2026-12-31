@@ -10,7 +10,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Pecas que giram nas maquinas da fabrica (modelos parciais de tools/fabrica/gerar_fabrica.py, onde estao os pivos). */
 public final class Moving {
-    public static final List<String> PARTS = List.of("quarry_luz_on", "quarry_luz_erro", "quarry_carro_on", "quarry_carro_erro",
+    public static final List<String> PARTS = List.of("quarry_luz_on", "quarry_luz_erro", "quarry_carro_on", "quarry_carro_erro", "quarry_viga_on", "quarry_viga_erro",
+            "quarry_capitel_on", "quarry_capitel_erro", "quarry_cabeca_on", "quarry_cabeca_erro",
             "quarry_viga", "quarry_poste", "quarry_pe", "quarry_capitel", "quarry_eixo", "quarry_carro", "quarry_cabeca", "warehouse_roda",
             "warehouse_holo", "animal_pen_aspersor", "mob_grinder_rolo_a", "mob_grinder_rolo_b");
 

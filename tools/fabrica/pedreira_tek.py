@@ -1,6 +1,7 @@
-"""A pedreira: o bloco e o motor (nucleo aceso na boca de latao) e a broca gigante anda no portico.
+"""A pedreira: o bloco e o motor (lente com nucleo de energia) e a broca gigante anda no portico.
 
-Desenhos feitos a mao, pixel a pixel; um pixel do modelo = um pixel da textura.
+Desenhos feitos a mao, pixel a pixel; um pixel do modelo = um pixel da textura. L, M e N sao a luz: o modelo base sai
+apagado e o que muda de cor nos outros estados vira uma casca acesa (quarry_*_on, quarry_*_erro).
     python3 tools/fabrica/pedreira_tek.py
 """
 import json
@@ -13,108 +14,78 @@ from PIL import Image
 AQUI = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(AQUI, "..", "..", "src", "main", "resources", "assets", "modtek")
 H = lambda s: tuple(int(s[i:i + 2], 16) for i in (0, 2, 4))
-# 0-7 aco (sombra roxa, luz esverdeada), a-f latao, k preto, v-z cromo, L-N luz (trocada conforme o estado)
+# 0-7 aco, g-o grafite, k vidro preto, w-z metal duro dos dentes, L-N luz (trocada conforme o estado)
 P = {"0": H("191724"), "1": H("272637"), "2": H("37384c"), "3": H("494c62"), "4": H("5e637a"), "5": H("777f92"), "6": H("949fab"), "7": H("b4c0c4"),
-     "a": H("4f2418"), "b": H("85451d"), "c": H("b87427"), "d": H("dd9f38"), "e": H("f7c859"), "f": H("ffeaa0"),
-     "k": H("07060c"), "j": H("100f19"), "v": H("4d5468"), "w": H("7e8a99"), "x": H("b3c0c6"), "y": H("dfe9e8"), "z": H("ffffff"),
-     "L": H("c4560f"), "M": H("ffa425"), "N": H("fff0b8")}
-LUZ = {"on": ("c4560f", "ffa425", "fff0b8"), "erro": ("8a1020", "ff3b3b", "ffc0b0"), "off": ("1c1b27", "2b2934", "3d3a44")}
+     "g": H("15151f"), "h": H("1f202d"), "i": H("2b2d3d"), "o": H("3b3e52"), "k": H("07060c"),
+     "v": H("4d5468"), "w": H("7e8a99"), "x": H("b3c0c6"), "y": H("dfe9e8"), "z": H("ffffff")}
+LUZ = {"off": ("1a1c27", "242734", "303444"), "on": ("0f6f9c", "45d4ff", "e6fcff"), "erro": ("8a1020", "ff3b3b", "ffc0b0")}
+
+
+def acende(estado):
+    for letra, cor in zip("LMN", LUZ[estado]):
+        P[letra] = H(cor)
 
 
 def arte(t):
     r=[l.strip() for l in t.strip().split('\n')]; assert len({len(l) for l in r})==1,[len(l) for l in r]
     return np.array([[P[c] for c in l] for l in r],np.uint8)
 # ---- desenhos a mao
-LADO=arte("""
-22222222222222
-24543554354542
-24543554354542
-23333333333332
-26666666666662
-20000000000002
-26666666666662
-20000000000002
-24543554354542
-23432443243432""")                       # 14 x 10: nervuras largas, trilha e grelha
-FRENTE=arte("""
-4555545554455554
-3444434444344443
-3455555555555543
-3443444444434432
-3435444444445332
-3444444444444432
-3444444444444432
-3444444444444432
-3444444444444432
-3444444444444432
-3444444444444432
-3444444444444432
-3434444444443432
-3444344444344432
-3333433333343332
-1222212222122221""")
-TOPO=arte("""
-6777677767777676
-6555555555555554
-6544444444444434
-6543333333333434
-6543555555552434
-6543511111142434
-6543544444442434
-6543511111142434
-6543544444442434
-6543511111142434
-6543544444442434
-6543422222222434
-6544444444444434
-6533333333333334
-6555555555555554
-5444434444434443""")
-FITA=arte("""
-6777677767776776
-4445444544454444""")
-PILAR=arte("""
-67
-56
-56
-55
-46
-45
-55
-45
-45
-34""")
-COSTAS=arte("""
-11111111111111
-11111111111111
-13432443243421
-13432443243421
-13321111111421
-13421666665321
-13421611114431
-13321611114421
-12421611114421
-12432544443321
-12321111111211
-13432443243421
-11111111111111
-11111111111111""")
-LISO={'aco':arte("""
+FRENTE = """
+5666666666666665
+4555555555555554
+45oooooooooooo54
+45oiiiiiiiiiio54
+45oiiiiiiiiiio54
+45oiiiiiiiiiio54
+45oiiiiiiiiiio54
+45oiiiiiiiiiio54
+45oiiiiiiiiiio54
+45oiiiiiiiiiio54
+45oiiiiiiiiiio54
+45oiiiiiiiiiio54
+45oiiiiiiiiiio54
+45oooooooooooo54
+4555555555555554
+3444444444444443"""
+LADO = """
+55555555555555
+5oooooooooooo5
+5oiiiiiiiiiio5
+5oihhhhhhhhio5
+5oihggggggghio
+5oohgggggghoo5
+5hhhhhLLhhhhh5
+5ggggLMMLgggg5
+5LMMMNNNNMMML5
+5ggggLMMLgggg5
+5hhhhhLLhhhhh5
+5oohhhhhhhhoo5
+5oiiiiiiiiiio5
+44444444444444"""
+TOPO = """
+666666666666
+655555555556
+65oooooooo56
+65ohhhhhho56
+65ohggggho56
+65ohgLMgho56
+65ohgMLgho56
+65ohggggho56
+65ohhhhhho56
+65oooooooo56
+655555555556
+555555555555"""
+LISO = {"aco": """
 4555
 3444
-3343
-2333"""),'latao':arte("""
-eefe
-ddde
-cddc
-bccb"""),'escuro':arte("""
-2333
-1222
-1221
-0111"""),'luz':arte("""
-LMNNNMML""") ,'preto':arte("""
-kk
-kk""")}
+3444
+2333""", "escuro": """
+ohhh
+hggg
+hggg
+gggg""", "preto": "kk\nkk"}
+
+
 def cx(a,b,fs,rot=None): return dict(a=a,b=b,f=fs,rot=rot)
 def reparte(img,w,h): # recorta (nunca estica) o canto do desenho; repete se faltar
     h=max(1,round(h)); w=max(1,round(w)); return np.array([[img[y%img.shape[0],x%img.shape[1]] for x in range(w)] for y in range(h)],np.uint8)
@@ -124,7 +95,7 @@ def caixa(x0,y0,z0,x1,y1,z1,mat,rot=None,**f):
     for k,(w,h) in t.items():
         m=f.get(k,mat)
         if m is None: continue
-        fs[k]=reparte(LISO[m] if isinstance(m,str) else m,w,h)
+        fs[k]=reparte(arte(LISO[m]) if isinstance(m,str) else m,w,h)
     return cx((x0,y0,z0),(x1,y1,z1),fs,rot)
 CY=7.5
 def disco(r,ang,w,h,fn):
@@ -147,65 +118,39 @@ def octo(r,z0,z1,fn,lado):
     return out
 
 
-NUCLEO = """
-0011111100
-0122222210
-12LLMMLL21
-12LMNNML21
-12MNNNNM21
-12MNNNNM21
-12LMNNML21
-12LLMMLL21
-0122222210
-0011111100"""
-
-
-def pintar_luz(texto, estado):
-    cores = dict(zip("LMN", (H(c) for c in LUZ[estado])))
-    return np.array([[cores.get(c, P[c]) for c in l.strip()] for l in texto.strip().split("\n")], np.uint8)
+def aro(r, R, z0, z1, tom, lado):
+    """Anel de oito gomos em volta de (8, CY), do raio r ao R."""
+    o, s = [], R * .4142
+    for ang in (0, 45, -45):
+        for sg in (1, -1):
+            a, c = (r, R) if sg > 0 else (-R, -r)
+            o.append(caixa(8 - s, CY + a, z0, 8 + s, CY + c, z1, arte(lado), rot=("z", ang) if ang else None, n=arte(tom) if sg > 0 else arte(tom)[::-1]))
+    t = np.rot90(arte(tom))
+    for sg in (1, -1):
+        a, c = (r, R) if sg > 0 else (-R, -r)
+        o.append(caixa(8 + a, CY - s, z0, 8 + c, CY + s, z1, arte(lado), n=t if sg < 0 else t[:, ::-1]))
+    return o
 
 
 def bloco():
-    b = []
-    h = 4.7
-    y0, y1 = CY - h, CY + h
-    corta = lambda x, y, w, hh: FRENTE[y:y + hh, x:x + w]
-    l14 = np.concatenate([LADO[:1].repeat(2, 0), LADO, LADO[-1:].repeat(2, 0)])
-    wf, wt, et, ef = l14[:, :2], l14[:, 2:], l14[:, :12], l14[:, 12:]
-    pre = "preto"
-    b.append(caixa(1, 0, 3, 15, 14, 15, LADO, n=pre, e=et, w=wt, s=COSTAS, u="escuro"))
-    b.append(caixa(1, y1, 1, 15, 14, 3, LADO, e=ef, w=wf, n=corta(1, 1, 14, 2), d=pre, u="escuro", s=None))
-    b.append(caixa(1, 0, 1, 15, y0, 3, LADO, e=ef[11:], w=wf[11:], n=corta(1, 13, 14, 3), u=pre, s=None))
-    b.append(caixa(1, y0, 1, 8 - h, y1, 3, LADO, w=wf[2:], n=corta(1, 3, 2, 9), e=pre, s=None))
-    b.append(caixa(8 + h, y0, 1, 15, y1, 3, LADO, e=ef[2:], n=corta(13, 3, 2, 9), w=pre, s=None))
-    b.append(caixa(0, 0, 1.02, 16, 2, 15.98, FITA, u="aco", d="escuro"))
-    b.append(caixa(0, 12, 1.02, 16, 14, 15.98, FITA, u=TOPO[1:, :]))
+    f, l, b = arte(FRENTE), arte(LADO), []
+    b.append(caixa(1, 1, 2, 15, 15, 15, l, n=f[1:15, 1:15], s=l, u=f[1:15, 1:15]))
+    quina = arte("67\n56\n55\n45\n45\n45\n45\n45\n45\n45\n45\n34\n34\n23")
     for x in (0, 14):
-        for z in (1.02, 13.98):
-            b.append(caixa(x, 2, z, x + 2, 12, z + 2, PILAR))
-    b.append(caixa(3, 14, 3, 13, 16, 14, FITA, u=TOPO[2:13, 3:13]))
-    # aro de latao: oito gomos
-    R, r = 6.6, 5.0
-    s = R * .4142
-    for ang in (0, 45, -45):
+        for z in (1.2, 13.6):
+            b.append(caixa(x, 1, z, x + 2, 15, z + 2, quina, u="aco"))
+    for y in (0, 14):
+        b.append(caixa(.5, y, 1, 15.5, y + 1.6, 15.9, arte("6677777777777766\n4555555555555554"), u=f, d="escuro"))
+    b.append(caixa(3, 15.6, 3, 13, 16, 13, "aco", u=arte(TOPO)[1:11, 1:11]))
+    # a lente: aro de grafite, anel de luz encaixado, vidro escuro e o nucleo
+    b += aro(4.6, 6.3, .6, 2.2, "5555555\n4oo4oo4", "ohhhhho")
+    b += aro(3.9, 4.6, .9, 2.1, "MNNNNNM", "L")
+    b += octo(4.2, 1.5, 2.1, lambda q, t: "k" if q > .86 else "h" if q > .62 else "L" if q > .48 else "M" if q > .3 else "N", "k")
+    for ang in (45, -45):                                                                # quatro garras finas segurando a lente
         for sg in (1, -1):
-            tom = arte("eefeee\nddeddd") if sg > 0 else arte("ddcddd\nbbabbb")
-            a, c = (r, R) if sg > 0 else (-R, -r)
-            b.append(caixa(8 - s, CY + a, 0, 8 + s, CY + c, 2.4, "latao", rot=("z", ang) if ang else None, n=tom,
-                           u=arte("efeeee\nddeddd") if sg > 0 else arte("bbcbbb\naabaaa"), d=arte("bbabbb\naaabaa")))
-    for sg in (1, -1):
-        a, c = (r, R) if sg > 0 else (-R, -r)
-        b.append(caixa(8 + a, CY - s, 0, 8 + c, CY + s, 2.4, "latao", n=arte("ee\ned\ndd\ndd\ndc\ncc")))
-    # grade em cruz na frente do nucleo
-    b += [caixa(8 - w, CY - g, 1.3, 8 + w, CY + g, 1.9, "aco") for w, g in ((.6, 5.2), (5.2, .6))]
+            h0, h1 = sorted((sg * 4.4, sg * 6.8))
+            b.append(caixa(7.3, CY + h0, .1, 8.7, CY + h1, 1.6, arte("6\n5\n5") if sg > 0 else arte("4\n4\n3"), rot=("z", ang)))
     return b
-
-
-def luz_bloco(estado, f=0.0):
-    n = caixa(3, CY - 5, 2.6 - f, 13, CY + 5, 2.95, "preto", n=pintar_luz(NUCLEO, estado), s=None, e=None, w=None, u=None, d=None)
-    t = caixa(4, 14.5, 2.9 - f, 12, 15.5, 3.1, "preto", n=pintar_luz("LMNNNMML", estado), s=None, e=None, w=None, u=None, d=None)
-    n["tinta"] = t["tinta"] = f > 0                                                     # o renderer faz pulsar
-    return [n, t]
 
 
 # ---------------------------------------------------------------- portico
@@ -215,9 +160,9 @@ def broca():
     passos = ((9.2, 18, 23), (7.4, 13, 17), (5.5, 8, 12), (3.5, 3, 7))
     for i, (r, a, b) in enumerate(passos):
         prox = passos[i + 1][0] / r if i < 3 else .45
-        d += octo(r, a, b, (lambda p: lambda q, t: "2" if q < p else "y" if q > .9 else "w")(prox), "yxwwv")
+        d += octo(r, a, b, (lambda p: lambda q, t: "g" if q < p else "5" if q > .9 else "i")(prox), "5oiih")
         if i < 3:
-            d += octo(passos[i + 1][0] * .92, a - 1, a, lambda q, t: "1", "1")           # sulco escuro entre os degraus
+            d += octo(passos[i + 1][0] * .92, a - 1, a, lambda q, t: "g", "g")           # sulco escuro entre os degraus
         # quatro dentes de metal duro por degrau, meio passo girados do anterior
         for sg in (1, -1):
             m0, m1 = sorted((sg * (r + .8), sg * (r - 1.6)))
@@ -226,7 +171,7 @@ def broca():
             d.append(caixa(6.9, CY + m0, a - .8, 9.1, CY + m1, a + 2.4, dente, rot=rot))
             d.append(caixa(8 + m0, CY - 1.1, a - .8, 8 + m1, CY + 1.1, a + 2.4, dente, rot=rot))
     d.append(caixa(6.4, CY - 1.6, 0, 9.6, CY + 1.6, 3, arte("zyx\nyxw\nxww")))
-    d += octo(9.8, 23, 26, lambda q, t: "d", "ecb")
+    d += octo(9.8, 23, 26, lambda q, t: "o" if q > .8 else "h", "5N4")
     d += octo(6.0, 26, 29, lambda q, t: "4", "643")
     return [em_pe(q) for q in d]
 
@@ -252,76 +197,66 @@ def cantos(a, b):
             "w": [(x0, y1, z0), (x0, y1, z1), (x0, y0, z1), (x0, y0, z0)], "e": [(x1, y1, z1), (x1, y1, z0), (x1, y0, z0), (x1, y0, z1)]}
 
 
-VIGA = arte("""
-6777677767776776
-5444544454445444
-1111111111111111
-2333322223333222
-2333322223333222
-2222222222222222
-1111111111111111
-4555455545554554""")
-VIGA_TOPO = arte("""
-6555655565556555
-5444544454445444
-5333333333333333
-5333333333333333
-4444344434443444
-3222322232223222""")
-POSTE = arte("""
-675543
-564432
-565432
-565443
-564432
-565432
-665432
-565443
-565432
-564432
-565432
-565443
-665432
-564432
-565432
-555432""")
+VIGA = """
+6666666666666666
+5555555555555555
+hhhhhhhhhhhhhhhh
+hgLLMMNNNNMMLLgh
+hhhhhhhhhhhhhhhh
+oooooooooooooooo
+4444444444444444
+3333333333333333"""
+VIGA_TOPO = """
+5555555555555555
+4444444444444444
+oooooooooooooooo
+oooooooooooooooo
+4444444444444444
+3333333333333333"""
+POSTE = "\n".join(["65oo43"] * 15 + ["54hh32"])
+CARRO = """
+667777777777777766
+455555555555555554
+45oooooooooooooo54
+45oggggggggggggo54
+45ogLMMNNNNMMLgo54
+45ogLMMNNNNMMLgo54
+45oggggggggggggo54
+45oooooooooooooo54
+455555555555555554
+4hhhhhhhhhhhhhhhh4
+344444444444444443
+233333333333333332"""
 
 
 def portico():
     """Pecas que o QuarryRenderer repete. A viga tem 16 em x, 8 de altura, centrada em z = 8."""
-    viga = [caixa(0, 0, 5, 16, 8, 11, VIGA, u=VIGA_TOPO, d=VIGA_TOPO)]
-    poste = [caixa(5, 0, 5, 11, 16, 11, POSTE)]
-    pe = [caixa(3, 0, 3, 13, 3, 13, FITA, u=TOPO[1:11, 1:11]), caixa(4, 3, 4, 12, 5, 12, "escuro")]
-    capitel = [caixa(4, -6, 4, 12, -2, 12, "latao", **{k: arte("efeeeefe\nedddeddd\ndcddcddc\nbbabbbab") for k in "nsew"}),
-               caixa(3.5, -.5, 3.5, 12.5, 8.6, 12.5, FRENTE[:9, :9], u=TOPO[:9, :9])]
-    eixo = [caixa(6, 0, 6, 10, 16, 10, arte("\n".join(("xywv", "wxwv", "wxwv", "wywv") * 4)))]
-    carro = [caixa(-1, -1.5, -1, 17, 10, 17, "aco", **{k: CARRO for k in "nsew"}, u=CARRO_TOPO, d="escuro")]
-    return {"viga": viga, "poste": poste, "pe": pe, "capitel": capitel, "eixo": eixo, "carro": carro, "cabeca": broca()}
+    f, viga, topo = arte(FRENTE), arte(VIGA), arte(VIGA_TOPO)
+    colar = arte("55555555\nLMNNNNML\n44444444\n33333333")
+    return {
+        "viga": [caixa(0, 0, 5, 16, 8, 11, viga, u=topo, d="escuro")],
+        "poste": [caixa(5, 0, 5, 11, 16, 11, arte(POSTE))],
+        "pe": [caixa(3, 0, 3, 13, 3, 13, arte("6666666666\n4444444444\n3333333333"), u=f[3:13, 3:13]), caixa(4, 3, 4, 12, 5, 12, "escuro")],
+        "capitel": [caixa(4, -6, 4, 12, -2, 12, "escuro", **{k: colar for k in "nsew"}, u=f[4:12, 4:12]),
+                    caixa(3.5, -.5, 3.5, 12.5, 8.6, 12.5, np.concatenate([f[:5, 3:12], f[-4:, 3:12]]), u=arte(TOPO)[1:10, 1:10])],
+        "eixo": [caixa(6, 0, 6, 10, 16, 10, arte("\n".join(["6543"] * 7 + ["oihg"] + ["6543"] * 7 + ["oihg"])))],
+        "carro": [caixa(-1, -1.5, -1, 17, 10, 17, "aco", **{k: arte(CARRO) for k in "nsew"},
+                        u=np.pad(arte(TOPO), ((3, 3), (3, 3), (0, 0)), mode="edge"), d="escuro")],
+        "cabeca": broca()}
 
 
-CARRO = arte("""
-677767776777677767
-544444444444444445
-543333333333333345
-543000000000000345
-543000000000000345
-543333333333333345
-544444444444444445
-532323232323232325
-532323232323232325
-544444444444444445
-433343334333433343
-211121112111211121""")
-CARRO_TOPO = np.pad(TOPO, ((1, 1), (1, 1), (0, 0)), mode="edge")
-
-
-def luz_carro(estado, f=0.0):
-    faixa = pintar_luz("LMMNNNNNNMML\nLLMMNNNNMMLL", estado)
-    e = [caixa(2, 5, -1.02 - f, 14, 7, 17.02 + f, "preto", n=faixa, s=faixa, e=None, w=None, u=None, d=None),
-         caixa(-1.02 - f, 5, 2, 17.02 + f, 7, 14, "preto", e=faixa, w=faixa, n=None, s=None, u=None, d=None)]
-    for q in e:
-        q["tinta"] = f > 0
-    return e
+def casca(pecas, apagadas):
+    """So os texels que mudam de cor em relacao ao modelo apagado, um tiquinho para fora: o renderer desenha com luz cheia."""
+    fora = []
+    for e, z in zip(pecas, apagadas):
+        f = {}
+        for k, t in e["f"].items():
+            m = (t != z["f"][k]).any(2)
+            if m.any():
+                f[k] = np.dstack([t, m.astype(np.uint8) * 255])
+        if f:
+            fora.append(dict(a=tuple(v - .03 for v in e["a"]), b=tuple(v + .03 for v in e["b"]), f=f, rot=e["rot"], tinta=True))
+    return fora
 
 
 # ---------------------------------------------------------------- saida
@@ -375,15 +310,18 @@ def grava(caminho, dado):
 def main():
     with open(os.path.join(ASSETS, "models", "item", "quarry.json")) as f:
         display = json.load(f)["display"]
-    grava("models/block/quarry.json", modelo(bloco() + luz_bloco("off")))
-    grava("models/item/quarry.json", modelo(bloco() + luz_bloco("on"), {"display": display, "gui_light": "side"}))
-    pecas = portico()
-    pecas["carro"] += luz_carro("off")
-    for nome, p in pecas.items():
-        grava(f"models/block/quarry_{nome}.json", modelo(p))
+    acende("off")
+    apagadas = {"": bloco(), **portico()}
+    for nome, pecas in apagadas.items():
+        grava(f"models/block/quarry{nome and '_' + nome}.json", modelo(pecas))
     for estado in ("on", "erro"):
-        grava(f"models/block/quarry_luz_{estado}.json", modelo(luz_bloco(estado, .04)))
-        grava(f"models/block/quarry_carro_{estado}.json", modelo(luz_carro(estado, .04)))
+        acende(estado)
+        for nome, pecas in {"": bloco(), **portico()}.items():
+            luz = casca(pecas, apagadas[nome])
+            if luz:
+                grava(f"models/block/quarry_{nome or 'luz'}_{estado}.json", modelo(luz))
+    acende("on")
+    grava("models/item/quarry.json", modelo(bloco(), {"display": display, "gui_light": "side"}))
     ATLAS.im.save(os.path.join(ASSETS, "textures", "block", "quarry_tek.png"))
 
 

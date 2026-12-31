@@ -22,8 +22,12 @@ nada e copiado). Medidas em 2026-12-30.
 ## A nossa pitada tek
 - Mesma gramatica (16 px, moldura + painel, formas grandes), **nossa paleta**: moldura de aco grafite com sombra arroxeada,
   painel de latao com sombra avermelhada.
-- Assinatura: **trilha de circuito** gravada no painel e um **ponto de luz ambar** que acende quando a maquina trabalha.
-- Nas maquinas avancadas e de IA a trilha e a luz podem virar ciano.
+- Sem latao, sem luz de fogo e sem grade nas maquinas tek: carcaca de aco, painel de grafite escuro e vidro preto
+  (o latao deixava a pedreira com cara de forno).
+- Assinatura: **linha de energia** no painel e uma **lente com nucleo aceso** como peca principal. Uma forma forte e textura
+  rica em vez de muitas pecas, tudo dentro do bloco.
+- Cor da luz = estado: **gelo** trabalhando, **vermelho** com problema, **apagada** parada, **roxo** controlada pela IA.
+- Modelo de referencia: a pedreira (`tools/fabrica/pedreira_tek.py`).
 
 ## Regra do usuario: NAO mexer nos multiblocos
 Os multiblocos estao bonitos e ficam como estao: modelos, texturas, portas, carcacas e as telas deles
