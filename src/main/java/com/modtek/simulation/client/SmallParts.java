@@ -33,17 +33,17 @@ final class SmallParts {
         ps.pushPose();
         if (st.hasProperty(BlockStateProperties.FACING)) Fx.face(ps, st.getValue(BlockStateProperties.FACING));
         else if (st.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) Fx.face(ps, st.getValue(BlockStateProperties.HORIZONTAL_FACING));
-        if (on > 0.05f) Fx.part(ps, buf, st, id + "_luz", FULL, OV, 0x6CF08C, 0.78f + 0.22f * Mth.sin(ticks * 0.09f), RenderType.cutout());
+        if (com.modtek.core.machine.client.MachineRenderers.TEK.contains(id)) {
+            if (on > 0.05f) Fx.shine(ps, buf, st, id + "_luz", true, OV, 0.8f + 0.2f * Mth.sin(ticks * 0.09f));
+        } else if (on > 0.05f) Fx.part(ps, buf, st, id + "_luz", FULL, OV, 0x6CF08C, 0.78f + 0.22f * Mth.sin(ticks * 0.09f), RenderType.cutout());
         else Fx.part(ps, buf, st, id + "_luz", FULL, OV, 0x5A6470, 1f, RenderType.cutout());
         switch (id) {
             case "mechanical_drill" -> {
-                part(ps, buf, st, "mechanical_drill_colar");
                 ps.translate(0, 0, -on * (0.5f + 0.5f * Mth.sin(ticks * 0.45f)) * 1.5f / 16f);
                 Fx.spin(ps, Axis.ZP, angle, 8, 8, 0);
                 part(ps, buf, st, "mechanical_drill_ponta");
             }
             case "mechanical_saw" -> {
-                part(ps, buf, st, "mechanical_saw_guarda");
                 Fx.spin(ps, Axis.XP, -angle, 8, 8, 1.5f);
                 part(ps, buf, st, "mechanical_saw_lamina");
             }

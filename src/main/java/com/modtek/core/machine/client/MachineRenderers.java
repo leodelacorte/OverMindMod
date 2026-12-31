@@ -35,13 +35,14 @@ public final class MachineRenderers {
     /** Modelos parciais que o jogo precisa carregar. */
     public static final List<String> PARTS = List.of(
             "mechanical_arm_anel", "mechanical_arm_torre", "mechanical_arm_baixo", "mechanical_arm_cima", "mechanical_arm_dedo", "mechanical_arm_dedo2", "mechanical_arm_luz",
-            "mechanical_drill_colar", "mechanical_drill_ponta", "mechanical_drill_luz", "mechanical_saw_lamina", "mechanical_saw_guarda", "mechanical_saw_luz",
-            "mechanical_harvester_rolo", "mechanical_harvester_luz", "laser_quarry_fixo", "laser_quarry_lente", "laser_quarry_aro", "laser_quarry_luz",
+            "mechanical_drill_ponta", "mechanical_drill_luz_on", "mechanical_drill_luz_erro", "mechanical_saw_lamina", "mechanical_saw_lamina_on",
+            "mechanical_saw_lamina_erro", "mechanical_saw_luz_on", "mechanical_saw_luz_erro", "mechanical_harvester_luz_on", "mechanical_harvester_luz_erro",
+            "mechanical_harvester_rolo", "laser_quarry_fixo", "laser_quarry_lente", "laser_quarry_aro", "laser_quarry_luz",
             "matter_synthesizer_fixo", "matter_synthesizer_aro", "matter_synthesizer_luz",
             "acid_recycler_fixo", "acid_recycler_vidro", "acid_recycler_liq_a", "acid_recycler_liq_b", "acid_recycler_luz",
             "cryo_plant_fixo", "cryo_plant_vidro", "cryo_plant_liq_a", "cryo_plant_liq_b", "cryo_plant_luz", "cryo_plant_helice",
             "leaching_vat_vidro", "leaching_vat_acido", "leaching_vat_pa", "leaching_vat_ponte", "leaching_vat_luz",
-            "ai_drone", "ai_drone_casco", "ai_drone_helice", "machine_connector", "machine_hatch_oficina", "machine_hatch_ceramica",
+            "ai_drone", "ai_drone_casco", "ai_drone_helice", "machine_connector", "machine_hatch_ceramica",
             "atomized_engine_volante", "atomized_engine_pistao_a", "atomized_engine_pistao_b", "atomized_engine_luz",
             "transport_pad_aro", "transport_pad_nucleo", "transport_pad_brilho",
             "advanced_surgery_station_arco", "advanced_surgery_station_olho",
@@ -120,15 +121,28 @@ public final class MachineRenderers {
 
     /** Centro da luz de status de cada maquina, em pixels do modelo (lampada() de gerar_automacao.py). */
     private static final java.util.Map<String, float[]> LAMP_AT = java.util.Map.of(
-            "mechanical_arm", new float[]{8, 2.2f, .2f}, "mechanical_drill", new float[]{8, 13.9f, 4.2f},
-            "mechanical_saw", new float[]{12.5f, 8, .9f}, "mechanical_harvester", new float[]{8, 13.3f, 4},
+            "mechanical_arm", new float[]{8, 2.2f, .2f},
             "laser_quarry", new float[]{8, 1.8f, .1f}, "matter_synthesizer", new float[]{8, 1.8f, .1f},
             "acid_recycler", new float[]{8, 14.3f, .1f}, "cryo_plant", new float[]{8, 14.3f, .1f}, "leaching_vat", new float[]{8, 2, .1f},
             "atomized_engine", new float[]{2.4f, 9.1f, 1.8f});
 
+    /** As que ja estao no estilo tek (tools/fabrica/lote1_tek.py): a luz faz parte do desenho. */
+    public static final java.util.Set<String> TEK = java.util.Set.of("mechanical_saw", "mechanical_drill", "mechanical_harvester");
+
+    /** Gelo respirando = trabalhando, vermelha piscando = problema, nada = parada. */
+    private static void shine(UtilityMachine be, Ctx c, String name) {
+        if (be.mood() == UtilityMachine.Mood.IDLE) return;
+        boolean ok = be.mood() == UtilityMachine.Mood.WORKING;
+        Fx.shine(c.pose, c.buf, c.state, name, ok, c.overlay, ok ? 0.8f + 0.2f * Mth.sin(c.time * 0.09f) : c.time % 20 < 11 ? 1f : 0.35f);
+    }
+
     /** Verde respirando, ambar piscando (1 s) ou apagada; acesa ganha um halo de luz (bloom falso). */
     private static void lamp(UtilityMachine be, Ctx c) {
         if (be.id.equals("transport_pad")) return;                    // o nucleo dela ja e a luz de status
+        if (TEK.contains(be.id)) {
+            shine(be, c, be.id + "_luz");
+            return;
+        }
         float[] at = LAMP_AT.get(be.id);
         switch (be.mood()) {
             case WORKING -> {
@@ -175,7 +189,6 @@ public final class MachineRenderers {
     }
 
     private static void drill(UtilityMachine be, Ctx c) {
-        c.part("mechanical_drill_colar");
         float push = be.speed() * (0.5f + 0.5f * Mth.sin(c.time * 0.45f));            // avanca e recua batendo
         c.pose.translate(0, 0, -push * 1.5f / 16f);
         Fx.spin(c.pose, Axis.ZP, be.angle(c.pt), 8, 8, 0);
@@ -183,9 +196,9 @@ public final class MachineRenderers {
     }
 
     private static void saw(UtilityMachine be, Ctx c) {
-        c.part("mechanical_saw_guarda");
         Fx.spin(c.pose, Axis.XP, -be.angle(c.pt), 8, 8, 1.5f);
         c.part("mechanical_saw_lamina");
+        shine(be, c, "mechanical_saw_lamina");
     }
 
     private static void harvester(UtilityMachine be, Ctx c) {
@@ -316,8 +329,6 @@ public final class MachineRenderers {
     private record Hatch(float x, float y, float z, String family) {}
 
     private static final java.util.Map<String, Hatch> HATCHES = java.util.Map.of(
-            "mechanical_drill", new Hatch(15.5f, 7, 5, "oficina"), "mechanical_saw", new Hatch(15f, 1.5f, 8.5f, "oficina"),
-            "mechanical_harvester", new Hatch(14.5f, 3, 6, "oficina"),
             "acid_recycler", new Hatch(15.5f, 6, 8.5f, "ceramica"), "cryo_plant", new Hatch(15.5f, 6, 8.5f, "ceramica"));
     private static final java.util.Map<UtilityMachine, float[]> HATCH_ANGLE = new java.util.WeakHashMap<>();
 

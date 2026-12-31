@@ -8,6 +8,7 @@ import numpy as np
 import pedreira_tek as T
 from pedreira_tek import P, arte, cantos
 
+P.update({"c": T.H("a8742c"), "d": T.H("c8953c"), "e": T.H("e2b75a")})                  # racao
 NORMAL = {"n": (0, 0, -1), "s": (0, 0, 1), "e": (1, 0, 0), "w": (-1, 0, 0), "u": (0, 1, 0), "d": (0, -1, 0)}
 
 

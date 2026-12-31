@@ -1,4 +1,6 @@
 """Lote 1 das maquinas tek: serra, broca, ceifadeira, moedor, curral e armazem. Cada uma tem UMA peca principal."""
+import os
+
 from tek import *
 
 ACO = lambda p: (lambda q, t: "g" if q < p else "5" if q > .9 else "i")
@@ -98,3 +100,31 @@ def armazem():
 
 
 MAQUINAS = {"mechanical_saw": serra, "mechanical_drill": broca, "mechanical_harvester": ceifadeira, "mob_grinder": moedor, "animal_pen": curral, "warehouse": armazem}
+
+
+VISTA = {"gui": {"rotation": [30, 225, 0], "scale": [.56, .56, .56]}, "ground": {"translation": [0, 3, 0], "scale": [.25, .25, .25]}, "fixed": {"scale": [.5, .5, .5]},
+         "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [.375, .375, .375]},
+         "firstperson_righthand": {"rotation": [0, 45, 0], "scale": [.4, .4, .4]}, "firstperson_lefthand": {"rotation": [0, 225, 0], "scale": [.4, .4, .4]}}
+
+
+def exportar(maquinas, textura):
+    """{id}.json (apagada), {id}_{peca}.json, as cascas acesas {id}_luz_on, {id}_{peca}_on, ..._erro e o icone montado."""
+    atlas = T.Atlas()
+    for nome, fazer in maquinas.items():
+        T.acende("off")
+        apagadas = fazer()
+        for k, pecas in apagadas.items():
+            T.grava(f"models/block/{nome}{'' if k == 'fixo' else '_' + k}.json", T.modelo(pecas, None, atlas, textura))
+        for estado in ("on", "erro"):
+            T.acende(estado)
+            for k, pecas in fazer().items():
+                luz = T.casca(pecas, apagadas[k])
+                if luz and (nome, estado) != ("warehouse", "erro"):                          # o armazem nao tem como dar problema
+                    T.grava(f"models/block/{nome}_{'luz' if k == 'fixo' else k}_{estado}.json", T.modelo(luz, None, atlas, textura))
+        T.acende("on")
+        T.grava(f"models/item/{nome}.json", T.modelo([e for v in fazer().values() for e in v], {"display": VISTA, "gui_light": "side"}, atlas, textura))
+    atlas.im.save(os.path.join(T.ASSETS, "textures", "block", textura + ".png"))
+
+
+if __name__ == "__main__":
+    exportar(MAQUINAS, "lote1_tek")

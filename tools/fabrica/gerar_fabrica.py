@@ -67,40 +67,6 @@ def lampada(b, x, y, z):
     b.part("lampada", "A", (x + .5, x + 1.5), (y + 1, y + 3), (z + .5, z + 1.5), style="glow", emissive=True)
 
 
-# ---------------------------------------------------------------- armazem central
-def armazem():
-    b = Model(1)
-    pes(b)
-    b.body("corpo", (1, 15), (2, 12), (1, 15))
-    b.part("aro", "F", (.5, 15.5), (12, 13.5), (.5, 15.5), styles={"up": "rivet"})
-    # visor na frente, com moldura de latao
-    b.part("moldura", "B", (3.5, 12.5), (4.5, 11), (0, 1), style="rivet")
-    b.part("tela", "F", (4.5, 11.5), (5.5, 10), (-.5, 0), style="interior")
-    for y, fim in ((8.5, 10), (7, 8.5), (5.5, 9.5)):
-        b.part("linha", "A", (5, fim), (y, y + .5), (-1, -.5), style="glow", emissive=True)
-    b.part("bandeja", "S", (4, 12), (3, 4), (-.5, 1), style="rivet")
-    caixote(b, (2, 8), (13.5, 19), (7.5, 13.5))
-    caixote(b, (9.5, 14), (13.5, 17.5), (8.5, 13.5))
-    caixote(b, (2.5, 6.5), (13.5, 16.5), (2.5, 6))
-    b.part("projetor", "F", (10, 14), (13.5, 14.5), (2, 6))
-    b.part("projetor_lente", "A", (11, 13), (14.5, 15), (3, 5), style="glow", emissive=True)
-    b.group = "roda"            # pivo (8, 7, 8), eixo X: uma de cada lado
-    for x, aro in (((15, 15.5), (15.5, 16)), ((.5, 1), (0, .5))):
-        octagon(b, "roda", "S", x, 7, 8, 3.5, style="pipe", styles={"east": "ring", "west": "ring"})
-        b.part("dente", "S", x, (11, 12), (7.5, 8.5))
-        b.part("dente", "S", x, (2, 3), (7.5, 8.5))
-        b.part("dente", "S", x, (6.5, 7.5), (3, 4))
-        b.part("dente", "S", x, (6.5, 7.5), (12, 13))
-        b.part("cubo", "B", aro, (5.5, 8.5), (6.5, 9.5), style="rivet")
-    b.group = "holo"            # pivo (12, 19, 4), eixo Y
-    b.part("holo", "A", (11, 13), (18, 20), (3, 5), style="glow", emissive=True)
-    b.part("holo", "A", (11, 13), (18, 20), (3, 5), style="glow", emissive=True, rot=("y", 45, (12, 19, 4)))
-    b.part("holo_ponta", "A", (11.5, 12.5), (20, 21), (3.5, 4.5), style="glow", emissive=True)
-    b.part("holo_ponta", "A", (11.5, 12.5), (17, 18), (3.5, 4.5), style="glow", emissive=True)
-    b.group = None
-    return b, vistas()
-
-
 # ---------------------------------------------------------------- estante
 # o export espelha o X (x no jogo = 16 - x daqui): o "oeste" do jogo e desenhado do lado de x grande
 PES = {"nw": (14.5, 0), "ne": (0, 0), "sw": (14.5, 14.5), "se": (0, 14.5)}
@@ -152,79 +118,8 @@ def salvar_estante():
     write_json(os.path.join(ASSETS, "blockstates", "warehouse_shelf.json"), {"multipart": partes})
 
 
-# ---------------------------------------------------------------- curral
-def curral():
-    b = Model(1)
-    pes(b)
-    b.body("corpo", (.5, 15.5), (2, 8), (6, 15.5))
-    b.part("aro", "F", (0, 16), (8, 9.5), (5.5, 16), styles={"up": "rivet"})
-    # silo de racao
-    coluna(b, "silo", "M", 11, 11, 9.5, 18, 3.5)
-    for y in (10.5, 15.5):
-        coluna(b, "cinta", "F", 11, 11, y, y + 1.5, 4)
-    for y, r in ((18, 4), (19, 3), (20, 2), (21, 1)):
-        coluna(b, "telhado", "B", 11, 11, y, y + 1, r)
-    # cocho na frente, cheio de feno
-    b.part("cocho_fundo", "M", (1, 15), (2, 3), (0, 5))
-    b.part("cocho_frente", "M", (1, 15), (3, 5.5), (0, 1))
-    b.part("cocho_tras", "M", (1, 15), (3, 5.5), (4, 5))
-    for x in ((0, 1), (15, 16)):
-        b.part("cocho_lado", "F", x, (2, 6), (0, 5), style="rivet")
-    b.part("feno", "B", (1, 15), (3, 4.5), (1, 4), style="vfins")
-    b.part("moldura", "B", (2.5, 6.5), (3.5, 7.5), (5, 6), style="rivet")
-    b.part("visor", "A", (3.5, 5.5), (4.5, 6.5), (4.5, 5), style="glow", emissive=True)
-    coluna(b, "haste", "S", 4, 11, 9.5, 13, 1, style="pipe")
-    b.group = "aspersor"        # pivo (4, 13.5, 11), eixo Y
-    coluna(b, "cubo", "B", 4, 11, 13, 14.5, 1.5)
-    b.part("cano", "S", (0, 8), (13.5, 14), (10.5, 11.5), style="pipe")
-    for x in ((0, 1), (7, 8)):
-        b.part("bico", "F", x, (12.5, 13.5), (10.5, 11.5))
-    b.group = None
-    return b, vistas((3, 6))
-
-
-# ---------------------------------------------------------------- moedor
-def moedor():
-    b = Model(1)
-    pes(b)
-    b.body("corpo", (.5, 15.5), (2, 7), (.5, 15.5))
-    b.part("bandeja", "F", (1.5, 14.5), (7, 7.5), (1.5, 14.5), style="under")
-    for x in ((0, 2.5), (13.5, 16)):
-        for z in ((0, 2.5), (13.5, 16)):
-            b.part("poste", "F", x, (7, 15), z)
-            b.part("poste_topo", "B", x, (15, 16), z, style="rivet")
-    for x in ((.5, 2), (14, 15.5)):
-        b.part("lateral", "M", x, (7, 12), (2.5, 13.5))
-        b.part("lateral_borda", "F", x, (12, 13), (2.5, 13.5))
-    b.part("fundo", "F", (2.5, 13.5), (7, 13), (14, 15), style="vfins")
-    for z in ((.5, 1.5), (14.5, 15.5)):
-        b.part("viga", "S", (2.5, 13.5), (14, 15), z, style="pipe")
-    for x in (3.5, 6, 9, 11.5):
-        b.part("dente", "S", (x, x + 1), (7, 9.5), (.5, 1.5))
-    lampada(b, 7, 15, 14)
-    for nome, z in (("rolo_a", 5), ("rolo_b", 11)):     # pivos (8, 10.5, 5) e (8, 10.5, 11), eixo X
-        b.group = nome
-        octagon(b, "eixo", "F", (2, 14), 10.5, z, 1.5)
-        for i, x in enumerate((3, 5.5, 8, 10.5, 12)):
-            giro = None if i % 2 else ("x", 45, (8, 10.5, z))
-            b.part("lamina", "S", (x, x + 1), (7.5, 13.5), (z - .5, z + .5), rot=giro)
-            b.part("lamina", "S", (x, x + 1), (10, 11), (z - 3, z + 3), rot=giro)
-    b.group = None
-    return b, vistas((3, 5))
-
-
-MAQUINAS = {"warehouse": armazem, "animal_pen": curral, "mob_grinder": moedor}
-
-
 def main():
-    for nome, fazer in MAQUINAS.items():
-        familia("mecanica")
-        modelo, views = fazer()
-        export(nome, modelo, views, HERE, render_type="minecraft:cutout")
-    salvar_estante()
-    # o armazem nao tem a propriedade "facing": um estado so
-    for nome in ("warehouse",):
-        write_json(os.path.join(ASSETS, "blockstates", nome + ".json"), {"variants": {"": {"model": "modtek:block/" + nome}}})
+    salvar_estante()                                # o resto virou tek: pedreira_tek.py e lote1_tek.py
 
 
 if __name__ == "__main__":

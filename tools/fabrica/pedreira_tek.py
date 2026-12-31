@@ -121,7 +121,8 @@ def octo(r,z0,z1,fn,lado):
 def aro(r, R, z0, z1, tom, lado):
     """Anel de oito gomos em volta de (8, CY), do raio r ao R."""
     o, s = [], R * .4142
-    for ang in (0, 45, -45):
+    for i, ang in enumerate((0, 45, -45)):
+        z0 += .01 * i                                                                    # nunca duas faces no mesmo plano
         for sg in (1, -1):
             a, c = (r, R) if sg > 0 else (-R, -r)
             o.append(caixa(8 - s, CY + a, z0, 8 + s, CY + c, z1, arte(lado), rot=("z", ang) if ang else None, n=arte(tom) if sg > 0 else arte(tom)[::-1]))
@@ -145,7 +146,8 @@ def bloco():
     # a lente: aro de grafite, anel de luz encaixado, vidro escuro e o nucleo
     b += aro(4.6, 6.3, .6, 2.2, "5555555\n4oo4oo4", "ohhhhho")
     b += aro(3.9, 4.6, .9, 2.1, "MNNNNNM", "L")
-    b += octo(4.2, 1.5, 2.1, lambda q, t: "k" if q > .86 else "h" if q > .62 else "L" if q > .48 else "M" if q > .3 else "N", "k")
+    for i, (r, letra) in enumerate(((4.2, "k"), (3.6, "h"), (2.7, "L"), (2.2, "M"), (1.1, "N"))):      # discos lisos: borda sem serrilhado
+        b += octo(r, 1.6 - .08 * i, 2.1, lambda q, t, c=letra: c, letra)
     for ang in (45, -45):                                                                # quatro garras finas segurando a lente
         for sg in (1, -1):
             h0, h1 = sorted((sg * 4.4, sg * 6.8))
@@ -255,7 +257,7 @@ def casca(pecas, apagadas):
             if m.any():
                 f[k] = np.dstack([t, m.astype(np.uint8) * 255])
         if f:
-            fora.append(dict(a=tuple(v - .03 for v in e["a"]), b=tuple(v + .03 for v in e["b"]), f=f, rot=e["rot"], tinta=True))
+            fora.append(dict(a=tuple(v - .03 for v in e["a"]), b=tuple(v + .03 for v in e["b"]), f=f, rot=e["rot"], tinta=True, **({"o": e["o"]} if "o" in e else {})))
     return fora
 
 
@@ -284,19 +286,19 @@ ATLAS = Atlas()
 NOMES = {"n": "north", "s": "south", "e": "east", "w": "west", "u": "up", "d": "down"}
 
 
-def modelo(pecas, extra=None):
+def modelo(pecas, extra=None, atlas=None, textura="quarry_tek"):
     els = []
     for e in pecas:
         q = {"from": [round(v, 3) for v in e["a"]], "to": [round(v, 3) for v in e["b"]], "faces": {}}
         if e["rot"]:
             eixo, ang = e["rot"]
-            q["rotation"] = {"angle": ang, "axis": eixo, "origin": [8, CY, 8]}
+            q["rotation"] = {"angle": ang, "axis": eixo, "origin": [round(float(v), 3) for v in e.get("o", (8, CY, 8))]}
         for k, t in e["f"].items():
-            q["faces"][NOMES[k]] = {"uv": ATLAS.uv(t), "texture": "#t"}
+            q["faces"][NOMES[k]] = {"uv": (atlas or ATLAS).uv(t), "texture": "#t"}
             if e.get("tinta"):
                 q["faces"][NOMES[k]]["tintindex"] = 0
         els.append(q)
-    tex = "modtek:block/quarry_tek"
+    tex = "modtek:block/" + textura
     m = {"credit": "ModTek - tools/fabrica/pedreira_tek.py", "render_type": "minecraft:cutout", "textures": {"t": tex, "particle": tex}, "elements": els}
     m.update(extra or {})
     return m

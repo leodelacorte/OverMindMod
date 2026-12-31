@@ -95,120 +95,6 @@ def vistas_baixas(seed, y1):
     return vs
 
 
-def caixa_lateral(b, z0=4.5, y0=6):
-    """Caixa de engrenagens dos dois lados; a escotilha de inspecao abre nela (x 15.5 no jogo)."""
-    for x in ((.5, 2.5), (13.5, 15.5)):
-        b.part("caixa_lateral", "F", x, (3, y0 + 7), (z0, z0 + 7), style="rivet")
-
-
-def broca():
-    """Barril deitado de tabuas com aros de latao num berco: silhueta redonda, broca em degraus na frente."""
-    vs = vistas_baixas(21, 4) if not familia("mecanica") else None
-    b = Model(1)
-    for z in ((4, 6.5), (12, 14.5)):                                             # berco: duas sapatas
-        b.body("berco", (1.5, 14.5), (0, 3), z, mat="F")
-        for x in ((1.5, 3.5), (12.5, 14.5)):
-            b.part("calco", "F", x, (3, 5.5), z, style="rivet")
-    for x in ((4, 5.5), (10.5, 12)):
-        b.part("longarina", "M", x, (.5, 2), (6.5, 12))
-    caixa_lateral(b)
-    b.part("saida", "B", (5, 11), (5, 11), (15.5, 16), style="rivet")
-    b.part("boca", "K", (6, 10), (6, 10), (15.5, 16.5), style="hole")
-    b.part("chamine", "C", (7, 9), (13.5, 18), (11, 13), style="pipe")           # escape
-    b.part("chamine_aba", "B", (6.5, 9.5), (17, 18.5), (10.5, 13.5))
-    colar = PM().turnz([(5.4, 4), (6.2, 5), (6.2, 14.5), (5.4, 15.5), (0, 15.5)], "M")
-    for z in (5.4, 9.2, 13):
-        colar.turnz([(6.2, z), (6.7, z), (6.7, z + 1.4), (6.2, z + 1.4)], "B")
-    colar.turnz([(0, 1.4), (5, 1.4), (5, 4.2)], "F").turnz([(5, 2), (5.6, 2), (5.6, 3.2), (5, 3.2)], "B")
-    ponta = PM()                                                                 # gira no eixo Z em (8, 8); avanca em Z
-    for i, (rr, z0, z1) in enumerate(((4.2, -1, 1.5), (3.5, -2.8, -1), (2.8, -4.4, -2.8), (2, -5.9, -4.4), (1.2, -7.3, -5.9), (.5, -8.4, -7.3))):
-        ponta = ponta.merged(PM().turnz([(0, z0), (rr, z0), (rr, z1), (0, z1)], "B" if i % 2 else "S", segs=8).rotated("z", i * 22.5, (8, 8, 0)))
-    for i, rr in enumerate((4.6, 3.9, 3.2)):                                     # dentes
-        d = PM()
-        for k in range(4):
-            d = d.merged(PM().tbox((8 + rr - 1.1, 7.2, -.6 - 1.7 * i), (8 + rr + .4, 8.8, .6 - 1.7 * i), "S").rotated("z", k * 90 + i * 30, (8, 8, 0)))
-        ponta = ponta.merged(d)
-    luz = lampada((8, 13.9, 4.2), (8, 13.9, 4.95))
-    colar.tbox((6.5, 12.6, 4.5), (9.5, 15, 6.5), "F", "rivet")                    # suporte da luz
-    finish("mechanical_drill", b, vs, {"colar": (colar, None), "ponta": (ponta, None), **luz}, H6)
-
-
-def disco_dentado(cx, cy, cz, r, n=12, w=.5):
-    """Lamina circular dentada no plano YZ (eixo X)."""
-    m = PM()
-    rim = []
-    for i in range(n):
-        a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + .8) / n
-        rim += [(r * .88, a0), (r, a1)]
-    P = lambda rr, a, x: (x, cy + rr * math.sin(a), cz + rr * math.cos(a))
-    im, im2 = band("S"), band("M")
-    for (r0, a0), (r1, a1) in zip(rim, rim[1:] + [(rim[0][0], rim[0][1] + 2 * math.pi)]):
-        for x, s in ((cx - w, -1), (cx + w, 1)):
-            m.add_out([P(r * .62, a0, x), P(r0, a0, x), P(r1, a1, x), P(r * .62, a1, x)], [(0, .9), (0, .1), (1, .1), (1, .9)], im, False, (s, 0, 0))
-            m.add_out([P(0, a0, x), P(r * .62, a0, x), P(r * .62, a1, x), P(0, a1, x)], [(0, .9), (0, .3), (1, .3), (1, .9)], im2, False, (s, 0, 0))
-        am = (a0 + a1) / 2
-        m.add_out([P(r0, a0, cx - w), P(r0, a0, cx + w), P(r1, a1, cx + w), P(r1, a1, cx - w)], [(0, 0), (0, .2), (1, .2), (1, 0)], im, False,
-                  (0, math.sin(am), math.cos(am)))
-    return m
-
-
-def serra():
-    """Mesa de serraria: corpo baixo de madeira, lamina enorme passando por cima e motor redondo atras."""
-    familia("mecanica")
-    vs = vistas_baixas(31, 8)
-    b = Model(1)
-    b.body("corpo", (1, 15), (0, 8), (8, 15.5), mat="F")
-    for x0, x1 in ((1, 6), (10, 15)):                                           # bochechas: a lamina passa no meio
-        b.body("bochecha", (x0, x1), (0, 8), (1.5, 8), mat="F", out=("north", "east" if x0 == 1 else "west"), tiles={"up": ("M", None)})
-        b.part("friso", "B", (x0, x1), (8, 8.5), (1, 2), style=None)
-    b.part("calha", "S", (6, 10), (0, 1), (1.5, 8))
-    b.part("tampo", "S", (1, 15), (8, 9), (8, 15.5), style="rivet")
-    b.part("saida", "B", (5, 11), (3, 8), (15.5, 16), style="rivet")
-    b.part("boca", "K", (6, 10), (3.5, 7.5), (15.5, 16.5), style="hole")
-    b.part("poste_luz", "F", (2.5, 4.5), (6.5, 9.5), (1.2, 1.5))
-    lamina = disco_dentado(8, 8, 1.5, 7.4)                                       # gira no eixo X em (y 8, z 1.5)
-    lamina.cyl((6.2, 8, 1.5), (9.8, 8, 1.5), 2, "B").cyl((5.9, 8, 1.5), (10.1, 8, 1.5), 1, "S")
-    guarda = PM().cyl((3.5, 11.5, 11.8), (12.5, 11.5, 11.8), 3, "M")             # motor deitado com aros
-    for x in (4.2, 7.2, 10.2):
-        guarda.cyl((x, 11.5, 11.8), (x + 1.4, 11.5, 11.8), 3.4, "B")
-    guarda.tbox((7, 14, 1), (9, 15.6, 12), "F", "rivet").tbox((6.6, 13, 6.5), (9.4, 16.2, 8), "B", "rivet")   # braco da capa
-    luz = lampada((3.5, 8, .9), (3.5, 8, 1.6))
-    finish("mechanical_saw", b, vs, {"lamina": (lamina, None), "guarda": (guarda, None), **luz}, H4)
-
-
-def ceifadeira():
-    """Carroca de colheita: rodas, rolo na frente e um funil de madeira aberto em cima."""
-    familia("mecanica")
-    vs = vistas_baixas(41, 9)
-    b = Model(1)
-    b.body("corpo", (1.5, 14.5), (2, 9), (5, 15.5), mat="F")
-    for i, (o, y) in enumerate(((3, 9), (2, 11), (1, 13), (0, 15))):             # funil que abre em degraus
-        t = 1
-        for x in ((o, o + t), (16 - o - t, 16 - o)):
-            b.part("funil", "M", x, (y, y + 2), (5 + o, 16 - o))
-        for z in ((4 + o, 5 + o), (16 - o - t, 16 - o)):
-            b.part("funil", "M", (o, 16 - o), (y, y + 2), z)
-    b.part("aro_funil", "B", (0, 16), (17, 17.5), (4, 5))
-    b.part("aro_funil", "B", (0, 16), (17, 17.5), (15, 16))
-    b.part("aro_funil", "B", (0, 1), (17, 17.5), (5, 15))
-    b.part("aro_funil", "B", (15, 16), (17, 17.5), (5, 15))
-    b.part("palha", "P", (3.5, 12.5), (10, 13), (8.5, 12.5), style="thread")
-    for x0, x1 in ((.5, 1.5), (14.5, 15.5)):                                     # bracos que seguram o rolo
-        b.part("braco", "M", (x0, x1), (4, 8), (-3, 5), style="rivet")
-    b.part("grade", "K", (3, 13), (3, 8), (4.5, 5), style="hole")
-    b.part("saida", "B", (5, 11), (3, 9), (15.5, 16), style="rivet")
-    b.part("boca", "K", (6, 10), (4, 8), (15.5, 16.5), style="hole")
-    b.part("luz_base", "F", (6.5, 9.5), (12, 15), (3.8, 4.2))
-    rolo = PM().cyl((1.5, 5.5, -2), (14.5, 5.5, -2), .9, "F", 8)                 # gira no eixo X em (y 5.5, z -2)
-    for x in (2, 8, 14):
-        rolo.cyl((x - .4, 5.5, -2), (x + .4, 5.5, -2), 2.4, "B")
-    for k in range(6):                                                           # ripas retas, como molinete de colheitadeira
-        rolo = rolo.merged(PM().tbox((1.8, 8.3, -2.6), (14.2, 9.1, -1.4), "M").tbox((2, 9.1, -2.3), (14, 9.8, -1.7), "S").rotated("x", k * 60, (0, 5.5, -2)))
-    luz = lampada((8, 13.3, 4), (8, 13.3, 4.9))
-    finish("mechanical_harvester", b, vs, {"rolo": (rolo, None), **luz}, H4)
-
-
-# ============================================================================================ Era 3
 def gaiola(seed, torre):
     """Base grossa e o meio aberto, onde a maquina trabalha a vista. torre: 4 pernas que fecham para cima (sonda de
     perfuracao); senao: um portico unico atravessado, que deixa a frente e as costas livres."""
@@ -404,14 +290,14 @@ def drone():
     finish("ai_drone", b, vs, {"casco": (casco, None, False), "helice": (helice, None, False), "inteiro": (pronto, None)}, None, item=False)
 
 
-ALL = {"braco": braco, "broca": broca, "serra": serra, "ceifadeira": ceifadeira, "quarry": quarry, "sintetizador": sintetizador,
+ALL = {"braco": braco, "quarry": quarry, "sintetizador": sintetizador,
        "recicladora": recicladora, "criogenica": criogenica, "lixiviadora": lixiviadora, "drone": drone}
 
 
 def folha():
     """Uma imagem com todas as maquinas lado a lado (vista de frente-cima)."""
     ims = []
-    for n in ("mechanical_arm", "mechanical_drill", "mechanical_saw", "mechanical_harvester", "ai_drone",
+    for n in ("mechanical_arm", "ai_drone",
               "laser_quarry", "matter_synthesizer", "acid_recycler", "cryo_plant", "leaching_vat"):
         p = os.path.join(HERE, n, "previa_" + n + ".png")
         if os.path.exists(p):
