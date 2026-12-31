@@ -994,7 +994,7 @@ def main():
     import subprocess
     tools = os.path.abspath(os.path.join(HERE, ".."))
     for script in ("rack/gerar_rack.py", "pc/gerar_pc.py", "era3/gerar_blocos_pc_ia.py", "itens_era3/gerar_icones_hardware.py",
-                   "era3/gerar_cabo_rede.py"):
+                   "fabrica/cabos_tek.py"):
         subprocess.run([sys.executable, os.path.join(tools, script)], check=True)
     print("ok ->", os.path.join(HERE, "previa_datacenter.png"))
 
