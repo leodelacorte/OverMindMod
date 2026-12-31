@@ -5,91 +5,71 @@
   "particle": "modtek:item/ram_32gb"
  },
  "base": {
-  "parent": "modtek:block/pc_case_standard_ram_t2",
+  "parent": "modtek:block/pc_mao_ram_t2",
   "display": {
    "firstperson_righthand": {
     "rotation": [
-     10,
-     30,
-     -90
-    ],
-    "translation": [
-     -0.897,
-     7.724,
-     8.57
+     0,
+     45,
+     0
     ],
     "scale": [
-     1.5,
-     1.5,
-     1.5
+     0.45,
+     0.45,
+     0.45
     ]
    },
    "thirdperson_righthand": {
     "rotation": [
-     50,
-     30,
-     -90
+     75,
+     45,
+     0
     ],
     "translation": [
-     -0.698,
-     2.126,
-     8.968
+     0,
+     2.5,
+     0
     ],
     "scale": [
-     1.1667,
-     1.1667,
-     1.1667
+     0.38,
+     0.38,
+     0.38
     ]
    },
    "ground": {
-    "rotation": [
-     10,
-     30,
-     -90
-    ],
     "translation": [
-     -0.598,
-     5.816,
-     5.714
+     0,
+     3,
+     0
     ],
     "scale": [
-     1.0,
-     1.0,
-     1.0
+     0.35,
+     0.35,
+     0.35
     ]
    },
    "fixed": {
     "rotation": [
      0,
-     30,
-     -90
-    ],
-    "translation": [
-     -1.096,
-     8.708,
-     9.101
+     90,
+     0
     ],
     "scale": [
-     1.8333,
-     1.8333,
-     1.8333
+     0.8,
+     0.8,
+     0.8
     ]
    },
    "head": {
-    "rotation": [
-     10,
-     30,
-     -90
-    ],
     "translation": [
-     -0.997,
-     20.36,
-     9.523
+     0,
+     12,
+     0
     ],
     "scale": [
-     1.6667,
-     1.6667,
-     1.6667
+     0.8,
+     0.8,
+     0.8
     ]
    }
   }

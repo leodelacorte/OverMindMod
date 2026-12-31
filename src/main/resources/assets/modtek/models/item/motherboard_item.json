@@ -5,91 +5,71 @@
   "particle": "modtek:item/motherboard_item"
  },
  "base": {
-  "parent": "modtek:block/pc_case_standard_mb",
+  "parent": "modtek:block/pc_mao_mb",
   "display": {
    "firstperson_righthand": {
     "rotation": [
-     10,
-     65,
+     0,
+     45,
      0
     ],
-    "translation": [
-     -2.083,
-     0.27,
-     3.33
-    ],
     "scale": [
-     0.75,
-     0.75,
-     0.75
+     0.45,
+     0.45,
+     0.45
     ]
    },
    "thirdperson_righthand": {
     "rotation": [
-     50,
-     65,
+     75,
+     45,
      0
     ],
     "translation": [
-     -1.62,
-     0.305,
-     2.12
+     0,
+     2.5,
+     0
     ],
     "scale": [
-     0.5833,
-     0.5833,
-     0.5833
+     0.38,
+     0.38,
+     0.38
     ]
    },
    "ground": {
-    "rotation": [
-     10,
-     65,
+    "translation": [
+     0,
+     3,
      0
     ],
-    "translation": [
-     -1.389,
-     0.847,
-     2.22
-    ],
     "scale": [
-     0.5,
-     0.5,
-     0.5
+     0.35,
+     0.35,
+     0.35
     ]
    },
    "fixed": {
     "rotation": [
      0,
-     65,
+     90,
      0
     ],
-    "translation": [
-     -2.546,
-     -1.375,
-     4.376
-    ],
     "scale": [
-     0.9167,
-     0.9167,
-     0.9167
+     0.8,
+     0.8,
+     0.8
     ]
    },
    "head": {
-    "rotation": [
-     10,
-     65,
+    "translation": [
+     0,
+     12,
      0
     ],
-    "translation": [
-     -2.315,
-     12.078,
-     3.7
-    ],
     "scale": [
-     0.8333,
-     0.8333,
-     0.8333
+     0.8,
+     0.8,
+     0.8
     ]
    }
   }

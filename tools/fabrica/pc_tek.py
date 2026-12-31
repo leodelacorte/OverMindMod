@@ -14,8 +14,12 @@ RAM_PASSO = 2
 LUZ = {1: "a8ffc0 4fdc7c 2a8f58", 2: "d4f4ff 48c4ff 2478c0", 3: "fff4b8 ffcf48 c8862a", 4: "ffd8f0 ff74cc b23a8e", 5: "ffd2b0 ff7a3a b8431c", 6: "ffffff e6fbff 9fd8ea"}      # verde, azul, amarelo, rosa, laranja, branco
 
 
+LIGADO = True                                                                       # False: tela do monitor apagada
+ESCURO = False                                                                      # so para achar os pixels que brilham nas pecas
+
+
 def luz(nivel):
-    P.update(zip("*+-", map(H, LUZ[nivel].split())))
+    P.update(zip("*+-", map(H, ("010203 010204 010205" if ESCURO else LUZ[nivel]).split())))
 
 
 def cores_pc():
@@ -57,15 +61,18 @@ def ventoinha(x, y, r, z0, z1, funda_="k"):
     aro = max(.42, r * .16)
     b = anelz(x, y, r - aro, r, z0, z1, "RST") + disco(x, y, r - aro + .1, z1 - .5, z1 - .1, cor_lisa(funda_), funda_)
     c, k, zm = r - aro - .15, max(.3, r * .13), (z0 + z1) / 2
+    pas = []
     for g in (None, 45) if r > 3.5 else (None,):
         rot = dict(rot=("z", g), o=(x, y, 8)) if g else dict(o=(x, y, 8))
-        b += [cx(x - c, y - k, zm - .1, x + c, y + k, z1 - .4, "C", n=arte("B"), **rot), cx(x - k, y - c, zm - .13, x + k, y + c, z1 - .4, "C", n=arte("B"), **rot)]
-    return b + disco(x, y, max(.6, r * .27), z0 - .1, z1 - .4, cor_lisa("Q"), "OQW")
+        pas += [cx(x - c, y - k, zm - .1, x + c, y + k, z1 - .4, "C", n=arte("B"), **rot), cx(x - k, y - c, zm - .13, x + k, y + c, z1 - .4, "C", n=arte("B"), **rot)]
+    pas += disco(x, y, max(.6, r * .27), z0 - .1, z1 - .4, cor_lisa("Q"), "OQW")
+    return b + [dict(e, gira=True) for e in pas]
 
 
 def ventoinha_lado(y, z, r, x0, x1):
     """A mesma, virada para o vidro (x menor)."""
-    return virar(ventoinha(0, 0, r, x0, x1), "x", (0, 0, 0), (0, y, z))
+    b = ventoinha(0, 0, r, x0, x1)
+    return [dict(v, gira=e.get("gira", False)) for v, e in zip(virar(b, "x", (0, 0, 0), (0, y, z)), b)]
 
 
 def grade_vent(x, y, r, z):
@@ -87,7 +94,7 @@ def traseira():
     v = lambda pecas: [dict(e, a=(e["a"][0], e["a"][1], 16.2 - e["b"][2]), b=(e["b"][0], e["b"][1], 16.2 - e["a"][2]), f={{"n": "s", "s": "n"}.get(k, k): t for k, t in e["f"].items()},
                              o=(*e.get("o", (8, 8, 8))[:2], 16.2 - e.get("o", (8, 8, 8))[2])) for e in pecas]
     b = [cx(10.2, 7.8, 0, 13.8, 13.8, .3, "S", n=arte("RSSS\nSkkT\nSNNT\nSkkT\nSQkT\nTTTU"))]
-    b += ventoinha(5.6, 11, 2.7, -.35, .6) + parafusos(((3, 13.6), (8.2, 13.6), (3, 8.4), (8.2, 8.4)), -.1)
+    b += [dict(e, gira=False) for e in ventoinha(5.6, 11, 2.7, -.35, .6)] + parafusos(((3, 13.6), (8.2, 13.6), (3, 8.4), (8.2, 8.4)), -.1)
     b += [cx(3, 6.3 + i * .55, -.1, 9, 6.6 + i * .55, .3, "TU") for i in range(3)]
     b += [pb(2, 2.6, -.1, 14, 5.8, .3, escura)] + ripas(2.8, 8, 3, 3, -.25, .85) + [cx(9.4, 3.2, -.25, 11.6, 5, 0, "S", n=arte("SkS\nkSk")), cx(12.3, 3.6, -.3, 13.2, 4.7, 0, "QW")]
     return v(b)
@@ -139,12 +146,14 @@ def panoramico():
 def teto_ventoinha():
     """A ventoinha grande deitada no teto."""
     b = anelh(8, 8, 5, 5.8, 16, .8, "RST") + cily(8, 8, 15.9, 16.1, 5.1, cor_lisa("k"), "k")
+    pas = cily(8, 8, 16.1, 17, 1.5, cor_lisa("Q"), "OQW")
     for g in (None, 45):
         rot = dict(rot=("y", g), o=(8, 8, 8)) if g else {}
-        b += [cx(3.2, 16.1, 7.2, 12.8, 16.45, 8.8, "C", u=arte("B"), **rot), cx(7.2, 16.1, 3.2, 8.8, 16.47, 12.8, "C", u=arte("B"), **rot)]
+        pas += [cx(3.2, 16.1, 7.2, 12.8, 16.45, 8.8, "C", u=arte("B"), **rot), cx(7.2, 16.1, 3.2, 8.8, 16.47, 12.8, "C", u=arte("B"), **rot)]
+    b += [dict(e, gira=True) for e in pas]
     for r_ in (4, 2.5):
         b += anelh(8, 8, r_, r_ + .22, 16.7, .2, "STU")
-    return b + cily(8, 8, 16.1, 17, 1.5, cor_lisa("Q"), "OQW")
+    return b
 
 
 def pecas():
@@ -196,6 +205,8 @@ def monitor():
     centro = "iiiiiiii\nhMMMhhhh\nhhhhNNhh\nhhhNCCNh\nhhNCDDCN\nNNCDDDDC\nhhhhhhhh\nhhhhhhhh\nhQhMhMhh\nhhhhhhhh"
     esq = "iiiN\nhhhh\nhNNh\nhCCh\nhhhh\nNNNN\nhhhh\nhhhh\nhMhM\nhhhh"
     dir_ = "iiiQ\nhhhh\nhMMh\nhhhh\nhhNN\nNNCC\nhhhh\nhhhh\nhMMh\nhhhh"
+    if not LIGADO:
+        centro, esq, dir_ = ("\n".join([("i" if y == 0 else "h") * w for y in range(10)]) for w in (8, 4, 4))
     b += [pb(4, 3.4, 8, 12, 15, 9, marfim), cx(3.96, 4.2, 7.84, 12.04, 14.2, 8.2, "h", n=arte(centro))]
     b += [pb(5.4, 15, 7.4, 10.6, 15.7, 9, escura), cx(5.8, 14.8, 7.5, 10.2, 15.05, 8, "N"), cx(7.6, 15.2, 7.2, 8.4, 15.6, 7.5, "k", n="N")]                                     # lampada de leitura
     b += [cx(6.6, 3.55, 7.85, 9.4, 3.95, 8.1, "TU", n="T"), cx(10.4, 3.6, 7.8, 11.2, 3.95, 8.1, "N"), cx(9.8, 3.6, 7.8, 10.1, 3.95, 8.1, "Q")]                   # botoes na borda
@@ -260,3 +271,99 @@ def mesa():
 
 
 PICKS = {"pc_case_standard": ["mb", "cpu_t1", "cooler", "ram_t3", "gpu_t2", "drive_t2", "psu", "psu_cables"], "pc_case_panoramic": ["mb", "cpu_t2", "cooler", "ram_t4", "gpu_t6", "drive_t5", "psu", "psu_cables"]}
+
+
+NA_MAO = {"firstperson_righthand": {"rotation": [0, 45, 0], "scale": [.45] * 3}, "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [.38] * 3},
+          "ground": {"translation": [0, 3, 0], "scale": [.35] * 3}, "fixed": {"rotation": [0, 90, 0], "scale": [.8] * 3}, "head": {"translation": [0, 12, 0], "scale": [.8] * 3}}
+
+
+def main():
+    global LIGADO, ESCURO
+    atlas, tex = T.Atlas(512), "pc_tek"
+    modelo = lambda pecas_, extra=None: T.modelo(pecas_, extra, atlas, tex)
+    chao = {"parent": "minecraft:block/block"}
+    ref = lambda n: "modtek:block/" + n
+    parado, gira = (lambda b: [e for e in b if not e.get("gira")]), (lambda b: [e for e in b if e.get("gira")])
+
+    def aceso(on, off):
+        """O bloco parado mais as luzes com brilho proprio, no mesmo modelo: sem custo por quadro."""
+        m = modelo(off, chao)
+        luzes = modelo(T.casca(on, off))["elements"]
+        for e in luzes:
+            e["forge_data"] = {"block_light": 15, "sky_light": 15}
+            for f in e["faces"].values():
+                f.pop("tintindex", None)
+        m["elements"] += luzes
+        return m
+
+    def nos_dois(fazer):
+        global LIGADO
+        T.acende("off")
+        LIGADO = False
+        off = fazer()
+        T.acende("on")
+        LIGADO = True
+        return off, fazer()
+
+    def icone(nome, b, k, vidro=False):
+        T.grava(f"models/item/{nome}.json", modelo(encolher(b, k), {"display": VISTA, "gui_light": "side", **({"render_type": "minecraft:translucent"} if vidro else {})}))
+
+    for nome, fazer in (("pc_case_standard", gabinete), ("pc_case_panoramic", panoramico)):
+        off, on = nos_dois(fazer)
+        T.grava(f"models/block/{nome}.json", modelo(parado(off["fixo"]), chao))
+        T.grava(f"models/block/{nome}_on.json", aceso(parado(on["fixo"]), parado(off["fixo"])))
+        T.grava(f"models/block/{nome}_pas.json", modelo([e for e in gira(off["fixo"]) if (e["b"][2] < 14 if nome == "pc_case_standard" else e["a"][1] > 15)]))
+        T.grava(f"models/block/{nome}_vidro.json", modelo(off["vidro"]))
+        icone(nome, montado(fazer, PICKS[nome]), .88, True)
+        v = {}
+        for i, lado in enumerate(("north", "east", "south", "west")):
+            for cheio in ("false", "true"):
+                for a in ("false", "true"):
+                    v[f"facing={lado},populated={cheio},powered={a}"] = {"model": ref(nome + ("_on" if a == "true" else "")), **({"y": 90 * i} if i else {})}
+        T.grava(f"blockstates/{nome}.json", {"variants": v})
+
+    off, on = nos_dois(pecas)
+    ESCURO = True
+    T.acende("off")
+    escuras = pecas()
+    ESCURO = False
+    T.acende("on")
+    for g in on:
+        fixo, luzes = off[g], T.casca(on[g], escuras[g])
+        T.grava(f"models/block/pc_peca_{g}.json", modelo([e for e in fixo if g != "cooler" or not e.get("gira")]))
+        if g == "cooler":
+            T.grava("models/block/pc_peca_cooler_pas.json", modelo(gira(fixo)))
+        if luzes:
+            T.grava(f"models/block/pc_peca_{g}_luz.json", modelo(luzes))
+        if g != "psu_cables":                                                      # na mao e no chao: a peca centrada e maior
+            lo, hi = [min(e["a"][i] for e in on[g]) for i in range(3)], [max(e["b"][i] for e in on[g]) for i in range(3)]
+            m = mover(on[g], tuple(8 - (a + b) / 2 for a, b in zip(lo, hi)))
+            T.grava(f"models/block/pc_mao_{g}.json", modelo(encolher(m, 13 / max(b - a for a, b in zip(lo, hi)), (8, 8, 8))))
+    print("pecas com luz:", [g for g in on if T.casca(on[g], escuras[g])])
+
+    off, on = nos_dois(monitor)
+    T.grava("models/block/pc_monitor.json", modelo(off["fixo"], chao))
+    T.grava("models/block/pc_monitor_on.json", aceso(on["fixo"], off["fixo"]))
+    icone("pc_monitor", on["fixo"], .9)
+    v = {}
+    for i, lado in enumerate(("north", "east", "south", "west")):
+        for a in ("false", "true"):
+            for c in ("false", "true"):
+                v[f"active={a},connected={c},facing={lado}"] = {"model": ref("pc_monitor" + ("_on" if a == "true" else "")), **({"y": 90 * i} if i else {})}
+    T.grava("blockstates/pc_monitor.json", {"variants": v})
+
+    off, on = nos_dois(teclado)                                                    # sempre acesos: nao tem estado
+    T.grava("models/block/keyboard_and_mouse.json", aceso(on["fixo"], off["fixo"]))
+    icone("keyboard_and_mouse", mover(on["fixo"], (0, 4, 0)), 1)
+
+    off, on = nos_dois(mesa)
+    T.grava("models/block/modular_desk.json", aceso(on["fixo"], off["fixo"]))
+    T.grava("models/block/modular_desk_legs_left.json", aceso(on["pe_b"], off["pe_b"]))                      # "esquerda" do bloco = x maior
+    T.grava("models/block/modular_desk_legs_right.json", aceso(on["pe_a"], off["pe_a"]))
+    icone("modular_desk", sum(on.values(), []), .88)
+    print("atlas usado ate a linha", atlas.y + atlas.alto)
+    atlas.im.save(os.path.join(T.ASSETS, "textures", "block", tex + ".png"))
+
+
+if __name__ == "__main__":
+    main()

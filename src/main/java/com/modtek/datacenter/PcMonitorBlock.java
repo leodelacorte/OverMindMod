@@ -40,7 +40,7 @@ public class PcMonitorBlock extends HorizontalDirectionalBlock implements Entity
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
 
     static {
-        VoxelShape north = Shapes.or(Block.box(4, 0, 6, 12, 1, 11), Block.box(7, 1, 8, 9, 5, 10), Block.box(0, 4, 6.5, 16, 14, 9));
+        VoxelShape north = Shapes.or(Block.box(4, 0, 5, 12, 2, 13), Block.box(6.8, 2, 8.9, 9.2, 9, 11.4), Block.box(0, 3.4, 6.4, 16, 15.7, 10));
         for (Direction d : Direction.Plane.HORIZONTAL) SHAPES.put(d, ShapeUtil.rotateFromNorth(north, d));
     }
 

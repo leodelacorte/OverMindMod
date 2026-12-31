@@ -5,91 +5,71 @@
   "particle": "modtek:item/gpu_512gb"
  },
  "base": {
-  "parent": "modtek:block/pc_case_standard_gpu_t6",
+  "parent": "modtek:block/pc_mao_gpu_t6",
   "display": {
    "firstperson_righthand": {
     "rotation": [
-     -40,
-     90,
+     0,
+     45,
      0
     ],
-    "translation": [
-     -0.196,
-     4.906,
-     0.115
-    ],
     "scale": [
-     0.7826,
-     0.7826,
-     0.7826
+     0.45,
+     0.45,
+     0.45
     ]
    },
    "thirdperson_righthand": {
+    "rotation": [
+     75,
+     45,
+     0
+    ],
+    "translation": [
+     0,
+     2.5,
+     0
+    ],
+    "scale": [
+     0.38,
+     0.38,
+     0.38
+    ]
+   },
+   "ground": {
+    "translation": [
+     0,
+     3,
+     0
+    ],
+    "scale": [
+     0.35,
+     0.35,
+     0.35
+    ]
+   },
+   "fixed": {
     "rotation": [
      0,
      90,
      0
     ],
-    "translation": [
-     -0.152,
-     4.674,
-     2.522
-    ],
     "scale": [
-     0.6087,
-     0.6087,
-     0.6087
-    ]
-   },
-   "ground": {
-    "rotation": [
-     -40,
-     90,
-     0
-    ],
-    "translation": [
-     -0.13,
-     3.938,
-     0.077
-    ],
-    "scale": [
-     0.5217,
-     0.5217,
-     0.5217
-    ]
-   },
-   "fixed": {
-    "rotation": [
-     -50,
-     90,
-     0
-    ],
-    "translation": [
-     -0.239,
-     3.523,
-     -0.478
-    ],
-    "scale": [
-     0.9565,
-     0.9565,
-     0.9565
+     0.8,
+     0.8,
+     0.8
     ]
    },
    "head": {
-    "rotation": [
-     -40,
-     90,
+    "translation": [
+     0,
+     12,
      0
     ],
-    "translation": [
-     -0.217,
-     17.229,
-     0.128
-    ],
     "scale": [
-     0.8696,
-     0.8696,
-     0.8696
+     0.8,
+     0.8,
+     0.8
     ]
    }
   }

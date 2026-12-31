@@ -25,7 +25,7 @@ public class KeyboardAndMouseBlock extends HorizontalDirectionalBlock {
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
 
     static {
-        VoxelShape north = Shapes.or(Block.box(1, 0, 5, 12, 1.5, 11), Block.box(12.5, 0, 6, 15, 1.5, 10));
+        VoxelShape north = Shapes.or(Block.box(4.8, 0, 3, 15.4, 1.6, 11.6), Block.box(0.2, 0, 5, 4, 1.7, 11));
         for (Direction d : Direction.Plane.HORIZONTAL) SHAPES.put(d, ShapeUtil.rotateFromNorth(north, d));
     }
 

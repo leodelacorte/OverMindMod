@@ -5,91 +5,71 @@
   "particle": "modtek:item/pc_psu"
  },
  "base": {
-  "parent": "modtek:block/pc_case_standard_psu",
+  "parent": "modtek:block/pc_mao_psu",
   "display": {
    "firstperson_righthand": {
     "rotation": [
-     10,
-     115,
+     0,
+     45,
      0
     ],
-    "translation": [
-     -3.219,
-     8.489,
-     8.55
-    ],
     "scale": [
-     1.5,
-     1.5,
-     1.5
+     0.45,
+     0.45,
+     0.45
     ]
    },
    "thirdperson_righthand": {
     "rotation": [
-     50,
-     115,
+     75,
+     45,
      0
     ],
     "translation": [
-     -2.504,
-     2.591,
-     9.339
+     0,
+     2.5,
+     0
     ],
     "scale": [
-     1.1667,
-     1.1667,
-     1.1667
+     0.38,
+     0.38,
+     0.38
     ]
    },
    "ground": {
-    "rotation": [
-     10,
-     115,
+    "translation": [
+     0,
+     3,
      0
     ],
-    "translation": [
-     -2.146,
-     6.326,
-     5.7
-    ],
     "scale": [
-     1.0,
-     1.0,
-     1.0
+     0.35,
+     0.35,
+     0.35
     ]
    },
    "fixed": {
     "rotation": [
      0,
-     115,
+     90,
      0
     ],
-    "translation": [
-     -3.934,
-     9.625,
-     8.915
-    ],
     "scale": [
-     1.8333,
-     1.8333,
-     1.8333
+     0.8,
+     0.8,
+     0.8
     ]
    },
    "head": {
-    "rotation": [
-     10,
-     115,
+    "translation": [
+     0,
+     12,
      0
     ],
-    "translation": [
-     -3.577,
-     21.21,
-     9.501
-    ],
     "scale": [
-     1.6667,
-     1.6667,
-     1.6667
+     0.8,
+     0.8,
+     0.8
     ]
    }
   }

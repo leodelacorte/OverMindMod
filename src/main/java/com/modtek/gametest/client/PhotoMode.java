@@ -154,6 +154,7 @@ public final class PhotoMode {
             else if (ONLY.equals("bancada_etapa3")) closeups("ai_terminal", "datacenter_rack", "datacenter_ups", "rack_cooler", "network_router", "infinite_network_core", "uplink_antenna", "security_camera", "pc_case_standard", "pc_case_panoramic", "pc_monitor", "keyboard_and_mouse", "modular_desk", "holo_projector");
             else if (ONLY.equals("bancada_rede")) network();
             else if (ONLY.equals("bancada_estoque")) storage();
+            else if (ONLY.equals("bancada_pc")) computer();
             else if (ONLY.equals("bancada_tudo")) everything();
             else if (ONLY.equals("bancada_rapido")) benchQuick();
             else if (ONLY.startsWith("cena_")) scenes(ONLY.substring(5));
@@ -1329,6 +1330,42 @@ public final class PhotoMode {
             })));
             SHOTS.add(new Shot("camara_" + (whole ? "montada" : "blocos"), 60, () -> camera(Vec3.atCenterOf(ctrl).add(0, 1.6, 1), 5.2, 28, 1.6)));
         }
+    }
+
+    /** O grupo do computador: vazio, montado, ligado e a mesa completa. */
+    private static void computer() {
+        String[] ids = {"pc_case_standard", "pc_case_panoramic", "pc_monitor", "keyboard_and_mouse", "modular_desk"};
+        closeups(ids);
+        BlockPos desk = new BlockPos(40, Y, 0);
+        SHOTS.add(new Shot("limpa", 40, () -> server(p -> {
+            for (int x = 0; x < 2; x++) for (int z = 0; z < 2; z++) place(p, desk.offset(x, 0, z), ModItems.MODULAR_DESK.get());
+            place(p, desk.offset(1, 1, 1), ModItems.PC_CASE_PANORAMIC.get());
+            place(p, desk.offset(0, 1, 1), ForgeRegistries.ITEMS.getValue(ModTek.id("pc_monitor")));
+            place(p, desk.offset(0, 1, 0), ForgeRegistries.ITEMS.getValue(ModTek.id("keyboard_and_mouse")));
+            String[][] parts = {{"motherboard_item", "cpu_tier1", "pc_cpu_cooler", "ram_128gb", "ram_128gb", "gpu_32gb", "drive_1tb", "pc_psu"},
+                    {"motherboard_item", "cpu_tier2", "pc_cpu_cooler", "ram_256gb", "ram_256gb", "gpu_512gb", "drive_50tb", "pc_psu"}};
+            BlockPos[] at = {BlockPos.ZERO.above(Y), new BlockPos(6, Y, 0), desk.offset(1, 1, 1)};
+            for (int c = 0; c < at.length; c++)
+                if (p.serverLevel().getBlockEntity(at[c]) instanceof com.modtek.datacenter.PcCaseBlockEntity be)
+                    for (int k = 0; k < 8; k++) {
+                        Item it = ForgeRegistries.ITEMS.getValue(ModTek.id(parts[Math.min(c, 1)][k]));
+                        if (it == null || it == Items.AIR) ModTek.LOGGER.error("[FOTO] item errado {}", parts[Math.min(c, 1)][k]);
+                        else be.items().setStackInSlot(k, new ItemStack(it));
+                    }
+                else ModTek.LOGGER.error("[FOTO] sem gabinete em {}", at[c]);
+        })));
+        SHOTS.add(new Shot("limpa", 40, () -> {                                     // ligados so aos olhos do cliente
+            for (BlockPos b : BlockPos.betweenClosed(new BlockPos(0, Y, 0), desk.offset(1, 1, 1))) {
+                var st = mc().level.getBlockState(b);
+                for (var prop : new net.minecraft.world.level.block.state.properties.BooleanProperty[]{com.modtek.datacenter.PcCaseBlock.POWERED, com.modtek.datacenter.PcMonitorBlock.ACTIVE})
+                    if (st.hasProperty(prop)) mc().level.setBlock(b.immutable(), st.setValue(prop, true), 19);
+            }
+        }));
+        for (int i = 0; i < 3; i++) for (int yaw : new int[]{-45, 45, 150}) {
+            BlockPos at = new BlockPos(i * 6, Y, 0);
+            SHOTS.add(new Shot("pc_" + ids[i] + "_" + (yaw + 180), 30, () -> camera(Vec3.atBottomCenterOf(at).add(0, .5, 0), 2.3, yaw, .8)));
+        }
+        for (int yaw : new int[]{-35, 35}) SHOTS.add(new Shot("pc_mesa_" + (yaw + 180), 30, () -> camera(new Vec3(41, Y + 1, 1), 3.4, yaw, 1.3)));
     }
 
     /** Os nove de armazenamento e energia: vazios e depois cheios. */

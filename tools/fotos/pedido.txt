@@ -1,4 +1,2 @@
-bancada_rede
-bancada_estoque
-fabrica
-# pedido 34
+bancada_pc
+# pedido 35

@@ -5,91 +5,71 @@
   "particle": "modtek:item/drive_500gb"
  },
  "base": {
-  "parent": "modtek:block/pc_case_standard_drive_t1",
+  "parent": "modtek:block/pc_mao_drive_t1",
   "display": {
    "firstperson_righthand": {
     "rotation": [
-     50,
-     20,
+     0,
+     45,
      0
     ],
-    "translation": [
-     7.481,
-     5.394,
-     9.969
-    ],
     "scale": [
-     1.6364,
-     1.6364,
-     1.6364
+     0.45,
+     0.45,
+     0.45
     ]
    },
    "thirdperson_righthand": {
     "rotation": [
-     90,
-     20,
+     75,
+     45,
      0
     ],
     "translation": [
-     5.818,
-     0.039,
-     8.636
+     0,
+     2.5,
+     0
     ],
     "scale": [
-     1.2727,
-     1.2727,
-     1.2727
+     0.38,
+     0.38,
+     0.38
     ]
    },
    "ground": {
-    "rotation": [
-     50,
-     20,
+    "translation": [
+     0,
+     3,
      0
     ],
-    "translation": [
-     4.987,
-     4.263,
-     6.646
-    ],
     "scale": [
-     1.0909,
-     1.0909,
-     1.0909
+     0.35,
+     0.35,
+     0.35
     ]
    },
    "fixed": {
     "rotation": [
-     40,
-     20,
+     0,
+     90,
      0
     ],
-    "translation": [
-     9.143,
-     6.201,
-     11.278
-    ],
     "scale": [
-     2.0,
-     2.0,
-     2.0
+     0.8,
+     0.8,
+     0.8
     ]
    },
    "head": {
-    "rotation": [
-     50,
-     20,
+    "translation": [
+     0,
+     12,
      0
     ],
-    "translation": [
-     8.312,
-     17.771,
-     11.076
-    ],
     "scale": [
-     1.8182,
-     1.8182,
-     1.8182
+     0.8,
+     0.8,
+     0.8
     ]
    }
   }

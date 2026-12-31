@@ -4,12 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.modtek.ModTek;
+import com.modtek.core.client.Fx;
+import com.modtek.core.client.MovingRenderers;
 import com.modtek.core.client.PartialModels;
 import com.modtek.datacenter.HardwarePart;
 import com.modtek.datacenter.PcCaseBlock;
 import com.modtek.datacenter.PcCaseBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -23,33 +25,24 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
- * Interior do Gabinete: cada peca instalada e um modelo 3D proprio (tools/pc/gerar_pc.py), ja na posicao certa de
- * um PC de verdade - placa-mae na parede, CPU no soquete, cooler torre por cima, RAMs em pe nos slots (o 2o pente
- * 1,5 px para tras), GPU no slot PCIe, disco na baia da frente e fonte no piso de tras. O visual muda por tier.
- * Ligado: fitas de LED ciano no teto e no piso.
+ * Interior do Gabinete (tools/fabrica/pc_tek.py): so as pecas instaladas, cada uma no seu lugar atras do vidro. A cor da luz e o
+ * tier. Ligado: as luzes acendem e giram a ventoinha do gabinete e a do cooler. O 2o pente de RAM usa o mesmo modelo, RAM_STEP para tras.
  */
 @OnlyIn(Dist.CLIENT)
 public class PcCaseRenderer implements BlockEntityRenderer<PcCaseBlockEntity> {
-    public static final String[] CASES = {"pc_case_standard", "pc_case_panoramic"};
-    public static final String[] GROUPS;
-
-    static {
-        List<String> g = new ArrayList<>(List.of("mb", "cooler", "psu", "psu_cables", "cpu_t1", "cpu_t2"));
-        for (int t = 1; t <= 5; t++) g.add("ram_t" + t);
-        for (int t = 1; t <= 6; t++) g.add("gpu_t" + t);
-        for (int t = 1; t <= 5; t++) g.add("drive_t" + t);
-        GROUPS = g.toArray(String[]::new);
-    }
+    private static final String[] CASES = {"pc_case_standard", "pc_case_panoramic"};
+    private static final float RAM_STEP = 2f / 16f;                                   // RAM_PASSO de pc_tek.py
 
     /** Todos os modelos parciais (registrados em ModelEvent.RegisterAdditional). */
     public static List<ResourceLocation> allModels() {
+        List<String> n = new ArrayList<>(List.of("pc_peca_mb", "pc_peca_mb_luz", "pc_peca_cooler", "pc_peca_cooler_pas", "pc_peca_psu", "pc_peca_psu_cables",
+                "pc_peca_cpu_t1", "pc_peca_cpu_t2", "pc_peca_cpu_t2_luz"));
+        for (String c : CASES) n.addAll(List.of(c + "_pas", c + "_vidro"));
+        for (String g : new String[]{"ram", "gpu", "drive"})
+            for (int t = 1; t <= (g.equals("gpu") ? 6 : 5); t++) n.addAll(List.of("pc_peca_" + g + "_t" + t, "pc_peca_" + g + "_t" + t + "_luz"));
         List<ResourceLocation> out = new ArrayList<>();
-        for (String c : CASES) for (String g : GROUPS) out.add(model(c, g));
+        for (String s : n) out.add(new ResourceLocation(ModTek.MOD_ID, "block/" + s));
         return out;
-    }
-
-    private static ResourceLocation model(String caseName, String group) {
-        return new ResourceLocation(ModTek.MOD_ID, "block/" + caseName + "_" + group);
     }
 
     public PcCaseRenderer(BlockEntityRendererProvider.Context ctx) {
@@ -69,37 +62,40 @@ public class PcCaseRenderer implements BlockEntityRenderer<PcCaseBlockEntity> {
     }
 
     @Override
-    public void render(PcCaseBlockEntity be, float pt, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        com.modtek.core.client.Fx.connectors(be, pose, buffers, light, overlay);   // flange onde ha cabo/tubo encostado
-        BlockState state = be.getBlockState();
-        if (!(state.getBlock() instanceof PcCaseBlock) || be.getLevel() == null) return;
-        String caseName = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-        boolean on = state.getValue(PcCaseBlock.POWERED);
-        com.modtek.core.client.MovingRenderers.hum(be, "pc_case.loop", on ? 1f : 0f, 0.22f);
+    public void render(PcCaseBlockEntity be, float pt, PoseStack pose, MultiBufferSource buf, int light, int overlay) {
+        Fx.connectors(be, pose, buf, light, overlay);                                  // flange onde ha cabo/tubo encostado
+        BlockState st = be.getBlockState();
+        if (!(st.getBlock() instanceof PcCaseBlock) || be.getLevel() == null) return;
+        String name = BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath();
+        boolean on = st.getValue(PcCaseBlock.POWERED);
+        MovingRenderers.hum(be, "pc_case.loop", on ? 1f : 0f, 0.22f);
+        float time = be.getLevel().getGameTime() + pt, spin = Fx.ramp(be, on, 24f, time), pulse = 0.88f + 0.12f * Mth.sin(time * 0.1f);
         int inner = on ? LightTexture.pack(Math.max(LightTexture.block(light), 11), LightTexture.sky(light)) : light;
-        VertexConsumer solid = buffers.getBuffer(RenderType.cutout());
         pose.pushPose();
-        PartialModels.faceLikeBlockstate(pose, state.getValue(PcCaseBlock.FACING));
+        PartialModels.faceLikeBlockstate(pose, st.getValue(PcCaseBlock.FACING));
         for (int i = 0; i < PcCaseBlockEntity.SLOTS; i++) {
             HardwarePart p = be.part(i);
             String g = p == null ? null : group(p);
             if (g == null) continue;
-            boolean secondRam = i == PcCaseBlockEntity.SLOT_RAM + 1;
-            if (secondRam) {
-                pose.pushPose();
-                pose.translate(0, 0, 1.5f / 16f);
+            pose.pushPose();
+            if (i == PcCaseBlockEntity.SLOT_RAM + 1) pose.translate(0, 0, RAM_STEP);
+            Fx.part(pose, buf, st, "pc_peca_" + g, inner, overlay);
+            boolean glows = p.type == HardwarePart.Type.MOTHERBOARD || p.type == HardwarePart.Type.RAM || p.type == HardwarePart.Type.GPU
+                    || p.type == HardwarePart.Type.DRIVE || g.equals("cpu_t2");
+            if (on && glows) Fx.shine(pose, buf, st, "pc_peca_" + g + "_luz", overlay, pulse);
+            if (g.equals("psu")) Fx.part(pose, buf, st, "pc_peca_psu_cables", inner, overlay);
+            if (g.equals("cooler")) {
+                Fx.spin(pose, Axis.XP, spin, 8, 11.3f, 10.3f);
+                Fx.part(pose, buf, st, "pc_peca_cooler_pas", inner, overlay);
             }
-            PartialModels.draw(pose, solid, state, model(caseName, g), inner, overlay);
-            if (g.equals("psu")) PartialModels.draw(pose, solid, state, model(caseName, "psu_cables"), inner, overlay);
-            if (secondRam) pose.popPose();
+            pose.popPose();
         }
-        if (on) {
-            long t = be.getLevel().getGameTime();
-            float pulse = 0.7f + 0.3f * Mth.sin((t + pt) * 0.1f);
-            VertexConsumer vc = buffers.getBuffer(RenderType.lightning());
-            HardwareRender.glow(vc, pose.last().pose(), 0.08f, 0.9f, 0.12f, 0.88f, 0.92f, 0.16f, 0x35D6F0, Math.round(150 * pulse));
-            HardwareRender.glow(vc, pose.last().pose(), 0.08f, 0.1f, 0.12f, 0.88f, 0.12f, 0.16f, 0x35D6F0, Math.round(150 * pulse));
-        }
+        pose.pushPose();                                                             // a ventoinha grande: na frente do classico, no teto do panoramico
+        if (name.equals("pc_case_panoramic")) Fx.spin(pose, Axis.YP, spin, 8, 0, 8);
+        else Fx.spin(pose, Axis.ZP, spin, 8, 8.3f, 8);
+        Fx.part(pose, buf, st, name + "_pas", light, overlay);
+        pose.popPose();
+        Fx.part(pose, buf, st, name + "_vidro", light, overlay, 0xFFFFFF, 1f, RenderType.translucent());
         pose.popPose();
     }
 }

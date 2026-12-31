@@ -5,91 +5,71 @@
   "particle": "modtek:item/pc_cpu_cooler"
  },
  "base": {
-  "parent": "modtek:block/pc_case_standard_cooler",
+  "parent": "modtek:block/pc_mao_cooler",
   "display": {
    "firstperson_righthand": {
     "rotation": [
-     10,
-     135,
+     0,
+     45,
      0
     ],
-    "translation": [
-     2.893,
-     -3.84,
-     2.495
-    ],
     "scale": [
-     1.6364,
-     1.6364,
-     1.6364
+     0.45,
+     0.45,
+     0.45
     ]
    },
    "thirdperson_righthand": {
     "rotation": [
-     50,
-     135,
+     75,
+     45,
      0
     ],
     "translation": [
-     2.25,
-     -1.727,
-     -0.433
+     0,
+     2.5,
+     0
     ],
     "scale": [
-     1.2727,
-     1.2727,
-     1.2727
+     0.38,
+     0.38,
+     0.38
     ]
    },
    "ground": {
-    "rotation": [
-     10,
-     135,
+    "translation": [
+     0,
+     3,
      0
     ],
-    "translation": [
-     1.928,
-     -1.893,
-     1.663
-    ],
     "scale": [
-     1.0909,
-     1.0909,
-     1.0909
+     0.35,
+     0.35,
+     0.35
     ]
    },
    "fixed": {
     "rotation": [
      0,
-     135,
+     90,
      0
     ],
-    "translation": [
-     3.536,
-     -6.5,
-     4.243
-    ],
     "scale": [
-     2.0,
-     2.0,
-     2.0
+     0.8,
+     0.8,
+     0.8
     ]
    },
    "head": {
-    "rotation": [
-     10,
-     135,
+    "translation": [
+     0,
+     12,
      0
     ],
-    "translation": [
-     3.214,
-     7.511,
-     2.772
-    ],
     "scale": [
-     1.8182,
-     1.8182,
-     1.8182
+     0.8,
+     0.8,
+     0.8
     ]
    }
   }
