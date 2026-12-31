@@ -64,14 +64,14 @@ public class HwRenderer implements BlockEntityRenderer<HwBenchBlockEntity> {
     /** Sem peca: ferramentas guardadas no tapete. */
     private static void idle(HwPaint g, double time) {
         g.turn(-5, 0, -1, 28, () -> {
-            g.at(-5, HwPaint.TOP + .2, -1, 5, 1, 1.1, 0xF08A1C);
+            g.at(-5, HwPaint.TOP + .2, -1, 5, 1, 1.1, 0x454960);
             g.at(-1.6, HwPaint.TOP + .5, -1, 2, .5, .5, 0xC8D0DC);
         });
         g.turn(5, 0, -2, -20, () -> {
-            g.at(5, HwPaint.TOP + .2, -2, 4.4, .9, 1.2, 0x2850C8);
+            g.at(5, HwPaint.TOP + .2, -2, 4.4, .9, 1.2, 0x2C8CB0);
             g.at(8, HwPaint.TOP + .5, -2, 2, .4, .4, 0xD8DEE8);
         });
-        g.at(1, HwPaint.TOP + .2, 1.5, 5, .5, 5, 0x1C6A50);
+        g.at(1, HwPaint.TOP + .2, 1.5, 5, .5, 5, 0x262837);
         g.light(1, HwPaint.TOP + .7, 1.5, 1.4, .3 + Math.max(0, Math.sin(time * 2)) * .1, 1.4, 0x35D6F0);
     }
 

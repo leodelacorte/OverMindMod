@@ -28,7 +28,7 @@ def broca():
     fixo += disco(8, 8, 4.6, 4.6, 5.2, lambda q, t: "k", "k")
     p = []
     for i, (r, a, b) in enumerate(((4.3, .4, 4.6), (3.4, -2.8, .4), (2.4, -5.6, -2.8), (1.4, -7.8, -5.6))):
-        p += disco(8, 8, r, a, b, ACO(.8), "yoih") + (dentes(8, 8, r, a - .3, a + 2.2, 2, 45 * i, 1.4, .5) if i < 3 else [])
+        p += disco(8, 8, r, a, b, ACO(.8), "4oih") + (dentes(8, 8, r, a - .3, a + 2.2, 2, 45 * i, 1.4, .5) if i < 3 else [])
     p.append(cx(7.3, 7.3, -8.6, 8.7, 8.7, -7.4, "zyx"))
     return {"fixo": fixo, "ponta": p}
 
@@ -64,7 +64,7 @@ def moedor():
     for nome, z, passo in (("rolo_a", 5, 0), ("rolo_b", 11, 45)):
         r = disco(0, 0, 1.7, -6.2, 6.2, ACO(.5), "4oihhhhhhhio")
         for k in (-5.6, -2.8, 0, 2.8) if nome == "rolo_a" else (-4.2, -1.4, 1.4, 4.2):
-            r += disco(0, 0, 3, k, k + 1.3, lambda q, t: "y" if q > .85 else "w", "yx") + dentes(0, 0, 3, k, k + 1.3, 4, passo, 1.6, .8, "zy\nyx")
+            r += disco(0, 0, 3, k, k + 1.3, lambda q, t: "w" if q > .85 else "v", "wv") + dentes(0, 0, 3, k, k + 1.3, 4, passo, 1.6, .8, "yx\nwv")
         out[nome] = virar(r, "x", (0, 0, 0), (8, 10.5, z))
     return out
 
@@ -123,6 +123,7 @@ def exportar(maquinas, textura):
                     T.grava(f"models/block/{nome}_{'luz' if k == 'fixo' else k}_{estado}.json", T.modelo(luz, None, atlas, textura))
         T.acende("on")
         T.grava(f"models/item/{nome}.json", T.modelo([e for v in fazer().values() for e in v], {"display": VISTA, "gui_light": "side"}, atlas, textura))
+    T.Image.fromarray(painel(16, 16)).save(os.path.join(T.ASSETS, "textures", "block", "tek_particula.png"))
     atlas.im.save(os.path.join(T.ASSETS, "textures", "block", textura + ".png"))
 
 

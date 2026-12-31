@@ -40,41 +40,6 @@ def lampada(p0, p1, r=.9):
     return {"luz": (PM().cyl(p0, p1, r, "Z", 10, glow=True), None, False), "luz_icone": (PM().cyl(p0, p1, r, "V", 10, glow=True), None)}
 
 
-def braco():
-    """Pedestal redondo em degraus, contrapeso atras e mangueira de cobre: le como braco de longe."""
-    familia("mecanica")
-    vs = vistas1(11, 0, 3)
-    b = Model(1)
-    b.body("base", (1, 15), (0, 2), (3, 13), mat="F")                           # sapata em cruz
-    b.body("base", (3, 13), (0, 2), (1, 15), mat="F")
-    for x, z in ((1.5, 7), (12.5, 7), (7, 1.5), (7, 12.5)):
-        b.part("parafuso", "B", (x, x + 2), (2, 2.5), (z, z + 2), style="rivet")
-    b.part("caixa", "M", (5, 11), (1, 3), (.5, 1), style="rivet")
-    anel = PM().turn([(6.4, 2), (6.4, 3.2), (5.6, 4.2), (0, 4.2)], "S").turn([(6.6, 2.6), (6.6, 3.2), (6.3, 3.2)], "B")
-    torre = PM().turn([(4.8, 4.2), (4.8, 5.4), (4, 6), (0, 6)], "F")
-    for x0, x1 in ((4, 6), (10, 12)):                                           # garfo do ombro
-        torre.tbox((x0, 5.5, 5.5), (x1, 9.5, 10.5), "M", "rivet")
-    torre.cyl((3.5, 7, 8), (12.5, 7, 8), 1.5, "B")                               # eixo do ombro (y 7)
-    torre.tbox((6, 6, 10.5), (10, 10, 14.5), "F", "rivet").tbox((5.6, 7, 11.5), (10.4, 9, 13.5), "B")      # contrapeso
-    baixo = PM().tbox((6.2, 6, 6.6), (9.8, 16, 9.4), "M", None)                  # antebraco; gira em (y 7, z 8)
-    baixo.tbox((5.9, 8.5, 6.3), (10.1, 9.7, 9.7), "B", "rivet").tbox((5.9, 14, 6.3), (10.1, 15.2, 9.7), "B", "rivet")
-    baixo.cyl((8, 8, 10.4), (8, 12, 10.3), 1.1, "F", 8).cyl((8, 12, 10.3), (8, 16, 10), .6, "S", 8)       # pistao
-    baixo.cyl((5.5, 17, 8), (10.5, 17, 8), 2.4, "F").cyl((5, 17, 8), (11, 17, 8), 1.3, "B")               # cotovelo (y 17)
-    baixo.cyl((4.8, 17, 8), (5, 17, 8), .8, "A", glow=True).cyl((11, 17, 8), (11.2, 17, 8), .8, "A", glow=True)
-    cima = PM().tbox((6.7, 18, 6.8), (9.3, 24, 9.2), "M", None).tbox((6.4, 19, 6.5), (9.6, 20.2, 9.5), "B", "rivet")   # gira em (y 17, z 8)
-    cima.hose([(9.3, 18, 9.6), (9.8, 20, 10.1), (9.5, 22.5, 9.9), (8.6, 24.4, 9.2)], .5, "C")            # mangueira
-    cima.turn([(1.9, 24), (1.9, 25.4), (0, 25.4)], "B")
-    cima.tbox((5, 25.4, 6.9), (11, 26.6, 9.1), "F", "rivet")                     # palma
-    dedo = PM().tbox((5.1, 26.6, 7.2), (6.4, 28.6, 8.8), "S").tbox((5.7, 28.6, 7.2), (7, 30, 8.8), "S")
-    dedo2 = dedo.rotated("y", 180, (8, 0, 8))
-    luz = lampada((8, 2.2, .2), (8, 2.2, .55))
-    pose_cima = cima.merged(dedo, dedo2).rotated("x", 100, (8, 17, 8))           # dobrado para o icone
-    icone = torre.merged(baixo.merged(pose_cima).rotated("x", -28, (8, 7, 8))).rotated("y", 180, (8, 0, 8))
-    finish("mechanical_arm", b, vs, {
-        "anel": (anel, None), "torre": (torre, None, False), "baixo": (baixo, None, False), "cima": (cima, None, False),
-        "dedo": (dedo, None, False), "dedo2": (dedo2, None, False), **luz, "icone": (icone, None)}, ONE)
-
-
 def vistas_baixas(seed, y1):
     """Vistas de um corpo baixo (0..y1): viga embaixo e em cima, painel da familia no meio."""
     vs = make_views(1)
@@ -290,14 +255,14 @@ def drone():
     finish("ai_drone", b, vs, {"casco": (casco, None, False), "helice": (helice, None, False), "inteiro": (pronto, None)}, None, item=False)
 
 
-ALL = {"braco": braco, "quarry": quarry, "sintetizador": sintetizador,
+ALL = { "quarry": quarry, "sintetizador": sintetizador,
        "recicladora": recicladora, "criogenica": criogenica, "lixiviadora": lixiviadora, "drone": drone}
 
 
 def folha():
     """Uma imagem com todas as maquinas lado a lado (vista de frente-cima)."""
     ims = []
-    for n in ("mechanical_arm", "ai_drone",
+    for n in ("ai_drone",
               "laser_quarry", "matter_synthesizer", "acid_recycler", "cryo_plant", "leaching_vat"):
         p = os.path.join(HERE, n, "previa_" + n + ".png")
         if os.path.exists(p):

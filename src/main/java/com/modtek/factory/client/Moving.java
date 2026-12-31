@@ -8,7 +8,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Pecas que giram nas maquinas da fabrica (modelos parciais de tools/fabrica/gerar_fabrica.py, onde estao os pivos). */
+/** Pecas que giram nas maquinas da fabrica (modelos parciais de tools/fabrica/pedreira_tek.py e lote1_tek.py, onde estao os pivos). */
 public final class Moving {
     public static final List<String> PARTS = List.of("quarry_luz_on", "quarry_luz_erro", "quarry_carro_on", "quarry_carro_erro", "quarry_viga_on", "quarry_viga_erro",
             "quarry_capitel_on", "quarry_capitel_erro", "quarry_cabeca_on", "quarry_cabeca_erro",

@@ -34,7 +34,9 @@ import java.util.List;
 public final class MachineRenderers {
     /** Modelos parciais que o jogo precisa carregar. */
     public static final List<String> PARTS = List.of(
-            "mechanical_arm_anel", "mechanical_arm_torre", "mechanical_arm_baixo", "mechanical_arm_cima", "mechanical_arm_dedo", "mechanical_arm_dedo2", "mechanical_arm_luz",
+            "mechanical_arm_anel", "mechanical_arm_torre", "mechanical_arm_baixo", "mechanical_arm_cima", "mechanical_arm_dedo", "mechanical_arm_dedo2",
+            "mechanical_arm_luz_on", "mechanical_arm_luz_erro", "mechanical_arm_torre_on", "mechanical_arm_torre_erro", "mechanical_arm_baixo_on",
+            "mechanical_arm_baixo_erro", "mechanical_arm_cima_on", "mechanical_arm_cima_erro",
             "mechanical_drill_ponta", "mechanical_drill_luz_on", "mechanical_drill_luz_erro", "mechanical_saw_lamina", "mechanical_saw_lamina_on",
             "mechanical_saw_lamina_erro", "mechanical_saw_luz_on", "mechanical_saw_luz_erro", "mechanical_harvester_luz_on", "mechanical_harvester_luz_erro",
             "mechanical_harvester_rolo", "laser_quarry_fixo", "laser_quarry_lente", "laser_quarry_aro", "laser_quarry_luz",
@@ -121,13 +123,12 @@ public final class MachineRenderers {
 
     /** Centro da luz de status de cada maquina, em pixels do modelo (lampada() de gerar_automacao.py). */
     private static final java.util.Map<String, float[]> LAMP_AT = java.util.Map.of(
-            "mechanical_arm", new float[]{8, 2.2f, .2f},
             "laser_quarry", new float[]{8, 1.8f, .1f}, "matter_synthesizer", new float[]{8, 1.8f, .1f},
             "acid_recycler", new float[]{8, 14.3f, .1f}, "cryo_plant", new float[]{8, 14.3f, .1f}, "leaching_vat", new float[]{8, 2, .1f},
             "atomized_engine", new float[]{2.4f, 9.1f, 1.8f});
 
-    /** As que ja estao no estilo tek (tools/fabrica/lote1_tek.py): a luz faz parte do desenho. */
-    public static final java.util.Set<String> TEK = java.util.Set.of("mechanical_saw", "mechanical_drill", "mechanical_harvester");
+    /** As que ja estao no estilo tek (tools/fabrica/lote1_tek.py e lote2_tek.py): a luz faz parte do desenho. */
+    public static final java.util.Set<String> TEK = java.util.Set.of("mechanical_saw", "mechanical_drill", "mechanical_harvester", "mechanical_arm");
 
     /** Gelo respirando = trabalhando, vermelha piscando = problema, nada = parada. */
     private static void shine(UtilityMachine be, Ctx c, String name) {
@@ -169,10 +170,13 @@ public final class MachineRenderers {
         c.part("mechanical_arm_anel");
         Fx.spin(ps, Axis.YP, -yaw, 8, 0, 8);
         c.part("mechanical_arm_torre");
+        shine(be, c, "mechanical_arm_torre");
         Fx.spin(ps, Axis.XP, -24f + reach * 60f + breathe, 8, 7, 8);                 // ombro
         c.part("mechanical_arm_baixo");
+        shine(be, c, "mechanical_arm_baixo");
         Fx.spin(ps, Axis.XP, 112f - reach * 70f - breathe, 8, 17, 8);                // cotovelo
         c.part("mechanical_arm_cima");
+        shine(be, c, "mechanical_arm_cima");
         float close = be.grip(c.pt);
         ps.pushPose();
         ps.translate((0.25f - close) / 16f, 0, 0);

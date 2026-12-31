@@ -16,9 +16,9 @@ ASSETS = os.path.join(AQUI, "..", "..", "src", "main", "resources", "assets", "m
 H = lambda s: tuple(int(s[i:i + 2], 16) for i in (0, 2, 4))
 # 0-7 aco, g-o grafite, k vidro preto, w-z metal duro dos dentes, L-N luz (trocada conforme o estado)
 P = {"0": H("191724"), "1": H("272637"), "2": H("37384c"), "3": H("494c62"), "4": H("5e637a"), "5": H("777f92"), "6": H("949fab"), "7": H("b4c0c4"),
-     "g": H("15151f"), "h": H("1f202d"), "i": H("2b2d3d"), "o": H("3b3e52"), "k": H("07060c"),
+     "g": H("191a26"), "h": H("262837"), "i": H("33364a"), "o": H("454960"), "k": H("07060c"),
      "v": H("4d5468"), "w": H("7e8a99"), "x": H("b3c0c6"), "y": H("dfe9e8"), "z": H("ffffff")}
-LUZ = {"off": ("1a1c27", "242734", "303444"), "on": ("0f6f9c", "45d4ff", "e6fcff"), "erro": ("8a1020", "ff3b3b", "ffc0b0")}
+LUZ = {"off": ("202a38", "2b394a", "38495c"), "on": ("0f6f9c", "45d4ff", "e6fcff"), "erro": ("8a1020", "ff3b3b", "ffc0b0")}
 
 
 def acende(estado):
@@ -263,9 +263,8 @@ def casca(pecas, apagadas):
 
 # ---------------------------------------------------------------- saida
 class Atlas:
-    LADO = 256
-
-    def __init__(self):
+    def __init__(self, lado=256):
+        self.LADO = lado
         self.im, self.x, self.y, self.alto, self.ja = Image.new("RGBA", (self.LADO,) * 2), 0, 0, 0, {}
 
     def uv(self, t):
@@ -299,7 +298,7 @@ def modelo(pecas, extra=None, atlas=None, textura="quarry_tek"):
                 q["faces"][NOMES[k]]["tintindex"] = 0
         els.append(q)
     tex = "modtek:block/" + textura
-    m = {"credit": "ModTek - tools/fabrica/pedreira_tek.py", "render_type": "minecraft:cutout", "textures": {"t": tex, "particle": tex}, "elements": els}
+    m = {"credit": "ModTek - tools/fabrica/pedreira_tek.py", "render_type": "minecraft:cutout", "textures": {"t": tex, "particle": "modtek:block/tek_particula"}, "elements": els}
     m.update(extra or {})
     return m
 

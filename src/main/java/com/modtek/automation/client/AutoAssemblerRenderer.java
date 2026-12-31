@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-/** Ingredientes nas casas em cima, a peca girando no meio e a luz de status na frente (verde, ambar, vermelha). */
+/** Ingredientes nas casas em cima, a peca girando no meio e a janela acesa (gelo trabalhando, vermelha com problema). */
 @OnlyIn(Dist.CLIENT)
 public final class AutoAssemblerRenderer implements BlockEntityRenderer<AutoAssemblerBlockEntity> {
     @Override
@@ -34,6 +34,8 @@ public final class AutoAssemblerRenderer implements BlockEntityRenderer<AutoAsse
         item(be.shownProduct(), 0.4f, pose, buf, light, overlay, be);
         pose.popPose();
 
+        boolean lit = be.mood() != UtilityMachine.Mood.IDLE, ok = be.mood() == UtilityMachine.Mood.WORKING;
+        float glow = ok ? .85f + .15f * (float) Math.sin(time * .09f) : time % 20 < 11 ? 1f : .35f;
         float work = be.speed();                                       // dois bracos que montam enquanto ela trabalha
         for (int side = 0; side < 2; side++) {
             float sway = (float) Math.sin(time * 0.25f + side * 3.1f) * work;
@@ -42,16 +44,14 @@ public final class AutoAssemblerRenderer implements BlockEntityRenderer<AutoAsse
             pose.mulPose(Axis.YP.rotationDegrees(45 + 180 * side + 14 * sway));
             pose.translate(-0.5f, 0, -0.5f);
             Fx.part(pose, buf, be.getBlockState(), "montadora_braco", light, overlay);
+            if (lit) Fx.shine(pose, buf, be.getBlockState(), "montadora_braco", ok, overlay, glow);
             pose.popPose();
         }
 
-        UtilityMachine.Status st = be.status();
-        if (be.mood() == UtilityMachine.Mood.IDLE) return;
-        int color = st == UtilityMachine.Status.WORKING ? 0x6CF08C
-                : st == UtilityMachine.Status.NO_POWER ? 0xFF4A3A : 0xFFA830;
+        if (!lit) return;
         pose.pushPose();
         Fx.face(pose, be.getBlockState().getValue(AutoAssemblerBlock.FACING));
-        Fx.glow(pose, buf, 0.5f, 3f / 16f, -0.03f, 0.18f, color, 0.6f);
+        Fx.shine(pose, buf, be.getBlockState(), "auto_assembler_luz", ok, overlay, glow);
         pose.popPose();
     }
 

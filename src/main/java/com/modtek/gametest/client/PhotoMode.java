@@ -1456,7 +1456,8 @@ public final class PhotoMode {
 
     /** As maquinas novas da fabrica ao lado de duas antigas, com energia, de frente, de costas e de noite. */
     private static void newMachines() {
-        String[] ids = {"mechanical_saw", "mechanical_drill", "mechanical_harvester", "quarry", "warehouse", "warehouse_shelf", "animal_pen", "mob_grinder", "robot_arm", "hw_bench"};
+        String[] ids = {"mechanical_saw", "mechanical_drill", "mechanical_harvester", "quarry", "warehouse", "warehouse_shelf", "animal_pen", "mob_grinder", "robot_arm", "hw_bench",
+                "auto_assembler", "mechanical_arm", "conveyor", "belt_press", "belt_saw", "belt_splitter", "belt_filter", "belt_lift", "belt_bridge"};
         int x0 = 60, gap = 5;
         SHOTS.add(new Shot("limpa", 80, () -> server(p -> {
             prepare(p);

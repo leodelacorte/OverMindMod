@@ -35,7 +35,7 @@ import java.util.Map;
 public final class MovingRenderers {
     public static final List<String> PARTS = List.of("security_camera_cabeca", "uplink_antenna_prato", 
             "farm_carro_poste", "farm_carro_viga", "farm_carro_motor", "mega_mesa", "mega_press_ponte", "mega_press_cabeca",
-            "mega_rolo", "mega_cadinho", "mega_metal", "montadora_braco",
+            "mega_rolo", "mega_cadinho", "mega_metal", "montadora_braco", "montadora_braco_on", "montadora_braco_erro", "auto_assembler_luz_on", "auto_assembler_luz_erro",
             "belt_press_head", "belt_saw_blade");
 
     /** Para onde cada camera esta olhando agora (graus), para virar suave e nao aos saltos. */

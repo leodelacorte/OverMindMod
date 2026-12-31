@@ -129,14 +129,6 @@ def blocos():
             box(5, 14.5, 5, 11, 16.5, 11, "aco"), box(6.5, 16.5, 6.5, 9.5, 17.5, 9.5, "latao")]
         modelo(nome, els, {"frente": nome + "_front"})
 
-    modelo("auto_assembler", moldura("ferro", 2) + [
-        box(1, 0, 1, 15, 3, 15, "grafite"),
-        box(1.5, 3, 1.5, 14.5, 12, 14.5, "ferro", faces={"north": "frente", "south": "lado", "east": "lado", "west": "lado"}, cheia=("north", "south", "east", "west")),
-        box(0.5, 12, 0.5, 15.5, 14, 15.5, "latao"),
-        box(2, 14, 2, 14, 16, 14, "aco", faces={"up": "topo"}, cheia=("up",)),
-        box(-0.5, 5, 6, 1.5, 10, 10, "cobre"), box(14.5, 5, 6, 16.5, 10, 10, "cobre")],
-        {"frente": "auto_assembler_front", "lado": "auto_assembler_side", "topo": "auto_assembler_top"})
-
     modelo("farm_station", [
         box(0, 0, 0, 16, 3, 16, "ferro"), box(-0.25, 0, -0.25, 3, 4, 3, "latao"), box(13, 0, -0.25, 16.25, 4, 3, "latao"),
         box(-0.25, 0, 13, 3, 4, 16.25, "latao"), box(13, 0, 13, 16.25, 4, 16.25, "latao"),
@@ -196,10 +188,6 @@ def pecas():
     modelo("mega_metal", [box(-6, 1, -6, 22, 4, 22, "quente")])
 
     # braco da Montadora: gira em torno do proprio centro (8, 8) e aponta para +x
-    modelo("montadora_braco", [
-        box(6, 16, 6, 10, 18, 10, "latao"), box(7, 18, 7, 9, 23, 9, "aco"), box(6.5, 22.5, 6.5, 9.5, 25, 9.5, "cobre"),
-        box(9, 23, 7.25, 14, 24.5, 8.75, "aco"), box(13, 20, 7, 15, 23.5, 9, "ferro"),
-        box(13, 18.5, 6.5, 14, 20, 7.5, "latao"), box(13, 18.5, 8.5, 14, 20, 9.5, "latao")])
 
 
 def main():
