@@ -1509,7 +1509,7 @@ public final class PhotoMode {
                 if (!(l.getBlockEntity(onde.apply(id)) instanceof com.modtek.machines.shaping.ShapingMachineBlockEntity m)) continue;
                 m.getCapability(ForgeCapabilities.ENERGY, Direction.UP).ifPresent(en -> en.receiveEnergy(1000, false));
                 int in = com.modtek.machines.shaping.ShapingMachineBlockEntity.IN, tool = com.modtek.machines.shaping.ShapingMachineBlockEntity.TOOL;
-                if (m.items().getStackInSlot(in).getCount() < 4) m.items().setStackInSlot(in, new ItemStack(id.equals("arc_cutter") ? ModItems.IRON_PLATE.get() : id.equals("cnc_lathe") ? Items.COPPER_INGOT : Items.BLAZE_ROD, 32));
+                if (m.items().getStackInSlot(in).getCount() < 4) m.items().setStackInSlot(in, new ItemStack(id.equals("arc_cutter") ? ForgeRegistries.ITEMS.getValue(ModTek.id("iron_plate")) : id.equals("cnc_lathe") ? Items.COPPER_INGOT : Items.BLAZE_ROD, 32));
                 if (m.items().getStackInSlot(tool).isEmpty()) m.items().setStackInSlot(tool, new ItemStack(id.equals("cnc_lathe") ? ModItems.LATHE_BIT_STEEL.get() : ModItems.RESONATOR_CRYSTAL.get()));
                 m.items().setStackInSlot(com.modtek.machines.shaping.ShapingMachineBlockEntity.OUT, ItemStack.EMPTY);
             }
