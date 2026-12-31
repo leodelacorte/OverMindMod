@@ -18,7 +18,8 @@ H = lambda s: tuple(int(s[i:i + 2], 16) for i in (0, 2, 4))
 P = {"0": H("191724"), "1": H("272637"), "2": H("37384c"), "3": H("494c62"), "4": H("5e637a"), "5": H("777f92"), "6": H("949fab"), "7": H("b4c0c4"),
      "g": H("191a26"), "h": H("262837"), "i": H("33364a"), "o": H("454960"), "k": H("07060c"),
      "v": H("4d5468"), "w": H("7e8a99"), "x": H("b3c0c6"), "y": H("dfe9e8"), "z": H("ffffff")}
-LUZ = {"off": ("202a38", "2b394a", "38495c"), "on": ("0f6f9c", "45d4ff", "e6fcff"), "erro": ("8a1020", "ff3b3b", "ffc0b0")}
+LUZ = {"off": ("202a38", "2b394a", "38495c"), "on": ("0f6f9c", "45d4ff", "e6fcff"), "erro": ("8a1020", "ff3b3b", "ffc0b0"),
+       "ia": ("5a1fa8", "a86bff", "f0e2ff")}                                      # a IA esta no comando
 
 
 def acende(estado):

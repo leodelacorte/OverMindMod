@@ -1,0 +1,46 @@
+"""Fabrica que pensa: o Cerebro, o Olho da Linha e o Conector Neural.  SO DESENHO por enquanto (nada disto esta no jogo)."""
+from lote2_tek import LISA, cily, esteira
+from lote3_tek import tira
+from tek import *
+
+
+def cerebro():
+    """Bloco com um nucleo flutuando em cima: um cristal facetado dentro de dois aneis que giram em sentidos opostos."""
+    b = carcaca(0, 0, 0, 16, 9, 16, topo=painel(16, 16, miolo="g"))
+    b += cily(8, 8, 9, 10.4, 6, LISA, "654") + cily(8, 8, 10.4, 11.2, 5, lambda q, t: "N" if .55 < q < .85 else "g", "M") + cily(8, 8, 11, 12, 2.6, LISA, "65")
+    for x in (1, 12.8):                                                                                       # quatro garras que seguram o campo
+        for z in (1, 12.8):
+            dx, dz = (1.2 if x < 8 else -1.2), (1.2 if z < 8 else -1.2)
+            b += [cx(x, 9, z, x + 2.2, 15, z + 2.2, "654"), cx(x + dx, 15, z + dz, x + dx + 2.2, 17, z + dz + 2.2, "65"), cx(x + dx + .5, 17, z + dz + .5, x + dx + 1.7, 17.8, z + dz + 1.7, "N")]
+    face = arte("NMMMML\nNNMMML\nMNNMML\nMMNNML\nLMMNNL\nLLMMNL")
+    nucleo = [cx(5, 18.4, 5, 11, 24.4, 11, face, rot=("y", 45), o=(8, 21, 8)), cx(6, 17, 6, 10, 25.8, 10, "NML", rot=("y", 45), o=(8, 21, 8)), cx(7, 15.8, 7, 9, 27, 9, "NM", rot=("y", 45), o=(8, 21, 8))]
+    anel1 = anel(8, 21, 7.2, 8.4, 7.3, 8.7, "6\n5", "654") + anel(8, 21, 6.9, 7.25, 7.6, 8.4, "N", "N")
+    anel2 = virar(anel(0, 0, 5.8, 6.7, -.6, .6, "6\n5", "654"), "y", (0, 0, 0), (8, 21, 8))
+    return {"fixo": b, "nucleo": nucleo, "anel1": anel1, "anel2": anel2}
+
+
+def olho():
+    """Fica em cima da esteira: a lente olha cada peca e o empurrador tira a ruim."""
+    b = esteira()["fixo"]
+    for x in (-.6, 14):
+        b.append(cx(x, 0, 5, x + 2.6, 17, 11, "654", n=tira(17), s=tira(17), e="painel", w="painel"))
+    b.append(cx(-1, 16, 4, 17, 19.6, 12, "654", u="painel", **{k: arte("6666666666666666\nggLMMNNNNNNMMLgg\ngggggggggggggggg\n4444444444444444") for k in "ns"}))
+    b += cily(8, 8, 19.6, 21.4, 3.6, LISA, "654") + cily(8, 8, 21.4, 22, 2.4, lambda q, t: "N" if q < .7 else "M", "N")
+    for r, z, tom in ((3, 4.6, "6"), (2.5, 4.2, "g"), (1.9, 3.9, "M"), (1, 3.6, "N")):                          # lente em degraus, acima das pecas (y 11)
+        b += disco(8, 14.2, r, z, 6.4, lambda q, t, tom=tom: tom, tom if tom != "g" else "4")
+    b += [cx(6, 13, 6.4, 10, 16, 9.6, "54")]
+    b += [cx(1.4, 7.4, 12.6, 3, 10.4, 15.4, "yxw"), cx(-.8, 8, 13.2, 1.4, 9.8, 14.8, "54")]                    # empurrador
+    return {"fixo": b}
+
+
+def conector():
+    """Plaquinha que encosta em qualquer maquina e liga ela na IA."""
+    b = disco(8, 8, 4.6, 14.4, 16, lambda q, t: "6" if q > .85 else "4" if q > .72 else "g", "654")
+    b += disco(8, 8, 2.7, 13.6, 14.6, lambda q, t: "M" if q > .7 else "N", "M")
+    for x, y in ((7.4, 11), (7.4, 3.8), (3.8, 7.4), (11, 7.4)):
+        b.append(cx(x, y, 14, x + 1.2, y + 1.2, 14.6, "N"))
+    b.append(cx(7.2, 0, 14.8, 8.8, 3.6, 16, "5N4"))
+    return {"fixo": b}
+
+
+BLOCOS = {"factory_brain": cerebro, "line_eye": olho, "neural_link": conector}
