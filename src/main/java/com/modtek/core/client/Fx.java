@@ -218,6 +218,38 @@ public final class Fx {
         fv(vc, m, bx, by, bz, u1, v0, r, g, b, al, light, 1, 0, 0); fv(vc, m, bx, ay, bz, u1, v1, r, g, b, al, light, 1, 0, 0);
     }
 
+    /** O mesmo liquido num tanque de oito lados: centro (x, z) e raio ate o meio da face, em pixels. */
+    public static void fluidPrism(PoseStack pose, MultiBufferSource buf, FluidStack fs, float x, float z, float r, float y0, float y1, int light) {
+        if (fs.isEmpty()) return;
+        IClientFluidTypeExtensions ext = IClientFluidTypeExtensions.of(fs.getFluid());
+        TextureAtlasSprite sp = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ext.getStillTexture(fs));
+        int c = ext.getTintColor(fs), lum = fs.getFluid().getFluidType().getLightLevel(fs);
+        if (lum > 0) light = LightTexture.pack(Math.max(LightTexture.block(light), lum), LightTexture.sky(light));
+        VertexConsumer vc = buf.getBuffer(RenderType.translucent());
+        Matrix4f m = pose.last().pose();
+        int cr = c >> 16 & 255, cg = c >> 8 & 255, cb = c & 255, al = Math.max(160, c >>> 24);
+        float[] px = new float[8], pz = new float[8];
+        float corner = r / Mth.cos(Mth.PI / 8);
+        for (int i = 0; i < 8; i++) {
+            float a = (i + 0.5f) * Mth.PI / 4;
+            px[i] = x + Mth.cos(a) * corner;
+            pz[i] = z + Mth.sin(a) * corner;
+        }
+        float s = 1 / 16f, w = 2 * r * 0.4142f, u0 = sp.getU(8 - w / 2), u1 = sp.getU(8 + w / 2), v0 = sp.getV(16 - y1), v1 = sp.getV(16 - y0);
+        for (int i = 0; i < 8; i++) {
+            int k = (i + 1) % 8;
+            float a = (i + 1) * Mth.PI / 4, nx = Mth.cos(a), nz = Mth.sin(a);
+            fv(vc, m, px[i] * s, y0 * s, pz[i] * s, u0, v1, cr, cg, cb, al, light, nx, 0, nz);
+            fv(vc, m, px[i] * s, y1 * s, pz[i] * s, u0, v0, cr, cg, cb, al, light, nx, 0, nz);
+            fv(vc, m, px[k] * s, y1 * s, pz[k] * s, u1, v0, cr, cg, cb, al, light, nx, 0, nz);
+            fv(vc, m, px[k] * s, y0 * s, pz[k] * s, u1, v1, cr, cg, cb, al, light, nx, 0, nz);
+        }
+        for (int i = 0; i < 3; i++) {                                                // a tampa: o octogono em tres faixas
+            for (int k : new int[]{7 - i, 6 - i, 1 + i, i})
+                fv(vc, m, px[k] * s, y1 * s, pz[k] * s, sp.getU(Mth.clamp(px[k], 0, 16)), sp.getV(Mth.clamp(pz[k], 0, 16)), cr, cg, cb, al, light, 0, 1, 0);
+        }
+    }
+
     private static void fv(VertexConsumer vc, Matrix4f m, float x, float y, float z, float u, float v, int r, int g, int b, int a, int light, float nx, float ny, float nz) {
         vc.vertex(m, x, y, z).color(r, g, b, a).uv(u, v).uv2(light).normal(nx, ny, nz).endVertex();
     }

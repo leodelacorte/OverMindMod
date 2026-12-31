@@ -153,6 +153,7 @@ public final class PhotoMode {
             else if (ONLY.equals("bancada_etapa4")) bodyShots();
             else if (ONLY.equals("bancada_etapa3")) closeups("ai_terminal", "datacenter_rack", "datacenter_ups", "rack_cooler", "network_router", "infinite_network_core", "uplink_antenna", "security_camera", "pc_case_standard", "pc_case_panoramic", "pc_monitor", "keyboard_and_mouse", "modular_desk", "holo_projector");
             else if (ONLY.equals("bancada_rede")) network();
+            else if (ONLY.equals("bancada_estoque")) storage();
             else if (ONLY.equals("bancada_tudo")) everything();
             else if (ONLY.equals("bancada_rapido")) benchQuick();
             else if (ONLY.startsWith("cena_")) scenes(ONLY.substring(5));
@@ -1327,6 +1328,32 @@ public final class PhotoMode {
                 l.setBlock(ctrl, ModBlocks.SURGICAL_CHAMBER.get().defaultBlockState().setValue(com.modtek.surgery.SurgicalChamberBlock.FACING, Direction.NORTH), 3);
             })));
             SHOTS.add(new Shot("camara_" + (whole ? "montada" : "blocos"), 60, () -> camera(Vec3.atCenterOf(ctrl).add(0, 1.6, 1), 5.2, 28, 1.6)));
+        }
+    }
+
+    /** Os nove de armazenamento e energia: vazios e depois cheios. */
+    private static void storage() {
+        String[] ids = {"item_drum", "item_drum_large", "fluid_tank", "energy_cube_t1", "energy_cube_t2", "energy_cube_t3", "energy_cube_t4", "creative_source", "holo_projector"};
+        closeups(ids);
+        SHOTS.add(new Shot("limpa", 40, () -> server(p -> {
+            var l = p.serverLevel();
+            for (int i = 0; i < ids.length; i++) {
+                var be = l.getBlockEntity(new BlockPos(i * 6, Y, 0));
+                if (be instanceof com.modtek.core.logistics.ItemDrumBlockEntity d) {
+                    for (int k = 0; k < (i == 0 ? 40 : 200); k++) d.insertItem(0, new ItemStack(i == 0 ? Items.DIAMOND : Items.IRON_INGOT, 64), false);
+                }
+                if (be instanceof com.modtek.core.logistics.FluidTankBlockEntity t)
+                    t.tank().fill(new net.minecraftforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER, com.modtek.core.logistics.FluidTankBlockEntity.CAPACITY * 6 / 10), net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                if (be instanceof com.modtek.core.energy.EnergyCubeBlockEntity c) {
+                    var tag = c.saveWithoutMetadata();
+                    tag.putInt("Energy", (int) (c.capacity() * .8));
+                    c.load(tag);
+                }
+            }
+        })));
+        for (int i = 0; i < 7; i++) {
+            BlockPos at = new BlockPos(i * 6, Y, 0);
+            SHOTS.add(new Shot("estoque_" + ids[i], 30, () -> camera(Vec3.atBottomCenterOf(at).add(0, .5, 0), 2.4, 30, .9)));
         }
     }
 

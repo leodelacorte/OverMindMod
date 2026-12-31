@@ -31,7 +31,17 @@ public class HoloProjectorRenderer implements BlockEntityRenderer<HoloProjectorB
     public void render(HoloProjectorBlockEntity be, float pt, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         com.modtek.core.client.MovingRenderers.hum(be, "holo_projector.loop", be.simId().isEmpty() ? 0f : 1f, 0.22f);
         Level level = be.getLevel();
-        if (level == null || be.simId().isEmpty()) return;
+        if (level == null) return;
+        if (be.simId().isEmpty()) {                                          // sem projeto: a casinha de luz girando sobre a lente
+            float t = level.getGameTime() + pt;
+            pose.pushPose();
+            com.modtek.core.client.Fx.part(pose, buffers, be.getBlockState(), "holo_projector_feixe", com.modtek.core.client.Fx.FULL, overlay, 0xFFFFFF, 1f, RenderType.translucent());
+            pose.translate(0, 0.02f * net.minecraft.util.Mth.sin(t * 0.08f), 0);
+            com.modtek.core.client.Fx.spin(pose, com.mojang.math.Axis.YP, t * 0.8f % 360f, 8, 0, 8);
+            com.modtek.core.client.Fx.part(pose, buffers, be.getBlockState(), "holo_projector_holo", com.modtek.core.client.Fx.FULL, overlay, 0xFFFFFF, 1f, RenderType.translucent());
+            pose.popPose();
+            return;
+        }
         Simulation sim = SimulationClient.byId(be.simId()).orElse(null);
         if (sim == null) return;
         BlockPos origin = be.getBlockPos();

@@ -467,13 +467,13 @@ public final class ModBlocks {
 
     // ---------------- Infraestrutura: Cubos de Energia T1-T4 e Tanque Industrial ----------------
     public static final RegistryObject<com.modtek.core.energy.EnergyCubeBlock> ENERGY_CUBE_T1 = BLOCKS.register("energy_cube_t1",
-            () -> new com.modtek.core.energy.EnergyCubeBlock(tech().lightLevel(s -> 4), 1));
+            () -> new com.modtek.core.energy.EnergyCubeBlock(tech().noOcclusion().lightLevel(s -> 4), 1));
     public static final RegistryObject<com.modtek.core.energy.EnergyCubeBlock> ENERGY_CUBE_T2 = BLOCKS.register("energy_cube_t2",
-            () -> new com.modtek.core.energy.EnergyCubeBlock(tech().lightLevel(s -> 6), 2));
+            () -> new com.modtek.core.energy.EnergyCubeBlock(tech().noOcclusion().lightLevel(s -> 6), 2));
     public static final RegistryObject<com.modtek.core.energy.EnergyCubeBlock> ENERGY_CUBE_T3 = BLOCKS.register("energy_cube_t3",
-            () -> new com.modtek.core.energy.EnergyCubeBlock(tech().lightLevel(s -> 8), 3));
+            () -> new com.modtek.core.energy.EnergyCubeBlock(tech().noOcclusion().lightLevel(s -> 8), 3));
     public static final RegistryObject<com.modtek.core.energy.EnergyCubeBlock> ENERGY_CUBE_T4 = BLOCKS.register("energy_cube_t4",
-            () -> new com.modtek.core.energy.EnergyCubeBlock(tech().lightLevel(s -> 11), 4));
+            () -> new com.modtek.core.energy.EnergyCubeBlock(tech().noOcclusion().lightLevel(s -> 11), 4));
     public static final RegistryObject<com.modtek.core.logistics.FluidTankBlock> FLUID_TANK = BLOCKS.register("fluid_tank",
             () -> new com.modtek.core.logistics.FluidTankBlock(tech().noOcclusion()));
 

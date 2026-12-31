@@ -37,6 +37,8 @@ public final class MovingRenderers {
             "uplink_antenna_garfo", "uplink_antenna_prato", "uplink_antenna_prato_on", "datacenter_ups_anel", "rack_cooler_pas",
             "infinite_network_core_sol", "infinite_network_core_aro", "infinite_network_core_fio", "infinite_network_core_giro",
             "datacenter_rack_helice", "datacenter_rack_vidro", "ai_terminal_cristal", "ai_terminal_vidro",
+            "energy_cube_t1_topo", "energy_cube_t2_topo", "energy_cube_t3_topo", "energy_cube_t4_topo", "energy_cube_t1_faixa", "energy_cube_t2_faixa",
+            "energy_cube_t3_faixa", "energy_cube_t4_estrela", "energy_cube_t4_vidro", "fluid_tank_vidro", "holo_projector_holo", "holo_projector_feixe",
             "farm_carro_poste", "farm_carro_viga", "farm_carro_motor",
             "mega_crusher_base", "mega_crusher_base_erro", "mega_crusher_base_on", "mega_crusher_corpo", "mega_crusher_corpo_erro",
             "mega_crusher_corpo_on", "mega_crusher_luz_erro", "mega_crusher_luz_on", "mega_furnace_base", "mega_furnace_base_erro",
@@ -155,43 +157,62 @@ public final class MovingRenderers {
         Fx.glow(pose, buf, 0.5f, 17f / 16f, -3.4f / 16f, 0.2f, 0x8FE8FF, 0.6f * p);                  // ponta do alimentador
     }
 
-    // ------------------------------------------------------------------ cubo: barra de carga na frente
-    private static final int[] TIER = {0, 0x6CF08C, 0x58C8FF, 0xC080FF, 0xFFD060};
+    // ------------------------------------------------------------------ cubo: as faixas de luz sao a carga
+    private static final int[] TIER = {0, 0x4FDC7C, 0x48C4FF, 0xFFCF48, 0xFF74CC};    // as mesmas cores de estoque_tek.NIVEL
+    private static final float[] BAND_Y = {0, 6f, 5.35f, 4.85f}, BAND_H = {0, 4f, 2.2f, 1.5f};
 
     private static void cube(EnergyCubeBlockEntity be, PoseStack pose, MultiBufferSource buf, int light, int overlay, float time) {
         float f = be.capacity() == 0 ? 0 : (float) be.energy() / be.capacity();
         hum(be, "energy_cube.loop", f > 0.005f ? 0.25f + 0.75f * f : 0f, 0.25f);   // zumbido cresce com a carga
-        int c = TIER[Mth.clamp(be.tier(), 1, 4)];
-        Fx.panel(pose, buf, 6.5f, 2.5f, 9.5f, 13.5f, -0.02f, 0x101418, 0.5f);
-        if (f <= 0.005f) return;
-        float top = 2.5f + 11f * f;
-        float pulse = f > 0.98f ? 0.75f + 0.25f * Mth.sin(time * 0.15f) : 0.9f;
-        Fx.panel(pose, buf, 6.75f, 2.5f, 9.25f, top, -0.03f, c, pulse);
-        Fx.panel(pose, buf, 6.75f, top - 0.5f, 9.25f, top, -0.04f, 0xFFFFFF, 0.6f * pulse);  // borda clara no topo
+        int n = Mth.clamp(be.tier(), 1, 4);
+        String id = "energy_cube_t" + n;
+        BlockState st = be.getBlockState();
+        float pulse = f > 0.98f ? 0.88f + 0.12f * Mth.sin(time * 0.15f) : 1f;
+        if (f > 0.005f) Fx.part(pose, buf, st, id + "_topo", Fx.FULL, overlay, 0xFFFFFF, (0.55f + 0.45f * f) * pulse, RenderType.cutout());
+        if (n < 4) {                                                                 // cada faixa enche de baixo para cima, uma depois da outra
+            for (int i = 0; i < n; i++) {
+                float level = Mth.clamp(f * n - i, 0f, 1f);
+                if (level <= 0.01f) break;
+                pose.pushPose();
+                pose.translate(0, i * (BAND_H[n] + 0.9f) / 16f, 0);
+                Fx.fill(pose, level, BAND_Y[n]);
+                Fx.part(pose, buf, st, id + "_faixa", Fx.FULL, overlay, 0xFFFFFF, pulse, RenderType.cutout());
+                pose.popPose();
+            }
+            return;
+        }
+        pose.pushPose();                                                             // quantico: a estrela gira e brilha com a carga
+        pose.translate(0, 0.02f * Mth.sin(time * 0.06f), 0);
+        Fx.spin(pose, Axis.YP, time * (0.6f + 2f * f) % 360f, 8, 0, 8);
+        Fx.part(pose, buf, st, id + "_estrela", f > 0.005f ? Fx.FULL : light, overlay, 0xFFFFFF, f > 0.005f ? (0.5f + 0.5f * f) * pulse : 0.35f, RenderType.cutout());
+        pose.popPose();
+        if (f > 0.005f) Fx.glow(pose, buf, 0.5f, 0.5f, 0.5f, 0.5f, TIER[4], 0.45f * f * pulse);
+        Fx.part(pose, buf, st, id + "_vidro", light, overlay, 0xFFFFFF, 1f, RenderType.translucent());
     }
 
     // ------------------------------------------------------------------ tambor: item, nivel e quantidade na frente
     private static void drum(com.modtek.core.logistics.ItemDrumBlockEntity be, PoseStack pose, MultiBufferSource buf, int light, int overlay, float time) {
         if (be.count() <= 0 || !Fx.near(be.getBlockPos(), 32)) return;
         boolean large = ((com.modtek.core.logistics.ItemDrumBlock) be.getBlockState().getBlock()).stacks > 64;
-        float z = large ? 0.5f : 1f;                                                 // plano da janela, em px (gerar_fase1.py)
+        float z = large ? -0.25f : 0.15f;                                            // plano do vidro, em px (estoque_tek.janela)
         int front = net.minecraft.client.renderer.LevelRenderer.getLightColor(be.getLevel(),
                 be.getBlockPos().relative(be.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING)));
         float f = Mth.clamp((float) be.count() / be.capacity(), 0f, 1f);
-        Fx.panel(pose, buf, 11.3f - 6.6f * f, 6.1f, 11.3f, 6.6f, z - 0.06f, 0xFF9F1C, 0.9f);
+        Fx.panel(pose, buf, 5f, 6.3f, 11f, 6.9f, z - 0.03f, 0x5E637A, 0.35f);        // trilho da barra
+        Fx.panel(pose, buf, 11f - 6f * f, 6.3f, 11f, 6.9f, z - 0.06f, 0xFFC93A, 0.95f);
         pose.pushPose();
-        pose.translate(0.5f, 9.6f / 16f, (z - 0.12f) / 16f);
+        pose.translate(0.5f, 9.3f / 16f, (z - 0.12f) / 16f);
         pose.mulPose(Axis.YP.rotationDegrees(180));
-        pose.scale(0.34f, 0.34f, 0.004f);                                            // achatado: parece um adesivo na janela
+        pose.scale(0.27f, 0.27f, 0.004f);                                            // achatado: parece um adesivo na janela
         Minecraft.getInstance().getItemRenderer().renderStatic(be.type(), net.minecraft.world.item.ItemDisplayContext.GUI, front, overlay, pose, buf, be.getLevel(), 0);
         pose.popPose();
         if (!Fx.near(be.getBlockPos(), 16)) return;
         var font = Minecraft.getInstance().font;
         String n = Integer.toString(be.count());
         pose.pushPose();
-        pose.translate(0.5f, 4.9f / 16f, (z - 0.08f) / 16f);
+        pose.translate(0.5f, 6f / 16f, (z - 0.08f) / 16f);
         pose.mulPose(Axis.YP.rotationDegrees(180));
-        pose.scale(0.0135f, -0.0135f, 0.0135f);
+        pose.scale(0.0115f, -0.0115f, 0.0115f);
         font.drawInBatch(n, -font.width(n) / 2f + 0.5f, 0, 0xFFFFC060, false, pose.last().pose(), buf, net.minecraft.client.gui.Font.DisplayMode.NORMAL, 0, Fx.FULL);
         pose.popPose();
     }
@@ -199,10 +220,11 @@ public final class MovingRenderers {
     // ------------------------------------------------------------------ tanque: liquido de verdade
     private static void tank(FluidTankBlockEntity be, PoseStack pose, MultiBufferSource buf, int light, int overlay, float time) {
         var fs = be.tank().getFluid();
-        if (fs.isEmpty()) return;
-        float f = (float) fs.getAmount() / FluidTankBlockEntity.CAPACITY;
-        float top = 2.05f + 11.9f * Math.max(0.02f, f);
-        Fx.fluidBox(pose, buf, fs, 2.05f, 2.05f, 2.05f, 13.95f, top, 13.95f, light);
+        if (!fs.isEmpty()) {
+            float f = (float) fs.getAmount() / FluidTankBlockEntity.CAPACITY;
+            Fx.fluidPrism(pose, buf, fs, 8f, 8f, 6.5f, 2.8f, 3.6f + 9f * f, light);       // a cinta de baixo cobre ate y 3,6
+        }
+        Fx.part(pose, buf, be.getBlockState(), "fluid_tank_vidro", light, overlay, 0xFFFFFF, 1f, RenderType.translucent());
     }
 
     // ------------------------------------------------------------------ UPS: carga e luzes
