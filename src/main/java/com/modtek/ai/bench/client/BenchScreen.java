@@ -264,6 +264,7 @@ public class BenchScreen extends Screen {
             g.pose().pushPose();
             g.pose().translate(width / 2f - font.width(line), height * .16f, 0);
             g.pose().scale(2, 2, 1);
+            g.fill(-6, -4, font.width(line) + 6, 12, 0xC80B0E14);                    // faixa escura: a frase passa por cima da capsula clara
             g.drawString(font, now, 0, 0, 0xFF8A50, false);
             g.pose().popPose();
         }
