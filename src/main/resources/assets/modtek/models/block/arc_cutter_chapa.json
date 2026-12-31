@@ -1,13 +1,1 @@
-{
- "loader": "forge:obj",
- "model": "modtek:models/block/arc_cutter_chapa.obj",
- "flip_v": true,
- "automatic_culling": false,
- "shade_quads": true,
- "emissive_ambient": true,
- "render_type": "minecraft:cutout",
- "textures": {
-  "0": "modtek:block/arc_cutter",
-  "particle": "modtek:block/arc_cutter"
- }
-}
+{"credit":"ModTek - tools/fabrica/pedreira_tek.py","render_type":"minecraft:cutout","textures":{"t":"modtek:block/lote3_tek","particle":"modtek:block/tek_particula"},"elements":[{"from":[4.5,7.5,3.5],"to":[11.5,8,11],"faces":{"north":{"uv":[4.5938,0.9688,4.8125,1.0],"texture":"#t"},"south":{"uv":[4.5938,0.9688,4.8125,1.0],"texture":"#t"},"east":{"uv":[4.875,0.9688,5.125,1.0],"texture":"#t"},"west":{"uv":[4.875,0.9688,5.125,1.0],"texture":"#t"},"up":{"uv":[5.1875,0.9688,5.4062,1.2188],"texture":"#t"},"down":{"uv":[5.4688,0.9688,5.6875,1.2188],"texture":"#t"}}}]}

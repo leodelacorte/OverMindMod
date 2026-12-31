@@ -1,9 +1,12 @@
 package com.modtek.machines.piezo.client;
 
+import java.util.List;
+
 import org.joml.Matrix4f;
 
-import com.modtek.ModTek;
+import com.modtek.core.client.Fx;
 import com.modtek.core.client.PartialModels;
+import com.modtek.core.client.StatusLed;
 import com.modtek.machines.piezo.PiezoGeneratorBlock;
 import com.modtek.machines.piezo.PiezoGeneratorBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -12,7 +15,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
@@ -20,11 +22,12 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
  * Pecas animadas do Gerador de Vibracao: a placa de impacto (modelo parcial "plate") afunda alguns pixels no pulso e
- * volta com efeito de mola; o cristal da um flash ambar (brilho aditivo em camadas, so com cristal encaixado).
+ * volta com efeito de mola; o cristal da um flash de gelo (brilho aditivo em camadas, so com cristal encaixado).
  */
 @OnlyIn(Dist.CLIENT)
 public class PiezoGeneratorRenderer implements BlockEntityRenderer<PiezoGeneratorBlockEntity> {
-    public static final ResourceLocation PLATE = new ResourceLocation(ModTek.MOD_ID, "block/piezo_generator_plate");
+    public static final List<String> PARTS = List.of("piezo_generator_plate", "piezo_generator_luz_on", "piezo_generator_luz_erro",
+            "piezo_generator_crystal_on", "piezo_generator_crystal_erro", "piezo_generator_plate_on", "piezo_generator_plate_erro");
 
     public PiezoGeneratorRenderer(BlockEntityRendererProvider.Context ctx) {
     }
@@ -38,19 +41,22 @@ public class PiezoGeneratorRenderer implements BlockEntityRenderer<PiezoGenerato
         }
         pose.pushPose();
         PartialModels.faceLikeBlockstate(pose, state.getValue(PiezoGeneratorBlock.FACING));
-        com.modtek.core.client.StatusLed.draw(pose, buffers, be.getBlockPos(), be.hasCrystal() ? com.modtek.core.client.StatusLed.State.WORKING : com.modtek.core.client.StatusLed.State.IDLE,
-                be.getLevel().getGameTime() + pt, 1f);   // luz de estado padrao
+        float clock = be.getLevel().getGameTime() + pt;
+        StatusLed.State st = StatusLed.State.of(be.hasCrystal(), false);
+        StatusLed.shine(pose, buffers, state, st, clock, overlay, "piezo_generator_luz");
+        if (state.getValue(PiezoGeneratorBlock.HAS_CRYSTAL)) StatusLed.shine(pose, buffers, state, st, clock, overlay, "piezo_generator_crystal");
         pose.translate(0, be.plateOffset(pt) / 16f, 0);
-        PartialModels.draw(pose, buffers.getBuffer(RenderType.cutout()), state, PLATE, light, overlay);
+        Fx.part(pose, buffers, state, "piezo_generator_plate", light, overlay);
+        StatusLed.shine(pose, buffers, state, st, clock, overlay, "piezo_generator_plate");
         pose.popPose();
 
         float flash = be.flash();
         boolean hasCrystal = state.getValue(PiezoGeneratorBlock.HAS_CRYSTAL);
         if (hasCrystal) {
-            // Brilho ambar suave em repouso para o cristal parecer carregado mesmo entre impactos
+            // Brilho suave em repouso para o cristal parecer carregado mesmo entre impactos
             float time = be.getLevel() == null ? 0f : be.getLevel().getGameTime() + pt;
             float idle = 0.14f + 0.06f * Mth.sin(time * 0.12f);
-            com.modtek.core.client.Fx.glow(pose, buffers, 0.5f, 0.48f, 0.5f, 0.24f, 0xFFA828, idle);
+            com.modtek.core.client.Fx.glow(pose, buffers, 0.5f, 0.48f, 0.5f, 0.24f, 0x45D4FF, idle);
         }
         if (flash > 0.02f && hasCrystal) {
             VertexConsumer vc = buffers.getBuffer(RenderType.lightning());
@@ -59,11 +65,11 @@ public class PiezoGeneratorRenderer implements BlockEntityRenderer<PiezoGenerato
                 float r = 0.1f + k * 0.07f;
                 glowBox(vc, m, 0.5f, 0.47f, 0.5f, r, r * 1.5f, Math.round(140 * flash / (k + 1)));
             }
-            // Onda de vibracao no chao + arco vertical ambar na hora do pulso
+            // Onda de vibracao no chao + arco vertical na hora do pulso
             float ringR = 0.18f + (1f - flash) * 0.58f;
-            com.modtek.core.client.Fx.ring(pose, buffers, 0.5f, 0.72f, 0.5f, ringR, 0.035f, 0xFFB840, 0.58f * flash);
-            com.modtek.core.client.Fx.beam(pose, buffers, 0.5f, 0.35f, 0.88f, 0.5f, 0.045f * flash, 0xFFE088, 0.45f * flash);
-            com.modtek.core.client.Fx.glow(pose, buffers, 0.5f, 0.50f, 0.5f, 0.42f * flash, 0xFFC050, 0.52f * flash);
+            com.modtek.core.client.Fx.ring(pose, buffers, 0.5f, 0.72f, 0.5f, ringR, 0.035f, 0x45D4FF, 0.58f * flash);
+            com.modtek.core.client.Fx.beam(pose, buffers, 0.5f, 0.35f, 0.88f, 0.5f, 0.045f * flash, 0xE9FCFF, 0.45f * flash);
+            com.modtek.core.client.Fx.glow(pose, buffers, 0.5f, 0.50f, 0.5f, 0.42f * flash, 0x8FE8FF, 0.52f * flash);
         }
     }
 
@@ -78,8 +84,8 @@ public class PiezoGeneratorRenderer implements BlockEntityRenderer<PiezoGenerato
                 {{x1, y0, z0}, {x1, y0, z1}, {x1, y1, z1}, {x1, y1, z0}},
                 {{x0, y1, z0}, {x1, y1, z0}, {x1, y1, z1}, {x0, y1, z1}}};
         for (float[][] f : faces) {
-            for (int i = 0; i < 4; i++) vc.vertex(m, f[i][0], f[i][1], f[i][2]).color(255, 170, 40, al).endVertex();
-            for (int i = 3; i >= 0; i--) vc.vertex(m, f[i][0], f[i][1], f[i][2]).color(255, 170, 40, al).endVertex();
+            for (int i = 0; i < 4; i++) vc.vertex(m, f[i][0], f[i][1], f[i][2]).color(110, 220, 255, al).endVertex();
+            for (int i = 3; i >= 0; i--) vc.vertex(m, f[i][0], f[i][1], f[i][2]).color(110, 220, 255, al).endVertex();
         }
     }
 }

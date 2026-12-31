@@ -41,6 +41,11 @@ public class CncLatheBlockEntity extends com.modtek.machines.shaping.ShapingMach
     }
 
     /** Deslocamento do carro-ferramenta em pixels de modelo (-1.5 .. +1.5). */
+    /** Quanto o carro andou do lugar, em pixels: acompanha o ponto que esta sendo usinado. */
+    public float toolOffset(float partialTick) {
+        return hasInput() ? -1.1f + 3.7f * shownProgress(partialTick) + carriageOffset(partialTick) * .12f : carriageOffset(partialTick) * .2f;
+    }
+
     public float carriageOffset(float partialTick) {
         return Mth.sin(Mth.lerp(partialTick, prevPhase, phase)) * 1.5f;
     }

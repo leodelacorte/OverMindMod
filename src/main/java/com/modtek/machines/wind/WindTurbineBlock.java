@@ -56,16 +56,13 @@ public class WindTurbineBlock extends HorizontalDirectionalBlock implements Enti
 
     // formas simetricas (servem para qualquer FACING); a lanterna externa fica fora da colisao
     private static final VoxelShape BOTTOM_SHAPE = Shapes.or(
-            Block.box(0.5, 0, 0.5, 15.5, 15.5, 15.5),                                   // base
-            Block.box(3.5, 15.5, 3.5, 12.5, 16, 12.5),                                  // mancal
-            Block.box(1.5, 15.5, 1.5, 4, 16, 4), Block.box(12, 15.5, 1.5, 14.5, 16, 4),  // colunas da gaiola
-            Block.box(1.5, 15.5, 12, 4, 16, 14.5), Block.box(12, 15.5, 12, 14.5, 16, 14.5)).optimize();
+            Block.box(0, 0, 0, 16, 12, 16), Block.box(2, 12, 2, 14, 13.4, 14),                  // base
+            Block.box(3, 13.4, 3, 13, 16, 13)).optimize();                                      // mancal
     private static final VoxelShape MIDDLE_SHAPE = Shapes.or(
-            Block.box(1.5, 0, 1.5, 14.5, 6, 14.5),                                      // gaiola e mancal
-            Block.box(1, 5.5, 1, 15, 16, 15)).optimize();                               // rotor
+            Block.box(5.4, 0, 5.4, 10.6, 3.4, 10.6), Block.box(1, 3.4, 1, 15, 16, 15)).optimize();     // mastro e rotor
     private static final VoxelShape TOP_SHAPE = Shapes.or(
-            Block.box(1, 0, 1, 15, 14, 15),                                             // rotor e bracos
-            Block.box(4.5, 14, 4.5, 11.5, 16, 11.5)).optimize();                        // cubo, farol e anemometro
+            Block.box(1, 0, 1, 15, 9, 15), Block.box(5.8, 9, 5.8, 10.2, 14.2, 10.2),            // rotor e mastro
+            Block.box(3, 14.1, 3, 13, 15.8, 13)).optimize();                                    // anemometro
 
     public WindTurbineBlock(Properties properties) {
         super(properties);

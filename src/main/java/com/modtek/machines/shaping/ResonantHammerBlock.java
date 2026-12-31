@@ -12,7 +12,8 @@ import javax.annotation.Nullable;
 /** Martelo Ressonante (Cimatica, fabrica): estilhaca minerio em po por ressonancia. Mesma base do Torno/Corte. */
 public class ResonantHammerBlock extends MachineBlock {
     public ResonantHammerBlock(Properties p) {
-        super(p, Shapes.or(Block.box(0.5, 0, 0.5, 15.5, 8, 15.5), Block.box(2, 8, 2, 14, 16, 14)));
+        super(p, Shapes.or(Block.box(0, 0, 0, 16, 8, 16), Block.box(2.8, 8, 3, 13.2, 21, 13),
+                Block.box(0, 8, 5.4, 2.6, 25.4, 10.6), Block.box(13.4, 8, 5.4, 16, 25.4, 10.6), Block.box(0, 25.4, 4.6, 16, 29, 11.4)));
     }
 
     @Nullable

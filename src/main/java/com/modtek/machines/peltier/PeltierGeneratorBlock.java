@@ -46,11 +46,7 @@ public class PeltierGeneratorBlock extends HorizontalDirectionalBlock implements
 
     static {
         // frente para o norte, x local = 16 - bx
-        VoxelShape north = Shapes.or(
-                Block.box(1, 0, 1, 15, 1.5, 15),        // pes
-                Block.box(0, 1.5, 0, 16, 14.5, 16),     // corpo, boca, painel, aletas e cantoneiras
-                Block.box(2, 14.5, 2, 14.5, 16, 14),    // ponte, fitas e cotovelo
-                Block.box(4.5, 16, 9.5, 11.5, 20.5, 12.5)); // capacitores
+        VoxelShape north = Shapes.or(Block.box(0, 0, 0, 16, 15.2, 16));
         for (Direction d : Direction.Plane.HORIZONTAL) {
             SHAPES.put(d, ShapeUtil.rotateFromNorth(north.optimize(), d));
         }

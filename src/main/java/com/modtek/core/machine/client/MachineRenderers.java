@@ -45,7 +45,8 @@ public final class MachineRenderers {
             "cryo_plant_fixo", "cryo_plant_vidro", "cryo_plant_liq_a", "cryo_plant_liq_b", "cryo_plant_luz", "cryo_plant_helice",
             "leaching_vat_vidro", "leaching_vat_acido", "leaching_vat_pa", "leaching_vat_ponte", "leaching_vat_luz",
             "ai_drone", "ai_drone_casco", "ai_drone_helice", "machine_connector", "machine_hatch_ceramica",
-            "atomized_engine_volante", "atomized_engine_pistao_a", "atomized_engine_pistao_b", "atomized_engine_luz",
+            "atomized_engine_volante", "atomized_engine_pistao_a", "atomized_engine_pistao_b",
+            "atomized_engine_luz_on", "atomized_engine_luz_erro", "atomized_engine_volante_on", "atomized_engine_volante_erro", "atomized_engine_pistao_a_on", "atomized_engine_pistao_a_erro", "atomized_engine_pistao_b_on", "atomized_engine_pistao_b_erro",
             "transport_pad_aro", "transport_pad_nucleo", "transport_pad_brilho",
             "advanced_surgery_station_arco", "advanced_surgery_station_olho",
             "cryo_chamber_tampa", "cryo_chamber_vidro",
@@ -124,11 +125,11 @@ public final class MachineRenderers {
     /** Centro da luz de status de cada maquina, em pixels do modelo (lampada() de gerar_automacao.py). */
     private static final java.util.Map<String, float[]> LAMP_AT = java.util.Map.of(
             "laser_quarry", new float[]{8, 1.8f, .1f}, "matter_synthesizer", new float[]{8, 1.8f, .1f},
-            "acid_recycler", new float[]{8, 14.3f, .1f}, "cryo_plant", new float[]{8, 14.3f, .1f}, "leaching_vat", new float[]{8, 2, .1f},
-            "atomized_engine", new float[]{2.4f, 9.1f, 1.8f});
+            "acid_recycler", new float[]{8, 14.3f, .1f}, "cryo_plant", new float[]{8, 14.3f, .1f}, "leaching_vat", new float[]{8, 2, .1f});
 
-    /** As que ja estao no estilo tek (tools/fabrica/lote1_tek.py e lote2_tek.py): a luz faz parte do desenho. */
-    public static final java.util.Set<String> TEK = java.util.Set.of("mechanical_saw", "mechanical_drill", "mechanical_harvester", "mechanical_arm");
+    /** As que ja estao no estilo tek (tools/fabrica/lote1_tek.py a lote3_tek.py): a luz faz parte do desenho. */
+    public static final java.util.Set<String> TEK = java.util.Set.of("mechanical_saw", "mechanical_drill", "mechanical_harvester", "mechanical_arm",
+            "atomized_engine");
 
     /** Gelo respirando = trabalhando, vermelha piscando = problema, nada = parada. */
     private static void shine(UtilityMachine be, Ctx c, String name) {
@@ -210,21 +211,24 @@ public final class MachineRenderers {
         c.part("mechanical_harvester_rolo");
     }
 
-    /** Volante girando e os dois pistoes em tempos opostos (tools/beleza/gerar_fase1.py). */
+    /** Volante girando e os dois pistoes em tempos opostos. */
     private static void engine(UtilityMachine be, Ctx c) {
         PoseStack ps = c.pose;
         float a = be.angle(c.pt), lift = 0.8f * Mth.cos(a * Mth.DEG_TO_RAD);
         ps.pushPose();
         ps.translate(0, (lift - 0.8f) / 16f, 0);
         c.part("atomized_engine_pistao_a");
+        shine(be, c, "atomized_engine_pistao_a");
         ps.popPose();
         ps.pushPose();
         ps.translate(0, (0.2f - lift) / 16f, 0);                                     // modelado 1 px abaixo do outro
         c.part("atomized_engine_pistao_b");
+        shine(be, c, "atomized_engine_pistao_b");
         ps.popPose();
         ps.pushPose();
         Fx.spin(ps, Axis.ZP, a, 8, 6.5f, 0);
         c.part("atomized_engine_volante");
+        shine(be, c, "atomized_engine_volante");
         ps.popPose();
     }
 

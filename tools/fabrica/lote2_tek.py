@@ -164,8 +164,8 @@ def bancada():
 
 def serra_esteira():
     p = portal() + [cx(5.4, 16.6, 5, 6.8, 22, 11, "654"), cx(9.2, 16.6, 5, 10.6, 22, 11, "654")]
-    lam = disco(0, 0, 4.6, -.5, .5, lambda q, t: "y" if q > .9 else "w" if q > .72 else "v" if q > .45 else "N" if q > .3 else "5", "x")
-    lam += dentes(0, 0, 4.6, -.6, .6, 8, 0, 1.4, .8, "zy\nyx") + disco(0, 0, 1.2, -1.6, 1.6, LISA, "54")
+    lam = disco(0, 0, 4.6, -.5, .5, lambda q, t: "x" if q > .88 else "5" if q > .5 else "M" if q > .38 else "4", "w")
+    lam += dentes(0, 0, 4.6, -.6, .6, 8, 0, 1.4, .8, "yx\nxw") + disco(0, 0, 1.2, -1.6, 1.6, LISA, "54")
     return {"fixo": esteira()["fixo"] + p, "blade": virar(lam, "x", (0, 0, 0), (8, 12.5, 8))}
 
 

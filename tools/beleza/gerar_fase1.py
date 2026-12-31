@@ -435,7 +435,7 @@ def prototipo():
     grande("body_prototype", .52, [.5, .05, .5])
 
 
-TODOS = {"atomized_engine": motor, "item_drum": tambor, "item_drum_large": tambor_grande, "transport_pad": plataforma,
+TODOS = {"item_drum": tambor, "item_drum_large": tambor_grande, "transport_pad": plataforma,
          "advanced_surgery_station": cirurgia, "cryo_chamber": criogenica, "android_skin_station": skin, "body_prototype": prototipo}
 
 

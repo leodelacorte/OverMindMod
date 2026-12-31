@@ -25,12 +25,11 @@ public class ArcCutterBlock extends MachineBlock {
 
     public ArcCutterBlock(Properties properties) {
         super(properties, Shapes.or(
-                Block.box(1, 0, 1.5, 15, 7.5, 14.5),        // base + mesa
-                Block.box(0.5, 1, 1, 15.5, 7.5, 15),        // cantoneiras da base
-                Block.box(1, 7.5, 3, 2, 10.5, 10),          // abas defletoras
-                Block.box(14, 7.5, 3, 15, 10.5, 10),
-                Block.box(0.5, 7.5, 9.5, 15.5, 16.5, 15),   // portico (colunas + viga + trilhos)
-                Block.box(1, 2, 0, 6.5, 6, 1.5)));          // painel de controle
+                Block.box(0, 0, 0, 16, 7.5, 16),            // base e mesa
+                Block.box(0, 7.5, 7.6, 2.4, 16.4, 12.4),    // colunas do portico
+                Block.box(13.6, 7.5, 7.6, 16, 16.4, 12.4),
+                Block.box(5.6, 8, 7, 10.4, 16.4, 12),       // cabeca
+                Block.box(0, 16.4, 7.2, 16, 20, 12.8)));    // viga
     }
 
     @Override

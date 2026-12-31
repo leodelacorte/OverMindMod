@@ -1,26 +1,27 @@
 package com.modtek.machines.arc.client;
 
-import com.modtek.ModTek;
+import java.util.List;
+
+import com.modtek.core.client.Fx;
 import com.modtek.core.client.PartialModels;
+import com.modtek.core.client.StatusLed;
 import com.modtek.machines.MachineBlock;
 import com.modtek.machines.arc.ArcCutterBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-/** Cabeca de corte da Camara de Corte a Arco: anda em X e Z; o eletrodo ambar brilha com a maquina ligada. */
+/** Cabeca de corte da Camara de Corte a Arco: anda em X e Z; o eletrodo acende com a maquina ligada. */
 @OnlyIn(Dist.CLIENT)
 public class ArcCutterRenderer implements BlockEntityRenderer<ArcCutterBlockEntity> {
-    public static final ResourceLocation HEAD = new ResourceLocation(ModTek.MOD_ID, "block/arc_cutter_head");
-    public static final ResourceLocation TIP = new ResourceLocation(ModTek.MOD_ID, "block/arc_cutter_tip");
+    public static final List<String> PARTS = List.of("arc_cutter_chapa", "arc_cutter_head", "arc_cutter_tip", "arc_cutter_luz_on",
+            "arc_cutter_luz_erro", "arc_cutter_head_on", "arc_cutter_head_erro", "arc_cutter_tip_on", "arc_cutter_tip_erro");
 
     public ArcCutterRenderer(BlockEntityRendererProvider.Context ctx) {
     }
@@ -32,18 +33,18 @@ public class ArcCutterRenderer implements BlockEntityRenderer<ArcCutterBlockEnti
         if (!(state.getBlock() instanceof MachineBlock)) {
             return;
         }
-        VertexConsumer buffer = buffers.getBuffer(RenderType.cutout());
         pose.pushPose();
         PartialModels.faceLikeBlockstate(pose, state.getValue(MachineBlock.FACING));
-        com.modtek.core.client.StatusLed.draw(pose, buffers, be.getBlockPos(), be.speed() > 0.3f ? com.modtek.core.client.StatusLed.State.WORKING : be.hasInput() ? com.modtek.core.client.StatusLed.State.PROBLEM : com.modtek.core.client.StatusLed.State.IDLE,
-                be.getLevel() == null ? 0 : be.getLevel().getGameTime() + partialTick, 0f);   // luz de estado padrao
+        float time = be.getLevel() == null ? 0 : be.getLevel().getGameTime() + partialTick;
+        StatusLed.State st = StatusLed.State.of(be.speed() > .3f, be.hasInput());
+        StatusLed.shine(pose, buffers, state, st, time, overlay, "arc_cutter_luz");
         boolean cutting = be.hasInput();
         float[] at = cutting ? point(be.shownProgress(partialTick)) : new float[]{8f, HEAD_Z};
         if (cutting || !be.product().isEmpty()) sheet(be, partialTick, pose, buffers, state, light, overlay, at);
-        buffer = buffers.getBuffer(RenderType.cutout());
         pose.translate((at[0] - 8f) / 16f, 0, 0);
-        PartialModels.draw(pose, buffer, state, HEAD, light, overlay);
-        PartialModels.draw(pose, buffer, state, TIP, be.speed() > 0.3f ? LightTexture.FULL_BRIGHT : light, overlay);
+        Fx.part(pose, buffers, state, "arc_cutter_head", light, overlay);
+        Fx.part(pose, buffers, state, "arc_cutter_tip", light, overlay);
+        StatusLed.shine(pose, buffers, state, st, time, overlay, "arc_cutter_head", "arc_cutter_tip");
         pose.popPose();
     }
 

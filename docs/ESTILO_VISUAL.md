@@ -70,7 +70,7 @@ legível de longe e detalhe que recompensa quem olha de perto.
 ### Como fazer um bloco novo da Era 1
 Criar `tools/<bloco>/gerar_<bloco>.py` importando o módulo comum `tools/era1/era1.py` (paleta, `make_views`,
 `Model`, azulejos, sprites/voxels, atlas, prévia e `export`) e descrever só a geometria e as vistas desenhadas.
-Exemplos: `tools/bancada/gerar_bancada.py` (2 blocos) e `tools/torno/gerar_torno.py` (1 bloco com peças
+Exemplos: `tools/bancada/gerar_bancada.py` (2 blocos) e `tools/fabrica/lote3_tek.py` (1 bloco com peças
 animadas: `b.group = "nome"` manda os cubos para um modelo parcial desenhado por um BlockEntityRenderer).
 
 ## Eras seguintes (a definir com o usuário)

@@ -1,15 +1,1 @@
-{
- "credit": "ModTek Era 1 - gerado por tools/torno/gerar_torno.py",
- "textures": {
-  "0": "modtek:block/cnc_lathe",
-  "particle": "modtek:block/cnc_lathe"
- },
- "render_type": "minecraft:cutout",
- "loader": "forge:obj",
- "model": "modtek:models/block/cnc_lathe_carriage_assado.obj",
- "flip_v": true,
- "automatic_culling": false,
- "shade_quads": true,
- "emissive_ambient": true,
- "luz": "luz: tools/acabamento/luz.py"
-}
+{"credit":"ModTek - tools/fabrica/pedreira_tek.py","render_type":"minecraft:cutout","textures":{"t":"modtek:block/lote3_tek","particle":"modtek:block/tek_particula"},"elements":[{"from":[6,6.6,1.6],"to":[10.4,8,5.4],"faces":{"north":{"uv":[2.8438,0.5938,2.9688,0.625],"texture":"#t"},"south":{"uv":[2.8438,0.5938,2.9688,0.625],"texture":"#t"},"east":{"uv":[2.8438,0.5938,2.9688,0.625],"texture":"#t"},"west":{"uv":[2.8438,0.5938,2.9688,0.625],"texture":"#t"},"up":{"uv":[3.0312,0.5938,3.1562,0.7188],"texture":"#t"},"down":{"uv":[3.2188,0.5938,3.3438,0.7188],"texture":"#t"}}},{"from":[7,8,2.4],"to":[9.4,10,4.8],"faces":{"north":{"uv":[1.1562,0.0312,1.2188,0.0938],"texture":"#t"},"south":{"uv":[1.1562,0.0312,1.2188,0.0938],"texture":"#t"},"east":{"uv":[1.1562,0.0312,1.2188,0.0938],"texture":"#t"},"west":{"uv":[1.1562,0.0312,1.2188,0.0938],"texture":"#t"},"up":{"uv":[1.1562,0.0312,1.2188,0.0938],"texture":"#t"},"down":{"uv":[1.1562,0.0312,1.2188,0.0938],"texture":"#t"}}}]}

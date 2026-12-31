@@ -415,7 +415,7 @@ Anel oco 7x3x7. Código em `machines/accelerator/`; texturas, modelos, blockstat
 
 ## Gerador de Vibração / Impacto (Piezoelétrico) — 3º gerador da Era 1: IMPLEMENTADO
 
-Código em `machines/piezo/`. Modelo pelo pipeline da Era 1 (`tools/piezo/gerar_piezo.py`, referência `referencias/gerador_piezo_1x1_ref.jpeg`, prévias `tools/piezo/previa_piezo*.png`); blocos naturais, loot, worldgen e receita em `tools/piezo/gerar_casulo.py`; o item do cristal em `tools/itens/gerar_itens.py`. Manual dos Geradores: páginas 14 a 16.
+Código em `machines/piezo/`. Modelo em `tools/fabrica/lote3_tek.py`; blocos naturais, loot, worldgen e receita em `tools/piezo/gerar_casulo.py`; o item do cristal em `tools/itens/gerar_itens.py`. Manual dos Geradores: páginas 14 a 16.
 
 ### Bloco
 - 1x1, FACING + `has_crystal` (modelo com o cristal âmbar na câmara e a lâmpada acesa) + `active` (luz 10 por 10 ticks depois de um pulso; com cristal parado, luz 4).

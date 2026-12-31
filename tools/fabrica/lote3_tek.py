@@ -1,7 +1,10 @@
-"""Terceiro lote de maquinas no estilo tek: oficina e geradores.  SO DESENHO por enquanto (nada disto esta no jogo).
+"""Terceiro lote de maquinas no estilo tek: oficina e geradores.  Os eixos aqui e nos renderers tem de ser os mesmos.
 
-Os eixos sao os mesmos que os renderers ja usam, para a animacao continuar igual."""
-from lote2_tek import LISA, TAMPA, cilx, cily
+Uso: python tools/fabrica/lote3_tek.py"""
+import os
+
+from lote1_tek import VISTA
+from lote2_tek import LISA, TAMPA, cilx, cily, encolher, mover
 from tek import *
 
 
@@ -32,10 +35,11 @@ def torno():
     for g in range(4):                                                                                                         # as castanhas que seguram a barra
         a, c = ((1.2, -.8), (-.8, 1.2), (-2.8, -.8), (-.8, -2.8))[g]
         fuso.append(cx(5.2, 10 + a * 1.5, 8 + c * 1.5, 6.4, 10 + a * 1.5 + 1.6, 8 + c * 1.5 + 1.6, "yxw"))
-    peca = cilx(5, 8.4, 10, 8, 2.3, LISA, "zyx") + cilx(8.4, 11.8, 10, 8, 1.5, LISA, "zyx")
+    barra = cilx(5, 11.8, 10, 8, 2.3, LISA, "zyx")                                                                              # bruta; o renderer pinta com a cor do metal
+    peca = cilx(5, 8, 10, 8, 1.9, LISA, "zyx") + cilx(8, 10, 10, 8, 1.2, LISA, "yxw") + cilx(10, 11.8, 10, 8, 1.7, LISA, "zyx")
     carro = [cx(6, 6.6, 1.6, 10.4, 8, 5.4, "654", u="painel"), cx(7, 8, 2.4, 9.4, 10, 4.8, "54")]
     ponta = [cx(7.7, 8.8, 4.8, 8.7, 9.8, 6.4, "N")]
-    return {"fixo": b, "spindle": fuso, "peca": peca, "carriage": carro, "tip": ponta}
+    return {"fixo": b, "spindle": fuso, "barra": barra, "peca": peca, "carriage": carro, "tip": ponta}
 
 
 def cortador():
@@ -46,14 +50,21 @@ def cortador():
         b += [cx(x, 7, 7.6, x + 2.4, 19, 12.4, "654", n=tira(12), e="painel", w="painel")]
     b += [cx(-.3, 16.4, 7.2, 16.3, 20, 12.8, "654", u="painel", n=arte("6666666666666666\ngggggggggggggggg\nLMMNNNNNNNNNNMML\ngggggggggggggggg\n4444444444444444"))]
     b += [cx(2.4, 15.4, 9, 13.6, 16.4, 11, "yw")]                                                                                # trilho da cabeca
-    chapa = [cx(4.5, 7.5, 3.5, 11.5, 8, 11, "x", u=arte("zyyyyyx\nyxxxxxw\nyxxxxxw\nyxgggxw\nyxgxgxw\nyxgxgxw\nyxgggxw\nxwwwwwv"))]
+    chapa = [cx(4.5, 7.5, 3.5, 11.5, 8, 11, "x", u=arte("zyyyyyx\nyxxxxxw\nyxxxxxw\nyxxxxxw\nyxxxxxw\nyxxxxxw\nyxxxxxw\nxwwwwwv"))]
     cab = [cx(5.6, 12.4, 7, 10.4, 16.6, 12, "654", n=painel(5, 4, miolo="g")), cx(7, 13.6, 6.8, 9, 15.4, 7.2, "N", n=arte("MM\nNN"))]
     cab += cily(8, 9.5, 10.6, 12.4, 2, LISA, "54") + cily(8, 9.5, 9.4, 10.6, 1.3, LISA, "yw")
     return {"fixo": b, "chapa": chapa, "head": cab, "tip": [cx(7.6, 8, 9.1, 8.4, 9.4, 9.9, "NM")]}
 
 
-METAL = {"m": T.H("ff9a3c"), "n": T.H("ffc765"), "p": T.H("fff0c0")}
-P.update(METAL)
+METAL = {"m": "ff9a3c", "n": "ffc765", "p": "fff0c0"}
+FRIO = {"m": "23262e", "n": "2b2f39", "p": "333844"}
+
+
+def derrete(quente):
+    P.update({k: T.H(v) for k, v in (METAL if quente else FRIO).items()})
+
+
+derrete(True)
 
 
 def forno():
@@ -70,10 +81,10 @@ def forno():
     for k in range(7):
         a = math.radians(-135 + 45 * k)
         gab.append(cx(-8 - math.sin(a) * 2.8 - .3, 8.9 + math.cos(a) * 2.8 - .3, .7, -8 - math.sin(a) * 2.8 + .3, 8.9 + math.cos(a) * 2.8 + .3, .9, "N" if k < 5 else "L"))
-    gab += [cx(-8.3, 8.9, .5, -7.7, 11.4, .8, "z"), cx(-8.7, 8.2, .4, -7.3, 9.6, .85, "6")]
+    agulha = [cx(-8.3, 8.9, .5, -7.7, 11.4, .8, "z"), cx(-8.7, 8.2, .4, -7.3, 9.6, .85, "6")]
     canal = [cx(-7, 15.4, 6.6, 4.6, 16.6, 9.4, "654", u=arte("66666666666\nnnnmmmmmmmm\nnnnmmmmmmmm\n44444444444"))]
     molde = [cx(-13.4, 15.6, 5, -6.6, 16.8, 11, "654", u=arte("6666666\n5mmmmm4\n5mnnnm4\n5mnnnm4\n5mmmmm4\n4444444"))]
-    return {"fixo": cad + gab + canal + molde, "metal": metal}
+    return {"fixo": cad + gab, "molde": canal + molde, "metal": metal, "agulha": agulha}
 
 
 def motor():
@@ -110,8 +121,11 @@ def turbina():
             linhas[0 if y1 > 40 else n - 1] = "yxwwv"
             pa.append(cx(x - w, y0, z - p, x + w, y1, z + p, "xwv" if y1 < 40 else "zyx", rot=("y", 22.5), o=(x, 8, z), **{fora: arte("\n".join(linhas))}))
         rot += pa
-    topo = cily(8, 8, 45, 46.2, 2.2, LISA, "654") + [cx(7.2, 46.2, 7.2, 8.8, 47.6, 8.8, "NM")]
-    return {"fixo": b + mastro + topo, "rotor": rot}
+    topo = cily(8, 8, 45, 46.2, 2.2, LISA, "654")
+    anemo = [cx(7.2, 46.2, 7.2, 8.8, 47.8, 8.8, "65"), cx(3.4, 46.8, 7.7, 12.6, 47.2, 8.3, "5"), cx(7.7, 46.8, 3.4, 8.3, 47.2, 12.6, "5")]       # mede o vento
+    for x, z in ((3, 8), (13, 8), (8, 3), (8, 13)):
+        anemo.append(cx(x - .9, 46.1, z - .9, x + .9, 47.8, z + .9, "yxw"))
+    return {"base": b, "mastro": mastro, "topo": topo, "rotor": rot, "anemo": anemo}
 
 
 def peltier():
@@ -133,18 +147,18 @@ def peltier():
 
 
 def piezo():
-    """Cristal no centro da camara aberta; a placa de impacto (y 13,5) afunda quando algo cai em cima."""
-    b = carcaca(0, 0, 0, 16, 3.6, 16, topo=painel(16, 16, miolo="g")) + colunas(.6, .6, 15.4, 15.4, 3.6, 12.4, 1.6)
-    b += cily(8, 8, 3.6, 4.8, 4, LISA, "654") + [cx(.3, 11.4, .3, 15.7, 12.8, 15.7, "654", d="painel")]
+    """Cristal no centro da camara aberta; a placa de impacto (y 14,2) afunda ate 2,5 quando algo cai em cima."""
+    b = carcaca(0, 0, 0, 16, 3.6, 16, topo=painel(16, 16, miolo="g")) + colunas(.6, .6, 15.4, 15.4, 3.6, 10.6, 1.6)
+    b += cily(8, 8, 3.6, 4.8, 4, LISA, "654") + [cx(.3, 10.6, .3, 15.7, 11.6, 15.7, "654", d="painel")]
     face = arte("NNMM\nNNMM\nNMMM\nNMML\nNMLL\nMLLL")
-    cr = [cx(5, 4.4, 5, 11, 9.4, 11, face, rot=("y", 45)), cx(6, 9.4, 6, 10, 11.2, 10, "NM", rot=("y", 45))]
+    cr = [cx(5, 4.4, 5, 11, 9.4, 11, face, rot=("y", 45)), cx(6, 9.4, 6, 10, 10.6, 10, "NM", rot=("y", 45))]
     cr += [cx(2.4, 3.8, 8.6, 5.2, 7.8, 11.4, face, rot=("y", 22.5), o=(3.8, 6, 10)), cx(10.6, 3.8, 3.2, 13, 6.8, 5.6, face, rot=("y", -22.5), o=(11.8, 6, 4.4)),
            cx(3.6, 3.8, 3.4, 5.6, 6, 5.4, face, rot=("y", 45), o=(4.6, 5, 4.4))]
-    pl = [cx(.3, 13.8, .3, 15.7, 15.6, 15.7, "654", u=painel(15.4, 15.4, miolo="g"))]
+    pl = [cx(.3, 14.2, .3, 15.7, 15.6, 15.7, "654", u=painel(15.4, 15.4, miolo="g"))]
     pl += [cx(4, 15.6, 4, 12, 16.3, 12, "65", u=arte("66666666\n6gggggg4\n6gMNNMg4\n6gNNNNg4\n6gNNNNg4\n6gMNNMg4\n6gggggg4\n44444444"))]
-    for x in (2.6, 13.4):
-        for z in (2.6, 13.4):
-            pl += [cx(x - .7, 12.6, z - .7, x + .7, 13.8, z + .7, "xw")]
+    for x in (1.4, 14.6):                                                                                                       # hastes: entram nas colunas quando a placa afunda
+        for z in (1.4, 14.6):
+            pl += [cx(x - .6, 11.4, z - .6, x + .6, 14.2, z + .6, "xw")]
     return {"fixo": b, "crystal": cr, "plate": pl}
 
 
@@ -166,3 +180,67 @@ def martelo():
 
 MAQUINAS = {"cnc_lathe": torno, "arc_cutter": cortador, "induction_furnace": forno, "atomized_engine": motor,
             "wind_turbine": turbina, "peltier_generator": peltier, "piezo_generator": piezo, "resonant_hammer": martelo}
+
+# peca do desenho -> (modelo, quanto andar para cair no bloco dele); o resto vira {id}_{peca}
+FORA = {"wind_turbine": {"base": ("_bottom", 0), "mastro": ("_middle", -16), "topo": ("_top", -32), "rotor": ("_middle_rotor", -16), "anemo": ("_top_anemo", -32)}}
+ICONE = {"cnc_lathe": .92, "arc_cutter": .8, "atomized_engine": .92, "peltier_generator": .94, "piezo_generator": .94, "resonant_hammer": .6, "wind_turbine": .36, "induction_furnace": .56}
+
+
+def main():
+    atlas, tex = T.Atlas(512), "lote3_tek"
+    modelo = lambda pecas: T.modelo(pecas, None, atlas, tex)
+
+    def monta(estado, fazer):
+        T.acende(estado)
+        return fazer()
+
+    for nome, fazer in MAQUINAS.items():
+        derrete(False)
+        off, fora = monta("off", fazer), FORA.get(nome, {})
+        destino = lambda k: fora.get(k, ("" if k == "fixo" else "_" + k, 0))
+        for k, p in off.items():
+            suf, dy = destino(k)
+            if nome == "induction_furnace":
+                if k == "fixo":                                                              # dois blocos: o gabinete vai para o bloco do lado
+                    for lado, dx, es in (("left", 0, [e for e in p if e["a"][0] + e["b"][0] > 0]), ("right", 16, [e for e in p if e["a"][0] + e["b"][0] < 0] + off["molde"])):
+                        T.grava(f"models/block/{nome}_{lado}.json", modelo(mover(es, (dx, 0, 0))))
+                elif k == "agulha":
+                    T.grava(f"models/block/{nome}_right_agulha.json", modelo(mover(p, (16, 0, 0))))
+                continue
+            if (nome, k) != ("piezo_generator", "crystal"):
+                T.grava(f"models/block/{nome}{suf}.json", modelo(mover(p, (0, dy, 0))))
+        if nome == "piezo_generator":
+            T.grava(f"models/block/{nome}_crystal.json", modelo(off["fixo"] + off["crystal"]))
+        for estado in ("on", "erro"):
+            for k, p in monta(estado, fazer).items():
+                luz, (suf, dy) = T.casca(p, off[k]), destino(k)
+                if luz:
+                    T.grava(f"models/block/{nome}{'_luz' if k in ('fixo', 'base') else suf}_{estado}.json", modelo(mover(luz, (0, dy, 0))))
+        derrete(True)
+        if nome == "induction_furnace":                                                      # o metal so aparece quente, por cima do frio
+            quente = monta("off", fazer)
+            T.grava(f"models/block/{nome}_metal.json", modelo(quente["metal"]))
+            T.grava(f"models/block/{nome}_molde.json", modelo(T.casca(quente["molde"], off["molde"])))
+        tudo = [e for k, v in monta("on", fazer).items() if k != "barra" for e in v]
+        if nome == "induction_furnace":
+            tudo = mover(tudo, (8, 0, 0))
+        T.grava(f"models/item/{nome}.json", T.modelo(encolher(tudo, ICONE[nome]), {"display": VISTA, "gui_light": "side"}, atlas, tex))
+    GIRO = {"north": 0, "east": 90, "south": 180, "west": 270}
+
+    def estados(nome, props, qual):
+        v = {}
+        for f, y in GIRO.items():
+            for p in props:
+                chave = ",".join(sorted([f"facing={f}"] + p.split(",")))
+                v[chave] = {"model": f"modtek:block/{nome}{qual(p)}", **({"y": y} if y else {})}
+        T.grava(f"blockstates/{nome}.json", {"variants": v})
+
+    estados("induction_furnace", [f"part={p},heat={h}" for p in ("left", "right") for h in range(4)], lambda p: "_left" if "left" in p else "_right")
+    estados("wind_turbine", [f"part={p},lit={l}" for p in ("bottom", "middle", "top") for l in ("false", "true")], lambda p: "_" + p.split("=")[1].split(",")[0])
+    estados("peltier_generator", ["lit=false", "lit=true"], lambda p: "")
+    print("atlas usado ate a linha", atlas.y + atlas.alto)
+    atlas.im.save(os.path.join(T.ASSETS, "textures", "block", tex + ".png"))
+
+
+if __name__ == "__main__":
+    main()

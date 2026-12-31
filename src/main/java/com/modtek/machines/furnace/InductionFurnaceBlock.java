@@ -66,14 +66,14 @@ public class InductionFurnaceBlock extends HorizontalDirectionalBlock implements
     static {
         // frente para o norte, coordenadas locais de cada bloco (x = 16 - bx no LEFT, 32 - bx no RIGHT)
         VoxelShape left = Shapes.or(
-                Block.box(0, 0, 0.5, 15.5, 7.5, 15.5),      // base trapezoidal + cantoneiras
-                Block.box(1.5, 7, 2, 14.5, 16, 14),         // estrutura, bobinas e cadinho
-                Block.box(0, 15.5, 7.5, 5, 17, 9.5));       // canaleta
+                Block.box(0, 0, 0, 16, 4, 16),              // base
+                Block.box(1.7, 4, 1.7, 14.3, 15.4, 14.3),   // cadinho e bobinas
+                Block.box(0, 15.4, 6.6, 4.6, 16.6, 9.4));   // canaleta
         VoxelShape right = Shapes.or(
-                Block.box(0.5, 0, 0.5, 16, 7.5, 15.5),      // base trapezoidal
-                Block.box(1.5, 7, 1.5, 14.5, 15, 13.5),     // gabinete, termometro e cantoneiras
-                Block.box(3, 15, 5, 11, 15.5, 11),          // molde de lingote
-                Block.box(9, 15.5, 7.5, 16, 17, 9.5));      // canaleta
+                Block.box(0, 0, 0, 16, 4, 16),              // base
+                Block.box(0.4, 4, 1, 15.2, 15.6, 15.8),     // gabinete e termometro
+                Block.box(2.6, 15.6, 5, 9.4, 16.8, 11),     // molde de lingote
+                Block.box(9, 15.4, 6.6, 16, 16.6, 9.4));    // canaleta
         for (Direction d : Direction.Plane.HORIZONTAL) {
             LEFT_SHAPES.put(d, ShapeUtil.rotateFromNorth(left.optimize(), d));
             RIGHT_SHAPES.put(d, ShapeUtil.rotateFromNorth(right.optimize(), d));
@@ -203,7 +203,7 @@ public class InductionFurnaceBlock extends HorizontalDirectionalBlock implements
         if (heat == 0 || state.getValue(PART) != PairPart.LEFT) {
             return;
         }
-        double cx = pos.getX() + 0.5, cz = pos.getZ() + 0.5, top = pos.getY() + 14.2 / 16;
+        double cx = pos.getX() + 0.5, cz = pos.getZ() + 0.5, top = pos.getY() + 15.8 / 16;
         if (random.nextInt(4 - heat) == 0) {               // fumaca termica leve
             level.addParticle(ParticleTypes.SMOKE, cx + (random.nextDouble() - 0.5) * 0.3, top + 0.1,
                     cz + (random.nextDouble() - 0.5) * 0.3, 0, 0.03, 0);

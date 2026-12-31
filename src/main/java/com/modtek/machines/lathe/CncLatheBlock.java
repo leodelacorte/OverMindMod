@@ -20,14 +20,15 @@ import net.minecraft.world.phys.shapes.Shapes;
  */
 public class CncLatheBlock extends MachineBlock {
     /** Ponta da ferramenta no modelo (pixels, frente para o norte): x local, y, z. */
-    private static final double TIP_X = 8, TIP_Y = 9.25, TIP_Z = 7.25;
+    private static final double TIP_X = 8.2, TIP_Y = 9.3, TIP_Z = 6.4;
 
     public CncLatheBlock(Properties properties) {
         super(properties, Shapes.or(
-                Block.box(0.5, 1, 0.5, 15.5, 16, 15.5),   // corpo + cantoneiras
-                Block.box(1, 0, 1.5, 15, 1, 14.5),        // pes
-                Block.box(1, 2.5, 0, 6.5, 6.5, 1),        // painel de controle
-                Block.box(15.5, 8, 6, 16, 12, 10)));      // volante
+                Block.box(0, 0, 0, 16, 6, 16),            // base
+                Block.box(0, 6, 12, 16, 16.4, 16),        // parede e viga da luz
+                Block.box(0, 6, 2.6, 3.2, 15, 12),        // cabecote
+                Block.box(13.2, 6, 3.6, 16, 13.6, 12),    // contraponta
+                Block.box(3.2, 6, 1.6, 13.2, 14, 12)));   // fuso e carro
     }
 
     @Override
@@ -35,7 +36,7 @@ public class CncLatheBlock extends MachineBlock {
         if (!state.getValue(RUNNING) || !(level.getBlockEntity(pos) instanceof CncLatheBlockEntity be)) {
             return;
         }
-        double lx = (TIP_X + be.carriageOffset(0)) / 16, ly = TIP_Y / 16, lz = TIP_Z / 16;
+        double lx = (TIP_X + be.toolOffset(0)) / 16, ly = TIP_Y / 16, lz = TIP_Z / 16;
         double[] w = toWorld(state.getValue(FACING), lx, lz);
         for (int i = 0; i < 2; i++) {
             level.addParticle(i == 0 ? com.modtek.core.ModParticles.BRASS_SPARK.get() : com.modtek.core.ModParticles.METAL_CHIP.get(), pos.getX() + w[0], pos.getY() + ly, pos.getZ() + w[1],

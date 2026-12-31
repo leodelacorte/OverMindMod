@@ -45,9 +45,9 @@ public class PiezoGeneratorBlock extends HorizontalDirectionalBlock implements E
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
 
     private static final VoxelShape SHAPE = Shapes.or(
-            Block.box(.5, 0, .5, 15.5, 13.5, 15.5),      // corpo e cantoneiras
-            Block.box(.5, 14.5, .5, 15.5, 16, 15.5),     // placa de impacto
-            Block.box(2, 13.5, 2, 14, 14.5, 14));        // molas e pino
+            Block.box(0, 0, 0, 16, 3.6, 16),             // base
+            Block.box(.3, 14.2, .3, 15.7, 16, 15.7),     // placa de impacto
+            Block.box(.3, 3.6, .3, 15.7, 14.2, 15.7));   // camara do cristal
 
     public PiezoGeneratorBlock(Properties properties) {
         super(properties);

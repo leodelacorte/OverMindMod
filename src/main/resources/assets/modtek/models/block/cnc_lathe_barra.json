@@ -1,13 +1,1 @@
-{
- "loader": "forge:obj",
- "model": "modtek:models/block/cnc_lathe_barra.obj",
- "flip_v": true,
- "automatic_culling": false,
- "shade_quads": true,
- "emissive_ambient": true,
- "render_type": "minecraft:cutout",
- "textures": {
-  "0": "modtek:block/cnc_lathe",
-  "particle": "modtek:block/cnc_lathe"
- }
-}
+{"credit":"ModTek - tools/fabrica/pedreira_tek.py","render_type":"minecraft:cutout","textures":{"t":"modtek:block/lote3_tek","particle":"modtek:block/tek_particula"},"elements":[{"from":[5.0,9.047,5.7],"to":[11.8,10.953,10.3],"faces":{"west":{"uv":[14.9688,0.0312,15.125,0.0938],"texture":"#t"},"east":{"uv":[14.9688,0.0312,15.125,0.0938],"texture":"#t"},"north":{"uv":[15.1875,0.0312,15.4062,0.0938],"texture":"#t"},"south":{"uv":[15.1875,0.0312,15.4062,0.0938],"texture":"#t"},"up":{"uv":[15.4688,0.0312,15.6875,0.1875],"texture":"#t"},"down":{"uv":[15.75,0.0312,15.9688,0.1875],"texture":"#t"}}},{"from":[5.004,7.7,7.047],"to":[11.8,12.3,8.953],"faces":{"west":{"uv":[0.0312,0.5938,0.0938,0.75],"texture":"#t"},"east":{"uv":[0.0312,0.5938,0.0938,0.75],"texture":"#t"},"north":{"uv":[15.4688,0.0312,15.6875,0.1875],"texture":"#t"},"south":{"uv":[15.4688,0.0312,15.6875,0.1875],"texture":"#t"},"up":{"uv":[15.1875,0.0312,15.4062,0.0938],"texture":"#t"},"down":{"uv":[0.1562,0.5938,0.375,0.6562],"texture":"#t"}}},{"from":[5.008,9.047,5.7],"to":[11.8,10.953,10.3],"faces":{"west":{"uv":[14.9688,0.0312,15.125,0.0938],"texture":"#t"},"east":{"uv":[14.9688,0.0312,15.125,0.0938],"texture":"#t"},"north":{"uv":[15.1875,0.0312,15.4062,0.0938],"texture":"#t"},"south":{"uv":[15.1875,0.0312,15.4062,0.0938],"texture":"#t"},"up":{"uv":[15.4688,0.0312,15.6875,0.1875],"texture":"#t"},"down":{"uv":[15.75,0.0312,15.9688,0.1875],"texture":"#t"}},"rotation":{"angle":45,"axis":"x","origin":[8.0,10.0,8.0]}},{"from":[5.012,9.047,5.7],"to":[11.8,10.953,10.3],"faces":{"west":{"uv":[14.9688,0.0312,15.125,0.0938],"texture":"#t"},"east":{"uv":[14.9688,0.0312,15.125,0.0938],"texture":"#t"},"north":{"uv":[15.1875,0.0312,15.4062,0.0938],"texture":"#t"},"south":{"uv":[15.1875,0.0312,15.4062,0.0938],"texture":"#t"},"up":{"uv":[15.4688,0.0312,15.6875,0.1875],"texture":"#t"},"down":{"uv":[15.75,0.0312,15.9688,0.1875],"texture":"#t"}},"rotation":{"angle":-45,"axis":"x","origin":[8.0,10.0,8.0]}}]}

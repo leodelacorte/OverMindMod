@@ -1,15 +1,1 @@
-{
- "credit": "ModTek Era 1 - gerado por tools/turbina/gerar_turbina.py",
- "textures": {
-  "0": "modtek:block/wind_turbine",
-  "particle": "modtek:block/wind_turbine"
- },
- "render_type": "minecraft:cutout",
- "loader": "forge:obj",
- "model": "modtek:models/block/wind_turbine_middle_assado.obj",
- "flip_v": true,
- "automatic_culling": false,
- "shade_quads": true,
- "emissive_ambient": true,
- "luz": "luz: tools/acabamento/luz.py"
-}
+{"credit":"ModTek - tools/fabrica/pedreira_tek.py","render_type":"minecraft:cutout","textures":{"t":"modtek:block/lote3_tek","particle":"modtek:block/tek_particula"},"elements":[{"from":[7,2,7],"to":[9,29,9],"faces":{"north":{"uv":[3.5,2.4062,3.5625,3.25],"texture":"#t"},"south":{"uv":[3.5,2.4062,3.5625,3.25],"texture":"#t"},"east":{"uv":[3.5,2.4062,3.5625,3.25],"texture":"#t"},"west":{"uv":[3.5,2.4062,3.5625,3.25],"texture":"#t"},"up":{"uv":[12.4375,0.9688,12.5,1.0312],"texture":"#t"},"down":{"uv":[12.4375,0.9688,12.5,1.0312],"texture":"#t"}}}]}

@@ -1,111 +1,58 @@
 package com.modtek.machines.wind.client;
 
-import com.modtek.ModTek;
+import java.util.List;
+
+import com.modtek.core.client.Fx;
 import com.modtek.core.client.PartialModels;
+import com.modtek.core.client.StatusLed;
 import com.modtek.machines.wind.WindTurbineBlock;
 import com.modtek.machines.wind.WindTurbineBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.util.Mth;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
- * Pecas animadas da Turbina Eolica (modelos parciais de tools/turbina/gerar_turbina.py), desenhadas pelo mestre
- * BOTTOM: rotor (bloco MIDDLE, y + 1) e anemometro (bloco TOP, y + 2) giram em Y em torno do mastro; ponteiros dos
- * 2 relogios giram em Z (-120 a +120 graus); a alavanca de freio gira em X.
+ * Turbina Eolica (turbina() de tools/fabrica/lote3_tek.py), desenhada pelo mestre BOTTOM: o rotor (bloco do meio) e o
+ * anemometro (bloco de cima) giram em volta do mastro. Vermelha = sobregiro, o rotor treme no mancal.
  */
 @OnlyIn(Dist.CLIENT)
 public class WindTurbineRenderer implements BlockEntityRenderer<WindTurbineBlockEntity> {
-    public static final ResourceLocation ROTOR = id("middle_rotor"), ANEMO = id("top_anemo");
-    public static final ResourceLocation NEEDLE_WIND = id("bottom_needle_wind"), NEEDLE_LOAD = id("bottom_needle_load");
-    public static final ResourceLocation LEVER = id("bottom_lever");
-    /** Pecas curvas fixas (malhas OBJ): mancal octogonal (BOTTOM) e cubo do topo (TOP). */
-    public static final ResourceLocation BEARING = id("bottom_mancal"), HUB = id("top_cubo");
+    public static final List<String> PARTS = List.of("wind_turbine_middle_rotor", "wind_turbine_top_anemo", "wind_turbine_luz_on",
+            "wind_turbine_luz_erro", "wind_turbine_middle_rotor_on", "wind_turbine_middle_rotor_erro");
 
-    // pivos em coordenadas locais (x = 16 - bx), iguais a DIALS/LEVER do gerador
-    private static final float[][] DIALS = {{(16 - 4.25f) / 16f, 10.75f / 16f}, {(16 - 6.75f) / 16f, 10.75f / 16f}};
-    private static final float LEVER_Y = 8f / 16f, LEVER_Z = 0.25f / 16f;
-
-    private static ResourceLocation id(String part) {
-        return new ResourceLocation(ModTek.MOD_ID, "block/wind_turbine_" + part);
-    }
-
-    public WindTurbineRenderer(BlockEntityRendererProvider.Context ctx) {
-    }
+    public WindTurbineRenderer(BlockEntityRendererProvider.Context ctx) {}
 
     @Override
     public void render(WindTurbineBlockEntity be, float pt, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        com.modtek.core.client.Fx.connectors(be, pose, buffers, light, overlay);   // flange onde ha cabo/tubo encostado
+        Fx.connectors(be, pose, buffers, light, overlay);   // flange onde ha cabo/tubo encostado
         BlockState state = be.getBlockState();
-        if (!(state.getBlock() instanceof WindTurbineBlock)) {
-            return;
-        }
-        VertexConsumer buffer = buffers.getBuffer(RenderType.cutout());
+        if (!(state.getBlock() instanceof WindTurbineBlock)) return;
+        float time = be.getLevel().getGameTime() + pt;
+        StatusLed.State st = be.vibrating() ? StatusLed.State.PROBLEM : StatusLed.State.of(be.rotorSpeedNow() > 1f, false);
         pose.pushPose();
         PartialModels.faceLikeBlockstate(pose, state.getValue(WindTurbineBlock.FACING));
+        StatusLed.shine(pose, buffers, state, st, time, overlay, "wind_turbine_luz");
 
-        PartialModels.draw(pose, buffer, state, BEARING, light, overlay);
-        // balanco no vento (lista nova, area 3): rotor, cubo e anemometro inclinam de leve sobre o mancal, com rajadas
-        float t = be.getLevel().getGameTime() + pt, w = be.windNow();
-        float sway = w * (1.2f + 0.8f * Mth.sin(t * 0.013f)) ;
         pose.pushPose();
-        pose.translate(0.5, 1, 0.5);
-        pose.mulPose(Axis.XP.rotationDegrees(sway * Mth.sin(t * 0.07f)));
-        pose.mulPose(Axis.ZP.rotationDegrees(sway * 0.6f * Mth.sin(t * 0.053f + 1.3f)));
-        pose.translate(-0.5, -1, -0.5);
-        pose.pushPose();
+        pose.translate(0, 1, 0);
+        float sway = be.windNow() * (.5f + .3f * Mth.sin(time * .013f));                 // as rajadas inclinam o rotor de leve
+        Fx.spin(pose, Axis.XP, sway * Mth.sin(time * .07f), 8, 14, 8);
+        Fx.spin(pose, Axis.ZP, sway * .6f * Mth.sin(time * .053f + 1.3f), 8, 14, 8);
+        if (be.vibrating()) pose.translate((Math.random() - .5) * .03, 0, (Math.random() - .5) * .03);
+        Fx.spin(pose, Axis.YP, be.rotorAngle(pt), 8, 0, 8);
+        Fx.part(pose, buffers, state, "wind_turbine_middle_rotor", light, overlay);
+        StatusLed.shine(pose, buffers, state, st, time, overlay, "wind_turbine_middle_rotor");
+        pose.popPose();
+
         pose.translate(0, 2, 0);
-        PartialModels.draw(pose, buffer, state, HUB, light, overlay);
-        pose.popPose();
-        if (be.vibrating()) {                                  // sobregiro: o rotor treme no mancal
-            pose.pushPose();
-            pose.translate((Math.random() - 0.5) * 0.03, 0, (Math.random() - 0.5) * 0.03);
-            spinY(pose, buffer, state, ROTOR, 1, be.rotorAngle(pt), light, overlay);
-            pose.popPose();
-        } else {
-            spinY(pose, buffer, state, ROTOR, 1, be.rotorAngle(pt), light, overlay);
-        }
-        spinY(pose, buffer, state, ANEMO, 2, be.anemoAngle(pt), light, overlay);
-        pose.popPose();                                                         // fim do balanco
-
-        float[] dials = {be.windDial(pt), be.loadDial(pt)};
-        ResourceLocation[] needles = {NEEDLE_WIND, NEEDLE_LOAD};
-        for (int i = 0; i < 2; i++) {
-            pose.pushPose();
-            pose.translate(DIALS[i][0], DIALS[i][1], 0);
-            pose.mulPose(Axis.ZP.rotationDegrees(-120f + 240f * dials[i])); // positivo = horario para quem olha
-            pose.translate(-DIALS[i][0], -DIALS[i][1], 0);
-            PartialModels.draw(pose, buffer, state, needles[i], light, overlay);
-            pose.popPose();
-        }
-
-        pose.pushPose();
-        pose.translate(0, LEVER_Y, LEVER_Z);
-        pose.mulPose(Axis.XP.rotationDegrees(-60f * be.lever(pt))); // puxada: o punho vem para frente e desce
-        pose.translate(0, -LEVER_Y, -LEVER_Z);
-        PartialModels.draw(pose, buffer, state, LEVER, light, overlay);
-        pose.popPose();
-        com.modtek.core.client.StatusLed.draw(pose, buffers, be.getBlockPos(), be.rotorSpeedNow() > 1f ? com.modtek.core.client.StatusLed.State.WORKING : com.modtek.core.client.StatusLed.State.IDLE,
-                be.getLevel().getGameTime() + pt, 1f);   // por ultimo: troca o tipo de desenho
-
-        pose.popPose();
-    }
-
-    private static void spinY(PoseStack pose, VertexConsumer buffer, BlockState state, ResourceLocation model, int up,
-                              float angle, int light, int overlay) {
-        pose.pushPose();
-        pose.translate(0.5, up, 0.5);
-        pose.mulPose(Axis.YP.rotationDegrees(angle));
-        pose.translate(-0.5, 0, -0.5);
-        PartialModels.draw(pose, buffer, state, model, light, overlay);
+        Fx.spin(pose, Axis.YP, be.anemoAngle(pt), 8, 0, 8);
+        Fx.part(pose, buffers, state, "wind_turbine_top_anemo", light, overlay);
         pose.popPose();
     }
 }

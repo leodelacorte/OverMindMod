@@ -1457,7 +1457,8 @@ public final class PhotoMode {
     /** As maquinas novas da fabrica ao lado de duas antigas, com energia, de frente, de costas e de noite. */
     private static void newMachines() {
         String[] ids = {"mechanical_saw", "mechanical_drill", "mechanical_harvester", "quarry", "warehouse", "warehouse_shelf", "animal_pen", "mob_grinder", "robot_arm", "hw_bench",
-                "auto_assembler", "mechanical_arm", "conveyor", "belt_press", "belt_saw", "belt_splitter", "belt_filter", "belt_lift", "belt_bridge", "farm_station", "factory_brain"};
+                "auto_assembler", "mechanical_arm", "conveyor", "belt_press", "belt_saw", "belt_splitter", "belt_filter", "belt_lift", "belt_bridge", "farm_station", "factory_brain",
+                "cnc_lathe", "arc_cutter", "resonant_hammer", "induction_furnace", "atomized_engine", "wind_turbine", "peltier_generator", "piezo_generator"};
         int x0 = 60, gap = 5;
         SHOTS.add(new Shot("limpa", 80, () -> server(p -> {
             prepare(p);
@@ -1475,8 +1476,8 @@ public final class PhotoMode {
         })));
         for (int i = 0; i < ids.length; i++) {
             BlockPos at = new BlockPos(x0 + i * gap, Y, 0);
-            Vec3 c = new Vec3(at.getX() + .5, Y + .7, .5);
-            double dist = ids[i].equals("hw_bench") || ids[i].equals("farm_station") ? 4.2 : 2.9;
+            Vec3 c = new Vec3(at.getX() + (ids[i].equals("induction_furnace") ? 0 : .5), Y + (ids[i].equals("wind_turbine") ? 1.4 : .7), .5);
+            double dist = ids[i].equals("wind_turbine") ? 5 : ids[i].equals("induction_furnace") || ids[i].equals("resonant_hammer") ? 3.7 : ids[i].equals("hw_bench") || ids[i].equals("farm_station") ? 4.2 : 2.9;
             SHOTS.add(new Shot("nova_" + ids[i] + "_a", 20, () -> {
                 server(p -> feed(p.serverLevel(), at));
                 camera(c, dist, 35, 1.4);
@@ -1499,6 +1500,40 @@ public final class PhotoMode {
                 }
             });
             camera(new Vec3(fila.getX() + 2.5, Y + .6, 10.5), 4.2, 20, 1.3);
+        }));
+        List<String> ordem = List.of(ids);                                                            // o lote 3 trabalhando de verdade
+        java.util.function.Function<String, BlockPos> onde = id -> new BlockPos(x0 + ordem.indexOf(id) * gap, Y, 0);
+        EACH_TICK.add(() -> server(p -> {
+            ServerLevel l = p.serverLevel();
+            for (String id : new String[]{"cnc_lathe", "arc_cutter", "resonant_hammer"}) {
+                if (!(l.getBlockEntity(onde.apply(id)) instanceof com.modtek.machines.shaping.ShapingMachineBlockEntity m)) continue;
+                m.getCapability(ForgeCapabilities.ENERGY, Direction.UP).ifPresent(en -> en.receiveEnergy(1000, false));
+                int in = com.modtek.machines.shaping.ShapingMachineBlockEntity.IN, tool = com.modtek.machines.shaping.ShapingMachineBlockEntity.TOOL;
+                if (m.items().getStackInSlot(in).getCount() < 4) m.items().setStackInSlot(in, new ItemStack(id.equals("arc_cutter") ? ModItems.IRON_PLATE.get() : id.equals("cnc_lathe") ? Items.COPPER_INGOT : Items.BLAZE_ROD, 32));
+                if (m.items().getStackInSlot(tool).isEmpty()) m.items().setStackInSlot(tool, new ItemStack(id.equals("cnc_lathe") ? ModItems.LATHE_BIT_STEEL.get() : ModItems.RESONATOR_CRYSTAL.get()));
+                m.items().setStackInSlot(com.modtek.machines.shaping.ShapingMachineBlockEntity.OUT, ItemStack.EMPTY);
+            }
+            if (l.getBlockEntity(onde.apply("induction_furnace")) instanceof com.modtek.machines.furnace.InductionFurnaceBlockEntity q && q.master() != null) {
+                var f = q.master();
+                f.getCapability(ForgeCapabilities.ENERGY, Direction.UP).ifPresent(en -> en.receiveEnergy(4000, false));
+                f.items().setStackInSlot(com.modtek.machines.furnace.InductionFurnaceBlockEntity.SLOT_A, new ItemStack(Items.COPPER_INGOT, 16));
+                f.items().setStackInSlot(com.modtek.machines.furnace.InductionFurnaceBlockEntity.SLOT_B, new ItemStack(ModItems.ZINC_INGOT.get(), 16));
+                f.items().setStackInSlot(com.modtek.machines.furnace.InductionFurnaceBlockEntity.SLOT_MOLD, new ItemStack(ModItems.INGOT_MOLD.get()));
+                f.items().setStackInSlot(com.modtek.machines.furnace.InductionFurnaceBlockEntity.SLOT_OUT, ItemStack.EMPTY);
+            }
+            BlockEntity motor = l.getBlockEntity(onde.apply("atomized_engine"));
+            if (motor != null) motor.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP).ifPresent(h -> h.insertItem(0, new ItemStack(ModItems.PURE_FUEL.get()), false));
+            if (l.getBlockEntity(onde.apply("wind_turbine")) instanceof com.modtek.machines.wind.WindTurbineBlockEntity t && t.items().getStackInSlot(0).isEmpty()) t.items().setStackInSlot(0, new ItemStack(ModItems.AXIAL_BEARING_T3.get()));
+            if (l.getBlockEntity(onde.apply("piezo_generator")) instanceof com.modtek.machines.piezo.PiezoGeneratorBlockEntity z && z.items().getStackInSlot(0).isEmpty()) z.items().setStackInSlot(0, new ItemStack(ModItems.PIEZO_CRYSTAL.get()));
+        }));
+        BlockPos celula = onde.apply("peltier_generator").offset(0, 0, 8);
+        SHOTS.add(new Shot("peltier_ligada", 120, () -> {
+            server(p -> {
+                place(p, celula, ModItems.PELTIER_GENERATOR.get());
+                p.serverLevel().setBlock(celula.north(), Blocks.MAGMA_BLOCK.defaultBlockState(), 3);
+                p.serverLevel().setBlock(celula.south(), Blocks.BLUE_ICE.defaultBlockState(), 3);
+            });
+            camera(new Vec3(celula.getX() + .5, Y + .6, 8.5), 3.2, 80, 1.5);
         }));
         BlockPos linha = new BlockPos(x0 + 40, Y, 8);                                                 // o Cerebro comandando uma linha de bracos
         Direction leste = Direction.EAST;

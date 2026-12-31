@@ -117,31 +117,10 @@ public final class ModClientEvents {
         com.modtek.factory.client.Moving.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
         com.modtek.factory.client.FactoryBrainRenderer.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
         com.modtek.factory.client.RobotArmRenderer.PARTS.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
-        for (String n : new String[]{"cnc_lathe_barra", "cnc_lathe_peca", "arc_cutter_chapa"}) event.register(com.modtek.core.client.Fx.id(n));
-        event.register(CncLatheRenderer.SPINDLE);
-        event.register(CncLatheRenderer.CARRIAGE);
-        event.register(CncLatheRenderer.TIP);
-        event.register(ArcCutterRenderer.HEAD);
-        event.register(ArcCutterRenderer.TIP);
-        event.register(InductionFurnaceRenderer.NEEDLE);
-        event.register(PeltierGeneratorRenderer.FAN);
-        event.register(PeltierGeneratorRenderer.NEEDLE_HOT);
-        event.register(PeltierGeneratorRenderer.NEEDLE_COLD);
-        event.register(PeltierGeneratorRenderer.CURVES);
-        event.register(PeltierGeneratorRenderer.GLASS);
-        event.register(PeltierGeneratorRenderer.CORE_ON);
-        event.register(PeltierGeneratorRenderer.CORE_OFF);
-        event.register(WindTurbineRenderer.ROTOR);
-        event.register(WindTurbineRenderer.ANEMO);
-        event.register(WindTurbineRenderer.NEEDLE_WIND);
-        event.register(WindTurbineRenderer.NEEDLE_LOAD);
-        event.register(WindTurbineRenderer.LEVER);
-        event.register(WindTurbineRenderer.BEARING);
-        event.register(WindTurbineRenderer.HUB);
-        event.register(PiezoGeneratorRenderer.PLATE);
+        for (var parts : java.util.List.of(CncLatheRenderer.PARTS, ArcCutterRenderer.PARTS, InductionFurnaceRenderer.PARTS, PeltierGeneratorRenderer.PARTS, WindTurbineRenderer.PARTS,
+                PiezoGeneratorRenderer.PARTS, com.modtek.machines.shaping.client.ResonantHammerRenderer.PARTS)) parts.forEach(n -> event.register(com.modtek.core.client.Fx.id(n)));
         PcCaseRenderer.allModels().forEach(event::register);
         event.register(SupercriticalRenderer.ROTOR);
-        event.register(com.modtek.machines.shaping.client.ResonantHammerRenderer.HEAD);
         event.register(CrystallizerRenderer.SHELL);
         event.register(CrystallizerRenderer.SHELL_GLASS);
         for (var r : new net.minecraft.resources.ResourceLocation[]{SupercriticalRenderer.SHELL, SupercriticalRenderer.SHELL_GLASS,

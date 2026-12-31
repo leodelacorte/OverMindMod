@@ -1,15 +1,1 @@
-{
- "credit": "ModTek Era 1 - gerado por tools/turbina/gerar_turbina.py",
- "textures": {
-  "0": "modtek:block/wind_turbine",
-  "particle": "modtek:block/wind_turbine"
- },
- "render_type": "minecraft:cutout",
- "loader": "forge:obj",
- "model": "modtek:models/block/wind_turbine_top_assado.obj",
- "flip_v": true,
- "automatic_culling": false,
- "shade_quads": true,
- "emissive_ambient": true,
- "luz": "luz: tools/acabamento/luz.py"
-}
+{"credit":"ModTek - tools/fabrica/pedreira_tek.py","render_type":"minecraft:cutout","textures":{"t":"modtek:block/lote3_tek","particle":"modtek:block/tek_particula"},"elements":[{"from":[5.8,13.0,7.089],"to":[10.2,14.2,8.911],"faces":{"down":{"uv":[0.4375,0.5938,0.5625,0.6562],"texture":"#t"},"up":{"uv":[0.4375,0.5938,0.5625,0.6562],"texture":"#t"},"east":{"uv":[3.625,2.4062,3.6875,2.4375],"texture":"#t"},"west":{"uv":[3.625,2.4062,3.6875,2.4375],"texture":"#t"},"north":{"uv":[2.8438,0.5938,2.9688,0.625],"texture":"#t"},"south":{"uv":[2.8438,0.5938,2.9688,0.625],"texture":"#t"}}},{"from":[7.089,13.004,5.8],"to":[8.911,14.2,10.2],"faces":{"down":{"uv":[1.0938,0.5938,1.1562,0.7188],"texture":"#t"},"up":{"uv":[1.0938,0.5938,1.1562,0.7188],"texture":"#t"},"east":{"uv":[2.8438,0.5938,2.9688,0.625],"texture":"#t"},"west":{"uv":[2.8438,0.5938,2.9688,0.625],"texture":"#t"},"north":{"uv":[3.625,2.4062,3.6875,2.4375],"texture":"#t"},"south":{"uv":[3.625,2.4062,3.6875,2.4375],"texture":"#t"}}},{"from":[5.8,13.008,7.089],"to":[10.2,14.2,8.911],"faces":{"down":{"uv":[0.4375,0.5938,0.5625,0.6562],"texture":"#t"},"up":{"uv":[0.4375,0.5938,0.5625,0.6562],"texture":"#t"},"east":{"uv":[3.625,2.4062,3.6875,2.4375],"texture":"#t"},"west":{"uv":[3.625,2.4062,3.6875,2.4375],"texture":"#t"},"north":{"uv":[2.8438,0.5938,2.9688,0.625],"texture":"#t"},"south":{"uv":[2.8438,0.5938,2.9688,0.625],"texture":"#t"}},"rotation":{"angle":45,"axis":"y","origin":[8.0,-24.0,8.0]}},{"from":[5.8,13.012,7.089],"to":[10.2,14.2,8.911],"faces":{"down":{"uv":[0.4375,0.5938,0.5625,0.6562],"texture":"#t"},"up":{"uv":[0.4375,0.5938,0.5625,0.6562],"texture":"#t"},"east":{"uv":[3.625,2.4062,3.6875,2.4375],"texture":"#t"},"west":{"uv":[3.625,2.4062,3.6875,2.4375],"texture":"#t"},"north":{"uv":[2.8438,0.5938,2.9688,0.625],"texture":"#t"},"south":{"uv":[2.8438,0.5938,2.9688,0.625],"texture":"#t"}},"rotation":{"angle":-45,"axis":"y","origin":[8.0,-24.0,8.0]}}]}
