@@ -32,7 +32,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.network.NetworkHooks;
 
-/** Terminal de IA 1x1: FACING + ONLINE (holograma aceso) + TRAINING (holograma acelerado). Nome do item = nome da rede. */
+/** Terminal de IA 1x1: FACING + ONLINE (cristal aceso) + TRAINING (cristal pulsando). Nome do item = nome da rede. */
 public class AiTerminalBlock extends HorizontalDirectionalBlock implements EntityBlock, DataLinkBlock {
 
     /** Pixels de dados subindo enquanto online (so cliente; a opcao "particulas" reduz). */
@@ -45,7 +45,7 @@ public class AiTerminalBlock extends HorizontalDirectionalBlock implements Entit
     }
     public static final BooleanProperty ONLINE = BooleanProperty.create("online");
     public static final BooleanProperty TRAINING = BooleanProperty.create("training");
-    private static final VoxelShape SHAPE = Shapes.or(Block.box(1, 0, 1, 15, 9, 15), Block.box(0, 9, 0, 16, 15, 16));
+    private static final VoxelShape SHAPE = Shapes.or(Block.box(0, 0, 0, 16, 6, 16), Block.box(1.5, 6, 2, 14.5, 16, 16));
 
     public AiTerminalBlock(Properties properties) {
         super(properties);
@@ -83,10 +83,8 @@ public class AiTerminalBlock extends HorizontalDirectionalBlock implements Entit
     @Override
     @SuppressWarnings("unchecked")
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (type != ModBlockEntities.AI_TERMINAL.get()) return null;
-        return level.isClientSide
-                ? (lvl, p, st, be) -> ((AiTerminalBlockEntity) be).clientTick()
-                : (lvl, p, st, be) -> ((AiTerminalBlockEntity) be).serverTick(lvl);
+        if (level.isClientSide || type != ModBlockEntities.AI_TERMINAL.get()) return null;
+        return (lvl, p, st, be) -> ((AiTerminalBlockEntity) be).serverTick(lvl);
     }
 
     @Override

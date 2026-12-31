@@ -68,7 +68,15 @@ public class AiTerminalBlockEntity extends BlockEntity implements MenuProvider {
         booted = true;
         scanTimer = 0;
         setChanged();
+        syncMind();
         return true;
+    }
+
+    /** Ha um Nucleo na capsula? (o cliente recebe so este sim/nao) */
+    public boolean hasMind() { return level != null && level.isClientSide ? mindShown : core || trained > 0; }
+
+    private void syncMind() {
+        if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
     }
 
     /** O Nucleo de volta, com o que ela aprendeu; vazio num Terminal sem mente. */
@@ -78,6 +86,7 @@ public class AiTerminalBlockEntity extends BlockEntity implements MenuProvider {
         s.getOrCreateTag().putInt(com.modtek.ai.bench.AiCoreItem.TRAINED, Math.max(1, trained));
         core = false;
         trained = 0;
+        syncMind();
         return s;
     }
 
@@ -127,7 +136,7 @@ public class AiTerminalBlockEntity extends BlockEntity implements MenuProvider {
     private boolean online, router, antenna, lastNoHw;
 
     // ---- cliente
-    private float holo, prevHolo;
+    private boolean mindShown;
 
     // ---- telemetria historica e alertas proativos (Fase 2 + Fase 3)
     private final java.util.List<String> eventLogs = new java.util.ArrayList<>();
@@ -453,6 +462,7 @@ public class AiTerminalBlockEntity extends BlockEntity implements MenuProvider {
                 }
                 if (progress >= t.trainTicks) {
                     trained = target;
+                    syncMind();
                     target = 0;
                     progress = 0;
                     checkpoint = 0;
@@ -765,15 +775,9 @@ public class AiTerminalBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     // =============================================================================================
-    public void clientTick() {
-        prevHolo = holo;
-        BlockState s = getBlockState();
-        holo += s.getValue(AiTerminalBlock.TRAINING) ? 6f : 1.5f;
-    }
-
-    public float holoAngle(float pt) {
-        return prevHolo + (holo - prevHolo) * pt;
-    }
+    /** O desenho passa do bloco: sem isto ele some quando so a parte de cima esta na tela. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(0.4).expandTowards(0, 0.7, 0); }
 
     @Override
     public Component getDisplayName() {
@@ -878,11 +882,13 @@ public class AiTerminalBlockEntity extends BlockEntity implements MenuProvider {
         CompoundTag tag = super.getUpdateTag();
         if (customName != null) tag.putString("Name", customName);
         tag.put("Site", site().save());
+        tag.putBoolean("Mind", hasMind());
         return tag;
     }
 
     @Override
     public void handleUpdateTag(CompoundTag tag) {
+        mindShown = tag.getBoolean("Mind");
         customName = tag.contains("Name") ? tag.getString("Name") : null;
         site = tag.contains("Site") ? AiSiteDesign.load(tag.getCompound("Site"), networkName()) : AiSiteDesign.defaultFor(networkName());
     }

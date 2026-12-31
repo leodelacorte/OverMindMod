@@ -28,11 +28,13 @@ import net.minecraft.world.phys.AABB;
  */
 public class SecurityCameraBlock extends Block implements EntityBlock, DataLinkBlock {
 
-    /** Colisao gerada do proprio modelo (tools/gerar_formas.py). */
+    /** Base mais a cabeca, que e do renderer e gira. */
+    private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE = net.minecraft.world.phys.shapes.Shapes.or(box(1, 0, 1, 15, 5, 15), box(2, 5, 2, 14, 16, 14));
+
     @Override
     public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level,
             net.minecraft.core.BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext ctx) {
-        return com.modtek.core.ModelShapes.get(net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(this).getPath(), state);
+        return SHAPE;
     }
     public SecurityCameraBlock(Properties props) { super(props); }
 

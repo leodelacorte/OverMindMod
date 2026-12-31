@@ -19,7 +19,7 @@ OUT = os.path.join(ROOT, "src", "main", "resources", "data", "modtek", "shapes")
 
 BLOCOS = ["creative_source", "datacenter_rack", "datacenter_ups", "drone_dock", "fluid_tank", "leaching_vat",
           "light_loom", "mechanical_drill", "mechanical_harvester", "mechanical_saw", "pc_case_standard",
-          "pc_case_panoramic", "redstone_io_node", "security_camera",
+          "pc_case_panoramic", "redstone_io_node",
           "auto_assembler", "farm_station", "mega_press", "mega_crusher", "mega_furnace"]
 MIN_VOL = 1.0      # caixas menores que isso (parafusos, LEDs) nao entram na colisao
 

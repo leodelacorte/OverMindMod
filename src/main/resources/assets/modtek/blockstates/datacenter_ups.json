@@ -1,7 +1,1 @@
-{
- "variants": {
-  "": {
-   "model": "modtek:block/datacenter_ups"
-  }
- }
-}
+{"variants":{"":{"model":"modtek:block/datacenter_ups"}}}

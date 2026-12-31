@@ -334,7 +334,7 @@ public final class ModBlocks {
             () -> new DatacenterRackBlock(tech().noOcclusion().lightLevel(s -> s.getValue(DatacenterRackBlock.POWERED) ? 6 : 0)));
 
     public static final RegistryObject<DcMachineBlock> RACK_COOLER = BLOCKS.register("rack_cooler",
-            () -> new DcMachineBlock(tech().lightLevel(s -> s.getValue(DcMachineBlock.ACTIVE) ? 5 : 0),
+            () -> new DcMachineBlock(tech().noOcclusion().lightLevel(s -> s.getValue(DcMachineBlock.ACTIVE) ? 5 : 0),
                     ModBlockEntities.RACK_COOLER, RackCoolerBlockEntity::new, Block.box(0, 0, 0, 16, 16, 16)));
 
     // ---- cabos em 4 niveis (o nivel 1 mantem o id antigo); ver TieredCable
@@ -372,7 +372,7 @@ public final class ModBlocks {
 
     public static final RegistryObject<DcMachineBlock> NETWORK_ROUTER = BLOCKS.register("network_router",
             () -> new DcMachineBlock(tech().noOcclusion().lightLevel(s -> s.getValue(DcMachineBlock.ACTIVE) ? 6 : 0),
-                    ModBlockEntities.NETWORK_ROUTER, NetworkRouterBlockEntity::new, Block.box(0, 0, 0, 16, 13, 16)));
+                    ModBlockEntities.NETWORK_ROUTER, NetworkRouterBlockEntity::new, net.minecraft.world.phys.shapes.Shapes.or(Block.box(0, 0, 0, 16, 10, 16), Block.box(3, 10, 3, 13, 16, 13))));
 
     public static final RegistryObject<DcMachineBlock> UPLINK_ANTENNA = BLOCKS.register("uplink_antenna",
             () -> new DcMachineBlock(tech().noOcclusion().lightLevel(s -> s.getValue(DcMachineBlock.ACTIVE) ? 7 : 0),
@@ -514,9 +514,9 @@ public final class ModBlocks {
     public static final RegistryObject<com.modtek.chemistry.LeachingVatBlock> LEACHING_VAT = BLOCKS.register("leaching_vat",
             () -> new com.modtek.chemistry.LeachingVatBlock(tech().noOcclusion().lightLevel(s -> 10)));
     public static final RegistryObject<com.modtek.datacenter.DatacenterUpsBlock> DATACENTER_UPS = BLOCKS.register("datacenter_ups",
-            () -> new com.modtek.datacenter.DatacenterUpsBlock(tech().lightLevel(s -> 4)));
+            () -> new com.modtek.datacenter.DatacenterUpsBlock(tech().noOcclusion().lightLevel(s -> 4)));
     public static final RegistryObject<com.modtek.datacenter.SecurityCameraBlock> SECURITY_CAMERA = BLOCKS.register("security_camera",
-            () -> new com.modtek.datacenter.SecurityCameraBlock(tech().lightLevel(s -> 4)));
+            () -> new com.modtek.datacenter.SecurityCameraBlock(tech().noOcclusion().lightLevel(s -> 4)));
     public static final RegistryObject<com.modtek.ai.bench.NeuralBenchBlock> NEURAL_BENCH = BLOCKS.register("neural_bench",
             () -> new com.modtek.ai.bench.NeuralBenchBlock(tech().noOcclusion().lightLevel(s -> 10)));
     public static final RegistryObject<com.modtek.surgery.BodyPrototypeBlock> BODY_PROTOTYPE = BLOCKS.register("body_prototype",

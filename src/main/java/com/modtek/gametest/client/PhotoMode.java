@@ -152,6 +152,7 @@ public final class PhotoMode {
             }
             else if (ONLY.equals("bancada_etapa4")) bodyShots();
             else if (ONLY.equals("bancada_etapa3")) closeups("ai_terminal", "datacenter_rack", "datacenter_ups", "rack_cooler", "network_router", "infinite_network_core", "uplink_antenna", "security_camera", "pc_case_standard", "pc_case_panoramic", "pc_monitor", "keyboard_and_mouse", "modular_desk", "holo_projector");
+            else if (ONLY.equals("bancada_rede")) network();
             else if (ONLY.equals("bancada_tudo")) everything();
             else if (ONLY.equals("bancada_rapido")) benchQuick();
             else if (ONLY.startsWith("cena_")) scenes(ONLY.substring(5));
@@ -1326,6 +1327,42 @@ public final class PhotoMode {
                 l.setBlock(ctrl, ModBlocks.SURGICAL_CHAMBER.get().defaultBlockState().setValue(com.modtek.surgery.SurgicalChamberBlock.FACING, Direction.NORTH), 3);
             })));
             SHOTS.add(new Shot("camara_" + (whole ? "montada" : "blocos"), 60, () -> camera(Vec3.atCenterOf(ctrl).add(0, 1.6, 1), 5.2, 28, 1.6)));
+        }
+    }
+
+    private static void network() {
+        String[] ids = {"ai_terminal", "datacenter_rack", "datacenter_ups", "rack_cooler", "network_router", "infinite_network_core", "uplink_antenna", "security_camera"};
+        closeups(ids);
+        SHOTS.add(new Shot("limpa", 40, () -> server(p -> {
+            var l = p.serverLevel();
+            for (int i = 0; i < ids.length; i++) {
+                var be = l.getBlockEntity(new BlockPos(i * 6, Y, 0));
+                if (be instanceof com.modtek.ai.AiTerminalBlockEntity t) t.installCore(new ItemStack(ModItems.AI_CORE.get()));
+                if (be instanceof com.modtek.datacenter.DatacenterUpsBlockEntity u)
+                    u.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ENERGY, null).ifPresent(e -> { for (int k = 0; k < 4000 && e.getEnergyStored() < e.getMaxEnergyStored() * .8; k++) e.receiveEnergy(Integer.MAX_VALUE / 2, false); });
+                if (be instanceof com.modtek.datacenter.DatacenterRackBlockEntity r) {
+                    String[] parts = {"motherboard_item", "cpu_tier1", "cpu_tier2", "ram_16gb", "ram_16gb", "ram_16gb", "ram_16gb", "gpu_16gb", "gpu_64gb", "drive_500gb", "drive_500gb"};
+                    for (int k = 0; k < parts.length; k++) {
+                        Item it = ForgeRegistries.ITEMS.getValue(ModTek.id(parts[k]));
+                        if (it == null || it == Items.AIR) ModTek.LOGGER.error("[FOTO] item errado {}", parts[k]);
+                        else r.items().setStackInSlot(k, new ItemStack(it));
+                    }
+                }
+            }
+        })));
+        for (int i = 0; i < ids.length; i++) {                                       // ligados so aos olhos do cliente: o servidor nao tem rede montada aqui
+            BlockPos at = new BlockPos(i * 6, Y, 0);
+            for (int side = 0; side < 2; side++) {
+                int yaw = side == 0 ? 30 : 150;
+                if (side == 1 && i != 6 && i != 7 && i != 2) continue;
+                SHOTS.add(new Shot("rede_" + ids[i] + (side == 0 ? "" : "_costas"), 30, () -> {
+                    var st = mc().level.getBlockState(at);
+                    for (var prop : new net.minecraft.world.level.block.state.properties.BooleanProperty[]{com.modtek.ai.AiTerminalBlock.ONLINE, com.modtek.datacenter.DcMachineBlock.ACTIVE, com.modtek.datacenter.DatacenterRackBlock.POWERED})
+                        if (st.hasProperty(prop)) st = st.setValue(prop, true);
+                    mc().level.setBlock(at, st, 19);
+                    camera(Vec3.atBottomCenterOf(at).add(0, .75, 0), 2.7, yaw, .9);
+                }));
+            }
         }
     }
 

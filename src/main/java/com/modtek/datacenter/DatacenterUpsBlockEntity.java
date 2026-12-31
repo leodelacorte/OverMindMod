@@ -99,6 +99,10 @@ public class DatacenterUpsBlockEntity extends BlockEntity {
     @Override public void invalidateCaps() { super.invalidateCaps(); energyCap.invalidate(); }
     @Override public void reviveCaps() { super.reviveCaps(); energyCap = LazyOptional.of(() -> energy); }
 
+    /** O desenho passa do bloco: sem isto ele some quando so a parte de cima esta na tela. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(0.4).expandTowards(0, 0.7, 0); }
+
     // ---- o cliente so precisa do nivel (1/32) para desenhar a carga/liquido
     private int shownBucket = -1;
 

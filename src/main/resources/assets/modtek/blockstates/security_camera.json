@@ -1,7 +1,1 @@
-{
- "variants": {
-  "": {
-   "model": "modtek:block/security_camera_base"
-  }
- }
-}
+{"variants":{"":{"model":"modtek:block/security_camera"}}}

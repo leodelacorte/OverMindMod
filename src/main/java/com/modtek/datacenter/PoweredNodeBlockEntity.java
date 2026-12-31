@@ -33,6 +33,10 @@ public abstract class PoweredNodeBlockEntity extends BlockEntity {
         this.energyCap = LazyOptional.of(() -> energy);
     }
 
+    /** O desenho passa do bloco: sem isto ele some quando so a parte de cima esta na tela. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(0.4).expandTowards(0, 0.7, 0); }
+
     protected abstract int cost();
 
     protected abstract boolean wantsWork(Level level);

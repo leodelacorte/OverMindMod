@@ -13,8 +13,6 @@ from era1 import fix_zfight  # noqa: E402
 
 # bloco -> {peca: indices dos elementos que se movem juntos}
 SPLIT = {
-    "security_camera": {"cabeca": range(3, 11)},          # gira para o jogador (pivo no pescoco 8,8,8)
-    "uplink_antenna": {"prato": range(14, 29)},           # prato varre o ceu (eixo Y em 8,_,8)
     "resonant_bell": {"sino": range(3, 8)},               # balanca preso na travessa (8,13,8)
 }
 

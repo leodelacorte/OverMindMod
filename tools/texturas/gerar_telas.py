@@ -1,8 +1,7 @@
 """
 Telas animadas (textura com .mcmeta, sem custo de CPU): no lugar da tela lisa que so brilhava.
   monitor_screen.png: monitor do PC ligado (pc_monitor_on) - terminal com codigo rolando, grafico de uso e cursor.
-  ups_display.png:    visor do UPS - barra de carga enchendo e numero piscando.
-Depois de gerar, aponta a face da frente dos elementos "tela" (pc_monitor_on) e "display" (datacenter_ups) para a
+Depois de gerar, aponta a face da frente dos elementos "tela" (pc_monitor_on) para a
 textura nova. ATENCAO: rodar de novo depois de gerar_blocos_pc_ia.py / gerar_blocos_dc_extra.py (eles reescrevem
 os modelos).
 Uso: python tools/texturas/gerar_telas.py
@@ -60,23 +59,6 @@ def monitor():
     salvar("monitor_screen", frames, 4)
 
 
-def ups():
-    """32 px; area usada 20x10 (5x2,5 unidades)."""
-    frames = []
-    for f in range(12):
-        im = Image.new("RGBA", (32, 32), FUNDO + (255,))
-        p = im.load()
-        cheio = min(16, 4 + f * 2)
-        for x in range(2, 18):                                # barra de carga
-            for y in range(2, 5):
-                p[x, y] = ((VERDE if x - 2 < cheio else CIANO2) if (x % 3) else FUNDO) + (255,)
-        if f % 2 == 0:                                        # "raio" de carga piscando
-            for (x, y) in ((9, 6), (10, 6), (8, 7), (9, 7), (10, 8), (11, 8), (9, 9)):
-                p[x, y] = AMBAR + (255,)
-        frames.append(im)
-    salvar("ups_display", frames, 6)
-
-
 def apontar(modelo, elemento, textura, uv):
     f = os.path.join(A, "models", "block", modelo + ".json")
     m = json.load(open(f, encoding="utf-8"))
@@ -94,6 +76,4 @@ def apontar(modelo, elemento, textura, uv):
 
 if __name__ == "__main__":
     monitor()
-    ups()
     apontar("pc_monitor_on", "tela", "monitor_screen", [0, 0, 14, 8.5])
-    apontar("datacenter_ups", "display", "ups_display", [0, 0, 10, 5])

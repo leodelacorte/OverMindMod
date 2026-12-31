@@ -33,7 +33,10 @@ import java.util.Map;
  */
 @OnlyIn(Dist.CLIENT)
 public final class MovingRenderers {
-    public static final List<String> PARTS = List.of("security_camera_cabeca", "uplink_antenna_prato", 
+    public static final List<String> PARTS = List.of("security_camera_garfo", "security_camera_cabeca", "security_camera_cabeca_on",
+            "uplink_antenna_garfo", "uplink_antenna_prato", "uplink_antenna_prato_on", "datacenter_ups_anel", "rack_cooler_pas",
+            "infinite_network_core_sol", "infinite_network_core_aro", "infinite_network_core_fio", "infinite_network_core_giro",
+            "datacenter_rack_helice", "datacenter_rack_vidro", "ai_terminal_cristal", "ai_terminal_vidro",
             "farm_carro_poste", "farm_carro_viga", "farm_carro_motor",
             "mega_crusher_base", "mega_crusher_base_erro", "mega_crusher_base_on", "mega_crusher_corpo", "mega_crusher_corpo_erro",
             "mega_crusher_corpo_on", "mega_crusher_luz_erro", "mega_crusher_luz_on", "mega_furnace_base", "mega_furnace_base_erro",
@@ -115,9 +118,9 @@ public final class MovingRenderers {
         Vec3 c = Vec3.atCenterOf(be.getBlockPos());
         float yaw, pitch;
         if (pl != null && pl.distanceToSqr(c) < 12 * 12) {
-            Vec3 d = pl.getEyePosition().subtract(c.x, c.y + 0.1, c.z);
+            Vec3 d = pl.getEyePosition().subtract(c.x, c.y + 0.16, c.z);
             yaw = (float) Math.toDegrees(Math.atan2(-d.x, -d.z));                        // lente olha para -z (norte) no modelo
-            pitch = (float) Mth.clamp(Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z))), -35, 25);
+            pitch = (float) Mth.clamp(Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z))), -20, 25);
         } else {                                                                     // ronda devagar
             yaw = Mth.sin(time * 0.012f + be.getBlockPos().getX()) * 70f;
             pitch = -8f;
@@ -127,10 +130,15 @@ public final class MovingRenderers {
         look[0] += Mth.wrapDegrees(yaw - look[0]) * 0.08f;
         look[1] += (pitch - look[1]) * 0.08f;
         Fx.spin(pose, Axis.YP, look[0], 8, 8, 8);
-        Fx.spin(pose, Axis.XP, look[1] - 0f, 8, 10, 8);
+        Fx.part(pose, buf, be.getBlockState(), "security_camera_garfo", light, overlay);
+        Fx.spin(pose, Axis.XP, look[1], 8, 10.6f, 8.5f);                             // so o tubo sobe e desce, no eixo do garfo
         Fx.part(pose, buf, be.getBlockState(), "security_camera_cabeca", light, overlay);
+        Fx.shine(pose, buf, be.getBlockState(), "security_camera_cabeca_on", overlay, 1f);
         // LED de gravacao piscando (1 s) com halo
-        if (time % 20 < 12) Fx.glow(pose, buf, 5.75f / 16f, 12.25f / 16f, 1.7f / 16f, 0.06f, 0xFF3030, 0.9f);
+        if (time % 20 < 12) {
+            Fx.panel(pose, buf, 10.6f, 13f, 11.6f, 14f, 2.55f, 0xFF3030, 0.95f);
+            Fx.glow(pose, buf, 11.1f / 16f, 13.5f / 16f, 2.4f / 16f, 0.08f, 0xFF3030, 0.9f);
+        }
     }
 
     // ------------------------------------------------------------------ antena: prato varre o ceu
@@ -138,8 +146,13 @@ public final class MovingRenderers {
         boolean on = active(be);
         hum(be, "uplink_antenna.loop", on ? 1f : 0f, 0.3f);
         Fx.spin(pose, Axis.YP, Fx.ramp(be, on, 1.2f, time), 8, 0, 8);
+        Fx.part(pose, buf, be.getBlockState(), "uplink_antenna_garfo", light, overlay);
+        Fx.spin(pose, Axis.XP, 22f + (on ? 4f * Mth.sin(time * 0.02f) : 0f), 8, 15, 8.2f);           // mira o ceu, procurando o sinal
         Fx.part(pose, buf, be.getBlockState(), "uplink_antenna_prato", light, overlay);
-        if (on && time % 30 < 4) Fx.glow(pose, buf, 0.5f, 17f / 16f, 0.5f, 0.18f, 0xFF4040, 0.9f);   // farol de aviao
+        if (!on) return;
+        float p = 0.75f + 0.25f * Mth.sin(time * 0.2f);
+        Fx.shine(pose, buf, be.getBlockState(), "uplink_antenna_prato_on", overlay, p);
+        Fx.glow(pose, buf, 0.5f, 17f / 16f, -3.4f / 16f, 0.2f, 0x8FE8FF, 0.6f * p);                  // ponta do alimentador
     }
 
     // ------------------------------------------------------------------ cubo: barra de carga na frente
@@ -197,20 +210,30 @@ public final class MovingRenderers {
         float f = be.pct() / 100f;
         hum(be, "datacenter_ups.loop", f > 0 ? 1f : 0f, 0.22f);
         int c = f > 0.5f ? 0x6CF08C : f > 0.2f ? 0xFFC040 : 0xFF4A3A;
-        if (f > 0.005f) Fx.panel(pose, buf, 3f, 4f, 3f + 10f * f, 5f, -0.02f, c, 0.85f);
-        float[][] leds = {{3.5f, 10.5f, 4.5f, 11.5f}, {6f, 10.5f, 7f, 12.5f}, {8.5f, 10.5f, 9.5f, 12.5f}, {11f, 10.5f, 12f, 12.5f}};
-        int lit = Mth.ceil(f * 4);
-        for (int i = 0; i < 4; i++) {
-            if (i >= lit) continue;
-            float blink = f < 0.2f && time % 20 < 10 ? 0.25f : 0.9f;
-            Fx.panel(pose, buf, leds[i][0], leds[i][1], leds[i][2], leds[i][3], -0.02f, c, blink);
+        int lit = Mth.ceil(f * 6 - 0.02f);                                           // seis aneis: sobem juntos nas duas baterias
+        float blink = f < 0.2f && time % 20 < 10 ? 0.3f : 1f;
+        for (int i = 0; i < lit; i++) {
+            pose.pushPose();
+            pose.translate(i % 2 == 0 ? 7.6f / 16f : 0f, i / 2 * 2.3f / 16f, 0f);
+            Fx.part(pose, buf, be.getBlockState(), "datacenter_ups_anel", Fx.FULL, overlay, c, blink, RenderType.cutout());
+            pose.popPose();
+        }
+        if (f > 0.005f) {                                                            // mostrador da frente e a luz da ponte
+            Fx.panel(pose, buf, 7.45f, 3.95f, 8.55f, 3.95f + 3.7f * f, 0.55f, c, 0.95f * blink);
+            Fx.panel(pose, buf, 7.4f, 16f, 8.6f, 17f, 3.55f, c, 0.95f * blink);
         }
     }
 
     // ------------------------------------------------------------------ roteador: LEDs de trafego
-    private static final float[][] ROUTER_LEDS = {
-            {13, 11, 14, 12}, {10.5f, 11, 11.5f, 12}, {8, 11, 9, 12}, {5.5f, 11, 6.5f, 12},
-            {13, 8.5f, 14, 9.5f}, {10.5f, 8.5f, 11.5f, 9.5f}, {8, 8.5f, 9, 9.5f}, {5.5f, 8.5f, 6.5f, 9.5f}};
+    private static final float[][] ROUTER_LEDS = new float[8][];                     // duas luzes em cima de cada porta (rede_tek.roteador)
+
+    static {
+        for (int i = 0; i < 4; i++) {
+            float x = 1.8f + 3.2f * i;
+            ROUTER_LEDS[i] = new float[]{x + 0.4f, 6.6f, x + 1.2f, 7.3f};
+            ROUTER_LEDS[i + 4] = new float[]{x + 1.6f, 6.6f, x + 2.4f, 7.3f};
+        }
+    }
 
     private static void router(BlockEntity be, PoseStack pose, MultiBufferSource buf, int light, int overlay, float time) {
         boolean on = active(be);
@@ -226,10 +249,10 @@ public final class MovingRenderers {
                 a = time % 40 < 20 ? 0.8f : 0.15f;
             } else {
                 boolean blink = noise(be.getBlockPos(), i, tick) > 0.45f;
-                col = i % 4 == 3 ? 0xFFB030 : 0x6CF08C;
+                col = i == 6 ? 0xFF5A3A : i < 4 ? 0xCFF6FF : 0x6CF08C;                 // a porta sem cabo fica vermelha
                 a = blink ? 0.95f : 0.2f;
             }
-            Fx.panel(pose, buf, r[0], r[1], r[2], r[3], -0.53f, col, a);
+            Fx.panel(pose, buf, r[0], r[1], r[2], r[3], 1.05f, col, a);
         }
     }
 
@@ -237,34 +260,34 @@ public final class MovingRenderers {
     private static void cooler(BlockEntity be, PoseStack pose, MultiBufferSource buf, int light, int overlay, float time) {
         boolean on = active(be);
         hum(be, "rack_cooler.loop", on ? 1f : 0f, 0.3f);
-        float cx = 4.5f / 16f, cy = 12.5f / 16f, z = -0.03f / 16f, r = 1.4f / 16f;
         pose.pushPose();
-        pose.translate(cx, cy, z);
-        pose.mulPose(Axis.ZP.rotationDegrees(Fx.ramp(be, on, 25f, time)));
-        var vc = buf.getBuffer(RenderType.debugQuads());
-        var m = pose.last().pose();
-        for (int k = 0; k < 4; k++) {                                                // 4 pas
-            double a = Math.toRadians(k * 90), b = a + 0.55;
-            float x1 = (float) Math.cos(a) * r, y1 = (float) Math.sin(a) * r, x2 = (float) Math.cos(b) * r, y2 = (float) Math.sin(b) * r;
-            Fx.quad(vc, m, 0, 0, 0, x1, y1, 0, x2, y2, 0, 0, 0, 0, 0x3A4048, 1f);
-        }
+        Fx.spin(pose, Axis.ZP, Fx.ramp(be, on, 25f, time), 8, 8.2f, 0);
+        Fx.part(pose, buf, be.getBlockState(), "rack_cooler_pas", light, overlay);
         pose.popPose();
-        if (on) Fx.glow(pose, buf, 4.5f / 16f, 12.5f / 16f, -0.15f, 0.22f, 0x7FD8FF, 0.35f + 0.1f * Mth.sin(time * 0.2f));
+        if (on) Fx.glow(pose, buf, 0.5f, 17f / 16f, 5.8f / 16f, 0.3f, 0x7FD8FF, 0.3f + 0.1f * Mth.sin(time * 0.2f));   // faixa fria do tambor
     }
 
     // ------------------------------------------------------------------ nucleo infinito: cristal pulsando com orbitas
     private static void core(BlockEntity be, PoseStack pose, MultiBufferSource buf, int light, int overlay, float time) {
         hum(be, "infinite_network_core.loop", 1f, 0.4f);
         float p = 0.6f + 0.4f * Mth.sin(time * 0.08f);
-        Fx.glow(pose, buf, 0.5f, 8f / 16f, 0.5f, 0.55f, 0xC080FF, 0.55f * p);
-        for (int k = 0; k < 3; k++) {
-            double a = time * 0.06f + k * Math.PI * 2 / 3;
-            float y = (8f + 3f * Mth.sin(time * 0.05f + k * 2f)) / 16f;
-            Fx.glow(pose, buf, 0.5f + (float) Math.cos(a) * 0.3f, y, 0.5f + (float) Math.sin(a) * 0.3f, 0.07f, 0xE0C0FF, 0.9f);
-        }
-        float[][] tips = {{2.5f, 2.5f}, {13.5f, 2.5f}, {2.5f, 13.5f}, {13.5f, 13.5f}};
-        for (int k = 0; k < 4; k++) {
-            if ((time + k * 5) % 20 < 6) Fx.glow(pose, buf, tips[k][0] / 16f, 17.8f / 16f, tips[k][1] / 16f, 0.1f, 0xC080FF, 0.9f);
+        BlockState st = be.getBlockState();
+        pose.pushPose();
+        Fx.spin(pose, Axis.YP, time * 1.5f % 360f, 8, 0, 8);
+        Fx.part(pose, buf, st, "infinite_network_core_sol", Fx.FULL, overlay, 0xFFFFFF, 0.85f + 0.15f * p, RenderType.cutout());
+        pose.popPose();
+        pose.pushPose();                                                             // aro de fora: gira no proprio eixo
+        Fx.spin(pose, Axis.ZP, -time % 360f, 8, 17, 8);
+        Fx.part(pose, buf, st, "infinite_network_core_aro", light, overlay);
+        Fx.part(pose, buf, st, "infinite_network_core_fio", Fx.FULL, overlay, 0xFFFFFF, 0.7f + 0.3f * p, RenderType.cutout());
+        pose.popPose();
+        pose.pushPose();                                                             // aro de dentro: tomba como giroscopio, sem encostar no de fora
+        Fx.spin(pose, Axis.XP, time * 2f % 360f, 8, 17, 8);
+        Fx.part(pose, buf, st, "infinite_network_core_giro", light, overlay);
+        pose.popPose();
+        Fx.glow(pose, buf, 0.5f, 17f / 16f, 0.5f, 0.6f, 0x7FE0FF, 0.4f * p);
+        for (int k = 0; k < 4; k++) {                                                // pontas das garras
+            if ((time + k * 5) % 20 < 6) Fx.glow(pose, buf, (k % 2 == 0 ? 2.9f : 13.1f) / 16f, 11.6f / 16f, (k < 2 ? 2.9f : 13.1f) / 16f, 0.12f, 0x9FE8FF, 0.9f);
         }
     }
 
