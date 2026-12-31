@@ -47,8 +47,8 @@ public final class MachineRenderers {
             "laser_quarry_lente_on", "laser_quarry_lente_erro", "laser_quarry_aro_on", "laser_quarry_aro_erro", "matter_synthesizer_aro_on",
             "matter_synthesizer_aro_erro", "leaching_vat_ponte_on", "leaching_vat_ponte_erro", "cryo_plant_helice_on", "cryo_plant_helice_erro",
             "acid_recycler_vidro", "acid_recycler_liq_a", "acid_recycler_liq_b", "cryo_plant_vidro", "cryo_plant_liq_a",
-            "cryo_plant_liq_b", "leaching_vat_vidro", "leaching_vat_acido",
-            "ai_drone", "ai_drone_casco", "ai_drone_helice", "machine_connector", "machine_hatch_ceramica",
+            "cryo_plant_liq_b", "leaching_vat_vidro", "leaching_vat_acido", "farm_station_vidro",
+            "ai_drone", "ai_drone_casco", "ai_drone_helice", "machine_connector",
             "atomized_engine_volante", "atomized_engine_pistao_a", "atomized_engine_pistao_b",
             "atomized_engine_luz_on", "atomized_engine_luz_erro", "atomized_engine_volante_on", "atomized_engine_volante_erro", "atomized_engine_pistao_a_on", "atomized_engine_pistao_a_erro", "atomized_engine_pistao_b_on", "atomized_engine_pistao_b_erro",
             "transport_pad_aro", "transport_pad_nucleo", "transport_pad_brilho",
@@ -98,7 +98,6 @@ public final class MachineRenderers {
                 }
                 lamp(be, c);
                 body.draw(be, c);
-                hatch(be, c);
                 pose.popPose();
             }
 
@@ -310,43 +309,6 @@ public final class MachineRenderers {
             c.pose.popPose();
         }
         c.glass("leaching_vat_vidro");
-    }
-
-    // ------------------------------------------------------------------ escotilha de inspecao (abre com a tela aberta)
-    /** Onde fica a escotilha (canto da dobradica, em px do modelo, na face leste) e de que familia ela e. */
-    private record Hatch(float x, float y, float z, String family) {}
-
-    private static final java.util.Map<String, Hatch> HATCHES = java.util.Map.of(
-            "acid_recycler", new Hatch(15.5f, 6, 8.5f, "ceramica"), "cryo_plant", new Hatch(15.5f, 6, 8.5f, "ceramica"));
-    private static final java.util.Map<UtilityMachine, float[]> HATCH_ANGLE = new java.util.WeakHashMap<>();
-
-    /** Abre (~100 graus, 0,4 s) enquanto o jogador esta com a tela DESTA maquina aberta; fecha devagar depois. */
-    private static void hatch(UtilityMachine be, Ctx c) {
-        Hatch h = HATCHES.get(be.id);
-        if (h == null) return;
-        var pl = Minecraft.getInstance().player;
-        boolean open = pl != null && pl.containerMenu instanceof com.modtek.core.machine.UtilityMenu um && um.be == be;
-        float[] st = HATCH_ANGLE.computeIfAbsent(be, k -> new float[]{0f, c.time});
-        float dt = Mth.clamp(c.time - st[1], 0f, 5f);
-        st[1] = c.time;
-        st[0] = Mth.clamp(st[0] + (open ? 0.13f : -0.07f) * dt, 0f, 1f);
-        float k = st[0] * st[0] * (3 - 2 * st[0]);
-        PoseStack ps = c.pose;
-        ps.pushPose();
-        ps.translate(h.x() / 16f, h.y() / 16f, h.z() / 16f);
-        if (k > 0.02f) {                                                        // vao escuro atras da escotilha
-            var vc = c.buf.getBuffer(RenderType.debugQuads());
-            var m = ps.last().pose();
-            float x = 0.02f / 16f, y1 = 5f / 16f, z1 = 6f / 16f;
-            int[] in = be.mood() == UtilityMachine.Mood.WORKING ? new int[]{70, 42, 12} : new int[]{16, 18, 21};
-            vc.vertex(m, x, 0, 0).color(in[0], in[1], in[2], 255).endVertex();
-            vc.vertex(m, x, y1, 0).color(in[0], in[1], in[2], 255).endVertex();
-            vc.vertex(m, x, y1, z1).color(in[0], in[1], in[2], 255).endVertex();
-            vc.vertex(m, x, 0, z1).color(in[0], in[1], in[2], 255).endVertex();
-        }
-        Fx.spin(ps, Axis.YP, 100f * k, 0.25f, 0, 0);                            // dobradica na borda da frente
-        c.part("machine_hatch_" + h.family());
-        ps.popPose();
     }
 
     /** Direcao da frente, para as particulas. */

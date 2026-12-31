@@ -25,6 +25,7 @@ public final class FarmStationRenderer implements BlockEntityRenderer<FarmStatio
         pose.pushPose();
         Fx.face(pose, be.getBlockState().getValue(com.modtek.automation.FarmStationBlock.FACING));
         com.modtek.core.machine.client.MachineRenderers.shine(be, pose, buf, be.getBlockState(), be.getLevel().getGameTime() + pt, overlay, "farm_station_luz");
+        Fx.part(pose, buf, be.getBlockState(), "farm_station_vidro", light, overlay, 0xFFFFFF, 1f, net.minecraft.client.renderer.RenderType.translucent());
         pose.popPose();
         if (be.shownLength() == 0) return;
         Direction f = be.forward(), r = f.getClockWise();

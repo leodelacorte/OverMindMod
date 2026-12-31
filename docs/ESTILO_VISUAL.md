@@ -1,5 +1,13 @@
 # Estilo visual do ModTek
 
+## Tek com cor (aprovado pelo usuário em 2026-12-31) — vale para toda máquina de um bloco
+Kit em `tools/fabrica/cor_tek.py`; exemplo completo em `tools/fabrica/lote4_tek.py`; `confere.py` acha faces que piscam.
+- **Cor diz a função**: química verde-água, mineração azul, metal vermelho, farm verde, logística amarelo, ciência roxo com ouro.
+- **Três materiais que contrastam**: chapa pintada (`chapa`), placa branca (`branca`) e cinta laranja com rebite (`cinta`). Base em grafite.
+- **Silhueta própria**: nada de "caixa com listra"; o que a máquina faz fica à mostra (tanque, lente, ventoinha, estufa).
+- **Luz só no ponto focal** (telinha, núcleo, lâmpada): gelo trabalhando, vermelho problema, apagada parada. Luz roxa é só da IA.
+- Multiblocos não mudam: foram eles que deram a referência.
+
 ## Estilo atual (pedido do usuário em 2026-12-26: "nível Create, com a vibe Minecraft") — vale acima do resto deste arquivo
 - **Uma cor por família** (`familia("...")` no `tools/era1/era1.py`, antes de pintar): mecânica = madeira, ferro e latão; calor = tijolo e cobre;
   energia = verde e cobre; química = azulejo creme e cobre; médica = verde-azulado e creme; dados = azul-noite; avançada = índigo e ouro.
@@ -191,9 +199,6 @@ quando o usuário mandar.
   frente x 1,5..2, y 3..5,5 px, na profundidade da face de cada modelo: Torno e Corte (z 0, por cima da lâmpada âmbar
   antiga), Martelo (0,5), Forno (bloco do mostrador), Peltier, Piezo e Turbina (1). Utilitárias já tinham; multiblocos mostram
   pelas luzes da carcaça e pelo holograma âmbar quando incompletos.
-- **Escotilha de inspeção** (`machine_hatch_oficina/_ceramica`): na face leste de Broca, Serra, Ceifadeira, Recicladora e
-  Criogênica; abre ~100° enquanto a tela DAQUELA máquina está aberta, mostrando o vão (âmbar se trabalhando).
-  Torno, Corte, Forno e multiblocos ficaram sem escotilha (sem painel livre no modelo aprovado).
 
 ## Lista nova, área 2: modelos (2026-12-21)
 - Vidro translúcido (`glass_t` do era1.py) com 2 faixas diagonais de reflexo; refeitos tanque, Recicladora, Criogênica,
