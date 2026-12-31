@@ -6,7 +6,6 @@ uniform sampler2D uShadow, uSkin;
 uniform vec4 uTint;          // cor da peca branca; a = quanto troca a cor do material
 uniform float uGlow, uTime, uSoft, uAlpha;
 uniform vec4 uPin;           // xy = ponto fixo da skin (dedos), zw = onde fica a manga
-uniform vec3 uEye;           // forca, olhar x, olhar y
 uniform vec3 uDay;           // luz do mundo em volta da bancada
 uniform vec4 uLightPos[10]; uniform vec3 uLightCol[10]; uniform int uLights;
 out vec4 oCol;
@@ -75,12 +74,6 @@ void main() {
     else if (vMat == 10) {                                   // silicio: cada pixel puxa para uma cor, e muda com o angulo
         float c = max(dot(N, V), 0.0); vec3 ir = .5 + .5 * cos(6.2832 * (vec3(.0, .33, .67) + c * .9 + hash(P) * .22 + (P.x + P.z) * .045));
         alb = mix(lin(62., 58., 124.), ir * .30, .20); alb *= mod(P.x + P.z, 2.0) < .5 ? .90 : 1.0; met = .25; rgh = .4; grain = .0; }
-    else if (vMat == 12) {                                   // o olho e uma tela: iris e pupila de pixel, que andam com o olhar
-        vec2 d = (floor((vObj.xy - uEye.yz) * 2.0) + .5) / 2.0; float r = max(max(abs(d.x), abs(d.y)), (abs(d.x) + abs(d.y)) * .72), pw = uEye.x;
-        alb = lin(20., 14., 16.);
-        vec3 col = r < 2.7 && r > 2.1 ? vec3(1.0, .13, .02) * .9 : r <= 2.1 && r > 1.6 ? vec3(.10, .012, .004) : r <= 1.6 ? vec3(1.0, .26, .03) * (.75 + .4 * hash(vec3(d, floor(uTime * 3.0)))) : vec3(0);
-        if (abs(d.x) < .5 && abs(d.y) < 1.5) col = vec3(1.0, .84, .42) * 2.3;
-        emi = pw * col; if (abs(d.y) > 9.0) emi = vec3(0); }
     else if (vMat == 13) { alb = lin(34., 122., 92.); if (mod(P.x, 2.0) < .5 && hash(vec3(P.x, 1.0, 2.0)) > .4) alb = lin(60., 158., 112.); }
     else if (vMat == 14) { alb = vec3(.75); grain = 0.0; }
     else if (vMat == 18) {
@@ -92,11 +85,17 @@ void main() {
         alb *= 1.0 + grain * (step(.80, h) * 1.4 - step(h, .20) * 1.4);
         alb *= tone > 0.0 ? 1.0 + tone * .42 : 1.0 + tone * .48;
     }
+    if (vMat >= 21) {                                        // tek com cor: o pixel ja vem com a cor; 22 = luz
+        alb = pow(vec3(vEdge, vUV * 3.0 / 255.0), vec3(2.2)); rgh = .55; grain = .0;
+        if (vMat == 22) { emi = alb * 1.3; alb *= .2; }
+        else if (uTint.a < 0.0) { float k = -uTint.a; emi = alb * k * 1.1; alb *= mix(.35, .6, k); }          // cristal da IA
+        else alb *= .62;
+    }
     if (vMat == 14 || uTint.a > 0.0) alb = mix(alb, pow(uTint.rgb, vec3(2.2)), vMat == 14 ? 1.0 : uTint.a);
     if (vMat == 14 && uAlpha > 1.5) { met = .5; rgh = .35; }          // metal colorido (solda, ouro)
     emi += pow(uTint.rgb, vec3(2.2)) * uGlow;
     bool clear = vMat >= 15 && vMat <= 17;
-    if (vMat == 15) { alb = lin(190., 230., 240.); rgh = .15; alpha = .10; }
+    if (vMat == 15) { alb = lin(190., 230., 240.); rgh = .15; alpha = .07 + max(tone, 0.0) * .22; }
     if (clear && vMat != 15) {                               // liquidos em pixels que andam, como a agua do jogo
         vec3 w = floor(vPos + .013); float k = floor(noise(vec3(w.x * .55, w.y * .5 - floor(uTime * 4.0) * .22, w.z * .55 + floor(uTime * 4.0) * .1)) * 4.0) / 4.0;
         if (vMat == 16) { alb = lin(96., 206., 60.) * (.75 + .5 * k); emi = vec3(.06, .34, .03) * (.12 + .5 * k); alpha = .62; }

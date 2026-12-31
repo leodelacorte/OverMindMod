@@ -354,16 +354,16 @@ final class BenchGames {
         @Override void draw(Pen p, Hand h) { j.draw(p); }
     }
 
-    // ================================================================== 4: cerebro e carcaca
+    // ================================================================== 4: cristal e capsula
     static final class Brain extends BenchGame {
-        /** Peca, onde se pega nela pronta, e quanto ela esta fora do lugar quando ainda esta na mesa. */
+        /** Peca, onde se pega nela pronta, e quanto ela esta fora do lugar quando ainda esta na mesa. Primeiro os tres pedacos do cristal. */
         record Piece(String part, Vec3 grip, Vec3 rest) {}
 
-        static final Vec3 HALF = new Vec3(0, -2.35, 0);
+        /** As paredes esperam de pe em volta do prato, no mesmo desenho que vao ter na capsula. */
+        static final Vec3 PAD_SIDE = new Vec3(-13, -3.7, 0);
         static final List<Piece> ALL = List.of(
-                new Piece("cerebro", new Vec3(16, 21.6, 6), new Vec3(11.6, 0, -6)), new Piece("cerebro", new Vec3(16, 23.5, 6), new Vec3(11.6, 0, -6)), new Piece("cerebro", new Vec3(16, 25.4, 6), new Vec3(11.6, 0, -6)),
-                new Piece("nucleo_fundo", new Vec3(16, 23, 12.2), new Vec3(-17.5, 0, -10.5).add(HALF)), new Piece("nucleo_esq", new Vec3(9.8, 23, 7.5), new Vec3(-4.6, 0, -6).add(HALF)),
-                new Piece("nucleo_dir", new Vec3(22.2, 23, 7.5), new Vec3(8.4, 0, -6).add(HALF)));
+                new Piece("cristal_0", new Vec3(16, 21, 6), new Vec3(9, -4.35, -4.6)), new Piece("cristal_1", new Vec3(16, 23.5, 6), new Vec3(14.2, -7.85, -5.8)), new Piece("cristal_2", new Vec3(16, 26, 6), new Vec3(18, -10.85, -5.8)),
+                new Piece("nucleo_fundo", new Vec3(16, 25, 11), PAD_SIDE), new Piece("nucleo_esq", new Vec3(11.6, 25, 3.5), PAD_SIDE), new Piece("nucleo_dir", new Vec3(20.4, 25, 3.5), PAD_SIDE));
         int next, drops;
         boolean held;
         /** Desvio da peca da vez em relacao ao lugar final. */
@@ -375,11 +375,8 @@ final class BenchGames {
             off = rest(0);
         }
 
-        static double floor(int i) { return 20.4 + 1.9 * i; }
-
         static Vec3 rest(int i) {
-            Piece q = ALL.get(i);
-            return i < 3 ? q.rest.add(0, 14.25 + (2 - i) * 1.45 - floor(i), 0) : q.rest;
+            return ALL.get(i).rest;
         }
 
         int placed() { return next; }
@@ -434,7 +431,8 @@ final class BenchGames {
         void draw(Pen p, Hand h) {
             for (int i = 0; i < ALL.size(); i++) {
                 Vec3 o = i < next ? new Vec3(0, i == next - 1 ? .5 * (1 - land) : 0, 0) : i == next ? off : rest(i);
-                p.part(ALL.get(i).part, o.x, i < 3 ? o.y + floor(i) : o.y, o.z);
+                if (i < 3) p.crystal(i, o, i < next ? .12 : .04);
+                else p.walled(ALL.get(i).part, o.x, o.y, o.z);
             }
             BenchRenderer.mind(p, project, Math.min(3, next), next <= 3 ? land : 1);
             if (done() || next >= ALL.size()) return;
@@ -447,7 +445,7 @@ final class BenchGames {
 
     // ================================================================== 5: nervos
     static final class Nerves extends BenchGame {
-        static final Vec3[] SOCKET = {new Vec3(10.9, 20.6, 2.2), new Vec3(10.7, 25, 2.4), new Vec3(16, 27.2, .4), new Vec3(21.3, 25, 2.4), new Vec3(21.1, 20.6, 2.2)};
+        static final Vec3[] SOCKET = {new Vec3(12.1, 20.6, 1), new Vec3(12.1, 25.6, 1), new Vec3(16, 28.3, -.4), new Vec3(19.9, 25.6, 1), new Vec3(19.9, 20.6, 1)};      // nas duas hastes da frente e na borda da tampa
         final Integer[] spot = {0, 1, 2, 3, 4};
         final Vec3[] plug = new Vec3[5], mid = new Vec3[5], vel = new Vec3[5];
         final boolean[] in = new boolean[5];
@@ -466,7 +464,7 @@ final class BenchGames {
             }
         }
 
-        static Vec3 root(int k) { return new Vec3(16 + (k - 2) * 1.1, 20.75 + k % 3 * 1.9, 3.5); }
+        static Vec3 root(int k) { return new Vec3(16 + (k - 2) * 1.1, 20.75 + k % 3 * 1.9, 3.9); }
 
         Vec3 rest(int k) { return new Vec3(16 + (spot[k] - 2) * 3.6, 15.1, -.6); }
 
@@ -480,7 +478,7 @@ final class BenchGames {
 
         @Override Cam eyes() { return new Cam(new Vec3(16, 38, -19), new Vec3(16, 19, 3.4), 50); }
         @Override Vec3 focus(Hand h) { return new Vec3(16, 21, 2).lerp(h.tip, .5); }
-        @Override Cam cam() { return new Cam(new Vec3(16, 31.5, -18.5), new Vec3(16, 18.7, 4), 50); }
+        @Override Cam cam() { return new Cam(new Vec3(16, 31.5, -18.5), new Vec3(16, 20.2, 4), 51); }
         @Override Plane plane() { return RISE; }
         @Override Vec3 home() { return new Vec3(16, 16.4, -.4); }
         @Override double hover() { return soldering() ? 1.2 : .3; }
@@ -593,6 +591,8 @@ final class BenchGames {
     // ================================================================== 6: resfriamento
     static final class Pour extends BenchGame {
         static final double LOW = .8, HIGH = .97;
+        /** Onde o frio comeca e quantos pixels ele sobe com a capsula cheia. */
+        static final double FLOOR = 18.3, RISE_PX = 2.6;
         double level, flow, spill, still, close;
 
         Pour(NeuralBenchBlockEntity be) { super(be, BenchStep.COOL); }
@@ -632,7 +632,7 @@ final class BenchGames {
                 }
                 if (level > 1.05) {
                     spill += dt;
-                    if (rnd() < dt * 60) BenchView.SPARKS.add(new Vec3(16 + (rnd() - .5) * 11, 19.6, -.6), new Vec3((rnd() - .5) * 4, 2, -5 * rnd()), .8, .24, 46, ICE, true);
+                    if (rnd() < dt * 60) BenchView.SPARKS.add(new Vec3(16 + (rnd() - .5) * 8, 21.2, .8), new Vec3((rnd() - .5) * 4, 2, -5 * rnd()), .8, .24, 46, ICE, true);
                 }
                 if (over(h.tip) && rnd() < dt * 30) BenchView.SPARKS.add(new Vec3(h.tip.x, surface() + .1, h.tip.z), new Vec3((rnd() - .5) * 5, 3 + rnd() * 3, (rnd() - .5) * 5), .3, .14, 46, 0xD8F8FF, true);
             }
@@ -646,7 +646,7 @@ final class BenchGames {
             if (done()) close = Math.min(1, close + dt * 2.6);
         }
 
-        double surface() { return 16.9 + Math.min(1.1, level) * 3; }
+        double surface() { return FLOOR + Math.min(1.1, level) * RISE_PX; }
 
         @Override
         void draw(Pen p, Hand h) {
@@ -806,7 +806,7 @@ final class BenchGames {
 
     // ================================================================== 8: ela acorda
     static final class Wake extends BenchGame {
-        double t, lid, blink, next = 6, close;
+        double t, lit, flick, next = 6, close;
         Vec3 look = Vec3.ZERO;
         boolean said, touched;
 
@@ -825,7 +825,8 @@ final class BenchGames {
         /** Quantas letras da fala ja apareceram; -1 antes dela falar. */
         int letters() { return t < 3 ? -1 : (int) ((t - 3) * 17); }
 
-        double lid() { return lid * (1 - blink); }
+        /** Quanto o cristal esta aceso: uma faisca, depois inteiro, com piscadas. */
+        double light() { return Math.min(1, lit * (1 - .7 * flick) + (touched ? .15 : 0)); }
 
         Vec3 look() { return look; }
 
@@ -838,16 +839,16 @@ final class BenchGames {
                 said = true;
                 BenchView.sound("wake", 1, 1);
             }
-            double open = t < 1.4 ? 0 : t < 2.3 ? .16 : 1;                             // uma fresta primeiro
-            lid += (open - lid) * (1 - Math.exp((t < 2.3 ? -3 : -13) * dt));
+            double open = t < 1.4 ? 0 : t < 2.3 ? .16 : 1;                             // uma faisca primeiro
+            lit += (open - lit) * (1 - Math.exp((t < 2.3 ? -3 : -13) * dt));
             next -= dt;
             if (next < 0) next = 2.5 + rnd() * 4;
-            blink = next < .13 && !touched ? 1 : blink * Math.exp(-16 * dt);
-            Vec3 eye = CORE.add(0, 0, -7), d = h.tip.subtract(eye);
+            flick = next < .13 && !touched ? 1 : flick * Math.exp(-16 * dt);
+            Vec3 d = h.tip.subtract(CORE.add(0, 0, -7));
             double far = Math.hypot(d.x, d.y);
             close = pull(far, 10);
             Vec3 want = t < 2.6 ? Vec3.ZERO : new Vec3(d.x, d.y, 0).scale(1 / Math.max(1, far) * Math.min(1, far / 7) * 1.05);
-            look = look.lerp(want, 1 - Math.exp(-(t % 1.7 < .5 ? 22 : 5) * dt));          // o olho segue a mao aos saltos, como olho de verdade
+            look = look.lerp(want, 1 - Math.exp(-(t % 1.7 < .5 ? 22 : 5) * dt));          // o brilho segue a mao aos saltos: tem alguem ali dentro
             if (t > 5.6 && !touched && h.pressed && far < 4.2) {
                 touched = true;
                 h.bump(.5);
@@ -859,7 +860,7 @@ final class BenchGames {
 
         @Override
         void draw(Pen p, Hand h) {
-            if (t > 5.6 && !touched) p.glow(CORE.add(0, 0, -8), 4 + Math.sin(BenchView.clock * 3), 0xFF5A20, .3);
+            if (t > 5.6 && !touched) p.glow(CORE.add(0, 0, -8), 4 + Math.sin(BenchView.clock * 3), 0xB87AFF, .3);
             if (touched) Ignite.arcs(p, CORE, 7, .5);
         }
     }

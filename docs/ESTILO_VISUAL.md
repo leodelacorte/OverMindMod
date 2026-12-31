@@ -252,7 +252,7 @@ quando o usuário mandar.
 
 ## Acabamento final (2026-12-27)
 Rodar nesta ordem, depois de qualquer gerador:
-1. `tools/bancada_neural/mundo.py`: Bancada Neural do mundo e do inventario com os modelos da cena (`cinema.py`). Nao rodar mais `gerar_bancada_neural.py`; a antiga esta em `tools/bancada_neural/originais`.
+1. `tools/fabrica/neural_tek.py`: Bancada Neural (bloco, item e cena de cinema dos minijogos saem do mesmo desenho; `tools/bancada_neural/cinema.py` guarda so as formas e o formato do arquivo). A antiga esta em `tools/bancada_neural/originais`.
 2. `tools/acabamento/luz.py`: sombra macia gravada nos vertices de todos os modelos 3D (`--faltam` faz so os novos; `--desfazer` volta).
 3. `tools/acabamento/icones.py`: volume, brilho e sombra nos icones 2D.
 - Peca movel se desenha com `Fx.mesh` (o `renderModel` do jogo ignora a sombra gravada).

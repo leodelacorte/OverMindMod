@@ -1,2 +1,3 @@
-bancada_novas
-# pedido 31
+bancada
+bancada_rapido
+# pedido 32

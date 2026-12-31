@@ -1,9 +1,13 @@
-"""Bancada Neural no tek com cor. Desenho; o jogo ainda usa tools/bancada_neural/gerar_bancada_neural.py.
+"""Bancada Neural no tek com cor: o bloco, o item e a cena de cinema dos minijogos saem daqui. Uso: python tools/fabrica/neural_tek.py
 
 Tudo e escrito nas medidas de la (x para a direita de quem olha, -24 a 40, com o prato em -5 e o nucleo em 8) e espelhado no fim, porque
 os minijogos tem as posicoes presas: mesa y 14, prato (-5, 15, 6), nucleo (8, 23, 6), tanque -21..-11, alavancas 33.3 + 2.2 i, monitor z 12.85,
 mostrador (35.5, 24), trilho y 35.6.
 """
+import json, os, sys
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [os.path.join(AQUI, "..", "bancada_neural"), os.path.join(AQUI, "..", "acabamento")]
+import cinema, luz  # noqa: E402
 from cor_tek import *
 
 PRATO, NUCLEO = -5, 8
@@ -148,77 +152,280 @@ def nucleo_topo():
     return b + cily(NUCLEO, 6, 31, 31.5, 2.2, cor_lisa("N"), "N") + cily(NUCLEO, 6, 28.1, 28.7, 3.4, cor_lisa("i"), "i")
 
 
-def nucleo_hastes():
-    """Quatro hastes finas seguram a tampa."""
-    b = []
-    for dx in (-1, 1):
-        for dz in (-1, 1):
-            x, z = NUCLEO + dx * 3.9, 6 + dz * 3.9
-            b += [pb(x - .5, 17.8, z - .5, x + .5, 28.7, z + .5, branca), pb(x - .8, 22.6, z - .8, x + .8, 23.8, z + .8, cinta)]
-    return b
+def haste(dx, dz):
+    """Uma das quatro hastes finas que seguram a tampa."""
+    x, z = NUCLEO + dx * 3.9, 6 + dz * 3.9
+    return [pb(x - .5, 17.8, z - .5, x + .5, 28.7, z + .5, branca), pb(x - .8, 22.6, z - .8, x + .8, 23.8, z + .8, cinta)]
 
 
-def nucleo_vidro():
-    b = cily(NUCLEO, 6, 17.9, 28.6, 4.9, cor_lisa("S"), "S")
-    for e in b:
-        for k, t in list(e["f"].items()):
-            if k in "ud":
-                del e["f"][k]
-                continue
-            a = np.zeros((*t.shape[:2], 4), np.uint8)
-            a[:] = (170, 226, 240, 40)
-            a[:, 0] = (235, 250, 255, 120)
-            e["f"][k] = a
-    return b
+def vidro(k, y0, y1):
+    """Um dos oito vidros da capsula; k = quantos oitavos de volta a partir da frente."""
+    w, h = 4, max(1, round(y1 - y0))
+    t = np.zeros((h, w, 4), np.uint8)
+    t[:] = (170, 226, 240, 40)
+    t[:, 0] = (235, 250, 255, 120)
+    return [dict(a=(NUCLEO - 2.03, y0, 1.1), b=(NUCLEO + 2.03, y1, 1.2), f=dict(n=t, s=t), rot=("y", 45 * k), o=(NUCLEO, 8, 6))]
 
 
-def cristal():
-    """Comprido e facetado, roxo: e a unica peca roxa da bancada, porque e a mente da IA."""
-    for l, h in zip("*+-", ("f3e6ff", "b87aff", "7a3fd0")):
-        P[l] = T.H(h)
-    def lasca(x, z, y0, y1, r):
-        """Uma ponta de cristal: corpo com uma quina clara e bico em dois degraus."""
+# a parede da capsula vem em quatro partes, na ordem em que o jogador monta: vidros e hastes de cada uma
+PAREDE = dict(fundo=((4,), ((-1, 1), (1, 1))), esq=((2, 3), ((-1, -1),)), dir=((-2, -3), ((1, -1),)), frente=((-1, 0, 1), ()))
+
+
+def parede(n):
+    return [e for h in PAREDE[n][1] for e in haste(*h)] + [e for k in PAREDE[n][0] for y0, y1 in ((27.9, 28.3),) for e in
+            [dict(cx(NUCLEO - 2, y0, .95, NUCLEO + 2, y1, 1.35, "Q"), rot=("y", 45 * k), o=(NUCLEO, 8, 6))]]
+
+
+def parede_vidro(n):
+    return [e for k in PAREDE[n][0] for e in vidro(k, 21.1, 27.9)]
+
+
+def cuba():
+    """O pe de vidro da capsula, onde o frio fica."""
+    return [e for k in range(8) for e in vidro(k, 17.9, 21.1)]
+
+
+def cristal(parte):
+    """Comprido e facetado, roxo: a unica peca roxa da bancada, porque e a mente da IA. Vem em tres pedacos: pe com as lascas, meio e ponta."""
+    claro, medio = arte("*++\n" * 3 + "++-"), arte("++-")
+    lados = dict(n=claro, w=medio, e=arte("+--"), s=medio)
+
+    def corpo(x, z, y0, y1, r):
+        return [cx(x - r, y0, z - r, x + r, y1, z + r, "+", rot=("y", 45), o=(x, 23, z), **lados)]
+
+    def bico_(x, z, y1, r):
         g = dict(rot=("y", 45), o=(x, 23, z))
-        claro, medio = arte("*++\n" * 3 + "++-"), arte("++-")
-        lados = dict(n=claro, w=medio, e=arte("+--"), s=medio)
-        return [cx(x - r, y0, z - r, x + r, y1 - 1.6, z + r, "+", **lados, **g), cx(x - r * .66, y1 - 1.7, z - r * .66, x + r * .66, y1 - .7, z + r * .66, "*", **g), cx(x - r * .33, y1 - .8, z - r * .33, x + r * .33, y1, z + r * .33, "*", **g)]
-    return lasca(8, 6, 18.5, 27.4, 1.5) + lasca(5.9, 5.2, 18.5, 23.4, .95) + lasca(10.1, 5, 18.5, 22.2, .95) + lasca(9.6, 7.8, 18.5, 24.4, .9)
+        return [cx(x - r * .66, y1 - 1.7, z - r * .66, x + r * .66, y1 - .7, z + r * .66, "*", **g), cx(x - r * .33, y1 - .8, z - r * .33, x + r * .33, y1, z + r * .33, "*", **g)]
+
+    if parte == 1:
+        return corpo(8, 6, 22, 25, 1.5)
+    if parte == 2:
+        return corpo(8, 6, 25, 25.8, 1.5) + bico_(8, 6, 27.4, 1.5)
+    b = corpo(8, 6, 18.5, 22, 1.5)
+    for x, z, y1, r in ((5.9, 5.2, 23.4, .95), (10.1, 5, 22.2, .95), (9.6, 7.8, 24.4, .9)):
+        b += corpo(x, z, 18.5, y1 - 1.6, r) + bico_(x, z, y1, r)
+    return b
 
 
-def lamina():
-    """Bolacha de silicio no prato, com o circuito que o jogo desenha por cima."""
-    b = cily(PRATO, 6, 15, 15.35, 3.4, cor_lisa("&"), "&")
-    for x0, z0, x1, z1 in ((-2, -1.6, 2, -1.2), (-2, 1.2, 2, 1.6), (-2, -1.6, -1.6, 1.6), (1.6, -1.6, 2, 1.6), (-.5, -.5, .5, .5)):
-        b.append(cx(PRATO + x0, 15.3, 6 + z0, PRATO + x1, 15.45, 6 + z1, "Q"))
+def lamina(r=3.4):
+    """Bolacha de silicio; o circuito quem desenha e o jogo."""
+    return cily(0, 0, 0, .35, r, lambda q, t: "&" if int(t * 3 + 9) % 2 else "%", "&")
+
+
+# ---------------------------------------------------------------- pecas soltas: ponta em (0, 0, 0), cabo para cima
+def tubo(r, y0, y1, c):
+    return [cx(-r, y0, -r, r, y1, r, c)]
+
+
+def ferramenta(q):
+    if q == "pinca":
+        b = []
+        for s in (-1, 1):
+            b += [dict(cx(s * .45 - .16, 0, -.2, s * .45 + .16, 5.4, .2, "RST"), rot=("z", -s * 4), o=(s * .45, 5.4, 0))]
+        return b + [pb(-.7, 5.2, -.35, .7, 6.6, .35, cinta), pb(-.5, 6.6, -.3, .5, 7.2, .3, grafite)]
+    if q == "garrafa":
+        b = tubo(.32, 0, 1.2, "RST") + [pb(-.8, 1.2, -.8, .8, 2.1, .8, branca)] + cily(0, 0, 2, 5.4, 1.35, cor_lisa("%"), "%")
+        return b + cily(0, 0, 2, 2.5, 1.5, cor_lisa("Q"), "Q") + cily(0, 0, 5.2, 5.7, 1.5, cor_lisa("Q"), "Q") + cily(0, 0, 5.7, 6.4, 1.2, cor_lisa("S"), "RS")
+    ponta, corpo = {"laser": ("Z", "RST"), "caneta": ("N", "ABC"), "ferro": ("L", "5oi")}[q]
+    b = tubo(.12, 0, .8, ponta) + tubo(.3, .8, 2, "QW" if q == "ferro" else "RST") + [pb(-.62, 2, -.62, .62, 2.6, .62, cinta)]
+    return b + tubo(.5, 2.6, 5.8, corpo) + tubo(.56, 3.2, 3.7, "h") + tubo(.56, 4.2, 4.7, "h") + [pb(-.62, 5.8, -.62, .62, 6.8, .62, branca)] + tubo(.3, 6.8, 7, ponta)
+
+
+def alavanca():
+    return tubo(.3, -1.4, 3.6, "RST") + [pb(-.85, 3.3, -.85, .85, 4.9, .85, lambda w, h: cor("%s" % "YZV", w, h))]
+
+
+def soquete():
+    b = [pb(-4, 0, -4, 4, .5, 4, grafite)]
+    for x in (-4.6, 4):
+        for z in (-2.4, 0, 2.4):
+            b.append(cx(x, 0, z - .5, x + .6, .7, z + .5, "e"))
     return b
 
 
 def preparar():
     familia("eletronica")
-    P["Z"], P["&"] = T.H("ff5a5a"), T.H("8a93b8")
+    T.acende("on")
+    P["N"], P["M"] = T.P["N"], T.P["M"]
+    P.update(zip("Z&%*+-Y", map(T.H, "ff5a5a 8a93b8 46c4ec f3e6ff b87aff 7a3fd0 ff9a90".split())))
 
 
 def fixo():
     return base_e_mesa() + fundo() + posto_prato() + posto_nucleo() + tanque() + solda() + reserva() + alavancas() + ferramentas_na_parede()
 
 
-def cena(com_nucleo=True):
-    """A bancada trabalhando, so para ver: nucleo montado e acordado, lamina no prato, acido no tanque."""
-    preparar()
-    b = fixo() + carro() + bico() + lamina()
-    b += [cx(3, 32.2, 10, 13, 32.6, 12, "N")]
-    P["$"], P["%"] = T.H("68d638"), T.H("46c4ec")
-    b += [cx(-20, 15, 3.3, -12, 18.4, 9.7, "$")] + cily(29.4, 10, 15, 21, 1.6, cor_lisa("%"), "%")
+def pecas():
+    """nome -> (desenho, solta). Solta = feita em volta do zero; as outras ja estao no lugar delas."""
+    r = {n: (f(), False) for n, f in dict(fixo=fixo, carro=carro, bico=bico, nucleo_base=nucleo_base, nucleo_topo=nucleo_topo, nucleo_base_vidro=cuba).items()}
+    for n in PAREDE:
+        r["nucleo_" + n], r[f"nucleo_{n}_vidro"] = (parede(n), False), (parede_vidro(n), False)
     for i in range(3):
-        x = 33.3 + i * 2.2
-        b += [dict(cx(x - .3, 17, 6.7, x + .3, 21, 7.3, "S", rot=("x", 22.5), o=(x, 17, 7))), dict(cx(x - .7, 21, 6.3, x + .7, 22.2, 7.7, "Z", rot=("x", 22.5), o=(x, 17, 7)))]
-        b.append(cx(x - .4, 15.3, 1.8, x + .4, 16.1, 2, "$"))
-    b += [cx(35.2, 24, 12.6, 35.8, 25.8, 12.8, "O")]
-    for x0, y0, x1, y1 in ((0, 18.4, 16, 18.8), (0, 18.3, 11, 18.9), (1, 21, 1.5, 28), (1, 27.5, 4, 28), (1, 21, 4, 21.5), (12.5, 27.5, 15.5, 28), (15, 21, 15.5, 28), (12.5, 21, 15.5, 21.5), (1, 24.2, 3, 24.7), (13.5, 24.2, 15.5, 24.7)):
-        b.append(cx(x0, y0, 12.8, x1, y1, 13, "M" if y0 != 18.3 else "N"))
-    if com_nucleo:
-        b += nucleo_base() + nucleo_hastes() + cristal() + nucleo_topo() + nucleo_vidro()
-    else:
-        for x0, y0, x1, y1 in ((5, 21, 11, 21.5), (5, 27.5, 11, 28), (5, 21, 5.5, 28), (10.5, 21, 11, 28), (6.8, 23.2, 9.2, 25.8)):
-            b.append(cx(x0, y0, 12.8, x1, y1, 13, "N"))
-    return espelhar(b)
+        r[f"cristal_{i}"] = cristal(i), False
+    for n in ("laser", "caneta", "ferro", "pinca", "garrafa"):
+        r[n] = ferramenta(n), True
+    r.update(alavanca=(alavanca(), True), soquete=(soquete(), True), lamina=(lamina(3.3), True), bolacha=(lamina(4), True), ponto=(tubo_branco(), True))
+    r["lampada"] = [solido(3.4, 32.2, 9.9, 12.6, 32.6, 12.3, (255, 255, 255))], False
+    r["acido"], r["frio"] = [solido(-20.4, 15, 3, -11.6, 16, 10, (104, 214, 56, 170))], cily(NUCLEO, 6, 0, 1, 4.7, cor_lisa("%"), "%")
+    r["reserva"], r["vidro"] = cily(29.4, 10, 15, 21, 1.7, cor_lisa("%"), "%"), [solido(-20.8, 15, 2.6, -11.2, 20.6, 10.4, (170, 226, 240, 46))]
+    for n in ("frio", "reserva"):
+        for e in r[n]:
+            e["f"] = {k: np.dstack([t, np.full(t.shape[:2], 170, np.uint8)]) for k, t in e["f"].items() if n == "frio" or k in "nsew"}
+        r[n] = r[n], False
+    for n in ("acido", "vidro"):
+        r[n] = r[n], False
+    return r
+
+
+def solido(x0, y0, z0, x1, y1, z1, c):
+    t = np.array([[c]], np.uint8)
+    return dict(a=(x0, y0, z0), b=(x1, y1, z1), f={k: t for k in "nsewud"}, rot=None, o=(8, 8, 8))
+
+
+def tubo_branco():
+    return [solido(-.5, 0, -.5, .5, 1, .5, (255, 255, 255))]
+
+
+# ---------------------------------------------------------------- do desenho para o jogo
+CANTO = dict(u=("010", "110", "111", "011"), d=("001", "101", "100", "000"), n=("110", "010", "000", "100"), s=("011", "111", "101", "001"), w=("010", "011", "001", "000"), e=("111", "110", "100", "101"))
+NORMAL = dict(u=(0, 1, 0), d=(0, -1, 0), n=(0, 0, -1), s=(0, 0, 1), w=(-1, 0, 0), e=(1, 0, 0))
+
+
+def faces(desenho):
+    """Cada face ja espelhada e girada: 4 cantos (na ordem da textura: cima-esq, cima-dir, baixo-dir, baixo-esq), normal e pixels."""
+    for e in espelhar(desenho):
+        for k, t in e["f"].items():
+            p = np.array([[(e["a"], e["b"])[int(c[i])][i] for i in range(3)] for c in CANTO[k]], float)
+            n = np.array(NORMAL[k], float)
+            if e["rot"]:
+                i, a = "xyz".index(e["rot"][0]), math.radians(e["rot"][1])
+                u, w = (i + 1) % 3, (i + 2) % 3
+                R = np.eye(3)
+                R[u, u] = R[w, w] = math.cos(a)
+                R[u, w], R[w, u] = -math.sin(a), math.sin(a)
+                o = np.array(e["o"], float)
+                p, n = (p - o) @ R.T + o, R @ n
+            if np.linalg.norm(np.cross(p[1] - p[0], p[3] - p[0])) > 1e-6:
+                yield p, n, t
+
+
+def acesa(rgb):
+    return any(tuple(int(v) for v in rgb[:3]) == tuple(int(v) for v in P[l][:3]) for l in "NM")
+
+
+def atlas(todas, lado=256):
+    """Junta os desenhos sem repetir, com um pixel de folga em volta. Devolve a textura e onde cada um ficou."""
+    im, onde, x, y, alto = np.zeros((lado, lado, 4), np.uint8), {}, 0, 0, 0
+    unicos = {}
+    for t in todas:
+        unicos.setdefault((t.shape, t.tobytes()), t)
+    for k, t in sorted(unicos.items(), key=lambda q: (-q[1].shape[0], -q[1].shape[1])):
+        h, w = t.shape[:2]
+        if x + w + 2 > lado:
+            x, y, alto = 0, y + alto, 0
+        assert y + h + 2 <= lado, "atlas cheio"
+        c = t if t.shape[2] == 4 else np.dstack([t, np.full((h, w), 255, np.uint8)])
+        im[y:y + h + 2, x:x + w + 2] = np.pad(c, ((1, 1), (1, 1), (0, 0)), "edge")
+        onde[k] = x + 1, y + 1, w, h
+        x, alto = x + w + 2, max(alto, h + 2)
+    return im, onde
+
+
+def retangulos(t):
+    """Pixels -> os maiores retangulos de uma cor so."""
+    h, w = t.shape[:2]
+    livre = np.ones((h, w), bool)
+    for y in range(h):
+        for x in range(w):
+            if not livre[y, x]:
+                continue
+            c, x1, y1 = t[y, x], x + 1, y + 1
+            while x1 < w and livre[y, x1] and (t[y, x1] == c).all():
+                x1 += 1
+            while y1 < h and livre[y1, x:x1].all() and (t[y1, x:x1] == c).all():
+                y1 += 1
+            livre[y:y1, x:x1] = False
+            yield x / w, y / h, x1 / w, y1 / h, c
+
+
+VIDROS = ("vidro", "acido", "frio", "reserva")
+ICONE = ("fixo", "carro", "bico", "cristal_0", "cristal_1", "cristal_2", "nucleo_base", "nucleo_topo", "nucleo_dir", "nucleo_esq", "nucleo_fundo", "nucleo_frente", "reserva", "vidro", "nucleo_base_vidro",
+         "nucleo_fundo_vidro", "nucleo_esq_vidro", "nucleo_dir_vidro", "nucleo_frente_vidro")
+
+
+def cena_de_cinema(todas):
+    """A mesma peca na camera dos minijogos: cada retangulo de cor vira duas faces, sem textura."""
+    r = cinema.basicas()
+    for n, (fs, solta) in todas.items():
+        if n in r:
+            continue
+        m = cinema.M()
+        for p, no, t in fs:
+            p, no = p * (-1, 1, 1) + (8 if solta else 16, 0, 0), no * (-1, 1, 1)
+            q = lambda u, v: (p[0] * (1 - u) + p[1] * u) * (1 - v) + (p[3] * (1 - u) + p[2] * u) * v
+            for x0, y0, x1, y1, c in retangulos(t):
+                quatro = [q(x0, y1), q(x1, y1), q(x1, y0), q(x0, y0)]
+                if t.shape[2] == 4:
+                    m.quad(quatro, no, cinema.VIDRO, 1 if c[3] > 100 else 0)
+                else:
+                    m.cor(quatro, no, [int(v) for v in c[:3]], acesa(c))
+        r[n] = m
+    cinema.gravar(r)
+
+
+def modelo(n):
+    v = n.endswith("vidro") or n in VIDROS
+    return dict(loader="forge:obj", model=f"modtek:models/block/neural_bench_{n}.obj", flip_v=True, automatic_culling=False, shade_quads=True, emissive_ambient=True,
+                render_type="minecraft:" + ("translucent" if v else "cutout"), textures={"0": "modtek:block/neural_bench", "particle": "modtek:block/neural_bench"})
+
+
+def assadas(ver=False):
+    """Peca -> faces na textura com a sombra ja gravada nos cantos, como nos multiblocos."""
+    preparar()
+    todas = {n: (list(faces(d)), s) for n, (d, s) in pecas().items()}
+    im, onde = atlas([t for fs, _ in todas.values() for _, _, t in fs])
+    F = {}
+    for n, (fs, solta) in todas.items():
+        F[n] = []
+        for p, no, t in fs:
+            x, y, w, h = onde[t.shape, t.tobytes()]
+            uv = np.array([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], float) / im.shape[0]
+            q = p + ((0, 0, 8) if solta else (0, 0, 0))
+            if luz.normal(q) @ no < 0:
+                q, uv = q[::-1], uv[::-1]
+            F[n].append((q, uv, "0|glow" if t.shape[2] == 3 and all(acesa(c) for c in t.reshape(-1, 3)) else "0"))
+    return todas, im, F
+
+
+def assar(t):
+    return luz.assar(*t)
+
+
+def exportar():
+    todas, im, F = assadas()
+    R = os.path.join(AQUI, "..", "..", "src", "main", "resources", "assets", "modtek")
+    from PIL import Image
+    Image.fromarray(im, "RGBA").save(os.path.join(R, "textures", "block", "neural_bench.png"))
+    claro = lambda n: n.endswith("vidro") or n in VIDROS or n in ("ponto", "lampada") or n.startswith("cristal")
+    trabalho, corte = [], {}
+    for n in F:                                                                    # a sombra e o que demora: pedacos de 150 faces, um por processador
+        fs = corte[n] = F[n] if claro(n) else luz.picar(F[n])
+        tapa = F[n] + (F["fixo"] if n in ("nucleo_base", "carro", "bico") else [])
+        trabalho += [] if claro(n) else [(n, (fs[i:i + 150], tapa)) for i in range(0, len(fs), 150)]
+    cores, tot = {n: [np.ones((4, 3))] * len(F[n]) if claro(n) else [] for n in F}, 0
+    with luz.ProcessPoolExecutor() as ex:
+        for (n, _), c in zip(trabalho, ex.map(assar, [t for _, t in trabalho])):
+            cores[n] += c
+    for n in F:
+        tot += luz.gravar(f"block/neural_bench_{n}.obj", corte[n], cores[n], "Bancada Neural")
+        luz.salvar(f"block/neural_bench_{n}.json", modelo(n))
+    luz.salvar("block/neural_bench.json", modelo("fixo"))
+    f = os.path.join(luz.M, "item", "neural_bench.json")
+    it = json.load(open(f, encoding="utf-8"))
+    it["children"], it["credit"] = {n: modelo(n) for n in ICONE}, "ModTek - tools/fabrica/neural_tek.py"
+    luz.salvar("item/neural_bench.json", it)
+    cena_de_cinema(todas)
+    print(len(F), "pecas,", tot, "faces")
+
+
+if __name__ == "__main__":
+    exportar()

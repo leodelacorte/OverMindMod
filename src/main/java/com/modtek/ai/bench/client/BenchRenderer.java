@@ -32,8 +32,9 @@ import java.util.List;
 /** O que se mexe na Bancada Neural: a peca na mesa, o laser, as alavancas, o monitor e, para quem trabalha nela, a mao. */
 @OnlyIn(Dist.CLIENT)
 public class BenchRenderer implements BlockEntityRenderer<NeuralBenchBlockEntity> {
-    public static final List<String> PARTS = List.of("acido", "alavanca", "bico", "bolacha", "caneta", "carro", "cerebro", "ferro", "frio", "garrafa", "lamina", "lampada", "laser", "nucleo_base", "nucleo_dir",
-            "nucleo_esq", "nucleo_frente", "nucleo_fundo", "nucleo_topo", "olho_aro", "olho_fundo", "olho_iris", "palpebra", "pinca", "plugue", "ponto", "reserva", "soquete", "vidro");
+    public static final List<String> PARTS = List.of("acido", "alavanca", "bico", "bolacha", "caneta", "carro", "ferro", "frio", "garrafa", "lamina", "lampada", "laser", "nucleo_base", "nucleo_dir",
+            "nucleo_esq", "nucleo_frente", "nucleo_fundo", "nucleo_topo", "nucleo_base_vidro", "nucleo_dir_vidro", "nucleo_esq_vidro", "nucleo_frente_vidro", "nucleo_fundo_vidro", "cristal_0", "cristal_1", "cristal_2",
+            "pinca", "ponto", "reserva", "soquete", "vidro");
     private static final float[] OFF = {0, 0, 0}, ON = {1, 1, .8f};
 
     public BenchRenderer(BlockEntityRendererProvider.Context c) {}
@@ -120,7 +121,7 @@ public class BenchRenderer implements BlockEntityRenderer<NeuralBenchBlockEntity
     // ------------------------------------------------------------------ a peca na mesa
     private static void work(Pen p, NeuralBenchBlockEntity be, BenchProject pr, BenchStep now, BenchGame game) {
         boolean core = pr.chip == null, live = game != null && !(game instanceof BenchGames.Idle);
-        if (core) p.part("nucleo_base");
+        if (core) p.walled("nucleo_base", 0, 0, 0);
         boolean cut = be.past(BenchStep.CUT) || live && now == BenchStep.CUT && game.done();
         if (!core || !be.past(BenchStep.ACID) || now == BenchStep.BRAIN && !live) {
             boolean pins = !core && be.past(BenchStep.ACID);
@@ -140,48 +141,39 @@ public class BenchRenderer implements BlockEntityRenderer<NeuralBenchBlockEntity
         if (core && be.past(BenchStep.BRAIN)) core(p, be, pr, now, game, live);
     }
 
-    /** O Nucleo montado, da etapa dos nervos em diante. */
+    /** O Nucleo montado, da etapa dos nervos em diante. O vidro deixa ver tudo: fios, frio e o cristal, que so acende de vez quando ela acorda. */
     private static void core(Pen p, NeuralBenchBlockEntity be, BenchProject pr, BenchStep now, BenchGame game, boolean live) {
-        for (String s : new String[]{"nucleo_fundo", "nucleo_esq", "nucleo_dir", "nucleo_topo"}) p.part(s);
-        double close = be.past(BenchStep.COOL) ? 1 : live && game instanceof BenchGames.Pour g ? g.close() : 0;
-        if (close < 1) {
-            for (int i = 0; i < 3; i++) p.part("cerebro", 0, BenchGames.Brain.floor(i), 0);
-            mind(p, pr, 3, 1);
-            if (be.past(BenchStep.NERVES)) BenchGames.Nerves.still(p);
-            double level = live && game instanceof BenchGames.Pour g ? g.level() : 0;
-            p.liquid("frio", 0, 16.9, Math.min(1.1, level) * 3);
-            if (level > .02) p.glow(new Vec3(16, 17 + level * 3, 0), 5, BenchGames.ICE, .35 * Math.min(1, level * 2));
+        for (String s : new String[]{"nucleo_fundo", "nucleo_esq", "nucleo_dir"}) p.walled(s, 0, 0, 0);
+        p.part("nucleo_topo");
+        double power = live && now == BenchStep.IGNITE ? .7 * game.needle() : 0;
+        if (live && game instanceof BenchGames.Wake w) {
+            power = w.light();
+            p.glow(BenchGame.CORE.add(w.look()).add(0, 0, -2.4), (2 + 2.2 * w.near()) * power, 0xE8D4FF, .55 * power);      // o brilho de dentro segue a mao
         }
+        for (int i = 0; i < 3; i++) p.crystal(i, Vec3.ZERO, power);
+        mind(p, pr, 3, 1);
+        if (be.past(BenchStep.NERVES)) BenchGames.Nerves.still(p);
+        double close = be.past(BenchStep.COOL) ? 1 : 0, level = be.past(BenchStep.COOL) ? .88 : 0;
+        if (live && game instanceof BenchGames.Pour g) {
+            close = g.close();
+            level = g.level();
+        }
+        p.liquid("frio", 0, BenchGames.Pour.FLOOR, Math.min(1.1, level) * BenchGames.Pour.RISE_PX);
+        if (level > .02) p.glow(new Vec3(16, BenchGames.Pour.FLOOR + level * 2, 1), 4, BenchGames.ICE, .3 * Math.min(1, level * 2) * (1 - .7 * close));
         if (close <= 0) return;
         double e = 1 - Math.pow(1 - close, 3);
-        Vec3 off = new Vec3(0, 7 * (1 - e), -15 * (1 - e));
-        p.part("nucleo_frente", off.x, off.y, off.z);
-        double power = live && now == BenchStep.IGNITE ? game.needle() : 0, lid = 0, near = 0;
-        Vec3 look = Vec3.ZERO;
-        if (live && game instanceof BenchGames.Wake w) {
-            lid = w.lid();
-            look = w.look();
-            near = w.near();
-            power = .8;
-        } else if (now == BenchStep.WAKE) power = .5;
-        p.eye(off, lid, look, power, near);
+        p.walled("nucleo_frente", 0, 7 * (1 - e), -15 * (1 - e));
     }
 
-    /** A lamina corroida: no prato ate os tres andares estarem prontos, depois em cima deles, ligando tudo. */
-    static void mind(Pen p, BenchProject pr, int floors, double land) {
-        if (floors < 3) {
+    /** A lamina corroida: no prato ate o cristal estar inteiro, depois em cima dele, ligando tudo. */
+    static void mind(Pen p, BenchProject pr, int pieces, double land) {
+        if (pieces < 3) {
             p.loose("lamina", BenchGame.PAD, 0, 0, 1, 0xFFFFFF, false);
             BenchGame.circuit(p, pr, BenchGame.PAD.add(0, .37, 0), BenchGame.INK, BenchGames.GOLD, true);
         } else {
-            Vec3 at = new Vec3(16, 25.6 + 3 * (1 - land), 6);
+            Vec3 at = new Vec3(16, 27.5 + 3 * (1 - land), 6);
             p.loose("lamina", at, 0, 0, .62f, 0xFFFFFF, false);
             BenchGame.circuit(p, pr, at.add(0, .24, 0), BenchGame.INK * .62, BenchGames.GOLD, true);
-        }
-        for (int i = 0; i < Math.min(2, floors - 1); i++) for (int k = 0; k < 4; k++) {
-            double x = 16 + (k % 2 == 0 ? -1.9 : 1.9), z = 6 + (k < 2 ? -1.9 : 1.9), y = BenchGames.Brain.floor(i);
-            p.box(new Vec3(x, y + .5, z), .24, 1.5, .24, 0, 0x50CEEC, true);
-            double q = (p.time() * .05 + k * .25 + i * .5) % 1;                                   // um pulso sobe por cada perna
-            p.box(new Vec3(x, y + .5 + q * 1.3, z), .42, .3, .42, 0, 0xE8FCFF, true);
         }
     }
 

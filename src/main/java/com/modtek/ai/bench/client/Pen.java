@@ -52,27 +52,22 @@ class Pen {
         Fx.quad(buf.getBuffer(RenderType.lightning()), ps.last().pose(), X(a.x - nx), U(a.y - ny), U(a.z), X(a.x + nx), U(a.y + ny), U(a.z), X(b.x + nx), U(b.y + ny), U(b.z), X(b.x - nx), U(b.y - ny), U(b.z), rgb, (float) alpha);
     }
 
-    /** O olho: placa preta, iris que segue a mao e duas palpebras de aco. */
-    void eye(Vec3 off, double lid, Vec3 look, double power, double near) {
-        double z = -1.9 + off.z, y = off.y;
-        part("olho_fundo", off.x, y, z);
-        if (power > .02) {
-            part("olho_aro", off.x, y, z);
-            if (lid > .03) part("olho_iris", off.x + look.x, y + look.y, z);
-            Vec3 c = BenchGame.CORE.add(off).add(look.x * lid, look.y * lid, -8.6);
-            glow(c, (2.4 + 3.4 * lid + near) * power, 0xFF5A20, .3 + .5 * lid * power);
-            if (lid < .5) wall(BenchGame.CORE.add(-3.4, y, -9.75 + off.z), BenchGame.CORE.add(3.4, y, -9.75 + off.z), .12 + .3 * power, 0xFF6A28, power * (1 - lid));      // fresta acesa
-        }
-        double h = (3.8 - 3.1 * lid) / 3.8;
-        for (int s = 0; s < 2; s++) {
-            ps.pushPose();
-            ps.translate(0, U(23 + y), U(z));
-            if (s == 1) Fx.spin(ps, Axis.ZP, 180, 0, 0, 0);
-            ps.translate(0, U(3.1 * lid), 0);
-            ps.scale(1, (float) h, 1);
-            Fx.part(ps, buf, st, "neural_bench_palpebra", light, ov);
-            ps.popPose();
-        }
+    /** Um pedaco do cristal da IA (0 pe, 1 meio, 2 ponta): apagado e roxo escuro, aceso brilha sozinho. */
+    void crystal(int i, Vec3 off, double power) {
+        ps.pushPose();
+        ps.translate(-off.x / 16, off.y / 16, off.z / 16);
+        Fx.part(ps, buf, st, "neural_bench_cristal_" + i, power > .05 ? Fx.FULL : light, ov, Fx.mix(0x6E6680, 0xFFFFFF, (float) Math.min(1, power)), 1f, RenderType.cutout());
+        ps.popPose();
+        if (i == 1 && power > .02) glow(BenchGame.CORE.add(off), 7 * power, 0xA45CFF, .4 * power);
+    }
+
+    /** Parte da capsula: a armacao e o vidro dela. */
+    void walled(String name, double dx, double dy, double dz) {
+        part(name, dx, dy, dz);
+        ps.pushPose();
+        ps.translate(-dx / 16, dy / 16, dz / 16);
+        glass(name + "_vidro");
+        ps.popPose();
     }
 
     static float X(double bx) { return (float) (16 - bx) / 16f; }

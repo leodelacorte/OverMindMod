@@ -3,7 +3,7 @@
  "children": {
   "fixo": {
    "loader": "forge:obj",
-   "model": "modtek:models/item/neural_bench_fixo.obj",
+   "model": "modtek:models/block/neural_bench_fixo.obj",
    "flip_v": true,
    "automatic_culling": false,
    "shade_quads": true,
@@ -16,7 +16,7 @@
   },
   "carro": {
    "loader": "forge:obj",
-   "model": "modtek:models/item/neural_bench_carro.obj",
+   "model": "modtek:models/block/neural_bench_carro.obj",
    "flip_v": true,
    "automatic_culling": false,
    "shade_quads": true,
@@ -29,7 +29,46 @@
   },
   "bico": {
    "loader": "forge:obj",
-   "model": "modtek:models/item/neural_bench_bico.obj",
+   "model": "modtek:models/block/neural_bench_bico.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "cristal_0": {
+   "loader": "forge:obj",
+   "model": "modtek:models/block/neural_bench_cristal_0.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "cristal_1": {
+   "loader": "forge:obj",
+   "model": "modtek:models/block/neural_bench_cristal_1.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:cutout",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "cristal_2": {
+   "loader": "forge:obj",
+   "model": "modtek:models/block/neural_bench_cristal_2.obj",
    "flip_v": true,
    "automatic_culling": false,
    "shade_quads": true,
@@ -42,7 +81,7 @@
   },
   "nucleo_base": {
    "loader": "forge:obj",
-   "model": "modtek:models/item/neural_bench_nucleo_base.obj",
+   "model": "modtek:models/block/neural_bench_nucleo_base.obj",
    "flip_v": true,
    "automatic_culling": false,
    "shade_quads": true,
@@ -55,7 +94,7 @@
   },
   "nucleo_topo": {
    "loader": "forge:obj",
-   "model": "modtek:models/item/neural_bench_nucleo_topo.obj",
+   "model": "modtek:models/block/neural_bench_nucleo_topo.obj",
    "flip_v": true,
    "automatic_culling": false,
    "shade_quads": true,
@@ -68,7 +107,7 @@
   },
   "nucleo_dir": {
    "loader": "forge:obj",
-   "model": "modtek:models/item/neural_bench_nucleo_dir.obj",
+   "model": "modtek:models/block/neural_bench_nucleo_dir.obj",
    "flip_v": true,
    "automatic_culling": false,
    "shade_quads": true,
@@ -81,7 +120,7 @@
   },
   "nucleo_esq": {
    "loader": "forge:obj",
-   "model": "modtek:models/item/neural_bench_nucleo_esq.obj",
+   "model": "modtek:models/block/neural_bench_nucleo_esq.obj",
    "flip_v": true,
    "automatic_culling": false,
    "shade_quads": true,
@@ -94,7 +133,7 @@
   },
   "nucleo_fundo": {
    "loader": "forge:obj",
-   "model": "modtek:models/item/neural_bench_nucleo_fundo.obj",
+   "model": "modtek:models/block/neural_bench_nucleo_fundo.obj",
    "flip_v": true,
    "automatic_culling": false,
    "shade_quads": true,
@@ -107,7 +146,7 @@
   },
   "nucleo_frente": {
    "loader": "forge:obj",
-   "model": "modtek:models/item/neural_bench_nucleo_frente.obj",
+   "model": "modtek:models/block/neural_bench_nucleo_frente.obj",
    "flip_v": true,
    "automatic_culling": false,
    "shade_quads": true,
@@ -118,35 +157,9 @@
     "particle": "modtek:block/neural_bench"
    }
   },
-  "olho_fundo": {
+  "reserva": {
    "loader": "forge:obj",
-   "model": "modtek:models/item/neural_bench_olho_fundo.obj",
-   "flip_v": true,
-   "automatic_culling": false,
-   "shade_quads": true,
-   "emissive_ambient": true,
-   "render_type": "minecraft:cutout",
-   "textures": {
-    "0": "modtek:block/neural_bench",
-    "particle": "modtek:block/neural_bench"
-   }
-  },
-  "olho_iris": {
-   "loader": "forge:obj",
-   "model": "modtek:models/item/neural_bench_olho_iris.obj",
-   "flip_v": true,
-   "automatic_culling": false,
-   "shade_quads": true,
-   "emissive_ambient": true,
-   "render_type": "minecraft:cutout",
-   "textures": {
-    "0": "modtek:block/neural_bench",
-    "particle": "modtek:block/neural_bench"
-   }
-  },
-  "vidro": {
-   "loader": "forge:obj",
-   "model": "modtek:models/item/neural_bench_vidro.obj",
+   "model": "modtek:models/block/neural_bench_reserva.obj",
    "flip_v": true,
    "automatic_culling": false,
    "shade_quads": true,
@@ -157,9 +170,74 @@
     "particle": "modtek:block/neural_bench"
    }
   },
-  "reserva": {
+  "vidro": {
    "loader": "forge:obj",
-   "model": "modtek:models/item/neural_bench_reserva.obj",
+   "model": "modtek:models/block/neural_bench_vidro.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:translucent",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "nucleo_base_vidro": {
+   "loader": "forge:obj",
+   "model": "modtek:models/block/neural_bench_nucleo_base_vidro.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:translucent",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "nucleo_fundo_vidro": {
+   "loader": "forge:obj",
+   "model": "modtek:models/block/neural_bench_nucleo_fundo_vidro.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:translucent",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "nucleo_esq_vidro": {
+   "loader": "forge:obj",
+   "model": "modtek:models/block/neural_bench_nucleo_esq_vidro.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:translucent",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "nucleo_dir_vidro": {
+   "loader": "forge:obj",
+   "model": "modtek:models/block/neural_bench_nucleo_dir_vidro.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "shade_quads": true,
+   "emissive_ambient": true,
+   "render_type": "minecraft:translucent",
+   "textures": {
+    "0": "modtek:block/neural_bench",
+    "particle": "modtek:block/neural_bench"
+   }
+  },
+  "nucleo_frente_vidro": {
+   "loader": "forge:obj",
+   "model": "modtek:models/block/neural_bench_nucleo_frente_vidro.obj",
    "flip_v": true,
    "automatic_culling": false,
    "shade_quads": true,
@@ -171,7 +249,7 @@
    }
   }
  },
- "credit": "ModTek Era 1 - gerado por tools/bancada_neural/neural_bench/gerar_neural_bench.py",
+ "credit": "ModTek - tools/fabrica/neural_tek.py",
  "textures": {
   "particle": "modtek:block/neural_bench"
  },

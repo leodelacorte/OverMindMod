@@ -113,21 +113,20 @@ final class CinePen extends Pen {
 
     @Override void lever(Vec3 at, float pitch) { put("alavanca", at(at.x, at.y, at.z).rotateX((float) Math.toRadians(pitch)), 0, 0, 0, 1, null); }
 
-    /** O olho: tela de pixels, com duas palpebras de aco que se recolhem para a borda. */
+    /** O cristal: tinta negativa = o quanto o proprio desenho dele acende (cena.fsh). */
     @Override
-    void eye(Vec3 off, double lid, Vec3 look, double power, double near) {
-        Vec3 e = new Vec3(16, 23, -.3).add(off);
-        part("olho_aro", e.x, e.y, e.z);
-        part("olho", e.x, e.y, e.z);
-        c.eyePower = Math.max(0, power);
-        c.gaze = new Vec3(Math.round(look.x * 2.4) / 2.0, Math.round(look.y * 2.4) / 2.0, 0);           // anda de meio em meio pixel
-        float open = (float) Math.max(.14, 1 - .86 * lid);
-        put("palpebra", at(e.x, e.y - 3.5, e.z).scale(1, open, 1).translate(0, 3.5f, 0), 0, 0, 0, 1, null);
-        put("palpebra", at(e.x, e.y + 3.5, e.z).rotateZ((float) Math.PI).scale(1, open, 1).translate(0, 3.5f, 0), 0, 0, 0, 1, null);
-        if (power <= .02) return;
-        double q = power * (.2 + .8 * lid);
-        light(moved(e.add(look.x * .6, look.y * .6, -7)), 34, 0xFF5A18, q * 9);
-        if (lid < .5) ray(e.add(-3, 0, -3.3), e.add(3, 0, -3.3), .05, 0xFF5A18, power * .8 * (1 - lid * 2));
+    void crystal(int i, Vec3 off, double power) {
+        put("cristal_" + i, at(off.x, off.y, off.z), 0xFFFFFF, g(-.001 - Math.min(1, power)), 0, 1, null);
+        if (i != 1 || power <= .02) return;
+        Vec3 q = moved(BenchGame.CORE.add(off));
+        light(q.add(0, 1, -5), 30, 0x9C50FF, power * 7);
+        glow(BenchGame.CORE.add(off), 5 * power, 0x9C50FF, .22 * power);
+    }
+
+    @Override
+    void walled(String n, double dx, double dy, double dz) {
+        part(n, dx, dy, dz);
+        c.clear.add(new Cine.Draw(n + "_vidro", 0, 0, at(dx, dy, dz), 0, 0, 0, 1, null));
     }
 
     // ------------------------------------------------------------------ formas livres

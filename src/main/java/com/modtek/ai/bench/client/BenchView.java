@@ -110,8 +110,10 @@ public final class BenchView {
             float y = (float) ((core ? 1.2 : 9) * in + Math.sin(heroTime * 1.1) * .25), a = (float) (heroTime * .55 + (core ? -.9 : 0));
             if (core) {
                 p.base.translate(16, y, 3).rotateY(a).translate(-16, 0, -6);
-                for (String s : new String[]{"nucleo_base", "nucleo_topo", "nucleo_dir", "nucleo_esq", "nucleo_fundo", "nucleo_frente"}) p.part(s);
-                p.eye(Vec3.ZERO, Math.min(1, heroTime / 1.2), new Vec3(Math.sin(heroTime * .8) * .5, 0, 0), 1, .3);
+                for (String s : new String[]{"nucleo_base", "nucleo_dir", "nucleo_esq", "nucleo_fundo", "nucleo_frente"}) p.walled(s, 0, 0, 0);
+                p.part("nucleo_topo");
+                for (int i = 0; i < 3; i++) p.crystal(i, Vec3.ZERO, .75 + .2 * Math.sin(heroTime * 1.7));
+                p.liquid("frio", 0, BenchGames.Pour.FLOOR, .88 * BenchGames.Pour.RISE_PX);
             } else {
                 p.base.translate(16, 14.5f + y, 1).rotateX((float) (-.95 * in)).rotateY(a).scale(1.25f).translate(-3, -15, -6);
                 p.loose("soquete", BenchGame.PAD, 0, 0, 1, 0xFFFFFF, false);
@@ -141,12 +143,9 @@ public final class BenchView {
         CINE.bars = (idle && hero == null ? 0 : .11) * Math.min(1, since / 1.2);
         CINE.punch = Math.min(1, jolt);
         CINE.lens = idle && hero == null ? .35 : .8;
-        if (!hasEye()) CINE.eyePower = 0;
         CINE.render(camAt, right, up, fwd, fov, clock, pl.getSkinTextureLocation());
         return true;
     }
-
-    private static boolean hasEye() { return hero != null || be != null && be.past(BenchStep.COOL) || game instanceof BenchGames.Pour; }
 
     public static boolean on(NeuralBenchBlockEntity b) { return be == b && eye != null; }
 

@@ -61,8 +61,8 @@ final class Cine {
     ByteBuffer free = BufferUtils.createByteBuffer(1 << 20);
     FloatBuffer glow = BufferUtils.createFloatBuffer(1 << 18);
     Vec3 focus = Vec3.ZERO;
-    Vec3 day = Vec3.ZERO, gaze = Vec3.ZERO;
-    double dim = 1, key = 1, eyePower, fade = 1, bars = .1, punch, soft, lens = 1;
+    Vec3 day = Vec3.ZERO;
+    double dim = 1, key = 1, fade = 1, bars = .1, punch, soft, lens = 1;
 
     private static int worldZ;
 
@@ -400,7 +400,6 @@ final class Cine {
         f("uKeyCol", col);
         f("uTime", time);
         f("uSoft", soft);
-        f("uEye", eyePower, gaze.x, gaze.y);
         f("uDay", day);
         lamps();
         draw(solid, true);

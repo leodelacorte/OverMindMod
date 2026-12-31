@@ -219,7 +219,7 @@ def main():
     for d in ("block", "item"):
         for f in sorted(glob.glob(os.path.join(M, d, "*.json"))):
             nome = os.path.basename(f)[:-5]
-            if filtro not in nome or nome.startswith("neural_bench"): continue                 # a Bancada Neural tem o proprio: mundo.py
+            if filtro not in nome or nome.startswith("neural_bench"): continue                 # a Bancada Neural tem o proprio: fabrica/neural_tek.py
             if "--faltam" in sys.argv and pronto(f): continue
             txt = ler(f"{d}/{nome}.json"); j = json.loads(txt)
             if j.get("loader") == "forge:composite":
