@@ -156,7 +156,7 @@ Uma máquina por vez, completa; energia por enquanto vem da **Fonte Criativa**
   Cobre 1.024 · Latão Reforçado 8.192 · Titânio Blindado 32.768 · Supercondutor 131.072 FE/t por fonte.
 - Receitas: Cobre = 6 algas secas + 3 lingotes de cobre = 8; cada upgrade = 8 do nível anterior + 1 no meio (lingote
   de latão, lingote de titânio, isótopo exótico) = 8. Ou clicar num cabo colocado com um de nível maior (troca na
-  hora e devolve o antigo). Assets: `tools/cabo_energia/gerar_cabo_energia.py`.
+  hora e devolve o antigo). Assets: `tools/fabrica/cabos_tek.py`.
 
 Dependências que ainda não existem: tanques de fluido, dutos pneumáticos, minérios de zinco/estanho/titânio,
 Triturador. (Já existem: geração de FE, `GERADORES_ENERGIA.md`, e o Cabo de Energia.)

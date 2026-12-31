@@ -39,25 +39,25 @@ public class FiberOpticCableBlock extends Block implements DataLinkBlock, com.mo
     /** Exatamente 2 ligacoes em lados vizinhos (curva): o modelo troca a caixa de juncao por um trecho liso. */
     public static final BooleanProperty ELBOW = BooleanProperty.create("elbow");
     public static final Map<Direction, EnumProperty<Link>> ARMS = new EnumMap<>(Direction.class);
-    private static final VoxelShape CORE = Block.box(6.5, 6.5, 6.5, 9.5, 9.5, 9.5);
+    private static final VoxelShape CORE = Block.box(5.2, 5.2, 5.2, 10.8, 10.8, 10.8);
     private static final Map<Direction, VoxelShape> CABLE_SHAPES = new EnumMap<>(Direction.class);
     private static final Map<Direction, VoxelShape> PLUG_SHAPES = new EnumMap<>(Direction.class);
 
     static {
         for (Direction d : Direction.values()) ARMS.put(d, EnumProperty.create(d.getSerializedName(), Link.class));
-        CABLE_SHAPES.put(Direction.DOWN, Block.box(6.75, 0, 6.75, 9.25, 6.5, 9.25));
-        CABLE_SHAPES.put(Direction.UP, Block.box(6.75, 9.5, 6.75, 9.25, 16, 9.25));
-        CABLE_SHAPES.put(Direction.NORTH, Block.box(6.75, 6.75, 0, 9.25, 9.25, 6.5));
-        CABLE_SHAPES.put(Direction.SOUTH, Block.box(6.75, 6.75, 9.5, 9.25, 9.25, 16));
-        CABLE_SHAPES.put(Direction.WEST, Block.box(0, 6.75, 6.75, 6.5, 9.25, 9.25));
-        CABLE_SHAPES.put(Direction.EAST, Block.box(9.5, 6.75, 6.75, 16, 9.25, 9.25));
+        CABLE_SHAPES.put(Direction.DOWN, Block.box(6, 0, 6, 10, 5.2, 10));
+        CABLE_SHAPES.put(Direction.UP, Block.box(6, 10.8, 6, 10, 16, 10));
+        CABLE_SHAPES.put(Direction.NORTH, Block.box(6, 6, 0, 10, 10, 5.2));
+        CABLE_SHAPES.put(Direction.SOUTH, Block.box(6, 6, 10.8, 10, 10, 16));
+        CABLE_SHAPES.put(Direction.WEST, Block.box(0, 6, 6, 5.2, 10, 10));
+        CABLE_SHAPES.put(Direction.EAST, Block.box(10.8, 6, 6, 16, 10, 10));
 
-        PLUG_SHAPES.put(Direction.DOWN, Shapes.or(CABLE_SHAPES.get(Direction.DOWN), Block.box(5.75, 0, 5.75, 10.25, 3, 10.25)));
-        PLUG_SHAPES.put(Direction.UP, Shapes.or(CABLE_SHAPES.get(Direction.UP), Block.box(5.75, 13, 5.75, 10.25, 16, 10.25)));
-        PLUG_SHAPES.put(Direction.NORTH, Shapes.or(CABLE_SHAPES.get(Direction.NORTH), Block.box(5.75, 5.75, 0, 10.25, 10.25, 3)));
-        PLUG_SHAPES.put(Direction.SOUTH, Shapes.or(CABLE_SHAPES.get(Direction.SOUTH), Block.box(5.75, 5.75, 13, 10.25, 10.25, 16)));
-        PLUG_SHAPES.put(Direction.WEST, Shapes.or(CABLE_SHAPES.get(Direction.WEST), Block.box(0, 5.75, 5.75, 3, 10.25, 10.25)));
-        PLUG_SHAPES.put(Direction.EAST, Shapes.or(CABLE_SHAPES.get(Direction.EAST), Block.box(13, 5.75, 5.75, 16, 10.25, 10.25)));
+        PLUG_SHAPES.put(Direction.DOWN, Shapes.or(CABLE_SHAPES.get(Direction.DOWN), Block.box(5, 0, 5, 11, 5.2, 11)));
+        PLUG_SHAPES.put(Direction.UP, Shapes.or(CABLE_SHAPES.get(Direction.UP), Block.box(5, 10.8, 5, 11, 16, 11)));
+        PLUG_SHAPES.put(Direction.NORTH, Shapes.or(CABLE_SHAPES.get(Direction.NORTH), Block.box(5, 5, 0, 11, 11, 5.2)));
+        PLUG_SHAPES.put(Direction.SOUTH, Shapes.or(CABLE_SHAPES.get(Direction.SOUTH), Block.box(5, 5, 10.8, 11, 11, 16)));
+        PLUG_SHAPES.put(Direction.WEST, Shapes.or(CABLE_SHAPES.get(Direction.WEST), Block.box(0, 5, 5, 5.2, 11, 11)));
+        PLUG_SHAPES.put(Direction.EAST, Shapes.or(CABLE_SHAPES.get(Direction.EAST), Block.box(10.8, 5, 5, 16, 11, 11)));
     }
 
     private final Map<BlockState, VoxelShape> shapeCache = new ConcurrentHashMap<>();

@@ -133,8 +133,8 @@ quando o usuário mandar.
 - **Ícones de chip** (cimático, eco, fotônico): os pinos dourados são o contorno; exceção na auditoria.
 
 ## Área 2 da beleza: modelos (2026-12-21)
-- **Curva lisa nos cabos:** propriedade `elbow` (energia, rede, fibra); `tools/modelos/curvas_cabos.py` gera `<cabo>_elbow(_v)`
-  e as regras do blockstate (caixa de junção só em T/cruz/ponta). Rodar de novo depois dos geradores de cabo.
+- **Tubos e cabos:** `tools/fabrica/cabos_tek.py` faz modelos, icones e blockstates dos 14 blocos. Emenda = caixinha branca com faixa de cor
+  e telinha com o simbolo; trecho reto = uma presilha branca, sem caixinha. Nivel: cobre, dourado, azul, verde. Referencia aprovada: o cabo de rede.
 - **Flange de encaixe** (`Fx.connectors`) agora também no Torno, Corte a Arco, Forno de Indução, Peltier, Piezo, Turbina,
   Gabinete de PC, Terminal de IA e Rack.
 - **Silhueta própria:** Laser Quarry (torre do laser no teto), Sintetizador (cúpula com anel aceso), Recicladora (chaminé).

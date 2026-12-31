@@ -40,17 +40,17 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
  */
 public class FluidPipeBlock extends Block implements EntityBlock {
     public static final Map<Direction, EnumProperty<PipeMode>> ARMS = new EnumMap<>(Direction.class);
-    private static final VoxelShape CORE = Block.box(5.5, 5.5, 5.5, 10.5, 10.5, 10.5);
+    private static final VoxelShape CORE = Block.box(4.4, 4.4, 4.4, 11.6, 11.6, 11.6);
     private static final Map<Direction, VoxelShape> ARM_SHAPES = new EnumMap<>(Direction.class);
 
     static {
         for (Direction d : Direction.values()) ARMS.put(d, EnumProperty.create(d.getSerializedName(), PipeMode.class));
-        ARM_SHAPES.put(Direction.DOWN, Block.box(6, 0, 6, 10, 5.5, 10));
-        ARM_SHAPES.put(Direction.UP, Block.box(6, 10.5, 6, 10, 16, 10));
-        ARM_SHAPES.put(Direction.NORTH, Block.box(6, 6, 0, 10, 10, 5.5));
-        ARM_SHAPES.put(Direction.SOUTH, Block.box(6, 6, 10.5, 10, 10, 16));
-        ARM_SHAPES.put(Direction.WEST, Block.box(0, 6, 6, 5.5, 10, 10));
-        ARM_SHAPES.put(Direction.EAST, Block.box(10.5, 6, 6, 16, 10, 10));
+        ARM_SHAPES.put(Direction.DOWN, Block.box(5, 0, 5, 11, 4.4, 11));
+        ARM_SHAPES.put(Direction.UP, Block.box(5, 11.6, 5, 11, 16, 11));
+        ARM_SHAPES.put(Direction.NORTH, Block.box(5, 5, 0, 11, 11, 4.4));
+        ARM_SHAPES.put(Direction.SOUTH, Block.box(5, 5, 11.6, 11, 11, 16));
+        ARM_SHAPES.put(Direction.WEST, Block.box(0, 5, 5, 4.4, 11, 11));
+        ARM_SHAPES.put(Direction.EAST, Block.box(11.6, 5, 5, 16, 11, 11));
     }
 
     public FluidPipeBlock(Properties props) {

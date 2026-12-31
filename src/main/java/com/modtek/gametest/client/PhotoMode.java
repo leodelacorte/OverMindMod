@@ -1511,6 +1511,7 @@ public final class PhotoMode {
             SHOTS.add(new Shot("nova_" + megas[i] + "_a", 45, () -> { server(p -> feed(p.serverLevel(), at)); camera(c, 6.6, 32, 1.6); }));
             SHOTS.add(new Shot("nova_" + megas[i] + "_b", 33, () -> camera(c, 6.6, 215, 2.2)));
         }
+        cables();
         BlockPos fila = new BlockPos(x0 + 8, Y, 10);
         SHOTS.add(new Shot("estantes", 60, () -> {
             server(p -> {
@@ -1871,21 +1872,45 @@ public final class PhotoMode {
         SHOTS.add(new Shot("fps_vazio", 100, () -> { fpsStart = System.nanoTime(); frames = 0; }));
     }
 
+    /** Uma linha de cada cabo e tubo, em todos os niveis, com maquina nas duas pontas, um T e uma subida. */
     private static void cables() {
-        BlockPos at = new BlockPos(-20, Y, 20);
-        Item[] lines = {ModItems.ENERGY_CABLE.get(), item("energy_cable_t4"), item("network_cable"), item("fiber_optic_cable"), ModItems.ITEM_PIPE.get(), ModItems.FLUID_PIPE.get()};
-        SHOTS.add(new Shot("cabos", 45, () -> {
-            camera(Vec3.atCenterOf(at).add(3, 0.5, 5), 7.5, 25, 4);
+        BlockPos at = new BlockPos(20, Y, 24);
+        String[] lines = {"energy_cable", "energy_cable_t2", "energy_cable_t3", "energy_cable_t4", "item_pipe", "fluid_pipe", "network_cable", "network_cable_t2", "network_cable_t3", "network_cable_t4",
+                "fiber_optic_cable", "fiber_optic_cable_t2", "fiber_optic_cable_t3", "fiber_optic_cable_t4"};
+        SHOTS.add(new Shot("cabos", 80, () -> {
+            camera(Vec3.atCenterOf(at).add(3, 0.5, 8), 13, 25, 7);
             server(p -> {
-                floor(p.serverLevel(), at.offset(3, 0, 5), 9);
-                for (int k = 0; k < lines.length; k++) if (lines[k] instanceof BlockItem) for (int[] q : new int[][]{{0, 0}, {1, 0}, {2, 0}, {3, 0}, {3, 1}, {4, 0}, {5, 0}, {6, 0}, {6, 1}})
-                    place(p, at.offset(q[0], q[1], k * 2), lines[k]);
-                p.serverLevel().setBlock(at.offset(7, 0, 0), ModBlocks.ENERGY_CUBE_T1.get().defaultBlockState(), 3);
-                p.serverLevel().setBlock(at.offset(-1, 0, 0), ModBlocks.CREATIVE_SOURCE.get().defaultBlockState(), 3);
-                p.serverLevel().setBlock(at.offset(7, 0, 8), Blocks.CHEST.defaultBlockState(), 3);
+                ServerLevel l = p.serverLevel();
+                for (int k = -1; k <= lines.length / 3; k++) floor(l, at.offset(3, 0, k * 9), 9);
+                for (int k = 0; k < lines.length; k++) {
+                    BlockPos o = at.offset(0, 0, k * 3);
+                    Block a = k < 4 ? ModBlocks.CREATIVE_SOURCE.get() : k == 4 ? Blocks.CHEST : k == 5 ? ModBlocks.FLUID_TANK.get() : ModBlocks.FACTORY_BRAIN.get();
+                    l.setBlock(o.west(), a.defaultBlockState(), 3);
+                    l.setBlock(o.east(7), (k < 4 ? ModBlocks.ENERGY_CUBE_T1.get() : a).defaultBlockState(), 3);
+                    for (int[] q : new int[][]{{0, 0, 0}, {1, 0, 0}, {2, 0, 0}, {3, 0, 0}, {3, 1, 0}, {3, 2, 0}, {4, 0, 0}, {5, 0, 0}, {5, 0, -1}, {6, 0, 0}}) place(p, o.offset(q[0], q[1], q[2]), item(lines[k]));
+                    if (k == 4 || k == 5) {
+                        var arms = k == 4 ? com.modtek.core.logistics.ItemPipeBlock.ARMS : com.modtek.core.logistics.FluidPipeBlock.ARMS;
+                        l.setBlock(o, l.getBlockState(o).setValue(arms.get(Direction.WEST), com.modtek.core.logistics.PipeMode.EXTRACT), 3);
+                        feed(l, o.west());
+                    }
+                }
             });
         }));
-        SHOTS.add(new Shot("cabos_perto", 12, () -> camera(Vec3.atCenterOf(at).add(3, 0.3, 2), 2.8, 25, 1.4)));
+        for (int k = 0; k < lines.length; k++) {
+            BlockPos o = at.offset(3, 0, k * 3);
+            int n = k;
+            SHOTS.add(new Shot("cabo_" + lines[k], 25, () -> {
+                camera(Vec3.atCenterOf(o).add(0.5, 0.5, 0), 4.6, 22, 2.2);
+                server(p -> {                                                     // rede: um lado do T aceso, o resto apagado
+                    ServerLevel l = p.serverLevel();
+                    if (n >= 6 && n < 10) for (int x = 0; x < 3; x++) {
+                        BlockPos q = at.offset(x, 0, n * 3);
+                        l.setBlock(q, l.getBlockState(q).setValue(com.modtek.datacenter.NetworkCableBlock.ACTIVE, true), 2);
+                    }
+                });
+            }));
+        }
+        SHOTS.add(new Shot("cabos_perto", 25, () -> camera(Vec3.atCenterOf(at).add(1.5, 0.2, 12), 2, 25, 1.2)));
     }
 
     private static Item item(String id) {
