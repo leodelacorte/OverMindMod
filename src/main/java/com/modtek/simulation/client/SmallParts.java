@@ -33,10 +33,9 @@ final class SmallParts {
         ps.pushPose();
         if (st.hasProperty(BlockStateProperties.FACING)) Fx.face(ps, st.getValue(BlockStateProperties.FACING));
         else if (st.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) Fx.face(ps, st.getValue(BlockStateProperties.HORIZONTAL_FACING));
-        if (com.modtek.core.machine.client.MachineRenderers.TEK.contains(id)) {
-            if (on > 0.05f) Fx.shine(ps, buf, st, id + "_luz", true, OV, 0.8f + 0.2f * Mth.sin(ticks * 0.09f));
-        } else if (on > 0.05f) Fx.part(ps, buf, st, id + "_luz", FULL, OV, 0x6CF08C, 0.78f + 0.22f * Mth.sin(ticks * 0.09f), RenderType.cutout());
-        else Fx.part(ps, buf, st, id + "_luz", FULL, OV, 0x5A6470, 1f, RenderType.cutout());
+        float glow = 0.9f + 0.1f * Mth.sin(ticks * 0.09f);
+        boolean lit = on > 0.05f;
+        if (lit) Fx.shine(ps, buf, st, id + "_luz", true, OV, glow);
         switch (id) {
             case "mechanical_drill" -> {
                 ps.translate(0, 0, -on * (0.5f + 0.5f * Mth.sin(ticks * 0.45f)) * 1.5f / 16f);
@@ -53,27 +52,27 @@ final class SmallParts {
             }
             case "mechanical_arm" -> arm(st, ps, buf, ticks * on);
             case "laser_quarry" -> {
-                part(ps, buf, st, "laser_quarry_fixo");
                 ps.pushPose();
                 Fx.spin(ps, Axis.YP, -angle * 0.5f, 8, 0, 8);
                 part(ps, buf, st, "laser_quarry_aro");
+                if (lit) Fx.shine(ps, buf, st, "laser_quarry_aro", true, OV, glow);
                 ps.popPose();
                 ps.pushPose();
                 Fx.spin(ps, Axis.YP, angle, 8, 0, 8);
-                Fx.part(ps, buf, st, "laser_quarry_lente", FULL, OV, 0xFFFFFF, 0.45f + 0.55f * on, RenderType.cutout());
+                part(ps, buf, st, "laser_quarry_lente");
+                if (lit) Fx.shine(ps, buf, st, "laser_quarry_lente", true, OV, glow);
                 ps.popPose();
                 if (on > 0.05f) Fx.beam(ps, buf, 0.5f, -0.02f, 5f / 16f, 0.5f, 0.12f, 0x58E4FF, 0.75f * on);
             }
             case "matter_synthesizer" -> {
-                part(ps, buf, st, "matter_synthesizer_fixo");
                 ps.pushPose();
                 ps.translate(0, Mth.sin(ticks * 0.11f) * 2f * on / 16f, 0);
                 part(ps, buf, st, "matter_synthesizer_aro");
+                if (lit) Fx.shine(ps, buf, st, "matter_synthesizer_aro", true, OV, glow);
                 ps.popPose();
                 if (on > 0.05f) Fx.beam(ps, buf, 0.5f, 4.6f / 16f, 11.3f / 16f, 0.5f, 0.11f, 0x58E4FF, 0.35f * on);
             }
             case "acid_recycler", "cryo_plant" -> {
-                part(ps, buf, st, id + "_fixo");
                 int[] col = id.equals("cryo_plant") ? new int[]{0x9FE8FF, 0xD8F6FF} : new int[]{0x8FE07A, 0xD9E26A};
                 for (int i = 0; i < 2; i++) {
                     float lv = 0.55f + 0.25f * on * Mth.sin(ticks * 0.03f + i * 2f);    // um enche enquanto o outro esvazia
@@ -84,7 +83,7 @@ final class SmallParts {
                 }
                 if (id.equals("cryo_plant")) {
                     ps.pushPose();
-                    Fx.spin(ps, Axis.YP, angle, 8, 0, 9.5f);
+                    Fx.spin(ps, Axis.YP, angle, 8, 0, 8);
                     part(ps, buf, st, "cryo_plant_helice");
                     ps.popPose();
                 }
@@ -92,6 +91,7 @@ final class SmallParts {
             }
             case "leaching_vat" -> {
                 part(ps, buf, st, "leaching_vat_ponte");
+                if (lit) Fx.shine(ps, buf, st, "leaching_vat_ponte", true, OV, glow);
                 ps.pushPose();
                 Fx.spin(ps, Axis.YP, angle, 8, 0, 8);
                 part(ps, buf, st, "leaching_vat_pa");

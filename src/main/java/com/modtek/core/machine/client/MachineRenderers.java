@@ -39,11 +39,15 @@ public final class MachineRenderers {
             "mechanical_arm_baixo_erro", "mechanical_arm_cima_on", "mechanical_arm_cima_erro",
             "mechanical_drill_ponta", "mechanical_drill_luz_on", "mechanical_drill_luz_erro", "mechanical_saw_lamina", "mechanical_saw_lamina_on",
             "mechanical_saw_lamina_erro", "mechanical_saw_luz_on", "mechanical_saw_luz_erro", "mechanical_harvester_luz_on", "mechanical_harvester_luz_erro",
-            "mechanical_harvester_rolo", "laser_quarry_fixo", "laser_quarry_lente", "laser_quarry_aro", "laser_quarry_luz",
-            "matter_synthesizer_fixo", "matter_synthesizer_aro", "matter_synthesizer_luz",
-            "acid_recycler_fixo", "acid_recycler_vidro", "acid_recycler_liq_a", "acid_recycler_liq_b", "acid_recycler_luz",
-            "cryo_plant_fixo", "cryo_plant_vidro", "cryo_plant_liq_a", "cryo_plant_liq_b", "cryo_plant_luz", "cryo_plant_helice",
-            "leaching_vat_vidro", "leaching_vat_acido", "leaching_vat_pa", "leaching_vat_ponte", "leaching_vat_luz",
+            "mechanical_harvester_rolo",
+            "laser_quarry_lente", "laser_quarry_aro", "matter_synthesizer_aro", "leaching_vat_pa", "leaching_vat_ponte",
+            "cryo_plant_helice", "laser_quarry_luz_on", "laser_quarry_luz_erro", "matter_synthesizer_luz_on", "matter_synthesizer_luz_erro",
+            "acid_recycler_luz_on", "acid_recycler_luz_erro", "cryo_plant_luz_on", "cryo_plant_luz_erro", "leaching_vat_luz_on",
+            "leaching_vat_luz_erro", "drone_dock_luz_on", "drone_dock_luz_erro", "farm_station_luz_on", "farm_station_luz_erro",
+            "laser_quarry_lente_on", "laser_quarry_lente_erro", "laser_quarry_aro_on", "laser_quarry_aro_erro", "matter_synthesizer_aro_on",
+            "matter_synthesizer_aro_erro", "leaching_vat_ponte_on", "leaching_vat_ponte_erro", "cryo_plant_helice_on", "cryo_plant_helice_erro",
+            "acid_recycler_vidro", "acid_recycler_liq_a", "acid_recycler_liq_b", "cryo_plant_vidro", "cryo_plant_liq_a",
+            "cryo_plant_liq_b", "leaching_vat_vidro", "leaching_vat_acido",
             "ai_drone", "ai_drone_casco", "ai_drone_helice", "machine_connector", "machine_hatch_ceramica",
             "atomized_engine_volante", "atomized_engine_pistao_a", "atomized_engine_pistao_b",
             "atomized_engine_luz_on", "atomized_engine_luz_erro", "atomized_engine_volante_on", "atomized_engine_volante_erro", "atomized_engine_pistao_a_on", "atomized_engine_pistao_a_erro", "atomized_engine_pistao_b_on", "atomized_engine_pistao_b_erro",
@@ -122,44 +126,18 @@ public final class MachineRenderers {
         register(e, ModBlockEntities.TRANSPORT_PAD.get(), MachineRenderers::pad);
     }
 
-    /** Centro da luz de status de cada maquina, em pixels do modelo (lampada() de gerar_automacao.py). */
-    private static final java.util.Map<String, float[]> LAMP_AT = java.util.Map.of(
-            "laser_quarry", new float[]{8, 1.8f, .1f}, "matter_synthesizer", new float[]{8, 1.8f, .1f},
-            "acid_recycler", new float[]{8, 14.3f, .1f}, "cryo_plant", new float[]{8, 14.3f, .1f}, "leaching_vat", new float[]{8, 2, .1f});
-
-    /** As que ja estao no estilo tek (tools/fabrica/lote1_tek.py a lote3_tek.py): a luz faz parte do desenho. */
-    public static final java.util.Set<String> TEK = java.util.Set.of("mechanical_saw", "mechanical_drill", "mechanical_harvester", "mechanical_arm",
-            "atomized_engine");
-
     /** Gelo respirando = trabalhando, vermelha piscando = problema, nada = parada. */
-    private static void shine(UtilityMachine be, Ctx c, String name) {
+    private static void shine(UtilityMachine be, Ctx c, String name) { shine(be, c.pose, c.buf, c.state, c.time, c.overlay, name); }
+
+    public static void shine(UtilityMachine be, PoseStack pose, MultiBufferSource buf, BlockState state, float time, int overlay, String name) {
         if (be.mood() == UtilityMachine.Mood.IDLE) return;
         boolean ok = be.mood() == UtilityMachine.Mood.WORKING;
-        Fx.shine(c.pose, c.buf, c.state, name, ok, c.overlay, ok ? 0.9f + 0.1f * Mth.sin(c.time * 0.09f) : c.time % 20 < 11 ? 1f : 0.35f);
+        Fx.shine(pose, buf, state, name, ok, overlay, ok ? 0.9f + 0.1f * Mth.sin(time * 0.09f) : time % 20 < 11 ? 1f : 0.35f);
     }
 
-    /** Verde respirando, ambar piscando (1 s) ou apagada; acesa ganha um halo de luz (bloom falso). */
+    /** A luz faz parte do desenho (tools/fabrica); so a Plataforma tem a dela, no nucleo. */
     private static void lamp(UtilityMachine be, Ctx c) {
-        if (be.id.equals("transport_pad")) return;                    // o nucleo dela ja e a luz de status
-        if (TEK.contains(be.id)) {
-            shine(be, c, be.id + "_luz");
-            return;
-        }
-        float[] at = LAMP_AT.get(be.id);
-        switch (be.mood()) {
-            case WORKING -> {
-                float b = 0.78f + 0.22f * Mth.sin(c.time * 0.09f);
-                c.lit(be.id + "_luz", 0x6CF08C, b);
-                if (at != null && Fx.near(be.getBlockPos(), 24)) Fx.glow(c.pose, c.buf, at[0] / 16f, at[1] / 16f, at[2] / 16f - 0.03f, 0.16f, 0x6CF08C, 0.45f * b);
-            }
-            case PROBLEM -> {
-                boolean on = c.time % 20 < 11;
-                int rgb = be.status() == UtilityMachine.Status.NO_POWER ? 0xFF4A3A : 0xFFA830;      // vermelha: sem energia
-                c.lit(be.id + "_luz", rgb, on ? 1f : 0.3f);
-                if (at != null && on && Fx.near(be.getBlockPos(), 24)) Fx.glow(c.pose, c.buf, at[0] / 16f, at[1] / 16f, at[2] / 16f - 0.03f, 0.18f, rgb, 0.55f);
-            }
-            default -> Fx.part(c.pose, c.buf, c.state, be.id + "_luz", c.light, c.overlay, 0x5A6470, 1f, RenderType.cutout());
-        }
+        if (!be.id.equals("transport_pad")) shine(be, c, be.id + "_luz");
     }
 
     // ------------------------------------------------------------------ Era 1
@@ -232,13 +210,13 @@ public final class MachineRenderers {
         ps.popPose();
     }
 
-    /** Anel gira devagar quando ligada a outra e acelera na viagem; nucleo: ambar pronta, verde em uso, apagado sem par. */
+    /** Anel gira devagar quando ligada a outra e acelera na viagem; nucleo: gelo pronta, clareia em uso, apagado sem par. */
     private static void pad(com.modtek.core.transport.TransportPadBlockEntity be, Ctx c) {
         PoseStack ps = c.pose;
         boolean on = be.linked();
         float sp = be.speed(), turn = Fx.ramp(be, on, 1.2f, c.time) + be.angle(c.pt) * 0.6f;
         boolean problem = be.mood() == UtilityMachine.Mood.PROBLEM;
-        int rgb = problem ? 0xFF5038 : on ? Fx.mix(0xFF9F1C, 0x6CF08C, sp) : 0x5A6470;
+        int rgb = problem ? 0xFF3B3B : on ? Fx.mix(0x45D4FF, 0xE6FCFF, sp) : 0x3A4354;
         float b = problem ? (c.time % 20 < 11 ? 1f : 0.35f) : on ? 0.85f + 0.15f * Mth.sin(c.time * 0.08f) : 0.8f;
         boolean lit = on || problem;
         Fx.part(ps, c.buf, c.state, "transport_pad_nucleo", lit ? Fx.FULL : c.light, c.overlay, rgb, b, RenderType.cutout());
@@ -258,23 +236,24 @@ public final class MachineRenderers {
     // ------------------------------------------------------------------ Era 3
     private static void quarry(UtilityMachine be, Ctx c) {
         float on = be.speed();
-        c.part("laser_quarry_fixo");
         PoseStack ps = c.pose;
         ps.pushPose();
         Fx.spin(ps, Axis.YP, -be.angle(c.pt) * 0.5f, 8, 0, 8);
         c.part("laser_quarry_aro");
+        shine(be, c, "laser_quarry_aro");
         ps.popPose();
         ps.pushPose();
         Fx.spin(ps, Axis.YP, be.angle(c.pt), 8, 0, 8);
         ps.translate(0, Mth.sin(c.time * 0.08f) * 0.4f / 16f, 0);
-        c.lit("laser_quarry_lente", 0xFFFFFF, 0.45f + 0.55f * on);
+        c.part("laser_quarry_lente");
+        shine(be, c, "laser_quarry_lente");
         ps.popPose();
-        Fx.glow(ps, c.buf, 0.5f, 4f / 16f, 0.5f, 0.3f + 0.4f * on, 0x58E4FF, 0.15f + 0.5f * on);
+        Fx.glow(ps, c.buf, 0.5f, 4f / 16f, 0.5f, 0.3f + 0.4f * on, 0x58E4FF, 0.55f * on);
         if (on > 0.05f) {
             float p = 0.8f + 0.2f * Mth.sin(c.time * 0.7f);
             Fx.beam(ps, c.buf, 0.5f, -12f, 5f / 16f, 0.5f, 0.14f * p, 0x58E4FF, 0.75f * on * p);
-            for (int k = 0; k < 3; k++) {                                            // tres raios finos dos emissores
-                double a = Math.toRadians(-be.angle(c.pt) * 0.5f + k * 120);
+            for (int k = 0; k < 4; k++) {                                            // quatro raios finos dos emissores
+                double a = Math.toRadians(-be.angle(c.pt) * 0.5f + k * 90);
                 Fx.beam(ps, c.buf, 0.5f + (float) Math.cos(a) * 0.28f, 0.2f, 0.4f, 0.5f - (float) Math.sin(a) * 0.28f, 0.03f, 0x9FF2FF, 0.6f * on);
             }
         }
@@ -282,11 +261,11 @@ public final class MachineRenderers {
 
     private static void synthesizer(MatterSynthesizerBlockEntity be, Ctx c) {
         float on = be.speed();
-        c.part("matter_synthesizer_fixo");
         PoseStack ps = c.pose;
         ps.pushPose();
         ps.translate(0, Mth.sin(c.time * 0.11f) * 2f * on / 16f, 0);                 // anel varre o item de cima a baixo
         c.part("matter_synthesizer_aro");
+        shine(be, c, "matter_synthesizer_aro");
         ps.popPose();
         ItemStack mold = be.shownTemplate();
         if (on > 0.05f) Fx.beam(ps, c.buf, 0.5f, 4.6f / 16f, 11.3f / 16f, 0.5f, 0.11f, 0x58E4FF, 0.35f * on);
@@ -298,7 +277,6 @@ public final class MachineRenderers {
     }
 
     private static void tubes(FluidMachine be, Ctx c) {
-        c.part(be.id + "_fixo");
         for (int i = 0; i < 2; i++) {
             float lv = be.shownLevel(i, c.pt);
             if (lv < 0.01f) continue;
@@ -309,8 +287,9 @@ public final class MachineRenderers {
         }
         if (be.id.equals("cryo_plant")) {
             c.pose.pushPose();
-            Fx.spin(c.pose, Axis.YP, be.angle(c.pt), 8, 0, 9.5f);
+            Fx.spin(c.pose, Axis.YP, be.angle(c.pt), 8, 0, 8);
             c.part("cryo_plant_helice");
+            shine(be, c, "cryo_plant_helice");
             c.pose.popPose();
         }
         c.glass(be.id + "_vidro");
@@ -319,6 +298,7 @@ public final class MachineRenderers {
     private static void vat(FluidMachine be, Ctx c) {
         float lv = Math.min(1f, be.shownLevel(0, c.pt) + be.shownLevel(1, c.pt));
         c.part("leaching_vat_ponte");
+        shine(be, c, "leaching_vat_ponte");
         c.pose.pushPose();
         Fx.spin(c.pose, Axis.YP, be.angle(c.pt), 8, 0, 8);
         c.part("leaching_vat_pa");

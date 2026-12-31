@@ -1,13 +1,1 @@
-{
- "loader": "forge:obj",
- "model": "modtek:models/block/acid_recycler_liq_a.obj",
- "flip_v": true,
- "automatic_culling": false,
- "shade_quads": true,
- "emissive_ambient": true,
- "render_type": "minecraft:cutout",
- "textures": {
-  "0": "modtek:block/acid_recycler",
-  "particle": "modtek:block/acid_recycler"
- }
-}
+{"credit":"ModTek - tools/fabrica/pedreira_tek.py","render_type":"minecraft:cutout","textures":{"t":"modtek:block/lote4_tek","particle":"modtek:block/tek_particula"},"elements":[{"from":[9.5,4,5.9],"to":[13.7,12,10.1],"faces":{"north":{"uv":[6.8438,1.1562,6.9688,1.4062],"texture":"#t"},"south":{"uv":[6.8438,1.1562,6.9688,1.4062],"texture":"#t"},"east":{"uv":[6.8438,1.1562,6.9688,1.4062],"texture":"#t"},"west":{"uv":[6.8438,1.1562,6.9688,1.4062],"texture":"#t"},"up":{"uv":[7.0312,1.1562,7.1562,1.2812],"texture":"#t"},"down":{"uv":[7.0312,1.1562,7.1562,1.2812],"texture":"#t"}}}]}

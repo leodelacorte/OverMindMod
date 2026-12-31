@@ -3,7 +3,7 @@ Modulo comum da estetica da ERA 1 do ModTek (padrao = Bancada de Engenharia, ver
 
 Tudo que um gerador de bloco da Era 1 precisa: paleta/rampas, vistas desenhadas (View), azulejos de material,
 sprites que viram voxels, montagem do atlas com margem, exportacao JSON (Forge 1.20.1) e previa por software.
-Cada bloco tem seu proprio script (ex.: tools/bancada/gerar_bancada.py) que so descreve geometria e desenhos.
+Cada bloco tem seu proprio script (ex.: tools/fabrica/lote3_tek.py) que so descreve geometria e desenhos.
 
 Coordenadas do modelo (bx, y, z): bx 0..16*blocos da esquerda para a direita de quem olha de FRENTE,
 z 0 = frente, 16 = fundo. Bloco 0 (LEFT) usa x local = 16 - bx; bloco 1 (RIGHT) usa x local = 32 - bx.

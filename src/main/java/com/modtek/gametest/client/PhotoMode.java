@@ -1458,7 +1458,8 @@ public final class PhotoMode {
     private static void newMachines() {
         String[] ids = {"mechanical_saw", "mechanical_drill", "mechanical_harvester", "quarry", "warehouse", "warehouse_shelf", "animal_pen", "mob_grinder", "robot_arm", "hw_bench",
                 "auto_assembler", "mechanical_arm", "conveyor", "belt_press", "belt_saw", "belt_splitter", "belt_filter", "belt_lift", "belt_bridge", "farm_station", "factory_brain",
-                "cnc_lathe", "arc_cutter", "resonant_hammer", "induction_furnace", "atomized_engine", "wind_turbine", "peltier_generator", "piezo_generator"};
+                "cnc_lathe", "arc_cutter", "resonant_hammer", "induction_furnace", "atomized_engine", "wind_turbine", "peltier_generator", "piezo_generator",
+                "laser_quarry", "matter_synthesizer", "acid_recycler", "cryo_plant", "leaching_vat", "drone_dock", "transport_pad", "engineering_workbench"};
         int x0 = 60, gap = 5;
         SHOTS.add(new Shot("limpa", 80, () -> server(p -> {
             prepare(p);
@@ -1477,8 +1478,8 @@ public final class PhotoMode {
         })));
         for (int i = 0; i < ids.length; i++) {
             BlockPos at = new BlockPos(x0 + i * gap, Y, 0);
-            Vec3 c = new Vec3(at.getX() + (ids[i].equals("induction_furnace") ? 0 : .5), Y + (ids[i].equals("wind_turbine") ? 1.4 : .7), .5);
-            double dist = ids[i].equals("wind_turbine") ? 5 : ids[i].equals("induction_furnace") || ids[i].equals("resonant_hammer") ? 3.7 : ids[i].equals("hw_bench") || ids[i].equals("farm_station") ? 4.2 : 2.9;
+            Vec3 c = new Vec3(at.getX() + (ids[i].equals("induction_furnace") || ids[i].equals("engineering_workbench") ? 0 : .5), Y + (ids[i].equals("wind_turbine") ? 1.4 : .7), .5);
+            double dist = ids[i].equals("wind_turbine") ? 5 : ids[i].equals("induction_furnace") || ids[i].equals("resonant_hammer") || ids[i].equals("engineering_workbench") ? 3.7 : ids[i].equals("hw_bench") || ids[i].equals("farm_station") ? 4.2 : 2.9;
             boolean motor = ids[i].equals("atomized_engine");
             SHOTS.add(new Shot("nova_" + ids[i] + "_a", 20, () -> {
                 if (!motor) server(p -> feed(p.serverLevel(), at));
@@ -1527,6 +1528,49 @@ public final class PhotoMode {
             if (motor != null) motor.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP).ifPresent(h -> h.insertItem(0, new ItemStack(ModItems.PURE_FUEL.get()), false));
             if (l.getBlockEntity(onde.apply("wind_turbine")) instanceof com.modtek.machines.wind.WindTurbineBlockEntity t && t.items().getStackInSlot(0).isEmpty()) t.items().setStackInSlot(0, new ItemStack(ModItems.AXIAL_BEARING_T3.get()));
             if (l.getBlockEntity(onde.apply("piezo_generator")) instanceof com.modtek.machines.piezo.PiezoGeneratorBlockEntity z && z.items().getStackInSlot(0).isEmpty()) z.items().setStackInSlot(0, new ItemStack(ModItems.PIEZO_CRYSTAL.get()));
+        }));
+        EACH_TICK.add(() -> server(p -> {                                                             // o lote 4
+            ServerLevel l = p.serverLevel();
+            for (String id : new String[]{"laser_quarry", "matter_synthesizer", "acid_recycler", "cryo_plant", "leaching_vat", "drone_dock"}) {
+                if (!(l.getBlockEntity(onde.apply(id)) instanceof com.modtek.core.machine.UtilityMachine m)) continue;
+                m.getCapability(ForgeCapabilities.ENERGY, Direction.UP).ifPresent(en -> en.receiveEnergy(20_000, false));
+                net.minecraft.world.level.material.Fluid fluid = id.equals("acid_recycler") ? com.modtek.core.ModFluids.SPENT_ACID.get() : id.equals("leaching_vat") ? com.modtek.core.ModFluids.INDUSTRIAL_ACID.get() : Fluids.WATER;
+                m.getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.UP).ifPresent(q -> q.fill(new FluidStack(fluid, 1000), IFluidHandler.FluidAction.EXECUTE));
+                if (id.equals("leaching_vat")) {
+                    if (m.items().getStackInSlot(0).isEmpty()) m.items().setStackInSlot(0, new ItemStack(Items.RAW_COPPER, 32));
+                    m.items().setStackInSlot(1, ItemStack.EMPTY);
+                }
+                if (id.equals("matter_synthesizer")) {
+                    if (m.items().getStackInSlot(0).isEmpty()) m.items().setStackInSlot(0, new ItemStack(Items.DIAMOND));
+                    if (m.items().getStackInSlot(1).isEmpty()) m.items().setStackInSlot(1, new ItemStack(ModItems.EXOTIC_ISOTOPE.get(), 8));
+                    m.items().setStackInSlot(2, ItemStack.EMPTY);
+                }
+            }
+        }));
+        BlockPos farm = new BlockPos(x0 + 20, Y, 6), pad = onde.apply("transport_pad");
+        SHOTS.add(new Shot("farm_portico", 160, () -> {
+            server(p -> {
+                ServerLevel l = p.serverLevel();
+                if (l.getBlockEntity(pad) instanceof com.modtek.core.transport.TransportPadBlockEntity a) {
+                    place(p, pad.south(3), ModItems.TRANSPORT_PAD.get());
+                    a.setLink(pad.south(3));
+                }
+                place(p, farm, ModItems.FARM_STATION.get());
+                for (int i = 1; i <= 6; i++) {
+                    l.setBlock(farm.south(i), ModBlocks.FARM_RAIL.get().defaultBlockState(), 3);
+                    for (int c = 1; c <= 3; c++) {
+                        l.setBlock(farm.south(i).west(c).below(), Blocks.FARMLAND.defaultBlockState(), 2);
+                        l.setBlock(farm.south(i).west(c), ((net.minecraft.world.level.block.CropBlock) Blocks.WHEAT).getStateForAge(7), 2 | 16);
+                    }
+                }
+                if (l.getBlockEntity(farm) instanceof com.modtek.core.machine.UtilityMachine m) {
+                    m.items().setStackInSlot(0, new ItemStack(ModItems.FARM_HEAD_BLADE.get()));
+                    m.items().setStackInSlot(1, new ItemStack(ModItems.FARM_HEAD_PLANTER.get()));
+                    m.items().setStackInSlot(3, new ItemStack(Items.WHEAT_SEEDS, 64));
+                }
+                feed(l, farm);
+            });
+            camera(new Vec3(farm.getX() - 1.5, Y + .8, 9.5), 5.6, 35, 2.4);
         }));
         BlockPos alto = new BlockPos(x0 + 80, 130, 8);                                                // vento de verdade so no alto
         SHOTS.add(new Shot("turbina_girando", 160, () -> {

@@ -274,6 +274,8 @@ public final class MovingRenderers {
             c[1] = be.getLevel().getEntitiesOfClass(com.modtek.robotics.AiDroneEntity.class, new net.minecraft.world.phys.AABB(pos).inflate(64),
                     d -> pos.equals(d.dockPos())).isEmpty() ? 0 : 1;
         }
+        if (be instanceof com.modtek.core.machine.UtilityMachine m)
+            com.modtek.core.machine.client.MachineRenderers.shine(m, pose, buf, be.getBlockState(), time, overlay, "drone_dock_luz");
         if (c[1] != 0) return;                                 // esta voando: o drone de verdade aparece
         net.minecraft.world.level.block.state.BlockState st = net.minecraft.world.level.block.Blocks.IRON_BLOCK.defaultBlockState();
         pose.pushPose();

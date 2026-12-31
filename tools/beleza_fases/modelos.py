@@ -129,42 +129,8 @@ def blocos():
             box(5, 14.5, 5, 11, 16.5, 11, "aco"), box(6.5, 16.5, 6.5, 9.5, 17.5, 9.5, "latao")]
         modelo(nome, els, {"frente": nome + "_front"})
 
-    modelo("farm_station", [
-        box(0, 0, 0, 16, 3, 16, "ferro"), box(-0.25, 0, -0.25, 3, 4, 3, "latao"), box(13, 0, -0.25, 16.25, 4, 3, "latao"),
-        box(-0.25, 0, 13, 3, 4, 16.25, "latao"), box(13, 0, 13, 16.25, 4, 16.25, "latao"),
-        box(2, 3, 2, 14, 13, 14, "verde", faces={"north": "frente", "south": "lado", "east": "lado", "west": "lado"}, cheia=("north", "south", "east", "west")),
-        box(1, 13, 1, 15, 15, 15, "aco"), box(4, 15, 4, 12, 18, 12, "grafite", faces={"north": "grade", "south": "grade"}),
-        box(5.5, 18, 5.5, 10.5, 19, 10.5, "latao"),
-        box(11.5, 15, 11.5, 13.5, 22, 13.5, "cobre"), box(11, 22, 11, 14, 23.5, 14, "ferro"),
-        box(2.5, 15, 2.5, 3.5, 19, 3.5, "aco"), box(2, 19, 2, 4, 21, 4, "luz"),
-        box(5, 9, 0.75, 11, 12, 2, "latao"), box(14, 4, 5, 15.5, 8, 11, "cobre")],
-        {"frente": "farm_station_front", "lado": "farm_station_side"})
-
-    modelo("farm_rail",
-           [box(0, 0, z, 16, 1, z + 3, "grafite") for z in (1, 6.5, 12)]
-           + [box(x, 1, 0, x + 2, 2.5, 16, "ferro") for x in (3, 11)]
-           + [box(x - 0.5, 2.5, 0, x + 2.5, 3.25, 16, "aco") for x in (3, 11)]
-           + [box(x, 1, z, x + 1, 1.75, z + 1, "latao") for x in (1.25, 13.75) for z in (2, 7.5, 13)])
-
 
 def pecas():
-    modelo("farm_carro_poste", [
-        box(3, 2, 6, 13, 5, 10, "ferro"),
-        box(3.5, 0, 3, 6, 4, 7, "grafite"), box(10, 0, 3, 12.5, 4, 7, "grafite"), box(3.5, 0, 9, 6, 4, 13, "grafite"), box(10, 0, 9, 12.5, 4, 13, "grafite"),
-        box(6, 5, 6, 10, 24, 10, "verde"), box(5, 5, 5, 11, 8, 11, "latao"), box(5.5, 14, 5.5, 10.5, 15.5, 10.5, "aco"),
-        box(4.5, 23, 4.5, 11.5, 30, 11.5, "ferro"), box(6, 30, 6, 10, 31.5, 10, "latao")])
-    # trelica: um trecho de uma casa ao longo de x, com o suporte da cabeca
-    modelo("farm_carro_viga", [
-        box(0, 24, 6, 16, 26, 10, "verde"), box(0, 29, 7, 16, 30.5, 9, "aco"),
-        box(1, 26, 7.25, 2.5, 29, 8.75, "ferro"), box(13.5, 26, 7.25, 15, 29, 8.75, "ferro"),
-        box(7, 26, 7.25, 9, 29, 8.75, "ferro"), box(3, 26.5, 7.5, 6.5, 27.5, 8.5, "aco"), box(9.5, 27.5, 7.5, 13, 28.5, 8.5, "aco"),
-        box(5.5, 22, 5.5, 10.5, 24, 10.5, "latao"), box(7, 19, 7, 9, 22, 9, "aco"),
-        box(0, 24.5, 5.25, 16, 25.5, 6, "cobre")])
-    modelo("farm_carro_motor", [                                             # um bloco abaixo: o renderer sobe
-        box(3, 14, 3, 13, 22, 13, "verde", faces={"north": "grade", "south": "grade"}, cheia=("north", "south")),
-        box(2.5, 22, 2.5, 13.5, 23.5, 13.5, "latao"), box(6, 23.5, 6, 10, 26, 10, "luz"),
-        box(13, 16, 5, 15, 20, 11, "cobre"), box(1, 16, 5, 3, 20, 11, "cobre")])
-
     modelo("mega_mesa", [box(1, 0, 1, 15, 4, 15, "ferro"), box(3, 4, 3, 13, 12, 13, "grafite"),
                          box(0, 12, 0, 16, 15, 16, "ferro"), box(1, 15, 1, 15, 16, 15, "aco", faces={"up": "grade"})])
     modelo("mega_press_ponte",

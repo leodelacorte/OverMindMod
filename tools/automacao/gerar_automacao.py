@@ -255,8 +255,7 @@ def drone():
     finish("ai_drone", b, vs, {"casco": (casco, None, False), "helice": (helice, None, False), "inteiro": (pronto, None)}, None, item=False)
 
 
-ALL = { "quarry": quarry, "sintetizador": sintetizador,
-       "recicladora": recicladora, "criogenica": criogenica, "lixiviadora": lixiviadora, "drone": drone}
+ALL = {"drone": drone}                    # as maquinas passaram para tools/fabrica/lote4_tek.py
 
 
 def folha():

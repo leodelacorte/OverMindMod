@@ -1,13 +1,1 @@
-{
- "loader": "forge:obj",
- "model": "modtek:models/block/cryo_plant_vidro.obj",
- "flip_v": true,
- "automatic_culling": false,
- "shade_quads": true,
- "emissive_ambient": true,
- "render_type": "minecraft:translucent",
- "textures": {
-  "0": "modtek:block/cryo_plant",
-  "particle": "modtek:block/cryo_plant"
- }
-}
+{"credit":"ModTek - tools/fabrica/pedreira_tek.py","render_type":"minecraft:cutout","textures":{"t":"modtek:block/lote4_tek","particle":"modtek:block/tek_particula"},"elements":[{"from":[1.9,4.4,5.5],"to":[6.9,11.6,10.5],"faces":{"north":{"uv":[6.625,1.1562,6.7812,1.375],"texture":"#t"},"south":{"uv":[6.625,1.1562,6.7812,1.375],"texture":"#t"},"east":{"uv":[6.625,1.1562,6.7812,1.375],"texture":"#t"},"west":{"uv":[6.625,1.1562,6.7812,1.375],"texture":"#t"}}},{"from":[9.1,4.4,5.5],"to":[14.1,11.6,10.5],"faces":{"north":{"uv":[6.625,1.1562,6.7812,1.375],"texture":"#t"},"south":{"uv":[6.625,1.1562,6.7812,1.375],"texture":"#t"},"east":{"uv":[6.625,1.1562,6.7812,1.375],"texture":"#t"},"west":{"uv":[6.625,1.1562,6.7812,1.375],"texture":"#t"}}}]}

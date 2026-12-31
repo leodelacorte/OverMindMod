@@ -21,7 +21,12 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 public final class FarmStationRenderer implements BlockEntityRenderer<FarmStationBlockEntity> {
     @Override
     public void render(FarmStationBlockEntity be, float pt, PoseStack pose, MultiBufferSource buf, int light, int overlay) {
-        if (be.getLevel() == null || be.shownLength() == 0) return;
+        if (be.getLevel() == null) return;
+        pose.pushPose();
+        Fx.face(pose, be.getBlockState().getValue(com.modtek.automation.FarmStationBlock.FACING));
+        com.modtek.core.machine.client.MachineRenderers.shine(be, pose, buf, be.getBlockState(), be.getLevel().getGameTime() + pt, overlay, "farm_station_luz");
+        pose.popPose();
+        if (be.shownLength() == 0) return;
         Direction f = be.forward(), r = f.getClockWise();
         float along = 1 + be.carriage(pt);
         int width = be.shownWidth();

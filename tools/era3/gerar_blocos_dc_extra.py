@@ -166,4 +166,3 @@ if __name__ == "__main__":
     ups()
     redstone_io()
     security_camera()
-    drone_dock()

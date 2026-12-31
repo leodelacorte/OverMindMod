@@ -145,41 +145,15 @@ public class EngineeringWorkbenchBlock extends HorizontalDirectionalBlock {
     }
 
     private static VoxelShape buildShape(boolean left) {
-        if (left) {
-            return Shapes.or(
-                    box(true, 1, 16, 13, 16, 1, 15),          // tampo
-                    box(true, 0.5, 4, 12.5, 16.5, 0.5, 4),    // cantoneiras
-                    box(true, 0.5, 4, 12.5, 16.5, 12, 15.5),
-                    box(true, 5, 9, 15.5, 18, 13.5, 16),      // encaixes U
-                    box(true, 10, 14, 15.5, 18, 13.5, 16),
-                    box(true, 2, 15, 16, 17, 2, 15),          // moldura + engrenagem
-                    box(true, 6.5, 10.5, 13.5, 18, 0, 3.5),   // morsa
-                    box(true, 7.5, 9.5, 8.5, 13.5, 0, 1.5),   // fuso e manopla
-                    box(true, 1, 4, 0, 13, 1, 4),             // pernas
-                    box(true, 1, 4, 0, 13, 12, 15),
-                    box(true, 14, 16, 0, 13, 1, 4),
-                    box(true, 14, 16, 0, 13, 12, 15),
-                    box(true, 2, 14, 2, 13, 1, 14),           // gabinete + gaveta
-                    box(true, 7, 11, 5, 6, 0, 1)              // puxador
-            ).optimize();
-        }
-        return Shapes.or(
-                box(false, 16, 31, 13, 16, 1, 15),            // tampo
-                box(false, 28, 31.5, 12.5, 16.5, 0.5, 4),     // cantoneiras
-                box(false, 28, 31.5, 12.5, 16.5, 12, 15.5),
-                box(false, 18, 22, 15.5, 18, 13.5, 16),       // encaixes U
-                box(false, 23, 27, 15.5, 18, 13.5, 16),
-                box(false, 18.5, 25.5, 16, 18, 3, 13),        // planta + rolo
-                box(false, 16, 18, 0, 13, 1, 4),             // pernas
-                box(false, 16, 18, 0, 13, 12, 15),
-                box(false, 28, 31, 0, 13, 1, 4),
-                box(false, 28, 31, 0, 13, 12, 15),
-                box(false, 18, 30, 9, 13, 2, 14),             // faixa superior
-                box(false, 19, 28, 9, 12.5, 0.5, 2),          // tubo, placa, lampada
-                box(false, 30, 31.75, 10, 12, 5, 10.5),       // tubo lateral
-                box(false, 18, 30, 1, 3, 1, 15),              // prateleira + trilhos
-                box(false, 19, 27.5, 3, 8, 4, 13)             // pecas soltas
-        ).optimize();
+        VoxelShape out = left ? Shapes.or(
+                box(true, 0, 16, 12.2, 15.6, 0, 16), box(true, .4, 14, 0, 12.2, 1, 14.6),       // tampo e gaveteiro
+                box(true, 0, 16, 15.6, 25, 14, 15.8), box(true, 0, 16, 25, 27, 11.6, 16),         // painel e prateleira da luz
+                box(true, 1.6, 7.4, 15.6, 19.4, 0, 8))                                           // morsa
+                : Shapes.or(
+                box(false, 16, 32, 12.2, 15.6, 0, 16), box(false, 16.4, 31.2, 0, 3.8, .2, 15.8), // tampo e prateleira
+                box(false, 16, 32, 15.6, 25, 14, 15.8), box(false, 16, 32, 25, 27, 11.6, 16),     // painel e prateleira da luz
+                box(false, 29.2, 31.6, 3.8, 12.2, .6, 15.4), box(false, 16, 18.4, 3.8, 12.2, .6, 15.4));   // pernas
+        return out.optimize();
     }
 
     /** Gira a forma em passos de 90 graus no sentido horario (visto de cima), como o "y" do blockstate. */

@@ -19,7 +19,7 @@
 ## Era 1 — Engenharia Mecânica (PADRÃO OFICIAL)
 
 **Bloco de referência:** a Bancada de Engenharia (`engineering_workbench`), gerada por
-`tools/bancada/gerar_bancada.py`. Aprovada pelo usuário em 2026-12-11. **Todo bloco, máquina e item da
+`tools/fabrica/lote4_tek.py`. Aprovada pelo usuário em 2026-12-11. **Todo bloco, máquina e item da
 Era 1 segue esta estética.** Na dúvida, compare com a bancada (prévia: `tools/bancada/previa_bancada.png`).
 
 ### Identidade
@@ -70,7 +70,7 @@ legível de longe e detalhe que recompensa quem olha de perto.
 ### Como fazer um bloco novo da Era 1
 Criar `tools/<bloco>/gerar_<bloco>.py` importando o módulo comum `tools/era1/era1.py` (paleta, `make_views`,
 `Model`, azulejos, sprites/voxels, atlas, prévia e `export`) e descrever só a geometria e as vistas desenhadas.
-Exemplos: `tools/bancada/gerar_bancada.py` (2 blocos) e `tools/fabrica/lote3_tek.py` (1 bloco com peças
+Exemplos: `tools/fabrica/lote4_tek.py` (2 blocos) e `tools/fabrica/lote3_tek.py` (1 bloco com peças
 animadas: `b.group = "nome"` manda os cubos para um modelo parcial desenhado por um BlockEntityRenderer).
 
 ## Eras seguintes (a definir com o usuário)
