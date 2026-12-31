@@ -135,7 +135,7 @@ public final class MachineRenderers {
     private static void shine(UtilityMachine be, Ctx c, String name) {
         if (be.mood() == UtilityMachine.Mood.IDLE) return;
         boolean ok = be.mood() == UtilityMachine.Mood.WORKING;
-        Fx.shine(c.pose, c.buf, c.state, name, ok, c.overlay, ok ? 0.8f + 0.2f * Mth.sin(c.time * 0.09f) : c.time % 20 < 11 ? 1f : 0.35f);
+        Fx.shine(c.pose, c.buf, c.state, name, ok, c.overlay, ok ? 0.9f + 0.1f * Mth.sin(c.time * 0.09f) : c.time % 20 < 11 ? 1f : 0.35f);
     }
 
     /** Verde respirando, ambar piscando (1 s) ou apagada; acesa ganha um halo de luz (bloom falso). */

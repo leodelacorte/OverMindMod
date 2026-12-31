@@ -42,16 +42,16 @@ public class PiezoGeneratorRenderer implements BlockEntityRenderer<PiezoGenerato
         pose.pushPose();
         PartialModels.faceLikeBlockstate(pose, state.getValue(PiezoGeneratorBlock.FACING));
         float clock = be.getLevel().getGameTime() + pt;
-        StatusLed.State st = StatusLed.State.of(be.hasCrystal(), false);
+        boolean hasCrystal = state.getValue(PiezoGeneratorBlock.HAS_CRYSTAL);                // o inventario nao viaja para o cliente; o blockstate sim
+        StatusLed.State st = StatusLed.State.of(hasCrystal, false);
         StatusLed.shine(pose, buffers, state, st, clock, overlay, "piezo_generator_luz");
-        if (state.getValue(PiezoGeneratorBlock.HAS_CRYSTAL)) StatusLed.shine(pose, buffers, state, st, clock, overlay, "piezo_generator_crystal");
+        if (hasCrystal) StatusLed.shine(pose, buffers, state, st, clock, overlay, "piezo_generator_crystal");
         pose.translate(0, be.plateOffset(pt) / 16f, 0);
         Fx.part(pose, buffers, state, "piezo_generator_plate", light, overlay);
         StatusLed.shine(pose, buffers, state, st, clock, overlay, "piezo_generator_plate");
         pose.popPose();
 
         float flash = be.flash();
-        boolean hasCrystal = state.getValue(PiezoGeneratorBlock.HAS_CRYSTAL);
         if (hasCrystal) {
             // Brilho suave em repouso para o cristal parecer carregado mesmo entre impactos
             float time = be.getLevel() == null ? 0f : be.getLevel().getGameTime() + pt;

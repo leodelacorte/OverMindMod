@@ -169,10 +169,11 @@ def martelo():
     for x in (0, 13.4):
         b.append(cx(x, 8, 5.4, x + 2.6, 28, 10.6, "654", n=tira(20), s=tira(20), e="painel", w="painel"))
     b += [cx(-.3, 25.4, 4.6, 16.3, 29, 11.4, "654", u="painel", **{k: arte("6666666666666666\ngggggggggggggggg\nLMMNNNNNNNNNNMML\ngggggggggggggggg\n4444444444444444") for k in "ns"})]
+    b += cily(8, 8, 29, 31.95, 2.8, LISA, "654")                                                                                # a haste sobe por dentro desta capa
     cab = [cx(2.8, 14, 3.6, 13.2, 20.4, 12.4, "painel", n="luz", s="luz")]
     for y in (13.4, 19.8):
         cab.append(cx(2.5, y, 3.3, 13.5, y + 1.4, 12.7, "654", u="painel"))
-    cab += [cx(4, 12, 4.4, 12, 13.4, 11.6, "54"), cx(4.6, 10.9, 5, 11.4, 12, 11, "yxw")] + cily(8, 8, 21.2, 25.6, 1.6, LISA, "zyxw")
+    cab += [cx(4, 12, 4.4, 12, 13.4, 11.6, "54"), cx(4.6, 10.9, 5, 11.4, 12, 11, "yxw")] + cily(8, 8, 21.2, 25.4, 1.6, LISA, "zyxw")
     for x in (2.2, 12.6):
         cab.append(cx(x, 15.4, 6, x + 1.2, 18.8, 10, "65"))
     return {"fixo": b, "head": cab}

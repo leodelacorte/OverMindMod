@@ -1471,15 +1471,17 @@ public final class PhotoMode {
                 if (it == null || it == Items.AIR) ModTek.LOGGER.error("[FOTO] item errado {}", ids[i]);
                 else place(p, at, it);
                 if (ids[i].equals("quarry")) l.setBlock(at.below(), Blocks.CHEST.defaultBlockState(), 3);     // onde guardar o que cavar
-                feed(l, at);
+                if (ids[i].equals("atomized_engine")) place(p, at.west(), ModItems.ENERGY_CUBE_T3.get());           // quem gasta o que ele gera
+                else feed(l, at);
             }
         })));
         for (int i = 0; i < ids.length; i++) {
             BlockPos at = new BlockPos(x0 + i * gap, Y, 0);
             Vec3 c = new Vec3(at.getX() + (ids[i].equals("induction_furnace") ? 0 : .5), Y + (ids[i].equals("wind_turbine") ? 1.4 : .7), .5);
             double dist = ids[i].equals("wind_turbine") ? 5 : ids[i].equals("induction_furnace") || ids[i].equals("resonant_hammer") ? 3.7 : ids[i].equals("hw_bench") || ids[i].equals("farm_station") ? 4.2 : 2.9;
+            boolean motor = ids[i].equals("atomized_engine");
             SHOTS.add(new Shot("nova_" + ids[i] + "_a", 20, () -> {
-                server(p -> feed(p.serverLevel(), at));
+                if (!motor) server(p -> feed(p.serverLevel(), at));
                 camera(c, dist, 35, 1.4);
             }));
             SHOTS.add(new Shot("nova_" + ids[i] + "_b", 20, () -> camera(c, dist, 215, 1.4)));
@@ -1510,7 +1512,7 @@ public final class PhotoMode {
                 m.getCapability(ForgeCapabilities.ENERGY, Direction.UP).ifPresent(en -> en.receiveEnergy(1000, false));
                 int in = com.modtek.machines.shaping.ShapingMachineBlockEntity.IN, tool = com.modtek.machines.shaping.ShapingMachineBlockEntity.TOOL;
                 if (m.items().getStackInSlot(in).getCount() < 4) m.items().setStackInSlot(in, new ItemStack(id.equals("arc_cutter") ? ForgeRegistries.ITEMS.getValue(ModTek.id("iron_plate")) : id.equals("cnc_lathe") ? Items.COPPER_INGOT : Items.BLAZE_ROD, 32));
-                if (m.items().getStackInSlot(tool).isEmpty()) m.items().setStackInSlot(tool, new ItemStack(id.equals("cnc_lathe") ? ModItems.LATHE_BIT_STEEL.get() : ModItems.RESONATOR_CRYSTAL.get()));
+                if (m.items().getStackInSlot(tool).isEmpty()) m.items().setStackInSlot(tool, new ItemStack(id.equals("cnc_lathe") ? ModItems.LATHE_BIT_STEEL.get() : id.equals("arc_cutter") ? ModItems.ELECTRODE_GRAPHITE.get() : ModItems.RESONATOR_CRYSTAL.get()));
                 m.items().setStackInSlot(com.modtek.machines.shaping.ShapingMachineBlockEntity.OUT, ItemStack.EMPTY);
             }
             if (l.getBlockEntity(onde.apply("induction_furnace")) instanceof com.modtek.machines.furnace.InductionFurnaceBlockEntity q && q.master() != null) {
@@ -1525,6 +1527,15 @@ public final class PhotoMode {
             if (motor != null) motor.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP).ifPresent(h -> h.insertItem(0, new ItemStack(ModItems.PURE_FUEL.get()), false));
             if (l.getBlockEntity(onde.apply("wind_turbine")) instanceof com.modtek.machines.wind.WindTurbineBlockEntity t && t.items().getStackInSlot(0).isEmpty()) t.items().setStackInSlot(0, new ItemStack(ModItems.AXIAL_BEARING_T3.get()));
             if (l.getBlockEntity(onde.apply("piezo_generator")) instanceof com.modtek.machines.piezo.PiezoGeneratorBlockEntity z && z.items().getStackInSlot(0).isEmpty()) z.items().setStackInSlot(0, new ItemStack(ModItems.PIEZO_CRYSTAL.get()));
+        }));
+        BlockPos alto = new BlockPos(x0 + 80, 130, 8);                                                // vento de verdade so no alto
+        SHOTS.add(new Shot("turbina_girando", 160, () -> {
+            server(p -> {
+                for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) p.serverLevel().setBlock(alto.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState(), 3);
+                place(p, alto, ModItems.WIND_TURBINE.get());
+                if (p.serverLevel().getBlockEntity(alto) instanceof com.modtek.machines.wind.WindTurbineBlockEntity t) t.items().setStackInSlot(0, new ItemStack(ModItems.AXIAL_BEARING_T3.get()));
+            });
+            camera(new Vec3(alto.getX() + .5, 131.4, 8.5), 4.4, 35, 1.4);
         }));
         BlockPos celula = onde.apply("peltier_generator").offset(0, 0, 8);
         SHOTS.add(new Shot("peltier_ligada", 120, () -> {

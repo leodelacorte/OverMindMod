@@ -25,7 +25,7 @@ public final class StatusLed {
     public static void shine(PoseStack pose, MultiBufferSource buf, BlockState state, State st, float time, int overlay, String... names) {
         if (st == State.IDLE) return;
         boolean ok = st == State.WORKING;
-        float glow = ok ? .8f + .2f * Mth.sin(time * .09f) : time % 20 < 11 ? 1f : .35f;
+        float glow = ok ? .9f + .1f * Mth.sin(time * .09f) : time % 20 < 11 ? 1f : .35f;
         for (String n : names) Fx.shine(pose, buf, state, n, ok, overlay, glow);
     }
 }
