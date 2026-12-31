@@ -246,7 +246,7 @@ def main():
         return m
 
     for nome, fazer in MAQUINAS.items():
-        off, on = monta("off", fazer), monta("on", fazer)
+        off, on = pintavel(monta("off", fazer), "liq_a", "liq_b", "acido", "nucleo", "brilho"), monta("on", fazer)
         if nome == "engineering_workbench":                                                  # sem renderer: a luz vai no modelo, metade em cada bloco
             for lado, dx, dentro in (("left", 0, lambda c: c >= 0), ("right", 16, lambda c: c < 0)):
                 a, z = zip(*[(p, q) for p, q in zip(corta(on["fixo"]), corta(off["fixo"])) if dentro(p["a"][0] + p["b"][0])])

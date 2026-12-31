@@ -1536,6 +1536,16 @@ public final class PhotoMode {
                 m.getCapability(ForgeCapabilities.ENERGY, Direction.UP).ifPresent(en -> en.receiveEnergy(20_000, false));
                 net.minecraft.world.level.material.Fluid fluid = id.equals("acid_recycler") ? com.modtek.core.ModFluids.SPENT_ACID.get() : id.equals("leaching_vat") ? com.modtek.core.ModFluids.INDUSTRIAL_ACID.get() : Fluids.WATER;
                 m.getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.UP).ifPresent(q -> q.fill(new FluidStack(fluid, 1000), IFluidHandler.FluidAction.EXECUTE));
+                net.minecraft.world.level.material.Fluid sai = id.equals("acid_recycler") ? com.modtek.core.ModFluids.INDUSTRIAL_ACID.get() : id.equals("leaching_vat") ? com.modtek.core.ModFluids.SPENT_ACID.get() : com.modtek.core.ModFluids.CRYO_COOLANT.get();
+                for (Direction d : Direction.values())                                                 // a saida para na metade, senao a maquina enche e para
+                    m.getCapability(ForgeCapabilities.FLUID_HANDLER, d).ifPresent(q -> {
+                        for (int k = 0; k < q.getTanks(); k++)
+                            if (q.getFluidInTank(k).getFluid().isSame(sai) && q.getFluidInTank(k).getAmount() > q.getTankCapacity(k) / 2)
+                                q.drain(new FluidStack(sai, q.getFluidInTank(k).getAmount() - q.getTankCapacity(k) / 2), IFluidHandler.FluidAction.EXECUTE);
+                    });
+                if (id.equals("cryo_plant") && m.items().getStackInSlot(0).isEmpty()) m.items().setStackInSlot(0, new ItemStack(Items.PACKED_ICE, 64));
+                if (id.equals("laser_quarry"))
+                    for (int k = 0; k < 6; k++) l.setBlock(onde.apply(id).offset(k - 3, -2, 2), Blocks.IRON_ORE.defaultBlockState(), 2);
                 if (id.equals("leaching_vat")) {
                     if (m.items().getStackInSlot(0).isEmpty()) m.items().setStackInSlot(0, new ItemStack(Items.RAW_COPPER, 32));
                     m.items().setStackInSlot(1, ItemStack.EMPTY);

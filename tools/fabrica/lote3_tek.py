@@ -233,7 +233,7 @@ def main():
 
     for nome, fazer in MAQUINAS.items():
         derrete(False)
-        off, fora = monta("off", fazer), FORA.get(nome, {})
+        off, fora = pintavel(monta("off", fazer), "barra", "peca", "chapa"), FORA.get(nome, {})
         destino = lambda k: fora.get(k, ("" if k == "fixo" else "_" + k, 0))
         for k, p in off.items():
             suf, dy = destino(k)
@@ -256,7 +256,7 @@ def main():
         derrete(True)
         if nome == "induction_furnace":                                                      # o metal so aparece quente, por cima do frio
             quente = monta("off", fazer)
-            T.grava(f"models/block/{nome}_metal.json", modelo(quente["metal"]))
+            T.grava(f"models/block/{nome}_metal.json", modelo(pintavel(quente, "metal")["metal"]))
             T.grava(f"models/block/{nome}_molde.json", modelo(T.casca(quente["molde"], off["molde"])))
         tudo = [e for k, v in monta("on", fazer).items() if k != "barra" for e in v]
         if nome == "induction_furnace":

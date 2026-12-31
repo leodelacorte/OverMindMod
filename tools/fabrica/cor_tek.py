@@ -74,6 +74,11 @@ def pb(x0, y0, z0, x1, y1, z1, f=chapa, **k):
     return cx(x0, y0, z0, x1, y1, z1, "g", **d)
 
 
+def pintavel(m, *quais):
+    """Marca as pecas que o renderer pinta (fluido, metal, estado): sem isso o jogo ignora a cor."""
+    return {k: [dict(e, tinta=True) for e in p] if k in quais else p for k, p in m.items()}
+
+
 def base(h=3.4, pes=True):
     b = [pb(0, 0, 0, 16, h - 1, 16, grafite), pb(.5, h - 1, .5, 15.5, h, 15.5, funda)]
     for x in (0, 12.6) if pes else ():
