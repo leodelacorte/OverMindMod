@@ -1,8 +1,8 @@
 """As mega industrias (Prensa, Triturador e Alto-forno) no tek com cor.
 
 A carcaca e neutra (branca e grafite) porque serve para as tres; quando a estrutura fecha, as carcacas dos quatro cantos de cima somem
-(viram coluna, para o meio ficar a vista) e o renderer veste a maquina com o
-`corpo` (y 0 a 32) e o `topo` (y 32 para cima), pintados na cor da funcao. Os dois usam o bloco do meio como origem e a
+(o meio fica a vista) e o renderer desenha a base
+inteira e a maquina de cada uma, na cor da funcao. Os dois usam o bloco do meio como origem e a
 frente e o norte, entao a estrutura 3x3 vai de -16 a 32.
 """
 from cor_tek import *
@@ -22,160 +22,200 @@ def carcaca_industrial():
     return {"fixo": b}
 
 
-ICONES = {"mega_press": "kkkkkkkk\nkkkNNkkk\nkkkNNkkk\nkNNNNNNk\nkkNNNNkk\nkkkNNkkk\nkMMMMMMk\nkkkkkkkk",
-          "mega_crusher": "kkkkkkkk\nkMkMMkMk\nkkNkkNkk\nkMkNNkMk\nkMkNNkMk\nkkNkkNkk\nkMkMMkMk\nkkkkkkkk",
-          "mega_furnace": "kkkkkkkk\nkkkNkkkk\nkkNNkNkk\nkkNNNNkk\nkNNMMNNk\nkNMMMMNk\nkkMLLMkk\nkkkkkkkk"}
+OURO = "OQW"
+
+
+def barril(x, z, r, y0, y1, tex, topo="C"):
+    """Tambor de oito lados com chapa desenhada em cada lado (o cily so sabe fazer degrade)."""
+    b = cily(x, z, y0, y1, r, cor_lisa(topo), topo)
+    for e in b:
+        larga = e["b"][0] - e["a"][0] > e["b"][2] - e["a"][2]
+        t = tex(max(1, round(2 * r * .4142)), max(1, round(y1 - y0)))
+        for k in ("ew" if larga else "ns"):
+            e["f"][k] = t
+    return b
+
+
+def placa(tons="ABCDE"):
+    """Chapa com rebite dourado nos cantos, como a dos reatores."""
+    def f(w, h):
+        a = chapa(w, h, tons, False)
+        if h >= 5 and w >= 6:
+            for y in (1, h - 2):
+                for x in (1, w - 2):
+                    a[y, x] = P["O"]
+        return a
+    return f
+
+
+def aro_ouro(x, z, r, y, h=1.6):
+    """Cinta dourada com rebites, dando a volta."""
+    def f(w, h_):
+        a = arte("\n".join((("Q" * w), ("W" * w))[:max(1, h_)]))
+        a[0, w // 4] = a[0, w - 1 - w // 4] = P["O"]
+        return a
+    return barril(x, z, r, y, y + h, f, "Q")
+
+
+def fio_luz(x, z, r, y, h=1):
+    return cily(x, z, y, y + h, r, cor_lisa("M"), "N")
+
+
+def coluna(x, z, y0, y1, tons="zyyx"):
+    """Coluna fina e redonda com sapata, anel no meio e capitel dourado."""
+    m = (y0 + y1) / 2
+    b = cily(x, z, y0, y1, 1.9, cor_lisa(tons[1]), tons)
+    b += [pb(x - 3, y0, z - 3, x + 3, y0 + 3.4, z + 3, grafite), pb(x - 2.6, y0 + 3.4, z - 2.6, x + 2.6, y0 + 4.8, z + 2.6, cinta)]
+    b += [pb(x - 2.5, m - 1.6, z - 2.5, x + 2.5, m + 1.6, z + 2.5, placa("OQQWW")), pb(x - 2.7, y1 - 3, z - 2.7, x + 2.7, y1, z + 2.7, cinta)]
+    return b
+
+
+CANTOS = [(MIN + 3.2, MIN + 3.2), (MAX - 3.2, MIN + 3.2), (MIN + 3.2, MAX - 3.2), (MAX - 3.2, MAX - 3.2)]
+
+
+def base_inteira(nome):
+    """A base 3x3 vira uma peca so: rodape, paineis, fio de luz continuo e piso de grade."""
+    familia(FAMILIA[nome])
+    painel_ = np.concatenate([chapa(16, 9, "ghhgg", False) for _ in range(3)], axis=1)
+    for i in range(3):
+        for y in (1, 7):
+            for x in (1, 14):
+                painel_[y, i * 16 + x] = P["Q"]
+    piso = np.array([[P["o" if y % 3 == 0 else "g" if y % 3 == 1 else "h"] for _ in range(44)] for y in range(44)], np.uint8)
+    b = [pb(MIN, 0, MIN, MAX, 2.4, MAX, grafite), pb(MIN + .5, 2.4, MIN + .5, MAX - .5, 11, MAX - .5, **{k: painel_[:, :47] for k in "nsew"})]
+    b += [cx(MIN + .3, 11, MIN + .3, MAX - .3, 12.2, MAX - .3, "N", u=None, d=None), pb(MIN, 12.2, MIN, MAX, 15, MAX), pb(MIN + 2, 15, MIN + 2, MAX - 2, 15.6, MAX - 2, u=piso)]
+    for x in (MIN - .01, MAX - 5):                                                # sapatas dos cantos
+        for z in (MIN - .01, MAX - 5):
+            b += [pb(x, 0, z, x + 5.01, 15.8, z + 5.01, placa()), pb(x, 1.6, z, x + 5.03, 3, z + 5.03, cinta)]
+    return b
 
 
 def controlador(nome):
-    """O comando no meio da frente: moldura pintada, tela grande com o desenho da maquina e a boca de entrada embaixo."""
+    """O console sai para a frente da base: armario branco e a tela inclinada, igual aos reatores."""
     familia(FAMILIA[nome])
-    b = [pb(.4, 0, 1, 15.6, 2, 15.6, grafite), pb(.6, 2, 1.4, 15.4, 15.4, 15.4)]
-    b += [pb(2.2, 4.6, .6, 13.8, 14.8, 2, branca), cx(3.8, 6, .2, 12.2, 14, 1, "k", n=arte(ICONES[nome]))]
-    b += [pb(2.6, 2.4, .8, 13.4, 4.2, 2, cinta)] + [cx(x, 4.9, .3, x + 1.6, 5.6, 1, "N" if x < 5 else "Q") for x in (4, 7.2, 10.4)]
+    arm = chapa(12, 9, "RSSTU", False)
+    for x in range(3, 9): arm[3, x] = P["M"]
+    for x in range(3, 7): arm[5, x] = P["U"]
+    b = [pb(.4, 0, .6, 15.6, 15.4, 15.4, grafite), pb(2, 0, -4, 14, 1.4, 1, grafite), pb(2, 1.4, -3.6, 14, 10.4, 1, n=arm), pb(1.6, 10.4, -4, 14.4, 11.6, 1, cinta)]
+    tela = arte("AAAAAAAAAAAAAA\nAkkkkkkkkkkkkD\nAkMkkkkNkkkkkD\nAkMkNkkNkMkkkD\nAkMkNkMNkMkNkD\nAkMkNkMNkMkNkD\nAkkkkkkkkkkkkD\nDDDDDDDDDDDDDD")
+    b.append(cx(1, 11.4, -2.6, 15, 19.4, -.6, "C", n=tela, u="A", rot=("x", 22.5), o=(8, 11.4, -1.6)))
     return {"fixo": b}
 
 
-def mesa(nome=None):
-    """Fecha o vao do meio: bigorna de grafite com um anel de luz em volta da chapa de aco."""
+# ---------------------------------------------------------------- prensa: quatro colunas cromadas e um cilindro enorme
+def prensa():
     familia("metal")
-    return [pb(0, 0, 0, 16, 11, 16, funda), pb(-.4, 11, -.4, 16.4, 13.6, 16.4, grafite), cx(.6, 13.6, .6, 15.4, 14.2, 15.4, "N"), pb(1.4, 14, 1.4, 14.6, 16, 14.6, lambda w, h: chapa(w, h, "yxxwv", False))]
-
-
-def corpo(nome):
-    """A roupa da estrutura fechada: rodape, quatro colunas de canto, viga pintada na cintura e cinta."""
-    familia(FAMILIA[nome])
-    b = []
-    for x in (MIN, MAX - 7):
-        for z in (MIN, MAX - 7):
-            b += [pb(x, 0, z, x + 7, 3, z + 7, grafite), pb(x + .4, 3, z + .4, x + 6.6, 31, z + 6.6)]
-            b += [pb(x + .1, 7, z + .1, x + 6.9, 9, z + 6.9, cinta), pb(x + .1, 23, z + .1, x + 6.9, 25, z + 6.9, cinta)]
-            b += [pb(x, 29, z, x + 7, 32, z + 7, branca)]
-    for z0, z1 in ((MIN + .5, MIN + 4), (MAX - 4, MAX - .5)):                     # vigas da cintura, frente e fundo
-        b.append(pb(-9, 13.4, z0, 25, 17, z1, n=viga(34), s=viga(34)))
-    for x0, x1 in ((MIN + .5, MIN + 4), (MAX - 4, MAX - .5)):
-        b.append(pb(x0, 13.4, -9, x1, 17, 25, e=viga(34), w=viga(34)))
-        b += [pb(x0 + .3, 3, z, x1 - .3, 13.4, z + 5, grade) for z in (-6, 5.5, 17)]
-    for x in (-6, 5.5, 17):                                                       # costas
-        b.append(pb(x, 3, MAX - 3.7, x + 5, 13.4, MAX - .8, grade))
+    b = barril(8, 8, 15, 15.6, 18.6, placa("ghhgg"), "h") + fio_luz(8, 8, 14.2, 18.6) + barril(8, 8, 13.6, 19.6, 21.6, lambda w, h: chapa(w, h, "yxxwv", False), "x")
+    for x, z in CANTOS:
+        b += coluna(x, z, 15.6, 47)
+    faixa = np.concatenate([chapa(46, 1), np.repeat(np.array([[P["L"]] * 6 + [P["M"]] * 8 + [P["N"]] * 18 + [P["M"]] * 8 + [P["L"]] * 6], np.uint8), 1, 0), chapa(46, 4)[1:]])
+    b += [pb(MIN + .6, 47, MIN + .6, MAX - .6, 52, MAX - .6, **{k: faixa for k in "nsew"}), pb(MIN, 46, MIN, MAX, 47.4, MAX, cinta), pb(MIN + .1, 52, MIN + .1, MAX - .1, 53.2, MAX - .1, grafite)]
+    b += barril(8, 8, 15, 53.2, 56, placa(), "C") + aro_ouro(8, 8, 15.5, 55.6, 1.8)
+    b += barril(8, 8, 13, 57.4, 71, manometro, "S") + aro_ouro(8, 8, 13.6, 60) + aro_ouro(8, 8, 13.6, 68.6)
+    b += barril(8, 8, 11, 71, 74, placa(), "C") + barril(8, 8, 7.4, 74, 76.4, placa(), "C") + aro_ouro(8, 8, 4.6, 76.4, 1.6) + fio_luz(8, 8, 3.2, 78, 1.4)
+    for x in (MIN + 3.2, MAX - 3.2):                                              # canos que alimentam o cilindro
+        b += cily(x, 8, 53, 63, 2, cor_lisa("Q"), "OQQW") + cilx(min(x, 8), max(x, 8), 63.6, 8, 1.8, cor_lisa("Q"), "Q") + [pb(x - 2.6, 61.4, 5.4, x + 2.6, 66, 10.6, placa("OQQWW")), pb(x - 3, 53, 5, x + 3, 55, 11, grafite)]
     return b
 
 
-def viga(w):
-    """Viga pintada com o fio de luz."""
-    a = chapa(w, 4)
-    a[1:3, 2:w - 2] = P["k"]
-    m = (w - 4) / 2
-    for x in range(3, w - 3):                                                     # um fio so, mais forte no meio
-        q = abs(x - w / 2 + .5) / m
-        a[2, x] = P["N" if q < .45 else "M" if q < .8 else "L"]
+def manometro(w, h):
+    a = chapa(w, h, "RSSTU", False)
+    if h > 9:
+        m = w // 2
+        a[4:9, m - 3:m + 3] = P["k"]
+        a[5, m - 2:m + 2], a[6:8, m - 2:m + 2] = P["M"], P["N"]
     return a
 
 
-def topo_prensa():
-    """Ponte dupla com o cilindro hidraulico no meio. y 0 = topo dos cantos."""
+def martelo():
+    """Base em y 0. A haste entra no cilindro."""
     familia("metal")
-    b = []
-    for x in (MIN, MAX - 7):                                                      # laterais que ligam frente e fundo
-        b += [pb(x + .5, 0, MIN + .5, x + 6.5, 5, MAX - .5), pb(x + .2, 1.6, -3, x + 6.8, 12.4, 19, branca)]
-    f = np.concatenate([chapa(46, 3), np.tile(arte("kkkkkkkkkkkkkkkkkkkkkk\nkLMMNNNNNNNNNNNNNNMMLk\nkkkkkkkkkkkkkkkkkkkkkk"), (1, 3, 1))[:, :46], chapa(46, 4)])
-    b += [pb(MIN + 1, 3, -1, MAX - 1, 13, 17, n=f, s=f), pb(MIN + .6, 11, -1.5, MAX - .6, 12.6, 17.5, cinta)]
-    b += [pb(-3, 1, -4, 19, 15, 20, branca), pb(-3.4, 2, -4.4, 19.4, 4, 20.4, cinta)]
-    mano = arte("kkkkkkkkkkkk\nkNMMMMMMMMNk\nkMkkkNNkkkMk\nkMkkkNNkkkMk\nkMkNNNNNNkMk\nkMkkNNNNkkMk\nkMkkkNNkkkMk\nkNMMMMMMMMNk\nkkkkkkkkkkkk")
-    b += [cx(2, 5, -4.7, 14, 14, -3.8, "k", n=mano), pb(2, 5, 19.8, 14, 13.6, 20.4, grade)]
-    b += cily(8, 8, 15, 27, 8.4, cor_lisa("C"), "ABCCCCDDE") + cily(8, 8, 17, 19, 8.9, cor_lisa("Q"), "OW") + cily(8, 8, 23.6, 25.6, 8.9, cor_lisa("Q"), "OW")
-    b += cily(8, 8, 27, 29, 6.4, cor_lisa("S"), "RT") + cily(8, 8, 29, 30, 3.6, cor_lisa("N"), "M")
-    for x in (-10, 23):                                                           # acumuladores de oleo
-        b += cily(x + 1.5, 8, 13, 23, 3.6, cor_lisa("S"), "RSSSTT") + cily(x + 1.5, 8, 23, 24.6, 2.4, cor_lisa("Q"), "OW") + cily(x + 1.5, 8, 16, 17.4, 3.9, cor_lisa("Q"), "OW")
-    return b
+    b = barril(8, 8, 12.6, 0, 3, lambda w, h: chapa(w, h, "zyxxw", False), "y") + fio_luz(8, 8, 12, 3) + barril(8, 8, 13.4, 4, 10, placa(), "C") + aro_ouro(8, 8, 13.8, 9, 1.8)
+    return b + barril(8, 8, 9, 10.8, 13.4, placa("RSSTU"), "S") + cily(8, 8, 13.4, 30, 4.4, cor_lisa("y"), "yyxyyx")
 
 
-def cabeca_prensa():
-    """O martelo: base em y 0, desce ate encostar na mesa."""
-    familia("metal")
-    b = [pb(-5, 0, -5, 21, 3, 21, lambda w, h: chapa(w, h, "yxwwv", False)), cx(-4.4, 3, -4.4, 20.4, 3.8, 20.4, "N"), pb(-5.4, 3.8, -5.4, 21.4, 9, 21.4, branca), pb(-5.8, 5.4, -5.8, 21.8, 7.2, 21.8, cinta)]
-    return b + [pb(0, 9, 0, 16, 11, 16)] + cily(8, 8, 11, 31, 4.4, cor_lisa("y"), "zyxwyxwyxwyxw")
-
-
-def topo_triturador():
-    """Funil aberto em degraus: da para ver os rolos la dentro. Motor dos dois lados."""
+# ---------------------------------------------------------------- triturador: dois tambores dentados, engrenagens na frente e um funil redondo
+def triturador():
     familia("mina")
     b = []
-    for a, c in ((MIN + 1.4, MIN + 5.4), (MAX - 5.4, MAX - 1.4)):                  # quadro que apoia o funil nas colunas
-        b += [pb(-9, -2.6, a, 25, .4, c), pb(a, -2.6, -9, c, .4, 25)]
-    for y0, y1, a, g in ((-1.6, 5, 5, 3.4), (5, 10, 3.4, 3.4), (10, 14, .6, 3.4)):
-        p, q = MIN + a, MAX - a
-        for z0, z1 in ((p, p + g), (q - g, q)):
-            b.append(pb(p, y0, z0, q, y1, z1))
-        for x0, x1 in ((p, p + g), (q - g, q)):
-            b.append(pb(x0, y0, p + g, x1, y1, q - g))
-    for z0, z1 in ((MIN, MIN + 4.6), (MAX - 4.6, MAX)):
-        b.append(pb(MIN, 14, z0, MAX, 16.4, z1, cinta))
-    for x0, x1 in ((MIN, MIN + 4.6), (MAX - 4.6, MAX)):
-        b.append(pb(x0, 14, MIN + 4.6, x1, 16.4, MAX - 4.6, cinta))
-    for x in (MIN - .02, MAX - 5.6):
-        for z in (MIN - .02, MAX - 5.6):
-            b.append(pb(x, 10.6, z, x + 5.62, 18, z + 5.62, branca))
-    luz = np.tile(arte("kkkkkkkkkk\nkLMNNNNMLk\nkkkkkkkkkk"), (1, 2, 1))
-    b += [cx(-2, 5.8, MIN + 2.9, 18, 9, MIN + 4, "k", n=luz), cx(-2, 5.8, MAX - 4, 18, 9, MAX - 2.9, "k", s=luz)]
+    for x, z in CANTOS:
+        b += coluna(x, z, 15.6, 44, "SSRS")
+    for z in (MIN + 6.8, MAX - 4.6):                                              # travessas que seguram os eixos
+        b += [pb(-10, 25.5, z, 26, 30.5, z + 3), pb(-10, 24.9, z - .3, 26, 26.1, z + 3.3, cinta)]
+    for a, c in ((MIN + .6, MIN + 5.6), (MAX - 5.6, MAX - .6)):
+        b += [pb(MIN + .6, 43, a, MAX - .6, 47, c), pb(a, 43, MIN + 5.6, c, 47, MAX - 5.6)]
+    f = lambda w, h: placa()(w, h)
+    for r, R, y, h in ((13.4, 17, 46, 5), (16, 19.6, 51, 5), (18.8, 22, 56, 4)):
+        b += gola(r, R, y, y + h, f)
+    b += gola(18.4, 22.8, 60, 62, lambda w, h: arte("Q" * w + "\n" + "W" * w), "O") + gola(16.4, 20, 50.6, 51.6, lambda w, h: arte("N" * w), "N")
     return b
 
 
-def motores_triturador():
-    """Vai junto do corpo: as rodas dentadas na frente e no fundo, no eixo de cada rolo (x 8 +- 6,6; y 21)."""
+def gola(r, R, y0, y1, tex, cima="A"):
+    """Anel largo de oito lados em pe, oco, com a chapa desenhada por fora e a sombra por dentro."""
+    b = anelh(8, 8, r, R, y0, y1 - y0, "CCD")
+    for e in b:
+        dx, dz = e["b"][0] - e["a"][0], e["b"][2] - e["a"][2]
+        w = max(dx, dz)
+        for k in ("ns" if dx > dz else "ew"):
+            e["f"][k] = tex(max(1, round(w)), max(1, round(y1 - y0)))
+        e["f"]["u"] = cor(cima, max(1, round(dx)), max(1, round(dz)))
+    return b
+
+
+def tambor():
+    """Rolo dentado grosso, deitado em z, girando em (8, 8)."""
     familia("mina")
-    b = []
-    for x in (1.4, 14.6):
-        for z0, z1 in ((-9.5, -7), (23, 25.5)):
-            b += disco(x, 21, 5, z0, z1, cor_lisa("S"), "RT") + disco(x, 21, 3.4, z0 - .3, z1 + .3, cor_lisa("Q"), "OW") + disco(x, 21, 1.7, z0 - .7, z1 + .7, cor_lisa("N"), "N")
-    return b + [pb(-9, 19, -9, 25, 23, -7.5), pb(-9, 19, 23.5, 25, 23, 25)]
+    b = disco(8, 8, 6.4, -9.6, 26.4, cor_lisa("w"), "wvwvwvwvwvwvwvwv")
+    for i in range(5):
+        z = -5 + 6 * i
+        b += disco(8, 8, 7.8, z, z + 3.6, cor_lisa("x"), "yxxw") + dentes(8, 8, 7.8, z + .3, z + 3.3, 8 if i % 2 else 4, 0, 2.6, 1.6, "zy\nyx\nxw")
+    return b
 
 
-def rolo():
-    """Gira em (8, 8), deitado em z, com pivo no centro do bloco."""
+def engrenagem():
+    """Na frente de cada tambor; gira junto. Plano z -13 a -10."""
     familia("mina")
-    b = disco(8, 8, 4, -6.5, 22.5, cor_lisa("Q"), "OQWQWQWQWQWO")
-    for i in range(6):
-        z = -5.4 + 4.8 * i
-        b += disco(8, 8, 5.4, z, z + 3, cor_lisa("w"), "xwv") + dentes(8, 8, 5.4, z, z + 3, 4, 45 * (i % 2), 2.6, 1.2, "zy\nyx\nxw")
+    b = disco(8, 8, 8, -13, -10, cor_lisa("Q"), "OQW") + dentes(8, 8, 8, -12.8, -10.2, 8, 0, 2.8, 1.8, "OQ\nQQ\nQW")
+    return b + disco(8, 8, 6, -13.3, -9.8, cor_lisa("W"), "W") + disco(8, 8, 4.4, -13.8, -9.8, cor_lisa("S"), "RT") + disco(8, 8, 2.2, -14.3, -9.8, cor_lisa("N"), "N")
+
+
+# ---------------------------------------------------------------- alto-forno: torre redonda de ceramica com o metal aceso nas janelas
+def forno():
+    familia("metal")
+    fogo()
+    b = barril(8, 8, 19, 15.6, 19, placa("ghhgg"), "h") + aro_ouro(8, 8, 18, 19, 1.4)
+    b += barril(8, 8, 15.4, 20.4, 40, janela, "S") + aro_ouro(8, 8, 16, 21.4) + aro_ouro(8, 8, 16, 38.4, 1.8)
+    for r, y0, y1 in ((15, 40, 44), (13, 44, 48), (10.8, 48, 52)):
+        b += barril(8, 8, r, y0, y1, placa(), "B")
+    b += aro_ouro(8, 8, 11.2, 51.4, 1.6) + barril(8, 8, 8.6, 53, 64, placa("RSSTU"), "S") + aro_ouro(8, 8, 9.2, 57) + gola(7.2, 10.2, 64, 67, placa(), "A") + cily(8, 8, 64, 65, 7.4, cor_lisa("e"), "d")
+    b += gola(19.4, 22.4, 42, 45, lambda w, h: arte("\n".join(("O" * w, "Q" * w, "W" * w)[:h])), "O")   # o anel de ar quente em volta
+    for x, z in CANTOS:                                                           # postes de luz: nao seguram nada, iluminam o patio
+        b += [pb(x - 3, 15.6, z - 3, x + 3, 19, z + 3, grafite), pb(x - 2.6, 19, z - 2.6, x + 2.6, 20.4, z + 2.6, cinta), pb(x - 2.6, 29, z - 2.6, x + 2.6, 30.4, z + 2.6, cinta), pb(x - 2, 35, z - 2, x + 2, 36.4, z + 2, placa())]
+        b += cily(x, z, 20.4, 29, 1.9, cor_lisa("S"), "SSRS") + [cx(x - 1.6, 30.4, z - 1.6, x + 1.6, 35, z + 1.6, "NNM")]
+    for x0, z0, x1, z1 in ((-13, 6, -7, 10), (23, 6, 29, 10), (6, -13, 10, -7), (6, 23, 10, 29)):   # bicos que sopram para dentro
+        b.append(pb(x0, 34, z0, x1, 37.4, z1, placa("OQQWW")))
+    for x, z in ((-12.8, 8), (28.8, 8), (8, -12.8), (8, 28.8)):
+        b += cily(x, z, 34, 43, 1.9, cor_lisa("Q"), "OQQW")
+    # a bica: o metal escorre para a forma na frente
+    b += [pb(4, 20, -13, 12, 21.6, -6, grafite), cx(5.4, 21.6, -13, 10.6, 22.2, -6, "ed")]
     return b
 
 
-def cadinho():
-    """O cadinho de ceramica branca, com as espiras laranja. y 0 = em cima da mesa."""
-    familia("metal")
-    b = cily(8, 8, 0, 3, 11, cor_lisa("C"), "BD") + cily(8, 8, 3, 13, 12, cor_lisa("T"), "RSSSTTU")
-    for y in (4.4, 7.4, 10.4):
-        b += cily(8, 8, y, y + 1.6, 12.8, cor_lisa("Q"), "OQW")
-    return b + anelh(8, 8, 9.4, 12.6, 13, 2.4, "RST") + cily(8, 8, 13, 13.6, 10, cor_lisa("k"), "k")
+def fogo():
+    P.update({"d": T.H("ff6a14"), "e": T.H("ffab2e"), "f": T.H("fff2a8")})
 
 
-def metal():
-    """O banho de metal: sempre com luz cheia quando a maquina trabalha."""
-    P.update({"e": T.H("ffb52e"), "f": T.H("fff0a0"), "d": T.H("ff7a1c")})
-    return cily(8, 8, 13.4, 14.4, 9.6, lambda q, t: "f" if q < .4 else "e" if q < .75 else "d", "d")
-
-
-def topo_forno():
-    """Coifa com a chamine: quatro pes nos cantos, chapeu em degraus e o fogo aceso na janela."""
-    familia("metal")
-    b = []
-    for z0 in (MIN + .5, MAX - 6.5):
-        b.append(pb(MIN + .5, 0, z0, MAX - .5, 5, z0 + 6))
-    for x0 in (MIN + .5, MAX - 6.5):
-        b.append(pb(x0, 0, MIN + 6.5, x0 + 6, 5, MAX - 6.5))
-    b += [pb(MIN + 2, 5, MIN + 2, MAX - 2, 7, MAX - 2, cinta), pb(MIN + 3, 6.8, MIN + 3, MAX - 3, 8, MAX - 3), pb(-9, 8, -9, 25, 12, 25), pb(-4.6, 12, -4.6, 20.6, 17, 20.6), pb(-5, 11.4, -5, 21, 13, 21, cinta)]
-    fogo = arte("kkkkkkkkkkkk\nkLMMMMMMMMLk\nkMNNNNNNNNMk\nkkkkkkkkkkkk")
-    for k in "ns":
-        z = -9.5 if k == "n" else 24.6
-        b.append(cx(2, 7.6, z, 14, 11.4, z + .9, "k", **{k: fogo}))
-    for x in (MIN, MAX - 7.4):
-        for z in (MIN, MAX - 7.4):
-            b.append(pb(x, -.6, z, x + 7.4, 5.8, z + 7.4, branca))
-    b += cily(8, 8, 17, 31, 7, cor_lisa("S"), "RSSSSTTTU") + cily(8, 8, 20, 22, 7.6, cor_lisa("Q"), "OW") + cily(8, 8, 27, 29.4, 7.9, cor_lisa("C"), "BD") + cily(8, 8, 31, 31.4, 5.2, cor_lisa("k"), "k")
-    return b
+def janela(w, h):
+    a = chapa(w, h, "RSSTU", False)
+    m = w // 2
+    for y in range(4, h - 4):
+        for x in range(m - 3, m + 3):
+            borda = y in (4, h - 5) or x in (m - 3, m + 2)
+            q = (y - 4) / (h - 9)
+            a[y, x] = P["k" if borda else "f" if q > .75 else "e" if q > .4 else "d"]
+    return a
 
 
 MAQUINAS = {"industrial_casing": carcaca_industrial, **{n: (lambda n=n: controlador(n)) for n in FAMILIA},
-            "mega": lambda: {"mesa": mesa(), "corpo": corpo("mega_press"), "ponte": topo_prensa(), "cabeca": cabeca_prensa(), "funil": topo_triturador(), "motores": motores_triturador(),
-                             "rolo": rolo(), "cadinho": cadinho(), "coifa": topo_forno()}}
+            "mega": lambda: {"base": base_inteira("mega_press"), "prensa": prensa(), "martelo": martelo(), "triturador": triturador(), "tambor": tambor(), "engrenagem": engrenagem(), "forno": forno()}}
