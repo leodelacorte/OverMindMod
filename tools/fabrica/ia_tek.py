@@ -1,24 +1,29 @@
 """Fabrica que pensa: o Cerebro, o Olho da Linha e o Conector Neural.  So o Cerebro esta no jogo; os outros dois sao desenho."""
 import os
 
+from cor_tek import *
 from lote1_tek import VISTA
-from lote2_tek import LISA, cily, encolher, esteira
+from lote2_tek import esteira
 from lote3_tek import tira
-from tek import *
 
 
 def cerebro():
     """Bloco com um nucleo flutuando em cima: um cristal facetado dentro de dois aneis que giram em sentidos opostos."""
-    b = carcaca(0, 0, 0, 16, 9, 16, topo=painel(16, 16, miolo="g"))
-    b += cily(8, 8, 9, 10.4, 6, LISA, "654") + cily(8, 8, 10.4, 11.2, 5, lambda q, t: "N" if .55 < q < .85 else "g", "M") + cily(8, 8, 11, 12, 2.6, LISA, "65")
-    for x in (1, 12.8):                                                                                       # quatro garras que seguram o campo
-        for z in (1, 12.8):
-            dx, dz = (1.2 if x < 8 else -1.2), (1.2 if z < 8 else -1.2)
-            b += [cx(x, 9, z, x + 2.2, 15, z + 2.2, "654"), cx(x + dx, 15, z + dz, x + dx + 2.2, 17, z + dz + 2.2, "65"), cx(x + dx + .5, 17, z + dz + .5, x + dx + 1.7, 17.8, z + dz + 1.7, "N")]
+    familia("ciencia")
+    faixa = arte("BBBBBBBBBBBB\nCkkkkkkkkkkD\nCkLMNNNNMLkD\nDkkkkkkkkkkE\nEEEEEEEEEEEE")
+    b = base(3) + [pb(.8, 3, .8, 15.2, 7.6, 15.2), pb(.2, 7.4, .2, 15.8, 8.6, 15.8, cinta)]
+    for p in (.44, 14.96):
+        b += [cx(2, 2.9, p, 14, 7.3, p + .6, "k", n=faixa, s=faixa), cx(p, 2.9, 2, p + .6, 7.3, 14, "k", e=faixa, w=faixa)]
+    b += cily(8, 8, 8.6, 10.2, 6, cor_lisa("S"), "RST") + cily(8, 8, 10.2, 11, 5, lambda q, t: "N" if .55 < q < .85 else "k", "M") + cily(8, 8, 11, 12, 2.6, cor_lisa("Q"), "OQW")
+    for x in (.6, 12.8):                                                                                       # quatro garras que seguram o campo
+        for z in (.6, 12.8):
+            dx, dz = (1.4 if x < 8 else -1.2), (1.4 if z < 8 else -1.2)
+            b += [pb(x, 8.4, z, x + 2.6, 14.6, z + 2.6), pb(x - .3, 10.6, z - .3, x + 2.9, 11.8, z + 2.9, cinta)]
+            b += [pb(x + dx, 14.6, z + dz, x + dx + 2.4, 17, z + dz + 2.4, branca), cx(x + dx + .6, 17, z + dz + .6, x + dx + 1.8, 17.8, z + dz + 1.8, "N")]
     face = arte("NMMMML\nNNMMML\nMNNMML\nMMNNML\nLMMNNL\nLLMMNL")
     nucleo = [cx(5, 18.4, 5, 11, 24.4, 11, face, rot=("y", 45), o=(8, 21, 8)), cx(6, 17, 6, 10, 25.8, 10, "NML", rot=("y", 45), o=(8, 21, 8)), cx(7, 15.8, 7, 9, 27, 9, "NM", rot=("y", 45), o=(8, 21, 8))]
-    anel1 = anel(8, 21, 7.2, 8.4, 7.3, 8.7, "6\n5", "654") + anel(8, 21, 6.9, 7.25, 7.6, 8.4, "N", "N")
-    anel2 = virar(anel(0, 0, 5.8, 6.7, -.6, .6, "6\n5", "654"), "y", (0, 0, 0), (8, 21, 8))
+    anel1 = anel(8, 21, 7.2, 8.4, 7.3, 8.7, "O\nQ", "OQW") + anel(8, 21, 6.9, 7.25, 7.6, 8.4, "N", "N")
+    anel2 = virar(anel(0, 0, 5.8, 6.7, -.6, .6, "R\nS", "RST"), "y", (0, 0, 0), (8, 21, 8))
     return {"fixo": b, "nucleo": nucleo, "anel1": anel1, "anel2": anel2}
 
 
@@ -46,11 +51,12 @@ def conector():
     return {"fixo": b}
 
 
+MAQUINAS = {"factory_brain": cerebro}
 BLOCOS = {"factory_brain": cerebro, "line_eye": olho, "neural_link": conector}
 
 
 def main():
-    atlas, tex = T.Atlas(), "ia_tek"
+    atlas, tex = T.Atlas(512), "ia_tek"
     T.acende("off")
     off, nome = cerebro(), "factory_brain"
     for k, p in off.items():

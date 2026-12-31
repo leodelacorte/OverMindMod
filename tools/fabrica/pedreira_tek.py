@@ -300,6 +300,8 @@ def modelo(pecas, extra=None, atlas=None, textura="quarry_tek"):
         els.append(q)
     tex = "modtek:block/" + textura
     m = {"credit": "ModTek - tools/fabrica/pedreira_tek.py", "render_type": "minecraft:cutout", "textures": {"t": tex, "particle": "modtek:block/tek_particula"}, "elements": els}
+    if any(e["b"][1] > 24 or min(e["a"]) < -8 or max(e["b"][0], e["b"][2]) > 24 for e in pecas):
+        m["ambientocclusion"] = False                                                    # longe do bloco a sombra suave do jogo vira mancha preta
     m.update(extra or {})
     return m
 
