@@ -4,8 +4,6 @@ Tudo e escrito nas medidas de la (x para a direita de quem olha, -24 a 40, com o
 os minijogos tem as posicoes presas: mesa y 14, prato (-5, 15, 6), nucleo (8, 23, 6), tanque -21..-11, alavancas 33.3 + 2.2 i, monitor z 12.85,
 mostrador (35.5, 24), trilho y 35.6.
 """
-import math
-
 from cor_tek import *
 
 PRATO, NUCLEO = -5, 8
@@ -28,11 +26,11 @@ def espelhar(pecas):
 def base_e_mesa():
     # sapata inteira, com o fio de luz correndo de ponta a ponta
     b = [pb(-23.4, 0, 1.4, 39.4, 2, 15.4, grafite), pb(-22.8, 2, 2, 38.8, 2.6, 14.8, funda), cx(-21, .7, 1.2, 37, 1.3, 1.5, "N")]
-    for x in (-24, 36):                                                            # pes de ponta: roxo, com coluna branca
-        b += [pb(x, 0, .8, x + 4, 3, 15.8), pb(x + .5, 3, 1.6, x + 3.5, 11.4, 15, branca), pb(x + .2, 6.4, 1.3, x + 3.8, 7.8, 15.2, cinta)]
-    b += [pb(-20, 2.6, 9, 36, 11.4, 14.8), pb(-20, 10.4, 8.7, 36, 11.4, 9.2, cinta)]                 # armario do fundo
+    for x in (-24, 36):                                                            # pes de ponta: grafite, com coluna branca
+        b += [pb(x, 0, .8, x + 4, 3, 15.8, grafite), pb(x + .5, 3, 1.6, x + 3.5, 11.4, 15, branca), pb(x + .2, 6.4, 1.3, x + 3.8, 7.8, 15.2, cinta)]
+    b += [pb(-20, 2.6, 9, 36, 11.4, 14.8, grafite), pb(-20, 10.4, 8.7, 36, 11.4, 9.2, cinta)]                 # armario do fundo
     for x in (-18.6, -4.8, 9, 22.8):
-        b += [pb(x, 3.6, 8.2, x + 12, 9.8, 9.1, branca), pb(x + 4, 7.4, 7.6, x + 8, 8.4, 8.3, cinta), cx(x + 1, 4.6, 8.1, x + 2, 5.6, 8.3, "N")]
+        b += [pb(x, 3.4, 8.2, x + 12, 9.8, 9.1), pb(x + 3.5, 7.4, 7.6, x + 8.5, 8.4, 8.3, branca)]
     b += [pb(-24, 11.4, -.6, 40, 12.6, 16.6, grafite), pb(-24.4, 12.6, -1.4, 40.4, 14, 17, branca), cx(-22.6, 13, -1.6, 38.6, 13.6, -1.3, "N")]
     b += [cx(-22.6, 13.9, -.2, 38.6, 14.12, 13.6, "h", u=cor_lisa_manta(61, 14))]
     for x in (-24.7, 38.1):                                                        # cantoneiras douradas
@@ -50,18 +48,17 @@ def cor_lisa_manta(w, h):
 
 
 def fundo():
-    # parede baixa dos dois lados e o halo redondo no meio, que passa por cima dela
-    b = []
-    for x0, x1 in ((-23, -1), (17, 39)):
-        b += [pb(x0, 14, 14, x1, 29, 16), pb(x0 - .4, 28.4, 13.6, x1 + .4, 30, 16.4, cinta), pb(x0 + .6, 14.1, 13.6, x1 - .6, 15.6, 14.2, grafite)]
-    b += [pb(-1.5, 14, 14.4, 17.5, 18, 16)]
-    b += anel(8, 24.5, 8.6, 10.6, 12.9, 16.2, "S\nT", "RST") + anel(8, 24.5, 10.2, 10.9, 13.6, 15.4, "O\nQ", "OQW") + anel(8, 24.5, 8.2, 8.75, 12.7, 13.4, "N", "N")
-    b += disco(8, 24.5, 8.5, 13.2, 15.6, cor_lisa("k"), "i")
-    for a in range(0, 360, 90):                                                    # quatro garras douradas segurando o halo
-        dx, dy = round(math.cos(math.radians(a))), round(math.sin(math.radians(a)))
-        if dy < 0:
-            continue
-        b.append(pb(8 + dx * 9.7 - 1.5, 24.5 + dy * 9.7 - 1.5, 12.4, 8 + dx * 9.7 + 1.5, 24.5 + dy * 9.7 + 1.5, 16.6, cinta))
+    # parede baixa em placas brancas; no meio, a tela larga sobe por cima dela
+    b = [pb(-23, 14.1, 14.6, 39, 28.6, 16, grafite)]
+    for x0, x1 in ((-22.4, -13), (-12.4, -4), (20, 29.4), (30, 38.4)):
+        b.append(pb(x0, 15.8, 13.9, x1, 27.6, 14.9, branca))
+    for x0, x1 in ((-23.2, -3.4), (19.4, 39.2)):
+        b.append(pb(x0, 28, 13.5, x1, 29.6, 16.4, cinta))
+    b += [pb(-3.4, 15.4, 13.4, 19.4, 32, 16.2, branca), pb(-2.4, 16.4, 13.1, 18.4, 31, 13.6, grafite), cx(-1.4, 17.2, 12.95, 17.4, 30.2, 13.3, "k")]
+    for x in (-4, 17.4):
+        for y in (14.9, 30):
+            b.append(pb(x, y, 12.8, x + 2.6, y + 2.6, 16.6, cinta))
+    b += [pb(1, 14.1, 13.6, 15, 15.6, 15.8)]
     # prateleira dos frascos
     b += [pb(-21.6, 22.4, 10.8, -5, 23.4, 14.2, branca), cx(-21.2, 22, 11.4, -5.4, 22.4, 12, "N")]
     for x, c in ((-20, "42c86a a4f0b0 1f8a48"), (-16.6, "46b8f0 b4e8ff 1f78b0"), (-13.2, "f5943c ffcf8a c1662a"), (-9.8, "e05a7a ffb0c4 a03050")):
@@ -73,7 +70,7 @@ def fundo():
         b += [pb(x - 1.1, 14, 10.4, x + 1.1, 37, 12.6, branca)]
         for y in (14, 24.6, 33.4):
             b.append(pb(x - 1.6, y, 9.9, x + 1.6, y + 1.5, 13.1, cinta))
-        b += [pb(x - 1.8, 34.2, 9.6, x + 1.8, 37.4, 13.4), cx(x - .7, 37.4, 10.8, x + .7, 38, 12.2, "N")]
+        b += [pb(x - 1.8, 34.2, 9.6, x + 1.8, 37.4, 13.4, grafite), cx(x - .7, 37.4, 10.8, x + .7, 38, 12.2, "N")]
     b += cilx(-22, 38, 35.8, 11.5, .8, cor_lisa("S"), "RST") + [cx(-21, 33.7, 11.2, 37, 34.2, 11.8, "Q")]
     b += [pb(2, 32.6, 9.6, 14, 33.6, 12.6, grafite)]                                # luminaria: o vidro aceso (lampada) fica embaixo
     return b
@@ -90,7 +87,7 @@ def posto_nucleo():
 
 def tanque():
     x0, x1, z0, z1 = -21, -11, 2.4, 10.6
-    b = [pb(x0 - .4, 14, z0 - .4, x1 + .4, 15, z1 + .4)]
+    b = [pb(x0 - .4, 14, z0 - .4, x1 + .4, 15, z1 + .4, grafite)]
     for x in (x0, x1 - .9):
         for z in (z0, z1 - .9):
             b.append(pb(x, 15, z, x + .9, 20.6, z + .9, branca))
@@ -115,7 +112,7 @@ def reserva():
 
 
 def alavancas():
-    b = [pb(31.6, 14, 1.6, 39.4, 15, 12.4, grafite), pb(32, 15, 2, 39, 17, 12), pb(31.8, 16.4, 11, 39.2, 18.6, 12.6, branca)]
+    b = [pb(31.6, 14, 1.6, 39.4, 15, 12.4, grafite), pb(32, 15, 2, 39, 17, 12, branca), pb(31.8, 16.4, 11, 39.2, 18.6, 12.6)]
     for i in range(3):
         x = 33.3 + i * 2.2
         b += [cx(x - .5, 16.9, 3.2, x + .5, 17.08, 10.8, "k"), cx(x - .5, 15.2, 1.88, x + .5, 16.2, 2.1, "k")]
@@ -135,49 +132,57 @@ def carro():
 
 
 def bico():
-    b = [pb(-7, 30.4, 4, -3, 33.8, 8), pb(-7.2, 30.2, 3.8, -2.8, 31.2, 8.2, cinta)]
+    b = [pb(-7, 30.4, 4, -3, 33.8, 8, branca), pb(-7.2, 30.2, 3.8, -2.8, 31.2, 8.2, cinta)]
     b += cily(PRATO, 6, 27.6, 30.4, 1.5, cor_lisa("S"), "RST") + cily(PRATO, 6, 26.6, 27.7, 1.8, cor_lisa("Q"), "OQ") + cily(PRATO, 6, 25, 26.6, 1.1, cor_lisa("S"), "ST")
     return b + cily(PRATO, 6, 24, 25, .5, cor_lisa("Z"), "Z")
 
 
-# ---------------------------------------------------------------- o nucleo (a cabeca da IA)
-CY, CZ = 23, 6
-
-
-def gomos(lados):
-    """Placas da esfera: 0 = direita, 2 = fundo, 4 = esquerda, 6 = frente. Tres degraus: embaixo, meio e em cima."""
-    b = []
-    for i in lados:
-        for y0, y1, r, f in ((-6, -3.6, 5, None), (-3.7, 3.7, 6.4, branca), (3.6, 6, 5, None)):
-            m = r * math.tan(math.pi / 8) - .06
-            lado, giro = divmod(i, 2)                                              # lados impares sao os pares girados 45 graus
-            k = dict(rot=("y", -45), o=(NUCLEO, CY, CZ)) if giro else {}
-            a, c = {0: ((r - .8, -m), (r, m)), 1: ((-m, r - .8), (m, r)), 2: ((-r, -m), (-r + .8, m)), 3: ((-m, -r), (m, -r + .8))}[lado]
-            caixas = [(a, c, y0, y1, f)]
-            for q0, q1, w0, w1, ff in caixas:
-                p = pb(NUCLEO + q0[0], CY + w0, CZ + q0[1], NUCLEO + q1[0], CY + w1, CZ + q1[1], *([ff] if ff else []))
-                b.append(dict(p, **({"rot": k["rot"], "o": k["o"]} if k else {})))
-    return b
-
-
+# ---------------------------------------------------------------- o nucleo: capsula de vidro com o cristal da IA (o mesmo do Cerebro da Fabrica)
 def nucleo_base():
-    return cily(NUCLEO, 6, 15.4, 16.3, 3.6, cor_lisa("Q"), "Q") + cily(NUCLEO, 6, 16.2, 17.2, 2.9, cor_lisa("S"), "S") + cily(NUCLEO, 6, 19, 19.7, 5.9, cor_lisa("Q"), "Q")
+    b = cily(NUCLEO, 6, 15.4, 16.6, 6, cor_lisa("i"), "hi") + cily(NUCLEO, 6, 16.5, 17.9, 5.6, cor_lisa("S"), "ST") + cily(NUCLEO, 6, 16.9, 17.5, 5.9, cor_lisa("Q"), "Q")
+    return b + cily(NUCLEO, 6, 17.8, 18.3, 4.2, cor_lisa("N"), "N") + cily(NUCLEO, 6, 18.2, 18.6, 3.2, cor_lisa("i"), "i")
 
 
 def nucleo_topo():
-    b = cily(NUCLEO, 6, 26.4, 27.1, 5.9, cor_lisa("Q"), "Q") + cily(NUCLEO, 6, 28.8, 29.5, 3.6, cor_lisa("S"), "S") + cily(NUCLEO, 6, 29.4, 30, 2.4, cor_lisa("Q"), "Q")
-    return b + cily(NUCLEO, 6, 30, 30.5, 1.2, cor_lisa("N"), "N")
+    b = cily(NUCLEO, 6, 28.6, 30, 5.6, cor_lisa("S"), "ST") + cily(NUCLEO, 6, 29, 29.6, 5.9, cor_lisa("Q"), "Q") + cily(NUCLEO, 6, 30, 31, 4, cor_lisa("i"), "hi")
+    return b + cily(NUCLEO, 6, 31, 31.5, 2.2, cor_lisa("N"), "N") + cily(NUCLEO, 6, 28.1, 28.7, 3.4, cor_lisa("i"), "i")
 
 
-def olho(z=-1.9):
-    b = disco(8, 23, 4.1, z + .3, z + 1.6, cor_lisa("Q"), "Q") + disco(8, 23, 3.5, z + .15, z + 1.2, cor_lisa("k"), "k")
-    b += disco(8, 23, 2.5, z + .02, z + .6, cor_lisa("M"), "M") + disco(8, 23, 1.6, z - .1, z + .4, cor_lisa("N"), "N") + disco(8, 23, .7, z - .2, z + .2, cor_lisa("k"), "k")
+def nucleo_hastes():
+    """Quatro hastes finas seguram a tampa."""
+    b = []
+    for dx in (-1, 1):
+        for dz in (-1, 1):
+            x, z = NUCLEO + dx * 3.9, 6 + dz * 3.9
+            b += [pb(x - .5, 17.8, z - .5, x + .5, 28.7, z + .5, branca), pb(x - .8, 22.6, z - .8, x + .8, 23.8, z + .8, cinta)]
     return b
 
 
-def palpebras(z=-1.9, aberta=3.1):
-    """Abertas viram dois filetes roxos dentro do aro (no jogo elas estreitam junto com a altura)."""
-    return [pb(5.6, 23 + aberta, z - .2, 10.4, 23.7 + aberta, z + .4), pb(5.6, 22.3 - aberta, z - .2, 10.4, 23 - aberta, z + .4)]
+def nucleo_vidro():
+    b = cily(NUCLEO, 6, 17.9, 28.6, 4.9, cor_lisa("S"), "S")
+    for e in b:
+        for k, t in list(e["f"].items()):
+            if k in "ud":
+                del e["f"][k]
+                continue
+            a = np.zeros((*t.shape[:2], 4), np.uint8)
+            a[:] = (170, 226, 240, 40)
+            a[:, 0] = (235, 250, 255, 120)
+            e["f"][k] = a
+    return b
+
+
+def cristal():
+    """Comprido e facetado, roxo: e a unica peca roxa da bancada, porque e a mente da IA."""
+    for l, h in zip("*+-", ("f3e6ff", "b87aff", "7a3fd0")):
+        P[l] = T.H(h)
+    def lasca(x, z, y0, y1, r):
+        """Uma ponta de cristal: corpo com uma quina clara e bico em dois degraus."""
+        g = dict(rot=("y", 45), o=(x, 23, z))
+        claro, medio = arte("*++\n" * 3 + "++-"), arte("++-")
+        lados = dict(n=claro, w=medio, e=arte("+--"), s=medio)
+        return [cx(x - r, y0, z - r, x + r, y1 - 1.6, z + r, "+", **lados, **g), cx(x - r * .66, y1 - 1.7, z - r * .66, x + r * .66, y1 - .7, z + r * .66, "*", **g), cx(x - r * .33, y1 - .8, z - r * .33, x + r * .33, y1, z + r * .33, "*", **g)]
+    return lasca(8, 6, 18.5, 27.4, 1.5) + lasca(5.9, 5.2, 18.5, 23.4, .95) + lasca(10.1, 5, 18.5, 22.2, .95) + lasca(9.6, 7.8, 18.5, 24.4, .9)
 
 
 def lamina():
@@ -189,7 +194,7 @@ def lamina():
 
 
 def preparar():
-    familia("ciencia")
+    familia("eletronica")
     P["Z"], P["&"] = T.H("ff5a5a"), T.H("8a93b8")
 
 
@@ -209,9 +214,11 @@ def cena(com_nucleo=True):
         b += [dict(cx(x - .3, 17, 6.7, x + .3, 21, 7.3, "S", rot=("x", 22.5), o=(x, 17, 7))), dict(cx(x - .7, 21, 6.3, x + .7, 22.2, 7.7, "Z", rot=("x", 22.5), o=(x, 17, 7)))]
         b.append(cx(x - .4, 15.3, 1.8, x + .4, 16.1, 2, "$"))
     b += [cx(35.2, 24, 12.6, 35.8, 25.8, 12.8, "O")]
+    for x0, y0, x1, y1 in ((0, 18.4, 16, 18.8), (0, 18.3, 11, 18.9), (1, 21, 1.5, 28), (1, 27.5, 4, 28), (1, 21, 4, 21.5), (12.5, 27.5, 15.5, 28), (15, 21, 15.5, 28), (12.5, 21, 15.5, 21.5), (1, 24.2, 3, 24.7), (13.5, 24.2, 15.5, 24.7)):
+        b.append(cx(x0, y0, 12.8, x1, y1, 13, "M" if y0 != 18.3 else "N"))
     if com_nucleo:
-        b += nucleo_base() + gomos(range(8)) + nucleo_topo() + olho() + palpebras()
+        b += nucleo_base() + nucleo_hastes() + cristal() + nucleo_topo() + nucleo_vidro()
     else:
-        for x0, y0, x1, y1 in ((4, 21, 12, 21.6), (4, 27.4, 12, 28), (4, 21, 4.6, 28), (11.4, 21, 12, 28), (6.4, 23.4, 9.6, 25.6)):
-            b.append(cx(x0, y0, 12.8, x1, y1, 13.3, "N"))
+        for x0, y0, x1, y1 in ((5, 21, 11, 21.5), (5, 27.5, 11, 28), (5, 21, 5.5, 28), (10.5, 21, 11, 28), (6.8, 23.2, 9.2, 25.8)):
+            b.append(cx(x0, y0, 12.8, x1, y1, 13, "N"))
     return espelhar(b)
