@@ -8,6 +8,10 @@ Kit em `tools/fabrica/cor_tek.py`; exemplo completo em `tools/fabrica/lote4_tek.
 - **Luz só no ponto focal** (telinha, núcleo, lâmpada): gelo trabalhando, vermelho problema, apagada parada. Luz roxa é só da IA.
 - Multiblocos não mudam: foram eles que deram a referência.
 
+
+**Estrutura de varios blocos** (`tools/fabrica/mega_tek.py`): uma peca grande e redonda no centro, colunas finas em volta, base inteira de grafite
+com fio de luz continuo e console para fora. Cada uma com uma silhueta propria; nunca o mesmo caixote com chapeu diferente (versao reprovada pelo usuario).
+
 ## Estilo atual (pedido do usuário em 2026-12-26: "nível Create, com a vibe Minecraft") — vale acima do resto deste arquivo
 - **Uma cor por família** (`familia("...")` no `tools/era1/era1.py`, antes de pintar): mecânica = madeira, ferro e latão; calor = tijolo e cobre;
   energia = verde e cobre; química = azulejo creme e cobre; médica = verde-azulado e creme; dados = azul-noite; avançada = índigo e ouro.

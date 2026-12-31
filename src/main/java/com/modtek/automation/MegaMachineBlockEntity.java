@@ -40,7 +40,7 @@ public class MegaMachineBlockEntity extends UtilityMachine {
     private record Job(int count, ItemStack result, ItemStack byproduct, float chance) {}
 
     private int timer;
-    private boolean formed;
+    private boolean formed, checked;
     private int shownInput;
 
     public MegaMachineBlockEntity(BlockPos pos, BlockState state) {
@@ -88,6 +88,16 @@ public class MegaMachineBlockEntity extends UtilityMachine {
     }
 
     public boolean formed() { return formed; }
+
+    /** Esconde as carcacas da estrutura fechada (o renderer desenha a maquina inteira no lugar) ou mostra de volta. */
+    void dress(ServerLevel level, boolean on) {
+        for (BlockPos p : casings(worldPosition, inward())) {
+            if (!level.isLoaded(p)) continue;
+            BlockState s = level.getBlockState(p);
+            if (s.is(ModBlocks.INDUSTRIAL_CASING.get()) && s.getValue(IndustrialCasingBlock.FORMED) != on)
+                level.setBlock(p, s.setValue(IndustrialCasingBlock.FORMED, on), 2);
+        }
+    }
 
     private Job job(Level level, ItemStack in) {
         if (in.isEmpty()) return null;
@@ -146,7 +156,12 @@ public class MegaMachineBlockEntity extends UtilityMachine {
 
     @Override
     protected Status work(ServerLevel level) {
-        if ((level.getGameTime() + worldPosition.asLong()) % 20 == 0 || !formed) formed = check(level);
+        if ((level.getGameTime() + worldPosition.asLong()) % 20 == 0 || !formed) {
+            boolean now = check(level);
+            if (now || formed || !checked) dress(level, now);
+            formed = now;
+            checked = true;
+        }
         if (!formed) return Status.NO_STRUCTURE;
         int slot = -1;
         Job job = null;
@@ -212,15 +227,15 @@ public class MegaMachineBlockEntity extends UtilityMachine {
         switch (kind()) {
             case PRESS -> {
                 if (Math.abs(Math.sin(angle(1f) * 0.05f)) > 0.93) level.addParticle(net.minecraft.core.particles.ParticleTypes.CRIT,
-                        x + dx, y + 1.1, z + dz, dx, 0.15, dz);
+                        x + dx, y + 1.4, z + dz, dx, 0.15, dz);
             }
             case CRUSHER -> {
                 if (shownInput != 0) level.addParticle(new net.minecraft.core.particles.ItemParticleOption(
-                        net.minecraft.core.particles.ParticleTypes.ITEM, shownInput()), x + dx * 0.4, y + 1.35, z + dz * 0.4, dx * 0.1, 0.08, dz * 0.1);
+                        net.minecraft.core.particles.ParticleTypes.ITEM, shownInput()), x + dx * 0.4, y + 2.1, z + dz * 0.4, dx * 0.1, 0.08, dz * 0.1);
             }
             case FURNACE -> {
-                if (r.nextInt(3) == 0) level.addParticle(net.minecraft.core.particles.ParticleTypes.FLAME, x + dx, y + 1.35, z + dz, 0, 0.02, 0);
-                if (r.nextInt(4) == 0) level.addParticle(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, x + dx * 0.5, y + 1.7, z + dz * 0.5, 0, 0.04, 0);
+                if (r.nextInt(3) == 0) level.addParticle(net.minecraft.core.particles.ParticleTypes.FLAME, x + dx * 0.6, y + 4.1, z + dz * 0.6, 0, 0.02, 0);
+                if (r.nextInt(4) == 0) level.addParticle(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, x + dx * 0.5, y + 4.3, z + dz * 0.5, 0, 0.04, 0);
             }
         }
     }
@@ -229,6 +244,6 @@ public class MegaMachineBlockEntity extends UtilityMachine {
 
     @Override
     public AABB getRenderBoundingBox() {
-        return new AABB(worldPosition).inflate(3);
+        return new AABB(worldPosition).inflate(3).expandTowards(0, 4, 0);
     }
 }

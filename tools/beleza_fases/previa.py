@@ -100,18 +100,6 @@ def cena(pecas, largura, altura, escala, meio, fundo=(30, 33, 41, 255)):
     return Image.fromarray(img)
 
 
-def estrutura(ctrl):
-    """Controlador com a frente para quem olha (sul) e as 12 carcacas."""
-    out = [(ctrl, (0, 0, 0), 180)]
-    for prof in range(3):
-        for lado in (-1, 0, 1):
-            if prof or lado:
-                out.append(("industrial_casing", (lado, 0, -prof), 0))
-            if prof != 1 and lado:
-                out.append(("industrial_casing", (lado, 1, -prof), 0))
-    return out
-
-
 def main():
     saida = sys.argv[1]
     fonte = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 26) if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") else ImageFont.load_default()
@@ -119,16 +107,6 @@ def main():
     def nome(im, t):
         ImageDraw.Draw(im).text((im.width / 2, im.height - 24), t, font=fonte, fill=(232, 234, 240), anchor="ms")
         return im
-
-    megas = []
-    for ctrl, rotulo, extra in (("mega_press", "Prensa", [("mega_press_ponte", (0, 2, -1), 0), ("mega_press_cabeca", (0, 1.15, -1), 0)]),
-                                ("mega_crusher", "Triturador", [("mega_rolo", (-.3, .7, -1), 0), ("mega_rolo", (.3, .7, -1), 0)]),
-                                ("mega_furnace", "Alto-forno", [("mega_cadinho", (0, 1, -1), 0), ("mega_metal", (0, 1, -1), 0)])):
-        megas.append(nome(cena(estrutura(ctrl) + [("mega_mesa", (0, 0, -1), 0)] + extra, 560, 560, 105, (.5, 1.2, -.5)), rotulo))
-    folha = Image.new("RGBA", (1680, 560))
-    for i, im in enumerate(megas):
-        folha.paste(im, (i * 560, 0))
-    folha.save(os.path.join(saida, "previa_mega.png"))
 
     # farm: trilhos em z, plantacao para -x (a direita de quem olha do sul e a esquerda na imagem)
     farm = [("farm_station", (0, 0, 0), 180)]

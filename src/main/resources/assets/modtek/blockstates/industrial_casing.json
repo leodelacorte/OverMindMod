@@ -1,7 +1,1 @@
-{
- "variants": {
-  "": {
-   "model": "modtek:block/industrial_casing"
-  }
- }
-}
+{"variants":{"":{"model":"modtek:block/industrial_casing"}}}

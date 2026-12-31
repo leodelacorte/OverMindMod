@@ -118,41 +118,11 @@ def cantos(t):
 
 
 def blocos():
-    modelo("industrial_casing", moldura("ferro") + cantos("latao") + [box(1.5, 1.5, 1.5, 14.5, 14.5, 14.5, "grafite", cheia=("north", "south", "east", "west", "up", "down"))])
-    for nome, faixa in (("mega_press", "listra"), ("mega_crusher", "cobre"), ("mega_furnace", "latao")):
-        els = moldura("ferro") + cantos("latao") + [
-            box(1.5, 1.5, 2, 14.5, 14.5, 14.5, "grafite", cheia=("east", "west", "south", "up")),
-            box(3, 3, 0.75, 13, 13, 2, "ferro", faces={"north": "frente"}, cheia=("north",)),     # painel saliente
-            box(2, 13, -0.5, 14, 14.5, 2, faixa), box(2, 1.5, -0.5, 14, 3, 2, "aco"),             # pala e soleira
-            box(3.5, 1.8, -1, 5, 2.8, 0, "luz"),
-            box(-0.5, 4, 5, 1.5, 12, 11, "grade", cheia=("west",)), box(14.5, 4, 5, 16.5, 12, 11, "grade", cheia=("east",)),
-            box(5, 14.5, 5, 11, 16.5, 11, "aco"), box(6.5, 16.5, 6.5, 9.5, 17.5, 9.5, "latao")]
-        modelo(nome, els, {"frente": nome + "_front"})
+    pass                                                                    # as mega industrias ficam em tools/fabrica/mega_tek.py
 
 
 def pecas():
-    modelo("mega_mesa", [box(1, 0, 1, 15, 4, 15, "ferro"), box(3, 4, 3, 13, 12, 13, "grafite"),
-                         box(0, 12, 0, 16, 15, 16, "ferro"), box(1, 15, 1, 15, 16, 15, "aco", faces={"up": "grade"})])
-    modelo("mega_press_ponte",
-           [box(x, 0, -14, x + 8, 5, 30, "grafite") for x in (-12, 20)]
-           + [box(x - 0.5, 5, -14, x + 8.5, 6.5, 30, "aco") for x in (-12, 20)]
-           + [box(-12, 2, 3, 28, 8, 13, "ferro"), box(-12, 3, 2.5, 28, 6, 3, "listra"), box(-12, 3, 13, 28, 6, 13.5, "listra"),
-              box(2, 8, 2, 14, 14, 14, "ferro"), box(3, 14, 3, 13, 15.5, 13, "latao")])
-    modelo("mega_press_cabeca", [
-        box(-2, 0, -2, 18, 3, 18, "aco"), box(0, 3, 0, 16, 7, 16, "ferro", faces={f: "listra" for f in ("north", "south", "east", "west")}),
-        box(3, 7, 3, 13, 9, 13, "latao"), box(5, 9, 5, 11, 22, 11, "aco"), box(4, 14, 4, 12, 16, 12, "cobre")])
-    # rolo dentado deitado ao longo de z, centrado no bloco
-    rolo = [box(3, 3, -4, 13, 13, 20, "aco"), box(3, 3, -4.1, 13, 13, 20.1, "aco", rot=("z", 45, [8, 8, 8])),
-            box(5.5, 5.5, -7, 10.5, 10.5, 23, "latao")]
-    for z in (-2, 4, 10, 16):
-        rolo += [box(7, 13, z, 9, 16, z + 2.5, "latao"), box(7, 0, z, 9, 3, z + 2.5, "latao"), box(0, 7, z, 3, 9, z + 2.5, "latao"), box(13, 7, z, 16, 9, z + 2.5, "latao")]
-    modelo("mega_rolo", rolo)
-    modelo("mega_cadinho", [
-        box(-10, 0, -10, 26, 6, -6, "ferro"), box(-10, 0, 22, 26, 6, 26, "ferro"), box(-10, 0, -6, -6, 6, 22, "ferro"), box(22, 0, -6, 26, 6, 22, "ferro"),
-        box(-10.5, 6, -10.5, 26.5, 7.5, -5.5, "latao"), box(-10.5, 6, 21.5, 26.5, 7.5, 26.5, "latao"),
-        box(-10.5, 6, -5.5, -5.5, 7.5, 21.5, "latao"), box(21.5, 6, -5.5, 26.5, 7.5, 21.5, "latao")])
-    modelo("mega_metal", [box(-6, 1, -6, 22, 4, 22, "quente")])
-
+    pass
     # braco da Montadora: gira em torno do proprio centro (8, 8) e aponta para +x
 
 

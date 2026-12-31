@@ -34,8 +34,15 @@ import java.util.Map;
 @OnlyIn(Dist.CLIENT)
 public final class MovingRenderers {
     public static final List<String> PARTS = List.of("security_camera_cabeca", "uplink_antenna_prato", 
-            "farm_carro_poste", "farm_carro_viga", "farm_carro_motor", "mega_mesa", "mega_press_ponte", "mega_press_cabeca",
-            "mega_rolo", "mega_cadinho", "mega_metal", "montadora_braco", "montadora_braco_on", "montadora_braco_erro", "auto_assembler_luz_on", "auto_assembler_luz_erro",
+            "farm_carro_poste", "farm_carro_viga", "farm_carro_motor",
+            "mega_crusher_base", "mega_crusher_base_erro", "mega_crusher_base_on", "mega_crusher_corpo", "mega_crusher_corpo_erro",
+            "mega_crusher_corpo_on", "mega_crusher_luz_erro", "mega_crusher_luz_on", "mega_furnace_base", "mega_furnace_base_erro",
+            "mega_furnace_base_on", "mega_furnace_corpo", "mega_furnace_corpo_erro", "mega_furnace_corpo_on", "mega_furnace_luz_erro",
+            "mega_furnace_luz_on", "mega_furnace_topo", "mega_furnace_topo_erro", "mega_furnace_topo_on", "mega_martelo", "mega_martelo_erro",
+            "mega_martelo_on", "mega_press_base", "mega_press_base_erro", "mega_press_base_on", "mega_press_corpo", "mega_press_corpo_erro",
+            "mega_press_corpo_on", "mega_press_luz_erro", "mega_press_luz_on", "mega_press_topo", "mega_press_topo_erro", "mega_press_topo_on",
+            "mega_tambor", "mega_tambor_erro", "mega_tambor_on",
+            "montadora_braco", "montadora_braco_on", "montadora_braco_erro", "auto_assembler_luz_on", "auto_assembler_luz_erro",
             "belt_press_head", "belt_saw_blade");
 
     /** Para onde cada camera esta olhando agora (graus), para virar suave e nao aos saltos. */

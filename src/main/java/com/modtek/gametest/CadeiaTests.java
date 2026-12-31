@@ -232,7 +232,36 @@ public final class CadeiaTests {
             for (BlockPos p : MegaMachineBlockEntity.casings(h.absolutePos(at), in))
                 h.getLevel().setBlock(p, ModBlocks.INDUSTRIAL_CASING.get().defaultBlockState(), 3);
         });
-        h.succeedWhen(() -> h.assertTrue(m.items().getStackInSlot(MegaMachineBlockEntity.OUT).getCount() == 16, "chapas: " + m.status()));
+        h.succeedWhen(() -> {
+            h.assertTrue(m.items().getStackInSlot(MegaMachineBlockEntity.OUT).getCount() == 16, "chapas: " + m.status());
+            for (BlockPos p : MegaMachineBlockEntity.casings(h.absolutePos(at), in))
+                h.assertTrue(h.getLevel().getBlockState(p).getValue(com.modtek.automation.IndustrialCasingBlock.FORMED), "carcaca ainda a vista");
+        });
+    }
+
+    /** Quebrou uma carcaca, ou o controlador: as outras voltam a aparecer. */
+    @GameTest(template = BOX, timeoutTicks = 200)
+    public static void carcacasVoltamAAparecer(GameTestHelper h) {
+        BlockPos at = new BlockPos(4, 2, 5);
+        Direction in = dir(h, 0, -1);
+        set(h, at, ModBlocks.MEGA_PRESS.get().defaultBlockState().setValue(MegaMachineBlock.FACING, in.getOpposite()));
+        var casings = MegaMachineBlockEntity.casings(h.absolutePos(at), in);
+        for (BlockPos p : casings) h.getLevel().setBlock(p, ModBlocks.INDUSTRIAL_CASING.get().defaultBlockState(), 3);
+        java.util.function.Predicate<BlockPos> hidden = p -> h.getLevel().getBlockState(p).getValue(com.modtek.automation.IndustrialCasingBlock.FORMED);
+        h.runAtTickTime(40, () -> {
+            h.assertTrue(casings.stream().allMatch(hidden), "montada, deviam sumir");
+            h.getLevel().removeBlock(casings.get(0), false);
+        });
+        h.runAtTickTime(80, () -> {
+            h.assertTrue(casings.stream().skip(1).noneMatch(hidden), "faltando uma, deviam voltar");
+            h.getLevel().setBlock(casings.get(0), ModBlocks.INDUSTRIAL_CASING.get().defaultBlockState(), 3);
+        });
+        h.runAtTickTime(120, () -> {
+            h.assertTrue(casings.stream().allMatch(hidden), "montada de novo");
+            h.getLevel().removeBlock(h.absolutePos(at), false);
+            h.assertTrue(casings.stream().noneMatch(hidden), "sem controlador, deviam voltar");
+            h.succeed();
+        });
     }
 
     /** 60 chapas por minuto: a Prensa grande, e o lingote entra de fora. */

@@ -1490,6 +1490,27 @@ public final class PhotoMode {
         Vec3 cava = new Vec3(x0 + 3 * gap + .5, Y + 1, 6);                                              // a pedreira inteira
         SHOTS.add(new Shot("nova_pedreira_a", 40, () -> camera(cava, 12, 35, 5)));
         SHOTS.add(new Shot("nova_pedreira_b", 40, () -> camera(cava, 9, 160, 6)));
+        String[] megas = {"mega_press", "mega_crusher", "mega_furnace"};
+        SHOTS.add(new Shot("nova_megas", 100, () -> {
+            server(p -> {
+                ServerLevel l = p.serverLevel();
+                for (int x = -6; x <= 24; x++) for (int z = -38; z <= -18; z++) l.setBlock(new BlockPos(x0 + x, Y - 1, z), Blocks.SMOOTH_STONE.defaultBlockState(), 2);
+                for (int i = 0; i < megas.length; i++) {
+                    BlockPos at = new BlockPos(x0 + i * 8, Y, -28);
+                    l.setBlock(at, ForgeRegistries.BLOCKS.getValue(ModTek.id(megas[i])).defaultBlockState().setValue(com.modtek.automation.MegaMachineBlock.FACING, Direction.NORTH), 3);
+                    for (BlockPos c : com.modtek.automation.MegaMachineBlockEntity.casings(at, Direction.SOUTH)) l.setBlock(c, ModBlocks.INDUSTRIAL_CASING.get().defaultBlockState(), 3);
+                    feed(l, at);
+                }
+                l.setBlock(new BlockPos(x0 + 20, Y, -29), ModBlocks.INDUSTRIAL_CASING.get().defaultBlockState(), 3);
+            });
+            camera(new Vec3(x0 + 9, Y + 2, -26.5), 15, 20, 4);
+        }));
+        for (int i = 0; i < megas.length; i++) {
+            BlockPos at = new BlockPos(x0 + i * 8, Y, -28);
+            Vec3 c = new Vec3(at.getX() + .5, Y + 2.2, -26.5);
+            SHOTS.add(new Shot("nova_" + megas[i] + "_a", 45, () -> { server(p -> feed(p.serverLevel(), at)); camera(c, 6.6, 32, 1.6); }));
+            SHOTS.add(new Shot("nova_" + megas[i] + "_b", 33, () -> camera(c, 6.6, 215, 2.2)));
+        }
         BlockPos fila = new BlockPos(x0 + 8, Y, 10);
         SHOTS.add(new Shot("estantes", 60, () -> {
             server(p -> {

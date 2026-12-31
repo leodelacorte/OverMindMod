@@ -5,7 +5,10 @@ A carcaca e neutra (branca e grafite) porque serve para as tres; quando a estrut
 inteira e a maquina de cada uma, na cor da funcao. Os dois usam o bloco do meio como origem e a
 frente e o norte, entao a estrutura 3x3 vai de -16 a 32.
 """
+import os
+
 from cor_tek import *
+from lote1_tek import VISTA
 
 FAMILIA = {"mega_press": "metal", "mega_crusher": "mina", "mega_furnace": "metal"}
 MIN, MAX = -15.95, 31.95
@@ -86,7 +89,7 @@ def base_inteira(nome):
     b += [cx(MIN + .3, 11, MIN + .3, MAX - .3, 12.2, MAX - .3, "N", u=None, d=None), pb(MIN, 12.2, MIN, MAX, 15, MAX), pb(MIN + 2, 15, MIN + 2, MAX - 2, 15.6, MAX - 2, u=piso)]
     for x in (MIN - .01, MAX - 5):                                                # sapatas dos cantos
         for z in (MIN - .01, MAX - 5):
-            b += [pb(x, 0, z, x + 5.01, 15.8, z + 5.01, placa()), pb(x, 1.6, z, x + 5.03, 3, z + 5.03, cinta)]
+            b += [pb(x, 0, z, x + 5.01, 15.8, z + 5.01, placa()), pb(x - .03, 1.6, z - .03, x + 5.03, 3, z + 5.03, cinta)]
     return b
 
 
@@ -141,7 +144,7 @@ def triturador():
     for x, z in CANTOS:
         b += coluna(x, z, 15.6, 44, "SSRS")
     for z in (MIN + 6.8, MAX - 4.6):                                              # travessas que seguram os eixos
-        b += [pb(-10, 25.5, z, 26, 30.5, z + 3), pb(-10, 24.9, z - .3, 26, 26.1, z + 3.3, cinta)]
+        b += [pb(-10, 25.5, z, 26, 30.5, z + 3), pb(-10.2, 24.9, z - .3, 26.2, 26.1, z + 3.3, cinta)]
     for a, c in ((MIN + .6, MIN + 5.6), (MAX - 5.6, MAX - .6)):
         b += [pb(MIN + .6, 43, a, MAX - .6, 47, c), pb(a, 43, MIN + 5.6, c, 47, MAX - 5.6)]
     f = lambda w, h: placa()(w, h)
@@ -203,7 +206,9 @@ def forno():
 
 
 def fogo():
-    P.update({"d": T.H("ff6a14"), "e": T.H("ffab2e"), "f": T.H("fff2a8")})
+    """O metal so acende trabalhando; parado vira carvao."""
+    aceso = P["N"] == T.H(T.LUZ["on"][2])
+    P.update({"d": T.H("ff6a14" if aceso else "2c1a1c"), "e": T.H("ffab2e" if aceso else "3b2323"), "f": T.H("fff2a8" if aceso else "4c2d29")})
 
 
 def janela(w, h):
@@ -217,5 +222,57 @@ def janela(w, h):
     return a
 
 
-MAQUINAS = {"industrial_casing": carcaca_industrial, **{n: (lambda n=n: controlador(n)) for n in FAMILIA},
-            "mega": lambda: {"base": base_inteira("mega_press"), "prensa": prensa(), "martelo": martelo(), "triturador": triturador(), "tambor": tambor(), "engrenagem": engrenagem(), "forno": forno()}}
+def alturas(nome, pecas):
+    """O jogo so aceita -16 a 32 por modelo: o corpo vai com y 0 = 31 e o topo com y 0 = 64."""
+    corpo, topo = [e for e in pecas if e["b"][1] <= 62.9], [e for e in pecas if e["b"][1] > 62.9]
+    out = {nome + "_corpo": mover(corpo, (0, -31, 0))}
+    if topo:
+        out[nome + "_topo"] = mover(topo, (0, -64, 0))
+    return out
+
+
+def partes():
+    out = {n + "_base": base_inteira(n) for n in FAMILIA}
+    for n, f in (("mega_press", prensa), ("mega_crusher", triturador), ("mega_furnace", forno)):
+        out.update(alturas(n, f()))
+    return {**out, "mega_martelo": martelo(), "mega_tambor": tambor() + engrenagem()}
+
+
+def inteira(n):
+    c = base_inteira(n) + mover(controlador(n)["fixo"], (0, 0, -16))
+    if n == "mega_press":
+        return c + prensa() + mover(martelo(), (0, 28, 0))
+    if n == "mega_crusher":
+        return c + triturador() + sum((mover(tambor() + engrenagem(), (10 * sg, 20, 0)) for sg in (-1, 1)), [])
+    return c + forno()
+
+
+MAQUINAS = {"industrial_casing": carcaca_industrial, **{n: (lambda n=n: controlador(n)) for n in FAMILIA}, "mega": partes}
+
+
+def main():
+    atlas, tex = T.Atlas(1024), "mega_tek"
+    soltas = lambda: {**{n: controlador(n)["fixo"] for n in FAMILIA}, **partes()}
+    T.acende("off")
+    off = soltas()
+    T.grava("models/block/industrial_casing.json", T.modelo(carcaca_industrial()["fixo"], {"parent": "minecraft:block/block"}, atlas, tex))
+    for k, p in off.items():
+        T.grava(f"models/block/{k}.json", T.modelo(p, {"parent": "minecraft:block/block"} if k in FAMILIA else None, atlas, tex))
+    com_luz = []
+    for estado in ("on", "erro"):
+        T.acende(estado)
+        for k, p in soltas().items():
+            luz = T.casca(p, off[k])
+            nome = (k + "_luz" if k in FAMILIA else k) + "_" + estado              # vazia tambem: o renderer pede as duas
+            com_luz.append(nome)
+            T.grava(f"models/block/{nome}.json", T.modelo(luz, None, atlas, tex))
+    T.acende("on")
+    for n in FAMILIA:                                                              # o icone e a maquina inteira em miniatura
+        T.grava(f"models/item/{n}.json", T.modelo(encolher(inteira(n), .25), {"display": VISTA, "gui_light": "side"}, atlas, tex))
+    T.grava("blockstates/industrial_casing.json", {"variants": {"": {"model": "modtek:block/industrial_casing"}}})
+    atlas.im.save(os.path.join(T.ASSETS, "textures", "block", tex + ".png"))
+    return sorted(list(partes()) + com_luz)
+
+
+if __name__ == "__main__":
+    main()

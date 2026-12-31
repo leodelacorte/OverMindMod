@@ -59,6 +59,7 @@ public class MegaMachineBlock extends HorizontalDirectionalBlock implements Enti
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof MegaMachineBlockEntity be) {
             be.dropContents();
+            if (level instanceof net.minecraft.server.level.ServerLevel sl) be.dress(sl, false);
         }
         super.onRemove(state, level, pos, newState, moved);
     }
