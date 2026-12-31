@@ -26,7 +26,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
  */
 @OnlyIn(Dist.CLIENT)
 public class PiezoGeneratorRenderer implements BlockEntityRenderer<PiezoGeneratorBlockEntity> {
-    public static final List<String> PARTS = List.of("piezo_generator_plate", "piezo_generator_luz_on", "piezo_generator_luz_erro",
+    public static final List<String> PARTS = List.of("piezo_generator_plate",
             "piezo_generator_crystal_on", "piezo_generator_crystal_erro", "piezo_generator_plate_on", "piezo_generator_plate_erro");
 
     public PiezoGeneratorRenderer(BlockEntityRendererProvider.Context ctx) {
@@ -44,7 +44,6 @@ public class PiezoGeneratorRenderer implements BlockEntityRenderer<PiezoGenerato
         float clock = be.getLevel().getGameTime() + pt;
         boolean hasCrystal = state.getValue(PiezoGeneratorBlock.HAS_CRYSTAL);                // o inventario nao viaja para o cliente; o blockstate sim
         StatusLed.State st = StatusLed.State.of(hasCrystal, false);
-        StatusLed.shine(pose, buffers, state, st, clock, overlay, "piezo_generator_luz");
         if (hasCrystal) StatusLed.shine(pose, buffers, state, st, clock, overlay, "piezo_generator_crystal");
         pose.translate(0, be.plateOffset(pt) / 16f, 0);
         Fx.part(pose, buffers, state, "piezo_generator_plate", light, overlay);

@@ -38,7 +38,7 @@ jobs:
             xvfb-run -a -s "-screen 0 1280x720x24" timeout 1800 sh gradlew --no-daemon runFotos -Pso="$so" < /dev/null 2>&1 | tee -a saida.log || echo "::warning::o modo $so nao terminou"
           done
       - name: Guardar fotos
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           ls run-fotos/fotos/*.png >/dev/null 2>&1 || exit 0
           rm -rf docs/fotos && mkdir -p docs/fotos
@@ -50,7 +50,7 @@ jobs:
           git commit -m "Fotos do jogo" || exit 0
           git pull --rebase && git push
       - name: Guardar video
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
           grep -h "\[VIDEO\]" saida.log | sed 's/.*\[VIDEO\]/::notice::/' || true
           ls run-fotos/video/*.mp4 >/dev/null 2>&1 || exit 0
