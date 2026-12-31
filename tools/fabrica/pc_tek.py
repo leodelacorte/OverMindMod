@@ -109,7 +109,7 @@ def gabinete():
     """O classico: uma ventoinha enorme na frente limpa e janela inteira de um lado."""
     cores_pc()
     b = [pb(.6, 0, .6, 15.4, 1, 15.4, escura), pb(0, 1, 0, 16, 2.2, 16, marfim)]                       # rodape marfim
-    b += [pb(0, 2.2, .3, 16, 14.4, 1.6, azul), pb(14.8, 2.2, 1.6, 15.8, 14.4, 15.8, azul), pb(.2, 2.2, 14.8, 14.8, 14.4, 15.8, azul)]
+    b += [pb(.1, 2.2, .3, 16, 14.4, 1.6, azul), pb(14.8, 2.2, 1.6, 15.8, 14.4, 15.8, azul), pb(.2, 2.2, 14.8, 14.8, 14.4, 15.8, azul)]
     b += ventoinha(8, 8.3, 5.5, -.9, .7)
     b += [pb(0, 14.4, 0, 16, 15, 16, fio), pb(0, 15, 0, 16, 16, 16, marfim)]
     b += grade_vent(8, 8.3, 5.5, -.95) + parafusos(((1.7, 13.4), (14.3, 13.4), (1.7, 3.2), (14.3, 3.2)), 0)
@@ -118,7 +118,7 @@ def gabinete():
     b += [cx(x, 1.35, -.12, x + 1, 1.8, .1, t) for x, t in ((10, "k"), (11.6, "k"), (13.2, "M"))] + [cx(2, 1.35, -.12, 5.4, 1.8, .1, "QW")]                       # portas e etiqueta
     b += [cx(15.7, 4 + i * 1.1, 4, 16, 4.6 + i * 1.1, 12, "BC", e="B") for i in range(3)] + [cx(15.7, 9.4, 6.6, 16, 12.2, 9.4, "S", e=arte("SQS\nQOQ\nSQS"))]       # lado fechado
     b += [cx(-.1, y, z, .2, y + .7, z + .7, "ST", w="R") for y in (3, 13) for z in (.7, 14.9)] + [cx(-.25, 7.4, 14.7, .2, 9.2, 15.3, "QW")]                          # parafusos e trinco da janela
-    b += [cx(1.4, 15.2, -.15, 3.4, 15.8, .2, "N"), pb(0, 2.2, 14.6, 1, 14.4, 15.8, marfim), pb(0, 2.2, .3, 1, 14.4, 1.7, marfim)]
+    b += [cx(1.4, 15.2, -.15, 3.4, 15.8, .2, "N"), pb(0, 2.2, 14.6, 1, 14.4, 15.8, marfim), pb(0, 2.2, .25, 1, 14.4, 1.7, marfim)]
     b += miolo(.8, 1.6) + [cx(1.4, 14.1, 2, 2, 14.4, 14.4, "N")]
     f = vidro_lado(13, 12)
     return {"fixo": b + traseira(), "vidro": [dict(a=(.3, 2.2, 1.7), b=(.5, 14.4, 14.6), f=dict(w=f, e=f), rot=None, o=(8, 8, 8))]}
