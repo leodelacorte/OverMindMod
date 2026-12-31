@@ -84,6 +84,10 @@ def main():
         for t in m.get("textures", {}).values():
             if isinstance(t, str) and t.startswith("modtek:") and not os.path.exists(os.path.join(A, "textures", t[7:] + ".png")):
                 erros.append(f"{os.path.relpath(f, A)}: textura {t} nao existe")
+        for e in m.get("elements", []):                                       # o jogo recusa o modelo inteiro
+            if any(not -16 <= c <= 32 for c in e["from"] + e["to"]):
+                erros.append(f"{os.path.relpath(f, A)}: peca fora de -16..32")
+                break
     for i in itens:
         if f"item.modtek.{i}" not in pt and f"block.modtek.{i}" not in pt and i not in SEM_DROP:
             erros.append(f"{i}: item sem nome")

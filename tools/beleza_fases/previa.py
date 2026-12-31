@@ -135,7 +135,7 @@ def main():
     for i in range(1, 7):
         farm.append(("farm_rail", (0, 0, -i), 0))
     carro = -3
-    farm += [("farm_carro_poste", (0, 0, carro), 0), ("farm_carro_poste", (5, 0, carro), 0), ("farm_carro_motor", (0, 0, carro), 0)]
+    farm += [("farm_carro_poste", (0, 0, carro), 0), ("farm_carro_poste", (5, 0, carro), 0), ("farm_carro_motor", (0, 1, carro), 0)]
     farm += [("farm_carro_viga", (c, 0, carro), 0) for c in range(0, 6)]
     fm = nome(cena(farm, 1100, 640, 105, (2.8, .9, -2.6)), "Farm modular")
     fm.save(os.path.join(saida, "previa_farm.png"))

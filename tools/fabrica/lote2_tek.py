@@ -158,7 +158,8 @@ def bancada():
         e += [cx(x, 22.4, 12.6, x + 1.2, 26, 13.6, "5N4" if i % 2 else "5o4"), cx(x + .3, 19, 12.9, x + .9, 22.4, 13.5, "yx")]
     for y in (19, 21.6, 24.2):
         e += [cx(21, y, 12.6, 28.6, y + 1.8, 13.6, "54"), cx(22, y + .5, 12.5, 23.4, y + 1.2, 12.9, "N")]
-    return {"fixo": e}
+    folga = lambda p: (min(max(p[0], -15.96), 31.96), *p[1:])                       # o jogo recusa modelo que passe de -16..32, e a luz fica .03 para fora
+    return {"fixo": [dict(q, a=folga(q["a"]), b=folga(q["b"])) for q in e]}
 
 
 def serra_esteira():

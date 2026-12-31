@@ -1457,7 +1457,7 @@ public final class PhotoMode {
     /** As maquinas novas da fabrica ao lado de duas antigas, com energia, de frente, de costas e de noite. */
     private static void newMachines() {
         String[] ids = {"mechanical_saw", "mechanical_drill", "mechanical_harvester", "quarry", "warehouse", "warehouse_shelf", "animal_pen", "mob_grinder", "robot_arm", "hw_bench",
-                "auto_assembler", "mechanical_arm", "conveyor", "belt_press", "belt_saw", "belt_splitter", "belt_filter", "belt_lift", "belt_bridge"};
+                "auto_assembler", "mechanical_arm", "conveyor", "belt_press", "belt_saw", "belt_splitter", "belt_filter", "belt_lift", "belt_bridge", "farm_station"};
         int x0 = 60, gap = 5;
         SHOTS.add(new Shot("limpa", 80, () -> server(p -> {
             prepare(p);
@@ -1476,7 +1476,7 @@ public final class PhotoMode {
         for (int i = 0; i < ids.length; i++) {
             BlockPos at = new BlockPos(x0 + i * gap, Y, 0);
             Vec3 c = new Vec3(at.getX() + .5, Y + .7, .5);
-            double dist = ids[i].equals("hw_bench") ? 4.2 : 2.9;
+            double dist = ids[i].equals("hw_bench") || ids[i].equals("farm_station") ? 4.2 : 2.9;
             SHOTS.add(new Shot("nova_" + ids[i] + "_a", 20, () -> {
                 server(p -> feed(p.serverLevel(), at));
                 camera(c, dist, 35, 1.4);

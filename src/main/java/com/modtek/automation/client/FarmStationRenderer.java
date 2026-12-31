@@ -36,7 +36,10 @@ public final class FarmStationRenderer implements BlockEntityRenderer<FarmStatio
         }
         part("farm_carro_poste", x, z, yaw, state, pose, buf, lit, overlay);
         part("farm_carro_poste", x + r.getStepX() * width, z + r.getStepZ() * width, yaw, state, pose, buf, lit, overlay);
+        pose.pushPose();
+        pose.translate(0, 1, 0);                                                                 // modelado um bloco abaixo: o jogo recusa modelo acima de y 32
         part("farm_carro_motor", x, z, yaw, state, pose, buf, lit, overlay);
+        pose.popPose();
 
         float spin = be.angle(pt) % 360f;
         for (int c = 0; c < width; c++) {

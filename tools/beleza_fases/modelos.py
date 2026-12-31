@@ -160,10 +160,10 @@ def pecas():
         box(7, 26, 7.25, 9, 29, 8.75, "ferro"), box(3, 26.5, 7.5, 6.5, 27.5, 8.5, "aco"), box(9.5, 27.5, 7.5, 13, 28.5, 8.5, "aco"),
         box(5.5, 22, 5.5, 10.5, 24, 10.5, "latao"), box(7, 19, 7, 9, 22, 9, "aco"),
         box(0, 24.5, 5.25, 16, 25.5, 6, "cobre")])
-    modelo("farm_carro_motor", [
-        box(3, 30, 3, 13, 38, 13, "verde", faces={"north": "grade", "south": "grade"}, cheia=("north", "south")),
-        box(2.5, 38, 2.5, 13.5, 39.5, 13.5, "latao"), box(6, 39.5, 6, 10, 42, 10, "luz"),
-        box(13, 32, 5, 15, 36, 11, "cobre"), box(1, 32, 5, 3, 36, 11, "cobre")])
+    modelo("farm_carro_motor", [                                             # um bloco abaixo: o renderer sobe
+        box(3, 14, 3, 13, 22, 13, "verde", faces={"north": "grade", "south": "grade"}, cheia=("north", "south")),
+        box(2.5, 22, 2.5, 13.5, 23.5, 13.5, "latao"), box(6, 23.5, 6, 10, 26, 10, "luz"),
+        box(13, 16, 5, 15, 20, 11, "cobre"), box(1, 16, 5, 3, 20, 11, "cobre")])
 
     modelo("mega_mesa", [box(1, 0, 1, 15, 4, 15, "ferro"), box(3, 4, 3, 13, 12, 13, "grafite"),
                          box(0, 12, 0, 16, 15, 16, "ferro"), box(1, 15, 1, 15, 16, 15, "aco", faces={"up": "grade"})])
