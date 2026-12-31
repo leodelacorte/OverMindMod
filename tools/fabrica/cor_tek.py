@@ -8,8 +8,8 @@ from lote2_tek import cilx, cily, mover
 H = T.H
 # cinco tons do brilho a sombra; a sombra gira para o azul/roxo
 FAMILIAS = {"quimica": "8fe0c8 3fae9d 257c7c 1b565f 143a47", "mina": "8fb8ff 4a78d8 3355a8 263c7c 1c2857", "metal": "ffb08a e0603f ad3c36 7a2836 4f1b2e",
-            "farm": "d3ee7c 86bd45 548f3e 366638 24442f", "logistica": "fff0a0 f7c83a d79a27 9a6526 603c26", "ciencia": "d3a8ff 9a5fe0 6d3bb4 4a2885 301c5c"}
-CINTAS = {"padrao": "ffd08a f2953c c4642c 84402b", "logistica": "949fab 5e637a 37384c 1c1b2a", "ciencia": "ffeaa0 f5bd45 c47f2a 7d4a27"}
+            "farm": "d3ee7c 86bd45 548f3e 366638 24442f", "logistica": "fff0a0 f7c83a d79a27 9a6526 603c26", "energia": "ffd9a0 f79a3e dc7026 a04a2c 5e2b2a", "ciencia": "d3a8ff 9a5fe0 6d3bb4 4a2885 301c5c"}
+CINTAS = {"padrao": "ffd08a f2953c c4642c 84402b", "logistica": "949fab 5e637a 37384c 1c1b2a", "energia": "9fb0d0 5c6b96 38446f 20264a", "ciencia": "ffeaa0 f5bd45 c47f2a 7d4a27"}
 P.update({"R": H("fffdf4"), "S": H("e8e4da"), "T": H("c3bdb8"), "U": H("938c92"), "V": H("665f70")})
 
 
