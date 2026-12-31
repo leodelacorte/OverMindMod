@@ -1,4 +1,10 @@
-"""RASCUNHO da pedreira no tek com cor: esperando o usuario aprovar o desenho. Nao exporta nada."""
+"""A pedreira no tek com cor: o bloco (lente com nucleo de energia) e as pecas do portico que o QuarryRenderer repete.
+
+    python3 tools/fabrica/pedreira_cor.py
+"""
+import json
+import os
+
 from cor_tek import *
 CY=7.5
 
@@ -8,7 +14,7 @@ def bloco():
     b=[pb(1,1.4,2,15,14.4,15), pb(.4,0,1,15.6,1.8,15.7,grafite), pb(.6,14,1.4,15.4,15,15.6,cinta), pb(1.4,15,2.4,14.6,16,14.6)]
     for x in (0,13.8):
         for z in (1.2,13.7):
-            b+=[pb(x,1.4,z,x+2.2,14.6,z+2.2,branca), pb(x-.05,3,z-.1,x+2.25,4.2,z+2.3,cinta)]
+            b+=[pb(x,1.35,z,x+2.2,14.6,z+2.2,branca), pb(x-.05,3,z-.1,x+2.25,4.2,z+2.3,cinta)]
     b+=cily(8,8.5,16,16.7,3.8,cor_lisa("Q"),"OQ")+cily(8,8.5,16.7,17.2,2.9,cor_lisa("S"),"RT")+cily(8,8.5,17.2,17.6,1.7,cor_lisa("N"),"M")
     for x in (.7,14.8):
         b.append(pb(x,4.6,5.4,x+.5,12.4,12.4,grade))
@@ -54,28 +60,28 @@ def portico():
     o["cabeca"]=broca()
     return o
 
-def esc(ps,k,c=(8,0,8)):
-    g=lambda p:tuple(c[i]+(p[i]-c[i])*k for i in range(3))
-    return [dict(e,a=g(e['a']),b=g(e['b']),**({'o':g(e['o'])} if e.get('o') else {})) for e in ps]
-def emz(ps,X,Z,H):
-    r=[]
-    for e in ps:
-        a,b=e['a'],e['b']; m={'e':'s','n':'e','s':'w','w':'n'}
-        f={m.get(k,k):(np.rot90(t) if k in 'ud' else t) for k,t in e['f'].items()}
-        r.append(dict(e,a=(X+8-b[2],H+a[1],Z+a[0]),b=(X+8-a[2],H+b[1],Z+b[0]),f=f))
-    return r
-def cena(n=5):
-    p=portico(); L=16*n; T0=48; c=[]
-    for x in (0,L):
-        for z in (0,L):
-            for h in (0,16,32): c+=mover(p['poste'],(x-8,h,z-8))
-            c+=mover(p['pe'],(x-8,0,z-8))+mover(p['capitel'],(x-8,T0,z-8))
-    for s in range(0,L,16):
-        for z in (0,L): c+=mover(p['viga'],(s,T0,z-8))
-        for x in (0,L): c+=emz(p['viga'],x,s,T0)
-        c+=mover(p['viga'],(s,T0+.4,40-8))
-    x,z,y=40,40,2
-    c+=mover(p['carro'],(x-8,T0+9.9,z-8))+mover(p['eixo'],(x-8,y+29*1.25-1,z-8))+mover(esc(p['cabeca'],1.25),(x-8,y,z-8))
-    c.append(cx(-14,-1,-14,L+14,-.2,L+14,"0",u=arte("33\n33")))
-    c+=mover(esc(bloco(),1),(L/2-8,0,-26))
-    return c
+
+MAQUINAS = {"quarry": lambda: {"fixo": bloco(), **portico()}}                    # para o confere.py
+
+
+def main():
+    atlas, tex, tudo = T.Atlas(512), "quarry_tek", MAQUINAS["quarry"]
+    with open(os.path.join(T.ASSETS, "models", "item", "quarry.json")) as f:
+        display = json.load(f)["display"]
+    T.acende("off")
+    off = tudo()
+    for k, p in off.items():
+        T.grava(f"models/block/quarry{'' if k == 'fixo' else '_' + k}.json", T.modelo(p, None, atlas, tex))
+    for estado in ("on", "erro"):
+        T.acende(estado)
+        for k, p in tudo().items():
+            luz = T.casca(p, off[k])
+            if luz:
+                T.grava(f"models/block/quarry_{'luz' if k == 'fixo' else k}_{estado}.json", T.modelo(luz, None, atlas, tex))
+    T.acende("on")
+    T.grava("models/item/quarry.json", T.modelo(bloco(), {"display": display, "gui_light": "side"}, atlas, tex))
+    atlas.im.save(os.path.join(T.ASSETS, "textures", "block", tex + ".png"))
+
+
+if __name__ == "__main__":
+    main()

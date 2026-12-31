@@ -45,7 +45,7 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryBlockEntity> {
         pose.pushPose();
         Fx.face(pose, f);
         shine(pose, buf, state, "quarry_luz", overlay);
-        Moving.item(pose, buf, be.getLevel(), be.shown(), 8, 18.5, 8, .35f, ((be.getLevel().getGameTime() % 360) + partial) * 2, light, overlay);
+        Moving.item(pose, buf, be.getLevel(), be.shown(), 8, 21, 8, .35f, ((be.getLevel().getGameTime() % 360) + partial) * 2, light, overlay);
         pose.popPose();
         for (double x : new double[]{x0, x1}) for (double z : new double[]{z0, z1}) {
             for (double h = 0; h < TOP; h += 16)

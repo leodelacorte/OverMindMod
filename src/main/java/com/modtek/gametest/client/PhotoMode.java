@@ -1487,6 +1487,9 @@ public final class PhotoMode {
             }));
             SHOTS.add(new Shot("nova_" + ids[i] + "_b", 20, () -> camera(c, dist, 215, 1.4)));
         }
+        Vec3 cava = new Vec3(x0 + 3 * gap + .5, Y + 1, 6);                                              // a pedreira inteira
+        SHOTS.add(new Shot("nova_pedreira_a", 40, () -> camera(cava, 12, 35, 5)));
+        SHOTS.add(new Shot("nova_pedreira_b", 40, () -> camera(cava, 9, 160, 6)));
         BlockPos fila = new BlockPos(x0 + 8, Y, 10);
         SHOTS.add(new Shot("estantes", 60, () -> {
             server(p -> {

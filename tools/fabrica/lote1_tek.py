@@ -3,7 +3,13 @@ import os
 
 from cor_tek import *
 
-MOTOR = lambda q, t: "N" if q < .3 else "k" if q < .48 else "S" if q < .85 else "T"
+def miolo(eixo, u, v, r, a, b=None):
+    """Tampa de motor com discos lisos (um disco pintado em degraus sai serrilhado): aro preto e o centro aceso. a e b sao as pontas."""
+    o = []
+    for k, (raio, tom, sai) in enumerate(((.62, "k", .2), (.4, "N", .4))):
+        x0, x1 = (a - sai, b + sai) if b is not None else (a, a + sai)
+        o += cilx(x0, x1, u, v, r * raio, cor_lisa(tom), tom) if eixo == "x" else cily(u, v, x0, x1, r * raio, cor_lisa(tom), tom)
+    return o
 
 
 def serra():
@@ -16,9 +22,9 @@ def serra():
     for x0, x1 in ((1, 6), (10, 15)):                                           # bochechas: a lamina passa no meio
         fixo += [pb(x0, 0, 1.5, x1, 6.8, 7.4), pb(x0 - .25, 6.6, 1.3, x1 + .2, 7.8, 7.3, branca), pb(x0 + .8, 1.4, 1.2, x1 - .8, 5.4, 1.7, grade)]
     fixo += [cx(6, 0, 1.6, 10, 1, 7, "g"), cx(6, 1, 6.6, 10, 9.1, 7.1, "ggk")]
-    motor = cilx(2.2, 13.8, 13, 11.5, 3.2, MOTOR, "OQWCCCCCCWQO") + [pb(6.4, 10.4, 7.8, 9.6, 16.6, 15.2, branca), pb(6.1, 11.8, 7.5, 9.9, 13, 15.5, cinta)]
-    lam = disco(0, 0, 6.9, -.5, .5, lambda q, t: "y" if q > .93 else "x" if q > .78 else "w" if q > .52 else "N" if q > .42 else "Q", "x")
-    lam += dentes(0, 0, 6.9, -.6, .6, 8, 0, 1.8, 1, "zy\nyx") + disco(0, 0, 1.9, -1.8, 1.8, lambda q, t: "N" if q < .45 else "Q", "OQW")
+    motor = cilx(2.2, 13.8, 13, 11.5, 3.2, cor_lisa("S"), "OQWCCCCCCWQO") + miolo("x", 13, 11.5, 3.2, 2.2, 13.8) + [pb(6.4, 10.4, 7.8, 9.6, 16.6, 15.2, branca), pb(6.1, 11.8, 7.5, 9.9, 13, 15.5, cinta)]
+    lam = disco(0, 0, 6.9, -.5, .5, cor_lisa("x"), "y") + disco(0, 0, 6.1, -.55, .55, cor_lisa("w"), "w") + disco(0, 0, 3.5, -.8, .8, cor_lisa("N"), "N")
+    lam += dentes(0, 0, 6.9, -.6, .6, 8, 0, 1.8, 1, "zy\nyx") + disco(0, 0, 2.7, -1.1, 1.1, cor_lisa("Q"), "Q") + disco(0, 0, 1.7, -1.8, 1.8, cor_lisa("S"), "RST")
     for e in lam:                                                                # a outra face da lamina
         e["f"].setdefault("s", e["f"]["n"])
     return {"fixo": fixo + motor, "lamina": virar(lam, "x", (0, 0, 0), (8, 8, 1.5))}
@@ -33,7 +39,7 @@ def broca():
             fixo += [pb(x, y, 4.8, x + 2.2, y + 2.2, 8.4, branca), pb(x, y, 10.2, x + 2.2, y + 2.2, 15.8, branca)]
     fixo += disco(8, 8, 6, 3.4, 5.6, lambda q, t: "Q" if q > .86 else "W" if q > .8 else "k", "OQW") + anel(8, 8, 4.4, 5, 3, 5.2, "MNNNNNM", "L")
     fixo += [pb(1.5, 4.6, 11, 2, 11.4, 14.6, grade), pb(14, 4.6, 11, 14.5, 11.4, 14.6, grade)]
-    fixo += cily(8, 11, 14.2, 16.2, 3, MOTOR, "OQW")
+    fixo += cily(8, 11, 14.2, 16.2, 3, cor_lisa("S"), "OQW") + miolo("y", 8, 11, 3, 16.2)
     p = []
     for i, (r, a, b) in enumerate(((4.3, .4, 4.6), (3.4, -2.8, .4), (2.4, -5.6, -2.8), (1.4, -7.8, -5.6))):
         p += disco(8, 8, r, a, b, lambda q, t: "Q" if q > .85 else "W" if q > .7 else "x", "OQQW" if i % 2 == 0 else "RSST") + (dentes(8, 8, r, a - .3, a + 2.2, 2, 45 * i, 1.4, .5) if i < 3 else [])
@@ -55,10 +61,10 @@ def ceifadeira():
     rolo = disco(0, 0, 2.2, -5.8, 5.8, cor_lisa("W"), "QWQWQWQWQWQW")
     for g in range(4):                                                           # quatro laminas inteiras, como um cortador de grama
         for sg in ((-1, 1) if g < 2 else ()):
-            rolo.append(cx(-.5, min(sg * 1.8, sg * 4.6), -5.7, .5, max(sg * 1.8, sg * 4.6), 5.7, "zyw" if sg > 0 else "wyz", rot=("z", 45 * g), o=(0, 0, 0)))
-            rolo.append(cx(min(sg * 1.8, sg * 4.6), -.5, -5.7, max(sg * 1.8, sg * 4.6), .5, 5.7, "yw", rot=("z", 45 * g), o=(0, 0, 0)))
+            rolo.append(cx(-.5, min(sg * 1.8, sg * 4.6), -5.7, .5, max(sg * 1.8, sg * 4.6), 5.7, "ywwv" if sg > 0 else "vwwy", rot=("z", 45 * g), o=(0, 0, 0)))
+            rolo.append(cx(min(sg * 1.8, sg * 4.6), -.5, -5.7, max(sg * 1.8, sg * 4.6), .5, 5.7, "wv", rot=("z", 45 * g), o=(0, 0, 0)))
     for z in (-5.9, 4.9):                                                        # discos das pontas amarram as laminas
-        rolo += disco(0, 0, 3.4, z, z + 1, lambda q, t: "S" if q > .5 else "Q", "RT")
+        rolo += disco(0, 0, 3.4, z, z + 1, cor_lisa("T"), "SU") + disco(0, 0, 1.9, z - .15, z + 1.15, cor_lisa("Q"), "Q")
     return {"fixo": fixo, "rolo": virar(rolo, "x", (0, 0, 0), (8, 5.5, -2))}
 
 
@@ -74,7 +80,7 @@ def moedor():
         for z in (-.3, 14):
             fixo.append(pb(x, 7.4, z, x + 2.3, 15.4, z + 2.3, branca))
     fixo += [pb(1, 7.6, .4, 15, 8.4, 15.6, cinta), pb(.4, 4.4, 4, .9, 7.4, 12, grade), pb(15.1, 4.4, 4, 15.6, 7.4, 12, grade)]
-    fixo += disco(4, 5.6, 1.7, -.1, .9, MOTOR, "ST") + disco(12, 5.6, 1.7, -.1, .9, MOTOR, "ST") + [cx(6.4, 4.8, .3, 9.6, 6.6, .9, "k", n=arte("MNM\nkkk"))]
+    fixo += sum((disco(x, 5.6, 1.7, -.1, .9, cor_lisa("S"), "ST") + disco(x, 5.6, .9, -.3, .8, cor_lisa("N"), "N") for x in (4, 12)), []) + [cx(6.4, 4.8, .3, 9.6, 6.6, .9, "k", n=arte("MNM\nkkk"))]
     out = {"fixo": fixo}
     for nome, z, passo in (("rolo_a", 5, 0), ("rolo_b", 11, 45)):
         r = disco(0, 0, 1.7, -6.2, 6.2, cor_lisa("Q"), "OWWWWWWWWWWO")
@@ -98,7 +104,7 @@ def curral():
     for x in (0, 14.8):
         fixo += [pb(x, .6, 1.2, x + 1.2, 5.2, 5.4), pb(x - .2, 5, 1.4, x + 1.4, 5.8, 5.1, branca)]
     haste = [cx(11.3, 8, 10.3, 12.7, 13, 11.7, "RST"), pb(10.6, 8, 9.6, 13.4, 9.2, 12.4)]
-    asp = cily(12, 11, 12.8, 14.4, 1.8, MOTOR, "OQ") + [cx(8, 13.2, 10.4, 16, 14, 11.6, "OW")] + [cx(x, 12.2, 10.3, x + 1.4, 13.2, 11.7, "NM") for x in (8, 14.6)]
+    asp = cily(12, 11, 12.8, 14.4, 1.8, cor_lisa("S"), "OQ") + miolo("y", 12, 11, 1.8, 14.4) + [cx(8, 13.2, 10.4, 16, 14, 11.6, "OW")] + [cx(x, 12.2, 10.3, x + 1.4, 13.2, 11.7, "NM") for x in (8, 14.6)]
     return {"fixo": fixo + haste, "aspersor": asp}
 
 
@@ -112,9 +118,9 @@ def armazem():
             fixo.append(pb(x, 3.6, z, x + 2, 12, z + 2, branca))
     # cofre: a porta com o visor
     fixo += [pb(2.6, 3.4, 0, 13.4, 11.8, 1, branca), cx(4, 5.4, -.3, 12, 10.6, .4, "k", n=arte("kkkkkkkk\nkMNMkNkk\nkMMkkMNk\nkLMNkMMk\nkkkkkkkk")), cx(4, 3.9, -.35, 12, 4.8, 0, "OW")]
-    fixo += cily(8, 8, 14.4, 15.4, 4.6, lambda q, t: "S" if q > .85 else "N" if q > .7 else "k" if q > .35 else "M", "RT")
+    fixo += cily(8, 8, 14.4, 15.2, 4.6, cor_lisa("S"), "RT") + cily(8, 8, 15.2, 15.4, 3.8, cor_lisa("N"), "M") + cily(8, 8, 15.4, 15.6, 3, cor_lisa("k"), "k") + cily(8, 8, 15.6, 15.8, 1.3, cor_lisa("M"), "M")
     holo = [cx(6.4, 17, 6.4, 9.6, 20.2, 9.6, "LML", **{k: arte("MMM\nMLM\nMMM") for k in "nsewud"})]
-    holo += [cx(7.5, 21.2, 7.5, 8.5, 22.2, 8.5, "N"), cx(7.5, 15.6, 7.5, 8.5, 16.4, 8.5, "N")]
+    holo += [cx(7.5, 21.2, 7.5, 8.5, 22.2, 8.5, "N"), cx(7.5, 15.9, 7.5, 8.5, 16.6, 8.5, "N")]
     return {"fixo": fixo, "holo": holo}
 
 
