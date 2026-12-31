@@ -5,7 +5,6 @@ import os
 
 from cor_tek import *
 from lote1_tek import VISTA
-from lote2_tek import encolher
 from lote3_tek import fio
 
 

@@ -132,3 +132,24 @@ def dentes(cx_, cy, r, z0, z1, quantos=4, passo=0, tam=2.2, fora=.9, tom="zy\nyx
         caixas = ((r - 1.6, -t, r + fora, t), (-t, r - 1.6, t, r + fora), (-r - fora, -t, -r + 1.6, t), (-t, -r - fora, t, -r + 1.6))[base]
         out.append(cx(cx_ + caixas[0], cy + caixas[1], z0, cx_ + caixas[2], cy + caixas[3], z1, tom, rot=("z", ang) if ang else None, o=(cx_, cy, 8)))
     return out
+
+
+def cilx(x0, x1, y, z, r, fn, lado):
+    return virar(disco(0, 0, r, x0, x1, fn, lado), "x", (0, 0, 0), (0, y, z))
+
+
+def cily(x, z, y0, y1, r, fn, lado):
+    return virar(disco(0, 0, r, y0, y1, fn, lado), "y", (0, 0, 0), (x, 0, z))
+
+
+def mover(pecas, d):
+    return [dict(e, a=tuple(p + q for p, q in zip(e["a"], d)), b=tuple(p + q for p, q in zip(e["b"], d)), o=tuple(p + q for p, q in zip(e.get("o", (8, 8, 8)), d))) for e in pecas]
+
+
+def encolher(pecas, k, c=(8, 0, 8), sobe=0):
+    f = lambda p: tuple(c[i] + (p[i] - c[i]) * k + (sobe if i == 1 else 0) for i in range(3))
+    return [dict(e, a=f(e["a"]), b=f(e["b"]), o=f(e.get("o", (8, 8, 8)))) for e in pecas]
+
+
+TAMPA = lambda q, t: "5" if q > .82 else "h" if q > .55 else "N" if q < .35 else "g"      # eixo com o miolo aceso
+LISA = lambda q, t: "5" if q > .85 else "o" if q > .5 else "i"

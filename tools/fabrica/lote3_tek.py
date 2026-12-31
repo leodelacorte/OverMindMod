@@ -5,7 +5,6 @@ import os
 
 from lote1_tek import VISTA
 from cor_tek import *
-from lote2_tek import encolher
 
 
 def fio(n, tons="LMNNML"):

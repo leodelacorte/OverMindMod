@@ -2,7 +2,7 @@
 
 ## Tek com cor (aprovado pelo usuário em 2026-12-31) — vale para toda máquina de um bloco
 Kit em `tools/fabrica/cor_tek.py`; exemplo completo em `tools/fabrica/lote4_tek.py`; `confere.py` acha faces que piscam.
-- **Cor diz a função**: química verde-água, mineração azul, metal vermelho, energia laranja com cinta azul-aço, farm verde, logística amarelo, ciência roxo com ouro.
+- **Cor diz a função**: química verde-água, mineração azul, metal vermelho, energia laranja com cinta azul-aço, farm verde, logística e linha de produção amarelo (portal vermelho onde se mexe no metal), eletrônica azul-claro, ciência roxo com ouro.
 - **Três materiais que contrastam**: chapa pintada (`chapa`), placa branca (`branca`) e cinta laranja com rebite (`cinta`). Base em grafite.
 - **Silhueta própria**: nada de "caixa com listra"; o que a máquina faz fica à mostra (tanque, lente, ventoinha, estufa).
 - **Luz só no ponto focal** (telinha, núcleo, lâmpada): gelo trabalhando, vermelho problema, apagada parada. Luz roxa é só da IA.
